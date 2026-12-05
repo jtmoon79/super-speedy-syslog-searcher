@@ -7,6 +7,10 @@
 //! [`SyslogProcessor`]: crate::readers::syslogprocessor::SyslogProcessor
 
 use std::borrow::Cow;
+use std::collections::{
+    HashMap,
+    HashSet,
+};
 use std::ffi::OsStr;
 use std::fs::File;
 use std::path::{
@@ -15,6 +19,7 @@ use std::path::{
 };
 #[cfg(test)]
 use std::str::FromStr; // for `String::from_str`
+use std::sync::LazyLock;
 
 use ::chardet::detect;
 use ::const_format::concatcp;
@@ -25,6 +30,7 @@ use ::si_trace_print::{
     defo,
     defx,
     defñ,
+    def1o,
     den,
     deo,
     dex,
@@ -34,6 +40,8 @@ use ::tar;
 use ::zip;
 
 use crate::common::{
+    AulDetection,
+    AulStorageType,
     BOM_UTF16BE,
     BOM_UTF16LE,
     BOM_UTF32BE,
@@ -70,11 +78,14 @@ const SCORE_BOM_ONLY: u8 = 240;
 const SCORE_UTF8_BOM: u8 = 250;
 const SCORE_VALID_UTF8: u8 = 220;
 const SCORE_UTF8_FAST_PATH_MIN: u8 = 1;
+/// skip "Apple Double" files when processing directories,
+/// e.g. files starting with `._`
+const APPLE_DOUBLE_SKIP: bool = true;
 
 /// unparseable files by name.
 ///
 /// miscellaneous one-name files I found on various systems; admittedly a
-/// haphazard list.
+/// niche haphazard list.
 pub const NAME_UNPARSEABLE: [&str; 109] = [
     ".DS_Store",
     "asset",
@@ -188,7 +199,7 @@ pub const NAME_UNPARSEABLE: [&str; 109] = [
 ];
 
 /// unparseable files by extension
-pub const NAME_EXT_UNPARSEABLE: [&str; 134] = [
+pub const NAME_EXT_UNPARSEABLE: [&str; 137] = [
     "_baseband",
     "_powermanagement",
     "_storedata",
@@ -277,6 +288,7 @@ pub const NAME_EXT_UNPARSEABLE: [&str; 134] = [
     "otc-wal",
     "pdf",
     "pl",
+    "plist", // common AUL file
     "png",
     "properties",
     "proto",
@@ -307,7 +319,9 @@ pub const NAME_EXT_UNPARSEABLE: [&str; 134] = [
     "thumbs",
     "tif",
     "tiff",
+    "timesync", // common AUL file
     "toml",
+    "tracev3", // common AUL file
     "ttf",
     "vim",
     "vmoptions",
@@ -461,7 +475,10 @@ pub const NAME_EXT_UNPARSEABLE_STR: &str = concatcp!(
     NAME_EXT_UNPARSEABLE[130], ", ",
     NAME_EXT_UNPARSEABLE[131], ", ",
     NAME_EXT_UNPARSEABLE[132], ", ",
-    NAME_EXT_UNPARSEABLE[133],
+    NAME_EXT_UNPARSEABLE[133], ", ",
+    NAME_EXT_UNPARSEABLE[134], ", ",
+    NAME_EXT_UNPARSEABLE[135], ", ",
+    NAME_EXT_UNPARSEABLE[136],
 );
 
 #[inline(always)]
@@ -476,6 +493,7 @@ fn ratio_to_score(
     std::cmp::min((numerator * 255) / denominator, 255) as u8
 }
 
+/// Aid in detecting a UTF-8 encoded file with a BOM
 fn score_heuristic_utf8_with_bom(bytes: &[u8]) -> u8 {
     if !bytes.starts_with(&BOM_UTF8) {
         return SCORE_NO_MATCH;
@@ -487,6 +505,7 @@ fn score_heuristic_utf8_with_bom(bytes: &[u8]) -> u8 {
     }
 }
 
+/// Aid in detecting a UTF-8 encoded file without a BOM
 fn score_heuristic_utf8_without_bom(bytes: &[u8]) -> u8 {
     // NUL-heavy UTF-16/UTF-32 ASCII text is technically valid UTF-8 bytes.
     if bytes.contains(&0) {
@@ -499,6 +518,7 @@ fn score_heuristic_utf8_without_bom(bytes: &[u8]) -> u8 {
     }
 }
 
+/// Aid in detecting a UTF-16 encoded file.
 /// Score UTF-16 shape; `& !1` keeps the sample aligned to full code units.
 fn score_heuristic_utf16(
     bytes: &[u8],
@@ -578,22 +598,27 @@ fn score_heuristic_utf16(
     }
 }
 
+/// Aid in detecting a UTF-16BE encoded file with a BOM
 fn score_heuristic_utf16be_with_bom(bytes: &[u8]) -> u8 {
     score_heuristic_utf16(bytes, true, false)
 }
 
+/// Aid in detecting a UTF-16BE encoded file without a BOM
 fn score_heuristic_utf16be_without_bom(bytes: &[u8]) -> u8 {
     score_heuristic_utf16(bytes, false, false)
 }
 
+/// Aid in detecting a UTF-16LE encoded file with a BOM
 fn score_heuristic_utf16le_with_bom(bytes: &[u8]) -> u8 {
     score_heuristic_utf16(bytes, true, true)
 }
 
+/// Aid in detecting a UTF-16LE encoded file without a BOM
 fn score_heuristic_utf16le_without_bom(bytes: &[u8]) -> u8 {
     score_heuristic_utf16(bytes, false, true)
 }
 
+/// Aid in detecting a UTF-32 encoded file.
 /// Score UTF-32 shape; `& !3` keeps the sample aligned to full code units.
 fn score_heuristic_utf32(
     bytes: &[u8],
@@ -652,18 +677,22 @@ fn score_heuristic_utf32(
     }
 }
 
+/// Aid in detecting a UTF-32BE encoded file with a BOM
 fn score_heuristic_utf32be_with_bom(bytes: &[u8]) -> u8 {
     score_heuristic_utf32(bytes, true, false)
 }
 
+/// Aid in detecting a UTF-32BE encoded file without a BOM
 fn score_heuristic_utf32be_without_bom(bytes: &[u8]) -> u8 {
     score_heuristic_utf32(bytes, false, false)
 }
 
+/// Aid in detecting a UTF-32LE encoded file with a BOM
 fn score_heuristic_utf32le_with_bom(bytes: &[u8]) -> u8 {
     score_heuristic_utf32(bytes, true, true)
 }
 
+/// Aid in detecting a UTF-32LE encoded file without a BOM
 fn score_heuristic_utf32le_without_bom(bytes: &[u8]) -> u8 {
     score_heuristic_utf32(bytes, false, true)
 }
@@ -786,6 +815,13 @@ pub fn detect_filetype_text_encoding(bytes: &[u8]) -> Option<FileTypeTextEncodin
 pub enum ProcessPathResult {
     /// File can be processed by `s4`
     FileValid(FPath, FileType),
+    /// File can be processed by `s4` specifically for Apple Unified Logs
+    FileValidAppleUnifiedLogs {
+        diagnostics: FPath,
+        uuidtext: FPath,
+        storage_type: AulStorageType,
+        detection: AulDetection,
+    },
     FileErrEmpty(FPath, FileType),
     FileErrTooSmall(FPath, FileType, FileSz),
     // TODO: [2022/06] `FileErrNoPermissions` not currently checked until too late
@@ -808,6 +844,20 @@ impl PartialEq for ProcessPathResult {
     /// implemented for comparisons in tests
     fn eq(&self, other: &Self) -> bool {
         match (self, other) {
+            (
+                ProcessPathResult::FileValidAppleUnifiedLogs {
+                    diagnostics: a,
+                    uuidtext: b,
+                    storage_type: e,
+                    detection: g,
+                },
+                ProcessPathResult::FileValidAppleUnifiedLogs {
+                    diagnostics: c,
+                    uuidtext: d,
+                    storage_type: f,
+                    detection: h,
+                },
+            ) => a == c && b == d && e == f && g == h,
             (
                 ProcessPathResult::FileValid(fpath1, f1),
                 ProcessPathResult::FileValid(fpath2, f2)
@@ -934,19 +984,44 @@ pub type ProcessPathResults = Vec<ProcessPathResult>;
 pub enum PathToFiletypeResult {
     Filetype(FileType),
     Archive(FileTypeArchiveMultiple, FileTypeArchive),
+    AppleUnifiedLogs(AulStorageType, AulDetection),
 }
 
 /// Determine the `FileType` of a file based on the `pathbuf` file name.
 ///
-/// This function does the bulk of tedious work around determining a `FileType` based on a
-/// file name. It is recursive to handle multiple suffixes/extensions such as
-/// `archive.tar.gz` or `syslog.1.gz`.
-fn pathbuf_to_filetype_impl(
+/// `unparseable_are_text` indicates if known unparseable file name extensions
+/// from [`NAME_EXT_UNPARSEABLE`] and known unparseable names from
+/// [`NAME_UNPARSEABLE`] and AppleDouble files should be treated as plain text
+/// (and an attempt to parse log messages is made).
+/// When `unparseable_are_text=false` then those files are considered
+/// unparseable.
+/// This switch allows a forced attempt to parse unwisely named text log files,
+/// e.g. a log file named `log.mp3`.
+/// It's been observed that there are many unwisely named and strangely named
+/// log files; see the project top-level `README.md` section *Logging Chaos*.
+///
+/// `unknown_are_text` indicates if unknown file types should be treated as
+/// plain text. This was added to control how files without a file name
+/// extensions are treated,
+/// e.g. files named `file` or `3845816A323E719023912C07572F3A`.
+/// Though files with unknown extensions may still be handled by
+/// `unparseable_are_text`.
+///
+/// This function does the bulk of tedious work around determining a `FileType`
+/// based on the total file name. It is recursive to handle multiple
+/// suffixes/extensions such as `log-archive.tar.gz` or `service.log.bak.2~`
+///
+/// Callers of this function should provide appropriate flags based on whether
+/// the user passed a file path directly (then always try to parse it) or a
+/// the user passed a directory path and this file was found within it (skip
+/// the likely unparseable files).
+pub fn pathbuf_to_filetype_impl(
     pathbuf: &PathBuf,
     unparseable_are_text: bool,
+    unknown_are_text: bool,
     filetype_archive: Option<FileTypeArchive>,
 ) -> PathToFiletypeResult {
-    defn!("({:?}, {:?}, {:?})", pathbuf, unparseable_are_text, filetype_archive);
+    defn!("({pathbuf:?}, unparseable_are_text={unparseable_are_text:?}, unknown_are_text={unknown_are_text:?}, {filetype_archive:?})");
 
     let fta: FileTypeArchive = match filetype_archive {
         Some(val) => val,
@@ -966,6 +1041,17 @@ fn pathbuf_to_filetype_impl(
     };
 
     // TODO: check for subdirectory `__MACOSX` and other special directories
+
+    if APPLE_DOUBLE_SKIP
+        && pathbuf
+            .file_name()
+            .unwrap_or_default()
+            .as_encoded_bytes()
+            .starts_with(b"._")
+    {
+        defx!("AppleDouble file {:?}; return {ret_fallback:?}", pathbuf.file_name());
+        return ret_fallback;
+    }
 
     // trim common trailing junk characters from suffix
     const JUNK_CHARS: &[char] = &['~', '-', ',', '?', ';'];
@@ -1064,6 +1150,7 @@ fn pathbuf_to_filetype_impl(
         let ret = pathbuf_to_filetype_impl(
             &pathbuf.clone().with_extension(""),
             unparseable_are_text,
+            unknown_are_text,
             Some(fta),
         );
         defx!("return {:?}", ret);
@@ -1089,6 +1176,7 @@ fn pathbuf_to_filetype_impl(
             let ret = pathbuf_to_filetype_impl(
                 &pathbuf.clone().with_extension(""),
                 unparseable_are_text,
+                unknown_are_text,
                 Some(FileTypeArchive::Bz2),
             );
             defx!("matched file_suffix {:?}; return {:?}", file_suffix, ret);
@@ -1140,6 +1228,7 @@ fn pathbuf_to_filetype_impl(
             let ret = pathbuf_to_filetype_impl(
                 &pathbuf.clone().with_extension(""),
                 unparseable_are_text,
+                unknown_are_text,
                 Some(FileTypeArchive::Gz),
             );
             defx!("matched file_suffix {:?}; return {:?}", file_suffix, ret);
@@ -1150,6 +1239,7 @@ fn pathbuf_to_filetype_impl(
             let ret = pathbuf_to_filetype_impl(
                 &pathbuf.clone().with_extension(""),
                 unparseable_are_text,
+                unknown_are_text,
                 Some(FileTypeArchive::Lz4),
             );
             defx!("matched file_suffix {:?}; return {:?}", file_suffix, ret);
@@ -1192,6 +1282,7 @@ fn pathbuf_to_filetype_impl(
             let ret = pathbuf_to_filetype_impl(
                 &pathbuf.clone().with_extension(""),
                 unparseable_are_text,
+                unknown_are_text,
                 Some(FileTypeArchive::Xz),
             );
             defx!("matched file_suffix {:?}; return {:?}", file_suffix, ret);
@@ -1295,7 +1386,7 @@ fn pathbuf_to_filetype_impl(
         // covers some common extensions. not at all exhaustive but still helpful
         suffix if NAME_EXT_UNPARSEABLE.contains(&suffix)
         => {
-            defx!("matched file_suffix {file_suffix:?}; return fallback {ret_fallback:?}");
+            defx!("matched file_suffix {file_suffix:?} from NAME_EXT_UNPARSEABLE; return fallback {ret_fallback:?}");
             return ret_fallback;
         }
         _ => {
@@ -1329,19 +1420,27 @@ fn pathbuf_to_filetype_impl(
         let ret = pathbuf_to_filetype_impl(
             &pathbuf.clone().with_extension(""),
             unparseable_are_text,
+            unknown_are_text,
             Some(fta),
         );
         defx!("return {:?}", ret);
         return ret;
     }
 
-    // getting here means there is no suffix/extension in the file name
+    // getting here means there is no suffix/extension in the file name.
+    // It's likely that this is an Nth recursive call of this function and
+    // no known suffix/extension matched, e.g. `file.foo.bar.1` has no known
+    // extensions.
 
     defo!("match file_name_s.is_empty() {:?}", file_name_s.is_empty());
 
     if file_name_s.is_empty() {
-        defx!("file_name_s is empty, return {ret_fallback:?}");
-        return ret_fallback;
+        if unknown_are_text {
+            defx!("file_name_s is empty, return {ret_fallback:?}");
+            return ret_fallback;
+        }
+        defx!("file_name_s is empty and !unknown_are_text, return FileType::Unparsable");
+        return PathToFiletypeResult::Filetype(FileType::Unparsable);
     }
 
     defo!("match file_name_s {:?}", file_name_s);
@@ -1473,8 +1572,12 @@ fn pathbuf_to_filetype_impl(
         return ret;
     }
 
-    // not sure what the file is so try to process it as a plain text file
+    if !unknown_are_text {
+        defx!("unknown file name {file_name_s:?}; return FileType::Unparsable");
+        return PathToFiletypeResult::Filetype(FileType::Unparsable);
+    }
 
+    // not sure what the file is so try to process it as a plain text file
     let ret = PathToFiletypeResult::Filetype(
         FileType::Text {
             archival_type: fta,
@@ -1490,19 +1593,42 @@ fn pathbuf_to_filetype_impl(
 pub fn pathbuf_to_filetype(
     pathbuf: &PathBuf,
     unparseable_are_text: bool,
+    unknown_are_text: bool,
 ) -> PathToFiletypeResult {
-    pathbuf_to_filetype_impl(pathbuf, unparseable_are_text, None)
+    if let Some(ProcessPathResult::FileValidAppleUnifiedLogs { storage_type, detection, .. }) =
+        detect_aul_path(pathbuf)
+    {
+        return PathToFiletypeResult::AppleUnifiedLogs(storage_type, detection);
+    }
+
+    pathbuf_to_filetype_impl(pathbuf, unparseable_are_text, unknown_are_text, None)
 }
 
 /// Wrapper function for [`pathbuf_to_filetype`]
-pub fn path_to_filetype(path: &Path, unparseable_are_text: bool) -> PathToFiletypeResult {
-    pathbuf_to_filetype(&PathBuf::from(path), unparseable_are_text)
+pub fn path_to_filetype(
+    path: &Path,
+    unparseable_are_text: bool,
+    unknown_are_text: bool,
+) -> PathToFiletypeResult {
+    pathbuf_to_filetype(
+        &PathBuf::from(path),
+        unparseable_are_text,
+        unknown_are_text,
+    )
 }
 
 /// Wrapper function for [`path_to_filetype`]
 #[cfg(test)]
-pub fn fpath_to_filetype(path: &FPath, unparseable_are_text: bool) -> PathToFiletypeResult {
-    path_to_filetype(fpath_to_path(path), unparseable_are_text)
+pub fn fpath_to_filetype(
+    path: &FPath,
+    unparseable_are_text: bool,
+    unknown_are_text: bool,
+) -> PathToFiletypeResult {
+    path_to_filetype(
+        fpath_to_path(path),
+        unparseable_are_text,
+        unknown_are_text,
+    )
 }
 
 /// Helper to `process_path_tar`
@@ -1511,7 +1637,8 @@ fn error_to_string(error: &std::io::Error, path: &FPath) -> String {
 }
 
 /// Check if an archive member's name matches the given selector.
-/// Returns `true` if the archive member's name matches the selector, `false` otherwise.
+/// Returns `true` if the archive member's name matches the selector, `false`
+/// otherwise.
 ///
 /// e.g. given an archive member name "dir1/file2.txt" and a selector "dir1",
 /// this function will return `true`.
@@ -1539,6 +1666,7 @@ fn archive_selection(
     fn result_path(result: &ProcessPathResult) -> &str {
         match result {
             ProcessPathResult::FileValid(path, _)
+            | ProcessPathResult::FileValidAppleUnifiedLogs { diagnostics: path, .. }
             | ProcessPathResult::FileErrEmpty(path, _)
             | ProcessPathResult::FileErrTooSmall(path, _, _)
             | ProcessPathResult::FileErrNoPermissions(path)
@@ -1572,18 +1700,16 @@ fn archive_selection(
 pub fn process_path_tar(
     path: &FPath,
     unparseable_are_text: bool,
-    _filetypearchive: FileTypeArchive,
 ) -> ProcessPathResults {
-    process_path_tar_impl(path, unparseable_are_text, _filetypearchive, None)
+    process_path_tar_impl(path, unparseable_are_text, None)
 }
 
 fn process_path_tar_impl(
     path: &FPath,
     unparseable_are_text: bool,
-    _filetypearchive: FileTypeArchive,
     selector: Option<&str>,
 ) -> ProcessPathResults {
-    defn!("({:?}, {:?}, {:?})", path, unparseable_are_text, _filetypearchive);
+    defn!("({:?}, {:?}, {:?})", path, unparseable_are_text, selector);
 
     // TODO [2024/04/29] handle `filetypearchive`; extract the file first and then process it
 
@@ -1667,7 +1793,11 @@ fn process_path_tar_impl(
         let subfpath: FPath = subpath
             .to_string_lossy()
             .to_string();
-        let pathtofileresult = path_to_filetype(&subpath, unparseable_are_text);
+        let pathtofileresult = path_to_filetype(
+            &subpath,
+            unparseable_are_text,
+            true,
+        );
         defo!("pathtofileresult {:?}", pathtofileresult);
         // path to a file within a .tar file looks like:
         //
@@ -1816,12 +1946,14 @@ fn process_path_tar_impl(
                             }
                         );
                     }
-                    FileType::Unparsable => {
+                    FileType::Aul { .. }
+                    | FileType::Unparsable => {
                         result = ProcessPathResult::FileErrNotSupported(fullpath, None);
                     }
                 }
             }
-            PathToFiletypeResult::Archive(..) => {
+            PathToFiletypeResult::Archive(..)
+            | PathToFiletypeResult::AppleUnifiedLogs(..) => {
                 // Issue #14 cannot support nested archives
                 result = ProcessPathResult::FileErrNotSupported(
                     fullpath,
@@ -1851,26 +1983,17 @@ fn process_path_tar_impl(
 pub fn process_path_zip(
     path: &FPath,
     unparseable_are_text: bool,
-    filetypearchive: FileTypeArchive,
 ) -> ProcessPathResults {
-    process_path_zip_impl(path, unparseable_are_text, filetypearchive, None)
+    process_path_zip_impl(path, unparseable_are_text, None)
 }
 
 fn process_path_zip_impl(
     path: &FPath,
     unparseable_are_text: bool,
-    filetypearchive: FileTypeArchive,
     selector: Option<&str>,
 ) -> ProcessPathResults {
     defn!("path={:?}", path);
 
-    if filetypearchive != FileTypeArchive::Normal {
-        debug_panic!("unsupported filetypearchive={:?}", filetypearchive);
-        defx!("unsupported filetypearchive={:?}", filetypearchive);
-        return vec![ProcessPathResult::FileErrNotSupported(
-            path.clone(), Some(String::from("externally compressed ZIP archives are not supported")),
-        )];
-    }
     let file: File = match File::open(path) {
         Ok(file) => file,
         Err(error) if error.kind() == std::io::ErrorKind::PermissionDenied => {
@@ -1953,8 +2076,14 @@ fn process_path_zip_impl(
             ));
             continue;
         }
-        let result = match path_to_filetype(Path::new(name.as_ref()), unparseable_are_text) {
-            PathToFiletypeResult::Archive(..) => ProcessPathResult::FileErrNotSupported(
+        let result = match path_to_filetype(
+            Path::new(name.as_ref()),
+            unparseable_are_text,
+            true,
+        ) {
+            PathToFiletypeResult::Archive(..)
+            | PathToFiletypeResult::AppleUnifiedLogs(..)
+            => ProcessPathResult::FileErrNotSupported(
                 fullpath, Some(format!("nested archives are not supported, found at entry {index}")),
             ),
             PathToFiletypeResult::Filetype(FileType::Unparsable) => {
@@ -1973,6 +2102,7 @@ fn process_path_zip_impl(
                     | FileType::FixedStruct { archival_type, .. }
                     | FileType::Journal { archival_type }
                     | FileType::Odl { archival_type, .. }
+                    | FileType::Aul { archival_type, .. }
                     | FileType::Text { archival_type, .. }
                     => *archival_type = FileTypeArchive::Zip,
                     FileType::Unparsable => unreachable!(),
@@ -2020,14 +2150,14 @@ fn process_archive_selector(
         return vec![ProcessPathResult::FileErrNotAFile(archive_path)];
     }
 
-    match path_to_filetype(&std_path, false) {
+    match path_to_filetype(&std_path, false, true) {
         PathToFiletypeResult::Archive(FileTypeArchiveMultiple::Zip, FileTypeArchive::Normal) => {
             defx!("processing zip archive with selector: {:?}", selector);
-            process_path_zip_impl(&archive_path, false, FileTypeArchive::Normal, Some(selector))
+            process_path_zip_impl(&archive_path, false, Some(selector))
         }
         PathToFiletypeResult::Archive(FileTypeArchiveMultiple::Tar, FileTypeArchive::Normal) => {
             defx!("processing tar archive with selector: {:?}", selector);
-            process_path_tar_impl(&archive_path, false, FileTypeArchive::Normal, Some(selector))
+            process_path_tar_impl(&archive_path, false, Some(selector))
         }
         _ft => {
             defx!("unsupported filetype: {:?}", _ft);
@@ -2041,29 +2171,288 @@ fn process_archive_selector(
     }
 }
 
-/// Return all parseable files in the `path`.
+pub(crate) const AUL_TRACE_DIRS: [&str; 4] = [
+    "Persist",
+    "Special",
+    "Signpost",
+    "HighVolume",
+];
+pub(crate) const AUL_LOGDATA_FILENAME: &str = "logdata.LiveData.tracev3";
+pub(crate) const AUL_TIMESYNC_DIR: &str = "timesync";
+pub(crate) const AUL_TIMESYNC_SUFFIX: &str = ".timesync";
+pub(crate) static EXT_TRACEV3: LazyLock<&OsStr> = LazyLock::new(|| &OsStr::new("tracev3"));
+const ENV_AUL_PATHS: &str = "S4_AUL_PATHS";
+
+/// Check if a given path is an *Apple Unified Logs* trace file.
+pub(crate) fn is_aul_trace(path: &Path) -> bool {
+    let ret = path.extension() == Some(EXT_TRACEV3.as_ref())
+        && !path.file_name().unwrap_or_default().to_string_lossy().starts_with("._");
+    defñ!("path is {}AUL trace {path:?}", if ret { "" } else { "not " });
+
+    ret
+}
+
+/// Check for *Apple Unified Logs* traces in either the flattened or in-place
+/// layout.
+fn has_aul_traces(root: &Path) -> bool {
+    if root.join(AUL_LOGDATA_FILENAME).is_file() {
+        defñ!("found file {AUL_LOGDATA_FILENAME:?}");
+        return true;
+    }
+
+    let ret: bool = AUL_TRACE_DIRS.iter().any(|name| {
+        std::fs::read_dir(root.join(name)).is_ok_and(|entries| {
+            entries.filter_map(Result::ok).any(|entry|
+                if entry.path().is_file() && is_aul_trace(&entry.path()) {
+                    defñ!("found AUL trace: {:?}", entry.path());
+                    true
+                } else {
+                    false
+                }
+            )
+        })
+    });
+
+    if !ret {
+        defñ!("no AUL traces found in {root:?}");
+    }
+
+    ret
+}
+
+fn has_aul_timesync(root: &Path) -> bool {
+    defñ!("checking {root:?}");
+    std::fs::read_dir(root.join(AUL_TIMESYNC_DIR)).is_ok_and(|entries| {
+        entries.filter_map(Result::ok).any(|entry| {
+            let Ok(file_name) = entry.file_name().into_string() else {
+                return false;
+            };
+            let valid_name = file_name.strip_suffix(AUL_TIMESYNC_SUFFIX)
+                .is_some_and(|stem| {
+                    stem.len() == 16
+                        && stem.bytes().all(|byte| byte.is_ascii_hexdigit())
+                });
+            valid_name
+                && entry.file_type().is_ok_and(|file_type| file_type.is_file())
+                && entry.metadata().is_ok_and(|metadata| metadata.len() > 0)
+        })
+    })
+}
+
+fn aul_detection(root: &Path) -> AulDetection {
+    if has_aul_timesync(root) {
+        defñ!("{root:?} ByTraceTimesync");
+
+        AulDetection::ByTraceTimesync
+    } else {
+        defñ!("{root:?} ByTrace");
+
+        AulDetection::ByTrace
+    }
+}
+
+/// Create one logical *Apple Unified Logs* input from its trace and string
+/// roots.
+fn create_apple_unified_logs(
+    diagnostics: PathBuf,
+    uuidtext: PathBuf,
+    storage_type: AulStorageType,
+    detection: AulDetection,
+) -> ProcessPathResult {
+    defñ!("AppleUnifiedLogs{{{diagnostics:?}, {uuidtext:?}, {storage_type:?}, {detection:?}}}");
+    ProcessPathResult::FileValidAppleUnifiedLogs {
+        diagnostics: path_to_fpath(&diagnostics),
+        uuidtext: path_to_fpath(&uuidtext),
+        storage_type,
+        detection,
+    }
+}
+
+/// Detect an *Apple Unified Logs* flattened LogArchive by its trace files.
 ///
-/// Given a directory, recurses the directory.<br/>
-/// Given a plain file path, returns that path.<br/>
-/// For each recursed file, checks if file is parseable (correct file type,
-/// appropriate permissions).<br/>
-/// For archive files, `.tar` and `.zip`, enumerates files within the archive.<br/>
-/// For compressed files, `.gz` `.xz`, presumes they hold only one file
-/// (Relates to Issue #11, Issue #8).
+/// LogArchive roots store traces and their companion data in one tree, so both
+/// logical parser roots are the archive directory.
+fn detect_aul_logarchive_path(path: &Path) -> Option<ProcessPathResult> {
+    defn!("path={path:?}");
+    if !has_aul_traces(path) {
+        defx!("not an Apple Unified Logs LogArchive");
+        return None;
+    }
+
+    let capture = create_apple_unified_logs(
+        path.to_owned(),
+        path.to_owned(),
+        AulStorageType::LogArchive,
+        aul_detection(path),
+    );
+    defx!("detected LogArchive: {capture:?}");
+
+    Some(capture)
+}
+
+const AUL_DIRNAME_DIAGNOSTICS: &str = "diagnostics";
+const AUL_DIRNAME_UUIDTEXT: &str = "uuidtext";
+/// Directory names that are clues for detecting *Apple Unified Logs* in-place
+/// captures.
+const AUL_DIRNAME_CLUES: &[&str] = &[AUL_DIRNAME_DIAGNOSTICS, AUL_DIRNAME_UUIDTEXT];
+
+/// Detect an *Apple Unified Logs* in-place capture from one of its sibling data
+/// directories.
 ///
-/// This behavior assumes a user-passed file path should attempt to be parsed.
-/// Archive members follow directory-discovery exclusions even for user-passed archives.
-/// A missing filesystem path may select an archive member or directory with `archive|member`.
-/// Exact member selections use the same text-parser override as directly passed files.
+/// The only assumed layout is sibling `diagnostics` and `uuidtext` names.
+/// During an imperfect sampling of *Apple Unified Logs* on differeing Mac
+/// systems, these two directories appeared to be the few consistent layout
+/// patterns.
+///
+/// Their absolute location is intentionally unrestricted, e.g. it doesn't
+/// have to be under the typical `/var/db`.
+///
+/// - Trace evidence must be present in `diagnostics`
+/// - `uuidtext` may be missing and is still passed to
+///   the reader so it can report the companion-data failure with file context.
+fn detect_aul_in_place_path(path: &Path) -> Option<ProcessPathResult> {
+    defn!("path={path:?}");
+    let name: &str = match path.file_name() {
+        Some(name) => name.to_str()?,
+        None => {
+            defx!("return None; file_name is None");
+            return None
+        },
+    };
+    if !AUL_DIRNAME_CLUES.contains(&name) {
+        defx!("return None; does not match {} or {}",
+              AUL_DIRNAME_DIAGNOSTICS, AUL_DIRNAME_UUIDTEXT);
+        return None;
+    }
+    let parent: &Path = match path.parent() {
+        Some(parent) => parent,
+        None => {
+            defx!("return None; parent is None");
+            return None;
+        }
+    };
+    let diagnostics: PathBuf = parent.join(AUL_DIRNAME_DIAGNOSTICS);
+    let uuidtext: PathBuf = parent.join(AUL_DIRNAME_UUIDTEXT);
+
+    let capture = has_aul_traces(&diagnostics).then(|| create_apple_unified_logs(
+        diagnostics,
+        uuidtext,
+        AulStorageType::InPlace,
+        aul_detection(parent.join(AUL_DIRNAME_DIAGNOSTICS).as_path()),
+    ));
+    defx!("in-place capture={capture:?}");
+
+    capture
+}
+
+/// Detect an *Apple Unified Logs* storage layout.
+fn detect_aul_path(path: &Path) -> Option<ProcessPathResult> {
+    fn detect(path: &Path) -> Option<ProcessPathResult> {
+        if path.file_name().is_some_and(|name| matches!(name.to_str(), Some(name) if AUL_DIRNAME_CLUES.contains(&name))) {
+            return detect_aul_in_place_path(path);
+        }
+        detect_aul_logarchive_path(path)
+    }
+
+    if !path.is_dir() {
+        defñ!("return None; not a directory");
+        return None;
+    }
+
+    let result = detect(path).or_else(|| path.is_symlink().then(|| path.canonicalize().ok()).flatten()
+        .and_then(|canonical_path| detect(&canonical_path)));
+    defñ!("result={result:?}");
+
+    result
+}
+
+/// Allow user-passed *Apple Unified Logs* paths via the environment variable
+/// `S4_AUL_PATHS`
+fn configured_aul_paths() -> Vec<PathBuf> {
+    std::env::var_os(ENV_AUL_PATHS).map_or_else(Vec::new, |value| {
+        std::env::split_paths(&value)
+            .filter(|path| !path.as_os_str().is_empty())
+            .filter_map(|path| path.canonicalize().ok())
+            .collect()
+    })
+}
+
+fn is_configured_aul_path(path: &Path, configured_paths: &[PathBuf]) -> bool {
+    path.canonicalize().is_ok_and(|path| configured_paths.contains(&path))
+}
+
+/// Detect if the given path is a configured *Apple Unified Logs* path.
+fn detect_aul_configured_path(
+    path: &Path,
+    configured_paths: &[PathBuf],
+) -> Option<ProcessPathResult> {
+    defn!("({path:?}, configured_paths)");
+    if configured_paths.is_empty()
+        || !path.is_dir()
+        || !is_configured_aul_path(path, configured_paths)
+    {
+        defx!("return None");
+        return None;
+    }
+
+    let diagnostics = path.join(AUL_DIRNAME_DIAGNOSTICS);
+    let uuidtext = path.join(AUL_DIRNAME_UUIDTEXT);
+    if diagnostics.is_dir() || uuidtext.is_dir() {
+        let detection = if has_aul_traces(&diagnostics) {
+            aul_detection(&diagnostics)
+        } else {
+            AulDetection::ByEnvironment
+        };
+        defx!("return Some(AppleUnifiedLogs{{{diagnostics:?}, {{{uuidtext:?}}}, AulStorageType::InPlace, {detection:?}}})");
+        return Some(create_apple_unified_logs(
+            diagnostics,
+            uuidtext,
+            AulStorageType::InPlace,
+            detection,
+        ));
+    }
+
+    let detection = if has_aul_traces(path) {
+        aul_detection(path)
+    } else {
+        AulDetection::ByEnvironment
+    };
+    defx!("return Some(AppleUnifiedLogs{{{path:?}, {{{path:?}}}, AulStorageType::LogArchive, {detection:?}}})");
+
+    Some(create_apple_unified_logs(
+        path.to_owned(),
+        path.to_owned(),
+        AulStorageType::LogArchive,
+        detection,
+    ))
+}
+
+fn detect_aul_path_with_configured(
+    path: &Path,
+    configured_paths: &[PathBuf],
+) -> Option<ProcessPathResult> {
+    detect_aul_path(path).or_else(|| detect_aul_configured_path(path, configured_paths))
+}
+
+/// Find parseable files, archive members, and *Apple Unified Logs*.
+///
+/// Recognized *Apple Unified Logs* directories remain one logical input,
+/// while files below them are classified by the normal directory walk
+/// but with `unparseable_are_text=false` and `unknown_are_text=false` passed to
+/// [`pathbuf_to_filetype_impl`].
+///
+/// A directly passed file or an exact `archive|member` selection is tried as
+/// text if its format is unknown; other archive members follow normal
+/// directory-discovery exclusions.
 pub fn process_path(
     path: &FPath,
-    _unparseable_are_text: bool,
 ) -> ProcessPathResults {
-    defn!("({:?}, {:?})", path, _unparseable_are_text);
+    defn!("path={path:?}");
 
+    let configured_aul_paths = configured_aul_paths();
     let mut std_path: PathBuf = PathBuf::from(path);
 
-    defo!("std_path {:?}", std_path);
+    defo!("std_path={std_path:?}");
 
     std_path = match std_path.canonicalize() {
         Ok(val) => val,
@@ -2076,7 +2465,11 @@ pub fn process_path(
                 if let Some((archive_path, selector)) = path.split_once(
                     [SUBPATH_SEP_DISPLAY, SUBPATH_SEP_DISPLAY_ALT]
                 ) {
-                     return process_archive_selector(path, archive_path, selector);
+                     return process_archive_selector(
+                        path,
+                        archive_path,
+                        selector
+                    );
                  }
             }
             match err.kind() {
@@ -2102,9 +2495,13 @@ pub fn process_path(
         // if passed a path to a file (or a symlink to a plain file)
         // then assume the user wants to force an attempt to process
         // such a file (even if it's known to be unparsable, e.g. `picture.png`)
-        // so pass `unparseable_are_text` as `true` so any unknown or unparseable
+        // so pass `unparseable_are_text=true` so any unknown or unparseable
         // are treated as `FileType::Text`
-        let result: PathToFiletypeResult = pathbuf_to_filetype(&std_path, true);
+        let result: PathToFiletypeResult = pathbuf_to_filetype(
+            &std_path,
+            true,
+            true,
+        );
         match result {
             PathToFiletypeResult::Filetype(filetype) => {
                 debug_assert!(!filetype.is_archived());
@@ -2112,22 +2509,32 @@ pub fn process_path(
                 defx!("({:?}) {:?}", path, paths);
                 return paths;
             }
-            PathToFiletypeResult::Archive(archive, fta) => {
+            PathToFiletypeResult::Archive(archive, _fta) => {
                 match archive {
                     FileTypeArchiveMultiple::Zip => {
                         defo!("std_path is a .zip file {:?}", std_path);
-                        let results = process_path_zip(path, false, fta);
+                        let results: ProcessPathResults = process_path_zip(
+                            path,
+                            false,
+                        );
                         defx!("return process_path_zip({:?}) returned {} results", path, results.len());
                         return results;
                     }
                     FileTypeArchiveMultiple::Tar => {
                         // getting here means `std_path` is a `.tar` file
                         defo!("std_path is a .tar file {:?}", std_path);
-                        let results = process_path_tar(path, false, fta);
+                        let results: ProcessPathResults = process_path_tar(
+                            path,
+                            false,
+                        );
                         defx!("return process_path_tar({:?}) returned {} results", path, results.len());
                         return results;
                     }
                 }
+            }
+            PathToFiletypeResult::AppleUnifiedLogs(..) => {
+                debug_panic!("unexpected AppleUnifiedLogs path");
+                return vec![ProcessPathResult::FileErr(path.clone(), "unexpected AppleUnifiedLogs path".into())];
             }
         }
     }
@@ -2135,6 +2542,12 @@ pub fn process_path(
     // getting here means `path` likely refers to a directory
 
     let mut paths: ProcessPathResults = ProcessPathResults::new();
+    // track the Apple Unified Logs directory.
+    // File searching for candidate files behaves slightly differently inside them.
+    // Inside an Apple Unified Logs directory there may be
+    // `.log` and `.txt` plain-text log files but we want to skip over any
+    // files without an extension, e.g. `0DEBA42A80316C89AD65A7CAF363DF`.
+    let mut aul_roots: HashSet::<PathBuf> = HashSet::<PathBuf>::new();
 
     defo!("jwalk::rayon::current_num_threads = {}", jwalk::rayon::current_num_threads());
     defo!("jwalk::rayon::max_num_threads = {}", jwalk::rayon::max_num_threads());
@@ -2156,37 +2569,69 @@ pub fn process_path(
             }
         };
 
-        defo!("analayzing {:?}", path_entry);
         let std_path_entry: &Path = &path_entry.path();
         let fpath_entry: FPath = path_to_fpath(std_path_entry);
-        if !path_entry
-            .file_type()
-            .is_file()
-        {
-            if path_entry
-                .file_type()
-                .is_dir()
+        if path_entry.file_type().is_dir() {
+            defo!("analyzing directory {:?}", path_entry);
+            let in_aul_capture = std_path_entry
+                .ancestors()
+                .any(|path| aul_roots.contains(path));
+            if !in_aul_capture
+                && let Some(capture) =
+                    detect_aul_path_with_configured(std_path_entry, &configured_aul_paths)
             {
-                continue;
+                def1o!("Apple Unified Logs path detected at {std_path_entry:?}");
+                if let ProcessPathResult::FileValidAppleUnifiedLogs {
+                    diagnostics,
+                    uuidtext,
+                    ..
+                } = &capture
+                {
+                    aul_roots.insert(PathBuf::from(diagnostics));
+                    aul_roots.insert(PathBuf::from(uuidtext));
+                }
+                paths.push(capture);
             }
+            continue;
+        }
+        defo!("analyzing file {:?}", path_entry);
+        if !path_entry.file_type().is_file() {
             defo!("Path not a file {:?}", path_entry);
             paths.push(ProcessPathResult::FileErrNotAFile(fpath_entry));
             continue;
         }
-        let result: PathToFiletypeResult = path_to_filetype(std_path_entry, false);
+        let in_aul_capture = std_path_entry
+            .ancestors()
+            .any(|path| aul_roots.contains(path));
+        defo!("in_aul_capture? {in_aul_capture}");
+        let result: PathToFiletypeResult = path_to_filetype(
+            std_path_entry,
+            false,
+            !in_aul_capture,
+        );
         defo!("path_to_filetype({:?}) returned {:?}", std_path_entry, result);
         let filetype: FileType = match result {
             PathToFiletypeResult::Filetype(filetype) => filetype,
-            PathToFiletypeResult::Archive(archive, fta) => {
+            PathToFiletypeResult::AppleUnifiedLogs(..) => {
+                debug_panic!("Apple Unified Logs should not be classified as a single file");
+                continue;
+            },
+            PathToFiletypeResult::Archive(archive, _fta) => {
                 let results: ProcessPathResults = match archive {
                     FileTypeArchiveMultiple::Zip => {
-                        process_path_zip(&fpath_entry, false, fta)
+                        process_path_zip(
+                            &fpath_entry,
+                            false,
+                        )
                     }
                     FileTypeArchiveMultiple::Tar => {
                         // getting here means `std_path` is a `.tar` file
                         defo!("std_path_entry is a .tar file {:?}", std_path_entry);
 
-                        process_path_tar(&path_to_fpath(std_path_entry), false, fta)
+                        process_path_tar(
+                            &path_to_fpath(std_path_entry),
+                            false,
+                        )
                     }
                 };
                 for result in results.into_iter() {
@@ -2195,6 +2640,7 @@ pub fn process_path(
                 continue;
             }
         };
+        defo!("filetype={:?}", filetype);
         match filetype {
             FileType::Asl{ archival_type: FileTypeArchive::Normal }
             | FileType::Asl{ archival_type: FileTypeArchive::Bz2 }
@@ -2232,6 +2678,7 @@ pub fn process_path(
             | FileType::Journal{ archival_type: FileTypeArchive::Xz }
             | FileType::Journal{ archival_type: FileTypeArchive::Zip }
             | FileType::Odl{ .. }
+            | FileType::Aul{ .. }
             | FileType::Text{ archival_type: FileTypeArchive::Normal, encoding_type: _ }
             | FileType::Text{ archival_type: FileTypeArchive::Bz2, encoding_type: _ }
             | FileType::Text{ archival_type: FileTypeArchive::Gz, encoding_type: _ }
@@ -2245,6 +2692,10 @@ pub fn process_path(
             }
             FileType::Unparsable
             => {
+                if in_aul_capture {
+                    defo!("in an Apple Unified Logs directory, ignore FileType::{filetype:?} for {std_path_entry:?}");
+                    continue;
+                }
                 defo!("Path not a log file {:?}", std_path_entry);
                 paths.push(ProcessPathResult::FileErrNotSupported(
                     fpath_entry,
@@ -2253,7 +2704,52 @@ pub fn process_path(
             }
         }
     }
-    defx!("return {:?}", paths);
 
-    paths
+    // Process Apple Unified Logs captures to retain only the best detection for
+    // each unique capture key.
+
+    type AulCaptureKey = (PathBuf, PathBuf);
+    type AulCaptureValue = (usize, AulDetection);
+    let mut aul_captures = HashMap::<AulCaptureKey, AulCaptureValue>::new();
+    let mut retained_paths: ProcessPathResults = ProcessPathResults::with_capacity(paths.len());
+    for result in paths {
+        let ProcessPathResult::FileValidAppleUnifiedLogs {
+            diagnostics,
+            uuidtext,
+            storage_type: _,
+            detection,
+        } = &result else {
+            defo!("retained_paths.push({:?})", result);
+            retained_paths.push(result);
+            continue;
+        };
+        let detection = *detection;
+
+        defo!("AUL: diagnostics={:?}, uuidtext={:?}, detection={:?}",
+              diagnostics, uuidtext, detection);
+        let key: AulCaptureKey = (
+            std::fs::canonicalize(diagnostics)
+                .unwrap_or_else(|_| PathBuf::from(diagnostics)),
+            std::fs::canonicalize(uuidtext)
+                .unwrap_or_else(|_| PathBuf::from(uuidtext)),
+        );
+        if let Some((index, best_detection)) = aul_captures.get_mut(&key)
+        {
+            if detection > *best_detection {
+                retained_paths[*index] = result;
+                *best_detection = detection;
+            }
+            defo!("skip duplicate Apple Unified Logs: {key:?}");
+            continue;
+        }
+        aul_captures.insert(key, (retained_paths.len(), detection));
+        defo!("retained_paths.push({:?}) (Apple Unified Logs)", result);
+        retained_paths.push(result);
+    }
+    for _p in retained_paths.iter() {
+        defo!("return path: {_p:?}");
+    }
+    defx!("return {:?} paths", retained_paths.len());
+
+    retained_paths
 }

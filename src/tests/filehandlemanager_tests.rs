@@ -15,6 +15,7 @@ use std::io::{
     SeekFrom,
     Write,
 };
+use std::path::PathBuf;
 
 use ::more_asserts::assert_ge;
 
@@ -24,7 +25,6 @@ use crate::common::{
     FileType,
     FileTypeArchive,
     FileTypeTextEncoding,
-    OdlSubType,
     PathId,
     summary_stat,
     summary_stats_enable,
@@ -34,13 +34,11 @@ use crate::debug::helpers::{
     create_temp_file,
 };
 use crate::readers::filehandlemanager::{
-    FILE_HANDLE_UNMANAGED_PYRUNNER_COUNT,
     FileHandleManaged,
     FileHandleManager,
     FileHandleRole,
     OpenMaxCountType,
     OpenOptionsManaged,
-    filetype_handle_counts,
 };
 use crate::readers::helpers::path_to_fpath;
 
@@ -124,41 +122,10 @@ fn metadata_helper(
 }
 
 #[test]
-fn test_filetype_handle_counts() {
-    assert_eq!(
-        filetype_handle_counts(FileType::Text {
-            archival_type: FileTypeArchive::Normal,
-            encoding_type: FileTypeTextEncoding::Utf8Ascii,
-        }),
-        (1, 0),
-    );
-    assert_eq!(
-        filetype_handle_counts(FileType::Etl {
-            archival_type: FileTypeArchive::Normal,
-        }),
-        (1, FILE_HANDLE_UNMANAGED_PYRUNNER_COUNT),
-    );
-    assert_eq!(
-        filetype_handle_counts(FileType::Odl {
-            archival_type: FileTypeArchive::Normal,
-            odl_sub_type: OdlSubType::Odl,
-        }),
-        (1, 0),
-    );
-    assert_eq!(
-        filetype_handle_counts(FileType::Journal {
-            archival_type: FileTypeArchive::Normal,
-        }),
-        (1, 1),
-    );
-    assert_eq!(filetype_handle_counts(FileType::Unparsable), (0, 0));
-}
-
-#[test]
 fn test_request_open_read_seek_and_metadata_update_summary() {
     let ntf: NamedTempFile = create_temp_file("abcdef");
-    let manager = manager(2);
-    let handle = manager
+    let manager: FileHandleManager = manager(2);
+    let handle: FileHandleManaged = manager
         .request_open_managed(PATH_ID_A, FileHandleRole::PrimaryRead, ntf.path(), OpenOptionsManaged::read_only())
         .unwrap();
 
@@ -193,20 +160,20 @@ fn test_request_open_read_seek_and_metadata_update_summary() {
 fn test_evicted_handle_reopens_at_saved_position() {
     let ntf_a: NamedTempFile = create_temp_file("abcdef");
     let ntf_b: NamedTempFile = create_temp_file("wxyz");
-    let manager = manager(1);
+    let manager: FileHandleManager = manager(1);
 
-    let handle_a = manager
+    let handle_a: FileHandleManaged = manager
         .request_open_managed(PATH_ID_A, FileHandleRole::PrimaryRead, ntf_a.path(), OpenOptionsManaged::read_only())
         .unwrap();
     let mut first = [0_u8; 2];
     assert_eq!(read_helper(&manager, &handle_a, &mut first).unwrap(), 2);
     assert_eq!(&first, b"ab");
 
-    let _handle_b = manager
+    let _handle_b: FileHandleManaged = manager
         .request_open_managed(PATH_ID_B, FileHandleRole::PrimaryRead, ntf_b.path(), OpenOptionsManaged::read_only())
         .unwrap();
 
-    let handle_a = manager
+    let handle_a: FileHandleManaged = manager
         .request_read(PATH_ID_A, FileHandleRole::PrimaryRead)
         .unwrap();
     let mut second = [0_u8; 2];
@@ -224,8 +191,8 @@ fn test_evicted_handle_reopens_at_saved_position() {
 
 #[test]
 fn test_open_errors_are_counted() {
-    let manager = manager(1);
-    let missing_path = std::env::temp_dir().join("s4-filehandlemanager-tests-missing-file");
+    let manager: FileHandleManager = manager(1);
+    let missing_path: PathBuf = std::env::temp_dir().join("s4-filehandlemanager-tests-missing-file");
 
     let err = manager
         .request_open_managed(PATH_ID_C, FileHandleRole::PrimaryRead, &missing_path, OpenOptionsManaged::read_only())
@@ -242,14 +209,14 @@ fn test_open_errors_are_counted() {
 fn test_too_many_open_files_error_reduces_open_max_evicts_and_retries() {
     let ntf_a: NamedTempFile = create_temp_file("abcdef");
     let ntf_b: NamedTempFile = create_temp_file("wxyz");
-    let manager = manager(3);
+    let manager: FileHandleManager = manager(3);
 
-    let handle_a = manager
+    let handle_a: FileHandleManaged = manager
         .request_open_managed(PATH_ID_A, FileHandleRole::PrimaryRead, ntf_a.path(), OpenOptionsManaged::read_only())
         .unwrap();
     assert_eq!(manager.count_open(), 1, "count_open() after opening managed handle_a");
 
-    let handle_b = manager
+    let handle_b: FileHandleManaged = manager
         .request_open_managed(
             PATH_ID_B,
             FileHandleRole::PrimaryRead,
@@ -277,9 +244,9 @@ fn test_too_many_open_files_error_reduces_open_max_evicts_and_retries() {
 fn test_other_open_errors_do_not_reduce_open_max_or_evict() {
     let ntf_a: NamedTempFile = create_temp_file("abcdef");
     let ntf_b: NamedTempFile = create_temp_file("wxyz");
-    let manager = manager(3);
+    let manager: FileHandleManager = manager(3);
 
-    let _handle_a = manager
+    let _handle_a: FileHandleManaged = manager
         .request_open_managed(PATH_ID_A, FileHandleRole::PrimaryRead, ntf_a.path(), OpenOptionsManaged::read_only())
         .unwrap();
 
@@ -306,8 +273,8 @@ fn test_other_open_errors_do_not_reduce_open_max_or_evict() {
 #[test]
 fn test_write_existing_updates_file_and_summary() {
     let ntf: NamedTempFile = create_temp_file("0000");
-    let manager = manager(2);
-    let handle = manager
+    let manager: FileHandleManager = manager(2);
+    let handle: FileHandleManaged = manager
         .request_open_managed(
             PATH_ID_A,
             FileHandleRole::SecondaryWrite,
@@ -329,10 +296,10 @@ fn test_write_existing_updates_file_and_summary() {
 #[test]
 fn test_drop_last_handle_closes_real_file() {
     let ntf: NamedTempFile = create_temp_file("abcdef");
-    let manager = manager(2);
+    let manager: FileHandleManager = manager(2);
 
     {
-        let _handle = manager
+        let _handle: FileHandleManaged = manager
             .request_open_managed(PATH_ID_A, FileHandleRole::PrimaryRead, ntf.path(), OpenOptionsManaged::read_only())
             .unwrap();
         assert_eq!(manager.count_open(), 1, "count_open()");
@@ -354,8 +321,8 @@ fn test_drop_last_handle_closes_real_file() {
 #[test]
 fn test_clone_drop_keeps_file_open_until_last_clone() {
     let ntf: NamedTempFile = create_temp_file("abcdef");
-    let manager = manager(2);
-    let handle = manager
+    let manager: FileHandleManager = manager(2);
+    let handle: FileHandleManaged = manager
         .request_open_managed(PATH_ID_A, FileHandleRole::PrimaryRead, ntf.path(), OpenOptionsManaged::read_only())
         .unwrap();
     let handle_clone = handle.clone();
@@ -375,10 +342,10 @@ fn test_clone_drop_keeps_file_open_until_last_clone() {
 #[test]
 fn test_drop_saves_seek_position_for_later_request_read() {
     let ntf: NamedTempFile = create_temp_file("abcdef");
-    let manager = manager(2);
+    let manager: FileHandleManager = manager(2);
 
     {
-        let mut handle = manager
+        let mut handle: FileHandleManaged = manager
             .request_open_managed(PATH_ID_A, FileHandleRole::PrimaryRead, ntf.path(), OpenOptionsManaged::read_only())
             .unwrap();
         let mut first = [0_u8; 2];
@@ -412,7 +379,7 @@ fn test_drop_saves_seek_position_for_later_request_read() {
 #[test]
 fn test_handle_unmanaged_reservation_releases_on_drop() {
     let ntf: NamedTempFile = create_temp_file("abcdef");
-    let manager = manager(2);
+    let manager: FileHandleManager = manager(2);
 
     {
         let fpath: FPath = path_to_fpath(ntf.path());
@@ -447,9 +414,9 @@ fn test_handle_unmanaged_reservation_releases_on_drop() {
 fn test_unmanaged_and_managed_high_water_counts_can_coexist() {
     let ntf_a: NamedTempFile = create_temp_file("abcdef");
     let ntf_b: NamedTempFile = create_temp_file("wxyz");
-    let manager = manager(2);
+    let manager: FileHandleManager = manager(2);
 
-    let _handle_a = manager
+    let _handle_a: FileHandleManaged = manager
         .request_open_managed(PATH_ID_A, FileHandleRole::PrimaryRead, ntf_a.path(), OpenOptionsManaged::read_only())
         .unwrap();
     let fpath: FPath = path_to_fpath(ntf_b.path());
@@ -470,7 +437,7 @@ fn test_unmanaged_and_managed_high_water_counts_can_coexist() {
 fn test_pending_unmanaged_plans_do_not_constrain_managed_opens() {
     let ntf_a: NamedTempFile = create_temp_file("abcdef");
     let ntf_b: NamedTempFile = create_temp_file("wxyz");
-    let manager = manager(FILE_HANDLE_UNMANAGED_PYRUNNER_COUNT as usize + 1);
+    let manager = manager(1 as usize + 1);
     let mut list_files = HashMap::new();
     list_files.insert(
         PATH_ID_B,
@@ -488,12 +455,12 @@ fn test_pending_unmanaged_plans_do_not_constrain_managed_opens() {
     manager.handle_reservations(&list_files);
     assert_eq!(
         manager.handles_unmanaged_pending_helper(PATH_ID_B, FileHandleRole::Unmanaged),
-        FILE_HANDLE_UNMANAGED_PYRUNNER_COUNT as usize,
+        1 as usize,
         "handles_unmanaged_pending_helper() after handle_reservations()"
     );
     assert_eq!(
         manager.handles_unmanaged_pending_helper(PATH_ID_C, FileHandleRole::Unmanaged),
-        FILE_HANDLE_UNMANAGED_PYRUNNER_COUNT as usize,
+        1 as usize,
         "handles_unmanaged_pending_helper() after handle_reservations()"
     );
 
@@ -508,12 +475,12 @@ fn test_pending_unmanaged_plans_do_not_constrain_managed_opens() {
     assert_eq!(manager.count_open(), 2, "count_open() after opening managed handle_d");
     assert_eq!(
         manager.handles_unmanaged_pending_helper(PATH_ID_B, FileHandleRole::Unmanaged),
-        FILE_HANDLE_UNMANAGED_PYRUNNER_COUNT as usize,
+        1 as usize,
         "handles_unmanaged_pending_helper() after opening managed handle_d"
     );
     assert_eq!(
         manager.handles_unmanaged_pending_helper(PATH_ID_C, FileHandleRole::Unmanaged),
-        FILE_HANDLE_UNMANAGED_PYRUNNER_COUNT as usize,
+        1 as usize,
         "handles_unmanaged_pending_helper() after opening managed handle_d"
     );
     drop(handle_d);
@@ -527,7 +494,7 @@ fn test_pending_unmanaged_plans_do_not_constrain_managed_opens() {
 #[test]
 fn test_planned_unmanaged_request_consumes_multi_slot_reservation() {
     let ntf: NamedTempFile = create_temp_file("abcdef");
-    let manager = manager(FILE_HANDLE_UNMANAGED_PYRUNNER_COUNT as usize);
+    let manager = manager(1 as usize);
     let mut list_files = HashMap::new();
     list_files.insert(
         PATH_ID_A,
@@ -554,12 +521,12 @@ fn test_planned_unmanaged_request_consumes_multi_slot_reservation() {
         assert_eq!(manager.count_open(), 0, "count_open() inside unmanaged handle scope");
         assert_eq!(
             manager.count_open_total(),
-            FILE_HANDLE_UNMANAGED_PYRUNNER_COUNT as u32,
+            1 as u32,
             "count_open_total() inside unmanaged handle scope"
         );
         assert_eq!(
             manager.handles_unmanaged_helper(PATH_ID_A, FileHandleRole::Unmanaged),
-            FILE_HANDLE_UNMANAGED_PYRUNNER_COUNT as usize,
+            1 as usize,
             "handles_unmanaged_helper() inside unmanaged handle scope"
         );
         assert_eq!(
@@ -569,7 +536,7 @@ fn test_planned_unmanaged_request_consumes_multi_slot_reservation() {
         );
         assert_eq!(
             manager.handles_unmanaged_pending_helper(PATH_ID_B, FileHandleRole::Unmanaged),
-            FILE_HANDLE_UNMANAGED_PYRUNNER_COUNT as usize,
+            1 as usize,
             "handles_unmanaged_pending_helper() for another file inside unmanaged handle scope"
         );
     }
@@ -590,7 +557,7 @@ fn test_planned_unmanaged_request_consumes_multi_slot_reservation() {
 #[test]
 fn test_planned_unmanaged_request_failure_preserves_reservation() {
     let ntf: NamedTempFile = create_temp_file("abcdef");
-    let manager = manager(FILE_HANDLE_UNMANAGED_PYRUNNER_COUNT as usize - 1);
+    let manager = manager(1);
     let mut list_files = HashMap::new();
     list_files.insert(
         PATH_ID_A,
@@ -601,12 +568,15 @@ fn test_planned_unmanaged_request_failure_preserves_reservation() {
 
     manager.handle_reservations(&list_files);
     let fpath: FPath = path_to_fpath(ntf.path());
+    let occupied = manager
+        .request_open_unmanaged(PATH_ID_B, FileHandleRole::Unmanaged, &fpath)
+        .unwrap();
     let err = manager
         .request_open_unmanaged(PATH_ID_A, FileHandleRole::Unmanaged, &fpath)
         .unwrap_err();
 
     assert_eq!(err.kind(), ErrorKind::WouldBlock, "ErrorKind after oversized unmanaged request");
-    assert_eq!(manager.count_open_total(), 0, "count_open_total() after oversized unmanaged request");
+    assert_eq!(manager.count_open_total(), 1, "count_open_total() after oversized unmanaged request");
     assert_eq!(
         manager.handles_unmanaged_helper(PATH_ID_A, FileHandleRole::Unmanaged),
         0,
@@ -614,16 +584,17 @@ fn test_planned_unmanaged_request_failure_preserves_reservation() {
     );
     assert_eq!(
         manager.handles_unmanaged_pending_helper(PATH_ID_A, FileHandleRole::Unmanaged),
-        FILE_HANDLE_UNMANAGED_PYRUNNER_COUNT as usize,
+        1 as usize,
         "handles_unmanaged_pending_helper() after oversized unmanaged request"
     );
+    drop(occupied);
 }
 
 #[test]
 fn test_too_many_open_files_retry_preserves_planned_managed_slot() {
     let ntf_a: NamedTempFile = create_temp_file("abcdef");
     let ntf_b: NamedTempFile = create_temp_file("wxyz");
-    let manager = manager(FILE_HANDLE_UNMANAGED_PYRUNNER_COUNT as usize + 1);
+    let manager = manager(1 as usize + 1);
     let mut list_files = HashMap::new();
     list_files.insert(
         PATH_ID_A,
@@ -644,7 +615,7 @@ fn test_too_many_open_files_retry_preserves_planned_managed_slot() {
     let unmanaged = manager
         .request_open_unmanaged(PATH_ID_A, FileHandleRole::Unmanaged, &fpath)
         .unwrap();
-    assert_eq!(manager.count_open_total(), FILE_HANDLE_UNMANAGED_PYRUNNER_COUNT as u32);
+    assert_eq!(manager.count_open_total(), 1 as u32);
 
     let managed = manager
         .request_open_managed(
@@ -657,7 +628,7 @@ fn test_too_many_open_files_retry_preserves_planned_managed_slot() {
     assert_eq!(manager.count_open(), 1, "count_open() after opening managed handle");
     assert_eq!(
         manager.count_open_total(),
-        FILE_HANDLE_UNMANAGED_PYRUNNER_COUNT as u32 + 1,
+        1 as u32 + 1,
         "count_open_total() after opening managed handle"
     );
 
