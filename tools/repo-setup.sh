@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 # decompress the large AUL file.
 # It's too large to commit to github.com so it is committed compressed.
 # Annoyingly it must be manually decompressed after `git clone`.
-FILE="./log-collect.1s.logarchive/log-collect.1s.logarchive/dsc/C208F2EB29B03D9EBA5645FD90E37B16"
+FILE="./logs/programs/AppleUnifiedLogs/log-collect.logarchive/dsc/C208F2EB29B03D9EBA5645FD90E37B16"
 FILE_XZ="${FILE}.xz"
 if [[ ! -e "${FILE}" ]]; then
     (

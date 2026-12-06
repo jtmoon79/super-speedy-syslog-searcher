@@ -49,6 +49,7 @@ export OUT_MD=${DIROUT}/stack-sizes.md
     ./logs/other/tests/gen-99999-1-Motley_Crue.log \
     ./logs/other/tests/gen-99999-1-Motley_Crue.tar \
     ./logs/other/tests/numbers3.log \
+    ./logs/programs/AppleUnifiedLogs/log-collect.logarchive \
     ./logs/programs/Event_Trace_Log/WindowsUpdate.20251008.140245.443.8.etl \
     ./logs/programs/evtx/Microsoft-Windows-Kernel-PnP__Configuration.evtx \
     ./logs/programs/journal/RHE_91_system.journal \
