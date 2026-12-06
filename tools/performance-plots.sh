@@ -43,6 +43,7 @@ else
         "./logs/other/tests/gen-99999-1-Motley_Crue.log.lz4${SEP}100"
         "./logs/other/tests/gen-99999-1-Motley_Crue.log.tar${SEP}100"
         "./logs/other/tests/gen-99999-1-Motley_Crue.log.xz${SEP}100"
+        ./logs/programs/AppleUnifiedLogs/log-collect.logarchive
         ./logs/programs/evtx/Microsoft-Windows-Kernel-PnP__Configuration.evtx
         ./logs/programs/journal/RHE_91_system.journal
         ./logs/programs/OneDrive/Local/Microsoft/OneDrive/logs/Common/FileCoAuth-2025-12-21.1216.11020.2.odl
