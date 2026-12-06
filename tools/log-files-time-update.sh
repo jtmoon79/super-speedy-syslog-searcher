@@ -87,6 +87,7 @@ done <<< $(cat "${times_listing}")
 # touch failed?
 if [[ "${#files_touchfailed[@]}" -gt 0 ]]; then
     echo -e "\nFiles touch failed listed in '${times_listing}'\n" >&2
+    ret=1
 fi
 for file in "${!files_touchfailed[@]}"; do
     date=${files_touchfailed["${file}"]}
@@ -94,9 +95,12 @@ for file in "${!files_touchfailed[@]}"; do
     echo
 done
 
+declare -i ret=0
+
 # file in listing did not exist?
 if [[ "${#files_noexist[@]}" -gt 0 ]]; then
     echo -e "\nFiles do not exist listed in '${times_listing}'\n" >&2
+    ret=1
 fi
 for file in "${files_noexist[@]}"; do
     echo -e "\e[1m\e[93m${file}\e[0m" >&2
@@ -106,6 +110,7 @@ done
 # file in listing did not have a date?
 if [[ "${#files_nodate[@]}" -gt 0 ]]; then
     echo -e "\nFiles without a datetime listed in '${times_listing}'\n" >&2
+    ret=1
 fi
 for file in "${files_nodate[@]}"; do
     echo -e "\e[1m\e[31m'${file}'\e[0m" >&2
@@ -149,3 +154,5 @@ if [[ "${#files_not_listed[@]}" -gt 0 ]] && ! [[ "${SKIP_TAIL+x}" ]]; then
         echo
     done
 fi
+
+exit ${ret}
