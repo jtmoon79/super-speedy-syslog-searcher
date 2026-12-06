@@ -39,7 +39,7 @@ const CATALOG: u32 = 0x600b;
 const CHUNKSET: u32 = 0x600d;
 const AUL_FIXTURE_ROOTS: [(&str, usize, usize, usize); 1] = [
     (
-        "logs/programs/AppleUnifiedLogs/log-collect.1s.logarchive/log-collect.1s.logarchive",
+        "logs/programs/AppleUnifiedLogs/log-collect.logarchive",
         2,
         77,
         12,
