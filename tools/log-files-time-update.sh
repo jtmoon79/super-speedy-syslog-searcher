@@ -32,6 +32,9 @@ else
     is_macos=false
 fi
 
+chmod +x ./tools/repo-setup.sh || true
+./tools/repo-setup.sh
+
 #
 # for each file in listing, set the filesystem datetime attributes using `touch`
 #
