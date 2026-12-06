@@ -294,6 +294,7 @@
 ./logs/other/tests/simple-9.log
 ./logs/other/tests/unknown
 ./logs/other/tests/zero100.log
+./logs/programs/AppleUnifiedLogs
 ./logs/programs/claude/history.jsonl
 ./logs/programs/digital-ocean-cloud-init/cloud-init-output.log
 ./logs/programs/digital-ocean-cloud-init/cloud-init.log

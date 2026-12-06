@@ -1,0 +1,565 @@
+
+Files:
+
+File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive
+  About:
+    FileType      : AUL (Apple Unified Logs)
+    LogMessageType: AUL event (Apple Unified Log)
+    AUL Storage   : LogArchive
+    AUL Detection : ByTraceTimesync
+    Files (79):
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Persist/0000000000004c9e.tracev3 [2 opens]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/logdata.LiveData.tracev3 [2 opens]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000512.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000513.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000514.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000515.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000516.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000517.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000518.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000519.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000051a.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000051b.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000051c.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000051d.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000051e.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000051f.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000520.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000521.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000522.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000523.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000524.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000525.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000526.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000527.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000528.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000529.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000052a.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000052b.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000052c.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000052d.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000052e.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000052f.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000530.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000531.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000532.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000533.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000534.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000535.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000536.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000537.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000538.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000539.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000053a.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000053b.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000053c.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000053d.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000053e.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000053f.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000540.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000541.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000542.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000543.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000544.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000545.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000546.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000547.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000548.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000549.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000054a.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000054b.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000054c.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000054d.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000054e.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000054f.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000550.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000551.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000552.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000553.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000554.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000555.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000556.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000557.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000558.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/0000000000000559.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000055a.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000055b.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000055c.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000055d.timesync [1 open]
+      ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/timesync/000000000000055e.timesync [1 open]
+  Printed:
+    Events        : 0
+    Bytes         : 0
+    Flushes       : 0
+  Processed:
+    Records processed             : 2146
+    Records accepted              : 0
+    Records failed                : 0
+    Records incomplete            : 0
+    Records skipped no calibration: 0
+    Records oversize hold max     : 0
+    Records oversize total        : 0
+    Records oversize unfound hi   : 0
+    Records oversize retained hi  : 0
+    Records oversize unfound      : 0
+    Files opened             : 79
+    Out of order             : 0
+    Datetime first           : 2026-12-05 02:46:24 +00:00 (2026-12-05 02:46:24.407704 +00:00)
+    Datetime last            : 2026-12-05 02:51:50 +00:00 (2026-12-05 02:51:50.793054 +00:00)
+
+File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/diagnosticd.0.log
+  About:
+    FileType      : TEXT UTF8/ASCII (text log)
+    LogMessageType: text log lines
+  Printed:
+    Bytes         : 0
+    Flushes       : 0
+    Lines         : 0
+    Syslines      : 0
+  Processed:
+    File size     : 21442 (0x53C2) (bytes)
+    bytes         : 256 (0x100)
+    bytes total   : 21442 (0x53C2)
+    Block size    : 256 (0x100)
+    Blocks        : 1
+    Blocks total  : 84 (21504 bytes)
+    Lines         : 2
+    Line longest  : 78 (bytes)
+    Line parts    : 2
+    Syslines      : 1
+    Sysline longest: 78 (bytes)
+    Syslines high : 1
+    Datetime first: 2026-03-22 13:26:06 -07:00 (2026-03-22 20:26:06.000000 +00:00)
+    Datetime last : 2026-03-22 13:26:06 -07:00 (2026-03-22 20:26:06.000000 +00:00)
+    out of order  : 0
+  Parsers:
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit  0, miss  3,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss  2, 33.3%, put  2
+    copying: SyslineReader::get_boxptrs()                        : sgl 76, dbl   0, mult  0
+    storage: SyslineReader::find_sysline() syslines              : hit  0, miss  1,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  0, miss  1,  0.0%, put  1
+    caching: SyslineReader::find_sysline() LRU cache             : hit  1, miss  1, 50.0%, put  1
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss  2,  0.0%, put  0
+    optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss  5,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 71,  0.0%, largest skipped 0
+    process: regex captures                                      : hit  2, miss 74
+  Processing Drops:
+
+File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logd.0.log
+  About:
+    FileType      : TEXT UTF8/ASCII (text log)
+    LogMessageType: text log lines
+  Printed:
+    Bytes         : 0
+    Flushes       : 0
+    Lines         : 0
+    Syslines      : 0
+  Processed:
+    File size     : 957171 (0xE9AF3) (bytes)
+    bytes         : 256 (0x100)
+    bytes total   : 957171 (0xE9AF3)
+    Block size    : 256 (0x100)
+    Blocks        : 1
+    Blocks total  : 3739 (957184 bytes)
+    Lines         : 2
+    Line longest  : 98 (bytes)
+    Line parts    : 2
+    Syslines      : 1
+    Sysline longest: 98 (bytes)
+    Syslines high : 1
+    Datetime first: 2026-10-04 09:18:07 -07:00 (2026-10-04 16:18:07.000000 +00:00)
+    Datetime last : 2026-10-04 09:18:07 -07:00 (2026-10-04 16:18:07.000000 +00:00)
+    out of order  : 0
+  Parsers:
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit  0, miss  3,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss  2, 33.3%, put  2
+    copying: SyslineReader::get_boxptrs()                        : sgl 76, dbl   0, mult  0
+    storage: SyslineReader::find_sysline() syslines              : hit  0, miss  1,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  0, miss  1,  0.0%, put  1
+    caching: SyslineReader::find_sysline() LRU cache             : hit  1, miss  1, 50.0%, put  1
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss  2,  0.0%, put  0
+    optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss  5,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 71,  0.0%, largest skipped 0
+    process: regex captures                                      : hit  2, miss 74
+  Processing Drops:
+
+File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logd.1.log
+  About:
+    FileType      : TEXT UTF8/ASCII (text log)
+    LogMessageType: text log lines
+  Printed:
+    Bytes         : 0
+    Flushes       : 0
+    Lines         : 0
+    Syslines      : 0
+  Processed:
+    File size     : 1048652 (0x10004C) (bytes)
+    bytes         : 256 (0x100)
+    bytes total   : 1048652 (0x10004C)
+    Block size    : 256 (0x100)
+    Blocks        : 1
+    Blocks total  : 4097 (1048832 bytes)
+    Lines         : 2
+    Line longest  : 74 (bytes)
+    Line parts    : 2
+    Syslines      : 1
+    Sysline longest: 70 (bytes)
+    Syslines high : 1
+    Datetime first: 2026-04-05 07:54:45 -07:00 (2026-04-05 14:54:45.000000 +00:00)
+    Datetime last : 2026-04-05 07:54:45 -07:00 (2026-04-05 14:54:45.000000 +00:00)
+    out of order  : 0
+  Parsers:
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit  0, miss  3,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss  2, 33.3%, put  2
+    copying: SyslineReader::get_boxptrs()                        : sgl 76, dbl   0, mult  0
+    storage: SyslineReader::find_sysline() syslines              : hit  0, miss  1,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  0, miss  1,  0.0%, put  1
+    caching: SyslineReader::find_sysline() LRU cache             : hit  1, miss  1, 50.0%, put  1
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss  2,  0.0%, put  0
+    optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss  5,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 71,  0.0%, largest skipped 0
+    process: regex captures                                      : hit  2, miss 74
+  Processing Drops:
+
+File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logd_helper.0.log
+  About:
+    FileType      : TEXT UTF8/ASCII (text log)
+    LogMessageType: text log lines
+  Printed:
+    Bytes         : 0
+    Flushes       : 0
+    Lines         : 0
+    Syslines      : 0
+  Processed:
+    File size     : 477147 (0x747DB) (bytes)
+    bytes         : 256 (0x100)
+    bytes total   : 477147 (0x747DB)
+    Block size    : 256 (0x100)
+    Blocks        : 1
+    Blocks total  : 1864 (477184 bytes)
+    Lines         : 3
+    Line longest  : 69 (bytes)
+    Line parts    : 3
+    Syslines      : 1
+    Sysline longest: 70 (bytes)
+    Syslines high : 1
+    Datetime first: 2026-07-15 13:33:51 -07:00 (2026-07-15 20:33:51.000000 +00:00)
+    Datetime last : 2026-07-15 13:33:51 -07:00 (2026-07-15 20:33:51.000000 +00:00)
+    out of order  : 0
+  Parsers:
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit  1, miss  4, 20.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss  3, 25.0%, put  3
+    copying: SyslineReader::get_boxptrs()                        : sgl 76, dbl   0, mult  0
+    storage: SyslineReader::find_sysline() syslines              : hit  0, miss  1,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  0, miss  1,  0.0%, put  1
+    caching: SyslineReader::find_sysline() LRU cache             : hit  1, miss  1, 50.0%, put  1
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss  3,  0.0%, put  0
+    optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss  5,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 71,  0.0%, largest skipped 0
+    process: regex captures                                      : hit  2, miss 74
+  Processing Drops:
+
+File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logd_helper.1.log
+  About:
+    FileType      : TEXT UTF8/ASCII (text log)
+    LogMessageType: text log lines
+  Printed:
+    Bytes         : 1889018
+    Flushes       : 6756
+    Lines         : 11553
+    Syslines      : 6756
+    Datetime First: 2025-04-04 12:52:16 -07:00 (2025-04-04 19:52:16.000000 +00:00)
+    Datetime Last : 2025-12-31 12:57:38 -08:00 (2025-12-31 20:57:38.000000 +00:00)
+  Processed:
+    File size     : 1048684 (0x10006C) (bytes)
+    bytes         : 618496 (0x97000)
+    bytes total   : 1048684 (0x10006C)
+    Block size    : 256 (0x100)
+    Blocks        : 2416
+    Blocks total  : 4097 (1048832 bytes)
+    Lines         : 11555
+    Line longest  : 164 (bytes)
+    Line parts    : 13925
+    Syslines      : 6757
+    Sysline longest: 164 (bytes)
+    Syslines high : 11
+    Datetime first: 2025-04-04 12:52:16 -07:00 (2025-04-04 19:52:16.000000 +00:00)
+    Datetime last : 2026-01-10 10:51:22 -08:00 (2026-01-10 18:51:22.000000 +00:00)
+    out of order  : 9
+    out of order max: 5s
+  Parsers:
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit  4797, miss 18312, 20.8%
+    caching: LineReader::find_line() LRU cache                   : hit  6757, miss 11555, 36.9%, put 11555
+    copying: SyslineReader::get_boxptrs()                        : sgl  5511, dbl   1321, mult     0
+    storage: SyslineReader::find_sysline() syslines              : hit     0, miss  6757,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit     0, miss     1,  0.0%, put     1
+    caching: SyslineReader::find_sysline() LRU cache             : hit     1, miss  6757,  0.0%, put  6757
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  6756, miss 11555, 36.9%, put     0
+    optimize:SyslineReader::ezcheck12                            : hit     0, miss     0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit     0, miss     5,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit     0, miss  6827,  0.0%, largest skipped 0
+    process: regex captures                                      : hit  6758, miss    74
+  Processing Drops:
+
+File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logdata.statistics.0.jsonl
+  About:
+    FileType      : TEXT UTF8/ASCII (text log)
+    LogMessageType: text log lines
+    Processing Err: no syslog lines found in file
+  Printed:
+    Bytes         : 0
+    Flushes       : 0
+    Lines         : 0
+    Syslines      : 0
+  Processed:
+    File size     : 2413175 (0x24D277) (bytes)
+    bytes         : 256 (0x100)
+    bytes total   : 2413175 (0x24D277)
+    Block size    : 256 (0x100)
+    Blocks        : 1
+    Blocks total  : 9427 (2413312 bytes)
+    Lines         : 0
+    Line longest  : 0 (bytes)
+    Line parts    : 2
+    Syslines      : 0
+    Sysline longest: 0 (bytes)
+    Syslines high : 0
+    out of order  : 0
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit 0, miss 2,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit 0, miss 2,  0.0%, put 0
+    copying: SyslineReader::get_boxptrs()                        : sgl 0, dbl  0, mult 0
+    storage: SyslineReader::find_sysline() syslines              : hit 0, miss 1,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit 0, miss 1,  0.0%, put 0
+    caching: SyslineReader::find_sysline() LRU cache             : hit 0, miss 1,  0.0%, put 0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 0, miss 1,  0.0%, put 0
+    optimize:SyslineReader::ezcheck12                            : hit 0, miss 0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit 0, miss 0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit 0, miss 0,  0.0%, largest skipped 0
+    process: regex captures                                      : hit 0, miss 0
+  Processing Drops:
+
+File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logdata.statistics.0.txt
+  About:
+    FileType      : TEXT UTF8/ASCII (text log)
+    LogMessageType: text log lines
+  Printed:
+    Bytes         : 0
+    Flushes       : 0
+    Lines         : 0
+    Syslines      : 0
+  Processed:
+    File size     : 744698 (0xB5CFA) (bytes)
+    bytes         : 2304 (0x900)
+    bytes total   : 744698 (0xB5CFA)
+    Block size    : 256 (0x100)
+    Blocks        : 9
+    Blocks total  : 2909 (744704 bytes)
+    Lines         : 30
+    Line longest  : 159 (bytes)
+    Line parts    : 39
+    Syslines      : 1
+    Sysline longest: 2058 (bytes)
+    Syslines high : 1
+    Datetime first: 2026-12-03 08:15:27 -08:00 (2026-12-03 16:15:27.000000 +00:00)
+    Datetime last : 2026-12-03 08:15:48 -08:00 (2026-12-03 16:15:48.000000 +00:00)
+    out of order  : 0
+  Parsers:
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit    1, miss   60,  1.6%
+    caching: LineReader::find_line() LRU cache                   : hit    8, miss   31, 20.5%, put   30
+    copying: SyslineReader::get_boxptrs()                        : sgl 1098, dbl     8, mult    0
+    storage: SyslineReader::find_sysline() syslines              : hit    0, miss    2,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss    2,  0.0%, put    1
+    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss    2,  0.0%, put    1
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit    1, miss   36,  2.7%, put    0
+    optimize:SyslineReader::ezcheck12                            : hit    0, miss    0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit   63, miss   55, 53.4%, largest skipped 27
+    optimize:SyslineReader::ezcheck12d2                          : hit  507, miss  481, 51.3%, largest skipped 27
+    process: regex captures                                      : hit    2, miss  534
+  Processing Drops:
+
+File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logdata.statistics.1.jsonl
+  About:
+    FileType      : TEXT UTF8/ASCII (text log)
+    LogMessageType: text log lines
+    Processing Err: no syslog lines found in file
+  Printed:
+    Bytes         : 0
+    Flushes       : 0
+    Lines         : 0
+    Syslines      : 0
+  Processed:
+    File size     : 5248032 (0x501420) (bytes)
+    bytes         : 256 (0x100)
+    bytes total   : 5248032 (0x501420)
+    Block size    : 256 (0x100)
+    Blocks        : 1
+    Blocks total  : 20501 (5248256 bytes)
+    Lines         : 0
+    Line longest  : 0 (bytes)
+    Line parts    : 2
+    Syslines      : 0
+    Sysline longest: 0 (bytes)
+    Syslines high : 0
+    out of order  : 0
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit 0, miss 2,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit 0, miss 2,  0.0%, put 0
+    copying: SyslineReader::get_boxptrs()                        : sgl 0, dbl  0, mult 0
+    storage: SyslineReader::find_sysline() syslines              : hit 0, miss 1,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit 0, miss 1,  0.0%, put 0
+    caching: SyslineReader::find_sysline() LRU cache             : hit 0, miss 1,  0.0%, put 0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 0, miss 1,  0.0%, put 0
+    optimize:SyslineReader::ezcheck12                            : hit 0, miss 0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit 0, miss 0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit 0, miss 0,  0.0%, largest skipped 0
+    process: regex captures                                      : hit 0, miss 0
+  Processing Drops:
+
+File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logdata.statistics.1.txt
+  About:
+    FileType      : TEXT UTF8/ASCII (text log)
+    LogMessageType: text log lines
+  Printed:
+    Bytes         : 0
+    Flushes       : 0
+    Lines         : 0
+    Syslines      : 0
+  Processed:
+    File size     : 1049394 (0x100332) (bytes)
+    bytes         : 768 (0x300)
+    bytes total   : 1049394 (0x100332)
+    Block size    : 256 (0x100)
+    Blocks        : 3
+    Blocks total  : 4100 (1049600 bytes)
+    Lines         : 15
+    Line longest  : 91 (bytes)
+    Line parts    : 17
+    Syslines      : 1
+    Sysline longest: 455 (bytes)
+    Syslines high : 1
+    Datetime first: 2026-12-01 05:05:38 -08:00 (2026-12-01 13:05:38.000000 +00:00)
+    Datetime last : 2026-12-01 05:07:13 -08:00 (2026-12-01 13:07:13.000000 +00:00)
+    out of order  : 0
+  Parsers:
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit   15, miss   30, 33.3%
+    caching: LineReader::find_line() LRU cache                   : hit    2, miss   30,  6.2%, put   29
+    copying: SyslineReader::get_boxptrs()                        : sgl 2406, dbl     1, mult    0
+    storage: SyslineReader::find_sysline() syslines              : hit    0, miss    2,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss    2,  0.0%, put    1
+    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss    2,  0.0%, put    1
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit    1, miss   29,  3.3%, put    0
+    optimize:SyslineReader::ezcheck12                            : hit    0, miss    0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit   94, miss  171, 35.5%, largest skipped 37
+    optimize:SyslineReader::ezcheck12d2                          : hit  685, miss 1457, 32.0%, largest skipped 37
+    process: regex captures                                      : hit    2, miss 1626
+  Processing Drops:
+
+File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/shutdown.0.log
+  About:
+    FileType      : TEXT UTF8/ASCII (text log)
+    LogMessageType: text log lines
+    Processing Err: no syslog lines found in file
+  Printed:
+    Bytes         : 0
+    Flushes       : 0
+    Lines         : 0
+    Syslines      : 0
+  Processed:
+    File size     : 2623824 (0x280950) (bytes)
+    bytes         : 256 (0x100)
+    bytes total   : 2623824 (0x280950)
+    Block size    : 256 (0x100)
+    Blocks        : 1
+    Blocks total  : 10250 (2624000 bytes)
+    Lines         : 2
+    Line longest  : 155 (bytes)
+    Line parts    : 3
+    Syslines      : 0
+    Sysline longest: 0 (bytes)
+    Syslines high : 0
+    out of order  : 0
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit   0, miss   5,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit   1, miss   3, 25.0%, put   2
+    copying: SyslineReader::get_boxptrs()                        : sgl 376, dbl    0, mult   0
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   1,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   1,  0.0%, put   0
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   1,  0.0%, put   0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   0, miss   3,  0.0%, put   0
+    optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit   5, miss  37, 11.9%, largest skipped 24
+    optimize:SyslineReader::ezcheck12d2                          : hit   2, miss 332,  0.6%, largest skipped 24
+    process: regex captures                                      : hit   0, miss 369
+  Processing Drops:
+
+Program summary:
+
+Paths considered       : 11
+Paths not processed    : 0
+Files processed        : 11
+Files printed          : 1
+Printed bytes          : 1916042
+Printed flushes        : 13512
+Printed Lines          : 11553
+Printed Syslines       : 6756
+Printed ASL events     : 0
+Printed ETL events     : 0
+Printed EVTX events    : 0
+Printed FixedStruct    : 0
+Printed Journal events : 0
+Printed ODL events     : 0
+Printed AUL events     : 0
+AUL events out of order: 0
+Line Maximum                   : 393209
+Line longest                   : 164
+Sysline longest                : 2058
+ETL event largest processed    : 0
+ETL event largest accepted     : 0
+EVTX event largest processed   : 0
+EVTX event largest accepted    : 0
+Journal event largest processed: 0
+Journal event largest accepted : 0
+ODL event largest processed    : 0
+ODL event largest accepted     : 0
+Syslines out of order          : 9 largest 5s (./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logd_helper.1.log)
+ASL events out of order        : 0
+ETL events out of order        : 0
+EVTX events out of order       : 0
+FixedStruct out of order       : 0
+Journal events out of order    : 0
+ODL events out of order        : 0
+Managed files max deflt: 980
+Managed files max adjus: 200
+Managed request open   : 91
+Managed request read   : 0
+Managed write calls    : 0
+Managed seek calls     : 2435
+Managed metadata calls : 10
+Managed open errors    : 0
+Managed evict fails    : 0
+Regex patterns known   : 188
+Regex patterns compiled: 188
+Datetime filter -a     : 1999-03-03 00:00:00 +00:00 (1999-03-03 00:00:00.000000 +00:00)
+Datetime printed first : 2025-04-04 12:52:16 -07:00 (2025-04-04 19:52:16.000000 +00:00)
+Datetime printed last  : 2025-12-31 12:57:38 -08:00 (2025-12-31 20:57:38.000000 +00:00)
+Datetime filter -b     : 2026-01-02 00:00:00 +00:00 (2026-01-02 00:00:00.000000 +00:00)
+Channel receive ok     : 6778
+Channel receive err    : 0
+Threads spawned        : 11
+Thread spawn errors    : 0
+Temporary files created: 0
+Temporary directory    : /tmp
+Platform               : x86_64-unknown-linux-gnu
+Allocator              : system
