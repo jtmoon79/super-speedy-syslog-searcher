@@ -13,6 +13,7 @@
 #         -not \( -name '*.gz' -or -name '*xz' -or -name '*.tar' -or -name 'wtmp' -or -name 'btmp' -or -name '*json' -or -name '*xml' -or -name '*.zip' -or -name 'faillog' -or -name 'lastlog' \) \
 #         -printf '%p|%AF %AH:%AM:%AS\n' -exec tail -n2 {} \; -exec echo \;
 #
+# `SKIP_TAIL=1` can be set to skip printing contents of files not listed.
 
 set -euo pipefail
 
@@ -31,6 +32,9 @@ else
     echo "Not running on MacOS" >&2
     is_macos=false
 fi
+
+chmod +x ./tools/repo-setup.sh || true
+./tools/repo-setup.sh
 
 #
 # for each file in listing, set the filesystem datetime attributes using `touch`
@@ -83,6 +87,7 @@ done <<< $(cat "${times_listing}")
 # touch failed?
 if [[ "${#files_touchfailed[@]}" -gt 0 ]]; then
     echo -e "\nFiles touch failed listed in '${times_listing}'\n" >&2
+    ret=1
 fi
 for file in "${!files_touchfailed[@]}"; do
     date=${files_touchfailed["${file}"]}
@@ -90,9 +95,12 @@ for file in "${!files_touchfailed[@]}"; do
     echo
 done
 
+declare -i ret=0
+
 # file in listing did not exist?
 if [[ "${#files_noexist[@]}" -gt 0 ]]; then
     echo -e "\nFiles do not exist listed in '${times_listing}'\n" >&2
+    ret=1
 fi
 for file in "${files_noexist[@]}"; do
     echo -e "\e[1m\e[93m${file}\e[0m" >&2
@@ -102,6 +110,7 @@ done
 # file in listing did not have a date?
 if [[ "${#files_nodate[@]}" -gt 0 ]]; then
     echo -e "\nFiles without a datetime listed in '${times_listing}'\n" >&2
+    ret=1
 fi
 for file in "${files_nodate[@]}"; do
     echo -e "\e[1m\e[31m'${file}'\e[0m" >&2
@@ -136,7 +145,7 @@ while read -r file_actual; do
     echo -e "\e[1m\e[93m${file_actual}|${file_time}\e[0m" >&2
 done <<< $(find ./logs/ -type f | sort)
 
-if [[ "${#files_not_listed[@]}" -gt 0 ]]; then
+if [[ "${#files_not_listed[@]}" -gt 0 ]] && ! [[ "${SKIP_TAIL+x}" ]]; then
     echo -e "\nFiles found on filesystem but not found in listing '${times_listing}'\n" >&2
     for file in "${files_not_listed[@]}"; do
         echo -e "\e[1m\e[93m${file}\e[0m" >&2
@@ -145,3 +154,5 @@ if [[ "${#files_not_listed[@]}" -gt 0 ]]; then
         echo
     done
 fi
+
+exit ${ret}

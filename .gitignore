@@ -11,3 +11,7 @@ perf.data.old
 /subprojects/ere/ere/target/
 /subprojects/ere/ere_automator_procmacro/target/
 /subprojects/ere/ere_datetimes_impl/target/
+
+# decompressed Apple Unified Logs file
+# decompressed by tools/repo-setup.sh
+/logs/programs/AppleUnifiedLogs/log-collect.logarchive/dsc/C208F2EB29B03D9EBA5645FD90E37B16

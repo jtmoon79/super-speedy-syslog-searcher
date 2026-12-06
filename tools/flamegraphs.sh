@@ -46,6 +46,7 @@ for FLAMGRAPHOUT_S4FILE in \
     "flamegraph-syslog-tar__gen-1000-3-foobar.log.tar.svg|./logs/other/tests/gen-1000-3-foobar.log.tar" \
     "flamegraph-syslog-noyear__gen-1000-3-foobar-noyear.log.svg|./logs/other/tests/gen-1000-3-foobar-noyear.log" \
     "flamegraph-utmp__CentOS7_x86_64_wtmp.svg|./logs/CentOS7/x86_64/wtmp" \
+    "flamegraph-aul__log-collect.logarchive.svg|./logs/programs/AppleUnifiedLogs/log-collect.logarchive" \
 ; do
     (
         export OUT="${DIROUT}/${FLAMGRAPHOUT_S4FILE%%|*}"

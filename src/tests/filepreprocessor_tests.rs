@@ -21,6 +21,8 @@ use ::si_trace_print::{
 use ::test_case::test_case;
 
 use crate::common::{
+    AulDetection,
+    AulStorageType,
     BOM_UTF8,
     BOM_UTF16BE,
     BOM_UTF16LE,
@@ -413,588 +415,667 @@ const FTUTMPXX: PathToFiletypeResult = PathToFiletypeResult::Filetype(FileType::
 });
 
 // TEXT
-#[test_case("log", FTTN8, true)]
-#[test_case("LOG", FTTN8, true; "LOG ALLCAPS")]
-#[test_case("log.log", FTTN8, true)]
-#[test_case("log_media", FTTN8, true)]
-#[test_case("log_media", FTTN8, false)]
-#[test_case("log_log", FTTN8, true; "log us log true")]
-#[test_case("log_log", FTTN8, false; "log us log false")]
-#[test_case("media_log", FTTN8, true)]
-#[test_case("media_log", FTTN8, false)]
-#[test_case("MY_LOG", FTTN8, true)]
-#[test_case("media.log.old", FTTN8, true)]
-#[test_case("messages", FTTN8, true)]
-#[test_case("MESSAGES", FTTN8, true; "MESSAGES ALLCAPS")]
-#[test_case("pagefile.sys", FTTN8, true)]
-#[test_case("syslog", FTTN8, true)]
-#[test_case("syslog~", FTTN8, true; "syslog_tilde")]
-#[test_case("syslog-", FTTN8, true; "syslog_dash")]
-#[test_case("syslog.3", FTTN8, true)]
+#[test_case("log", FTTN8, true, true)]
+#[test_case("LOG", FTTN8, true, true; "LOG ALLCAPS")]
+#[test_case("log.log", FTTN8, true, true)]
+#[test_case("log_media", FTTN8, true, true)]
+#[test_case("log_media", FTTN8, false, true)]
+#[test_case("log_log", FTTN8, true, true; "log us log true")]
+#[test_case("log_log", FTTN8, false, true; "log us log false")]
+#[test_case("media_log", FTTN8, true, true)]
+#[test_case("media_log", FTTN8, false, true)]
+#[test_case("MY_LOG", FTTN8, true, true)]
+#[test_case("media.log.old", FTTN8, true, true)]
+#[test_case("messages", FTTN8, true, true)]
+#[test_case("MESSAGES", FTTN8, true, true; "MESSAGES ALLCAPS")]
+#[test_case("pagefile.sys", FTTN8, true, true)]
+#[test_case("syslog", FTTN8, true, true)]
+#[test_case("syslog~", FTTN8, true, true; "syslog_tilde")]
+#[test_case("syslog-", FTTN8, true, true; "syslog_dash")]
+#[test_case("syslog.3", FTTN8, true, true)]
 #[test_case(
     "syslog.3.20240101",
     FTTN8,
+    true,
     true
 )]
-#[test_case("somefile", FTTN8, true)]
-#[test_case("SOMEFILE", FTTN8, true; "SOMEFILE ALLCAPS")]
-#[test_case("output.txt", FTTN8, true)]
+#[test_case("somefile", FTTN8, true, true)]
+#[test_case("SOMEFILE", FTTN8, true, true; "SOMEFILE ALLCAPS")]
+#[test_case("output.txt", FTTN8, true, true)]
 #[test_case(
     "cloud-init.log.out",
     FTTN8,
+    true,
     true
 )]
 #[test_case(
     "cloud-init.out.log",
     FTTN8,
+    true,
     true
 )]
 #[test_case(
     "cloud-init-output.log",
     FTTN8,
+    true,
     true
 )]
 #[test_case(
     "droplet-agent.update.log",
     FTTN8,
+    true,
     true
 )]
-#[test_case("kern.log", FTTN8, true)]
-#[test_case("KERN.LOG", FTTN8, true; "KERN.LOG ALLCAPS")]
-#[test_case("kern.log.1", FTTN8, true)]
-#[test_case("kern.log.2", FTTN8, true)]
-#[test_case("kern.log.2~", FTTN8, true; "kern.log.2_tilde")]
+#[test_case("kern.log", FTTN8, true, true)]
+#[test_case("KERN.LOG", FTTN8, true, true; "KERN.LOG ALLCAPS")]
+#[test_case("kern.log.1", FTTN8, true, true)]
+#[test_case("kern.log.2", FTTN8, true, true)]
+#[test_case("kern.log.2~", FTTN8, true, true; "kern.log.2_tilde")]
 #[test_case(
     "rhsm.log-20230422",
     FTTN8,
+    true,
     true
 )]
-#[test_case("aptitude.4", FTTN8, true)]
-#[test_case("aptitude.~", FTTN8, true; "aptitude_tilde")]
+#[test_case("aptitude.4", FTTN8, true, true)]
+#[test_case("aptitude.~", FTTN8, true, true; "aptitude_tilde")]
 #[test_case(
     "systemsetup-server-info.log.208",
     FTTN8,
+    true,
     true
 )]
-#[test_case("a.log", FTTN8, true)]
-#[test_case("log.a", FTTN8, true)]
-#[test_case("LOG.B", FTTN8, true)]
-#[test_case("log.1", FTTN8, true)]
-#[test_case("log.2", FTTN8, true)]
-#[test_case("HOSTNAME.log", FTTN8, true)]
-#[test_case("log.HOSTNAME", FTTN8, true)]
-#[test_case("log.nmbd", FTTN8, true)]
-#[test_case("LOG.NMDB", FTTN8, true; "LOG.NMDB")]
-#[test_case("log.nmbd.1", FTTN8, true)]
-#[test_case("log.nmbd.old", FTTN8, true)]
-#[test_case("null", FTTN8, false)]
-#[test_case("null", FTTN8, true)]
-#[test_case("nul", FTTN8, false)]
-#[test_case("nul", FTTN8, true)]
-#[test_case("soap_agent", FTTN8, true)]
-#[test_case("soap_agent.old", FTTN8, true)]
+#[test_case("a.log", FTTN8, true, true)]
+#[test_case("log.a", FTTN8, true, true)]
+#[test_case("LOG.B", FTTN8, true, true)]
+#[test_case("log.1", FTTN8, true, true)]
+#[test_case("log.2", FTTN8, true, true)]
+#[test_case("HOSTNAME.log", FTTN8, true, true)]
+#[test_case("log.HOSTNAME", FTTN8, true, true)]
+#[test_case("log.nmbd", FTTN8, true, true)]
+#[test_case("LOG.NMDB", FTTN8, true, true; "LOG.NMDB")]
+#[test_case("log.nmbd.1", FTTN8, true, true)]
+#[test_case("log.nmbd.old", FTTN8, true, true)]
+#[test_case("null", FTTN8, false, true)]
+#[test_case("null", FTTN8, true, true)]
+#[test_case("nul", FTTN8, false, true)]
+#[test_case("nul", FTTN8, true, true)]
+#[test_case("soap_agent", FTTN8, true, true)]
+#[test_case("soap_agent.old", FTTN8, true, true)]
 #[test_case(
     "soap_agent.old.old",
     FTTN8,
+    true,
     true
 )]
-#[test_case("-", FTTN8, true; "dash")]
-#[test_case("-", FTUNPARSABLE, false; "dash false")]
-#[test_case("$", FTTN8, true; "dollar")]
-#[test_case("$", FTTN8, false; "dollar false")]
-#[test_case("$$", FTTN8, true; "dollar dollar")]
-#[test_case("_", FTTN8, true; "underscore")]
-#[test_case("_", FTTN8, false; "underscore false")]
-#[test_case("__", FTTN8, true; "underscore underscore")]
-#[test_case("__", FTTN8, false; "underscore underscore false")]
-#[test_case("telemetry", FTTN8, true)]
-#[test_case("initial-status", FTTN8, true)]
+#[test_case("-", FTTN8, true, true; "dash")]
+#[test_case("-", FTUNPARSABLE, false, true; "dash false")]
+#[test_case("$", FTTN8, true, true; "dollar")]
+#[test_case("$", FTTN8, false, true; "dollar false")]
+#[test_case("$$", FTTN8, true, true; "dollar dollar")]
+#[test_case("_", FTTN8, true, true; "underscore")]
+#[test_case("_", FTTN8, false, true; "underscore false")]
+#[test_case("__", FTTN8, true, true; "underscore underscore")]
+#[test_case("__", FTTN8, false, true; "underscore underscore false")]
+#[test_case("telemetry", FTTN8, true, true)]
+#[test_case("initial-status", FTTN8, true, true)]
 #[test_case(
     "smart_extend_log",
     FTTN8,
+    true,
     true
 )]
 #[test_case(
     ".disk_daily_info_send_udc_time",
     FTTN8,
+    true,
     true
 )]
 #[test_case(
     "messages-DropletAgent",
     FTTN8,
+    true,
     true
 )]
 #[test_case(
     "CC_AA_DD_EE_FF_00-ns",
     FTTN8,
+    true,
     true
 )]
 #[test_case(
     "CC_AA_DD_EE_FF_00-ns.old",
     FTTN8,
+    true,
     true
 )]
 #[test_case(
     "CC_AA_DD_EE_FF_00-ns.old.1",
     FTTN8,
+    true,
     true
 )]
-#[test_case("history", FTTN8, true)]
+#[test_case("history", FTTN8, true, true)]
 #[test_case(
     "fe80::984c:ffff:eeee:eeee.log",
     FTTN8,
+    true,
     true
 )]
 #[test_case(
     "[fe80::984c:ffff:eeee:eeef].log",
     FTTN8,
+    true,
     true
 )]
-#[test_case("錄音.log", FTTN8, true)]
-#[test_case("opname.log", FTTN8, true)]
-#[test_case("บันทึก.log", FTTN8, true)]
-#[test_case("innspilling.log", FTTN8, true)]
-#[test_case("Запису.log", FTTN8, true)]
-#[test_case("تسجيل.log", FTTN8, true)]
-#[test_case("grabación.log", FTTN8, true)]
-#[test_case("錄音.檔", FTTN8, true)]
-#[test_case("錄音", FTTN8, true)]
-#[test_case("錄音.log", FTTN8, true; "CC dot log")]
-#[test_case("錄音log", FTTN8, true; "CC log")]
-#[test_case("log錄音", FTTN8, true)]
-#[test_case("บันทึก", FTTN8, true)]
-#[test_case("innspilling", FTTN8, true)]
-#[test_case("Запису", FTTN8, true)]
-#[test_case("تسجيل", FTTN8, true)]
-#[test_case("grabación", FTTN8, true)]
+#[test_case("錄音.log", FTTN8, true, true)]
+#[test_case("opname.log", FTTN8, true, true)]
+#[test_case("บันทึก.log", FTTN8, true, true)]
+#[test_case("innspilling.log", FTTN8, true, true)]
+#[test_case("Запису.log", FTTN8, true, true)]
+#[test_case("تسجيل.log", FTTN8, true, true)]
+#[test_case("grabación.log", FTTN8, true, true)]
+#[test_case("錄音.檔", FTTN8, true, true)]
+#[test_case("錄音", FTTN8, true, true)]
+#[test_case("錄音.log", FTTN8, true, true; "CC dot log")]
+#[test_case("錄音log", FTTN8, true, true; "CC log")]
+#[test_case("log錄音", FTTN8, true, true)]
+#[test_case("บันทึก", FTTN8, true, true)]
+#[test_case("innspilling", FTTN8, true, true)]
+#[test_case("Запису", FTTN8, true, true)]
+#[test_case("تسجيل", FTTN8, true, true)]
+#[test_case("grabación", FTTN8, true, true)]
 #[test_case(
     "192.168.1.100.log",
     FTTN8,
+    true,
     true
 )]
 #[test_case(
     "log.192.168.1.100",
     FTTN8,
+    true,
     true
 )]
-#[test_case("setup.log.full", FTTN8, true)]
+#[test_case("setup.log.full", FTTN8, true, true)]
 #[test_case(
     "setup.log.full.1",
     FTTN8,
+    true,
     true
 )]
 #[test_case(
     "setup.log.full.old",
     FTTN8,
+    true,
     true
 )]
 #[test_case(
     "setup.log.full.old.1",
     FTTN8,
+    true,
     true
 )]
 #[test_case(
     "setup.log.full.old.2",
     FTTN8,
+    true,
     true
 )]
 // TEXT bz2
-#[test_case("syslog.bz2", FTTB8, true)]
-#[test_case("syslog.1.bz2", FTTB8, true)]
+#[test_case("syslog.bz2", FTTB8, true, true)]
+#[test_case("syslog.1.bz2", FTTB8, true, true)]
 #[test_case(
     "unattended-upgrades-dpkg.log.3.bz2",
     FTTB8,
+    true,
     true
 )]
-#[test_case("data.bz2", FTTB8, true)]
-#[test_case("data.log.bz2", FTTB8, true)]
-#[test_case("DATA.BZ2", FTTB8, true; "DATA.BZ2 ALLCAPS")]
-#[test_case("data.bz2.old", FTTB8, true)]
-#[test_case("log.bz2.1", FTTB8, true)]
-#[test_case("log.bz2.2", FTTB8, true)]
-#[test_case("log.bz2.99", FTTB8, true)]
+#[test_case("data.bz2", FTTB8, true, true)]
+#[test_case("data.log.bz2", FTTB8, true, true)]
+#[test_case("DATA.BZ2", FTTB8, true, true; "DATA.BZ2 ALLCAPS")]
+#[test_case("data.bz2.old", FTTB8, true, true)]
+#[test_case("log.bz2.1", FTTB8, true, true)]
+#[test_case("log.bz2.2", FTTB8, true, true)]
+#[test_case("log.bz2.99", FTTB8, true, true)]
 #[test_case(
     "log.nmbd.old.bz2",
     FTTB8,
+    true,
     true
 )]
 #[test_case(
     "192.168.1.100.log.bz2",
     FTTB8,
+    true,
     true
 )]
 #[test_case(
     "192.168.1.100.log.bz2.1",
     FTTB8,
+    true,
     true
 )]
 #[test_case(
     "192.168.1.100.log.bz2.old.1",
     FTTB8,
+    true,
     true
 )]
 // TEXT gz
-#[test_case("syslog.gz", FTTGZ8, true)]
-#[test_case("syslog.9.gz", FTTGZ8, true)]
-#[test_case("SYSLOG.9.GZ", FTTGZ8, true; "SYSLOG.9.GZ")]
+#[test_case("syslog.gz", FTTGZ8, true, true)]
+#[test_case("syslog.9.gz", FTTGZ8, true, true)]
+#[test_case("SYSLOG.9.GZ", FTTGZ8, true, true; "SYSLOG.9.GZ")]
 #[test_case(
     "unattended-upgrades-dpkg.log.3.gz",
     FTTGZ8,
+    true,
     true
 )]
-#[test_case("data.gz", FTTGZ8, true)]
-#[test_case("data.log.gz", FTTGZ8, true)]
-#[test_case("DATA.GZ", FTTGZ8, true; "DATA.GZ ALLCAPS")]
-#[test_case("data.gz.old", FTTGZ8, true)]
-#[test_case("data.gzip", FTTGZ8, true)]
-#[test_case("log.gz.1", FTTGZ8, true)]
-#[test_case("log.gz.2", FTTGZ8, true)]
-#[test_case("log.gz.99", FTTGZ8, true)]
+#[test_case("data.gz", FTTGZ8, true, true)]
+#[test_case("data.log.gz", FTTGZ8, true, true)]
+#[test_case("DATA.GZ", FTTGZ8, true, true; "DATA.GZ ALLCAPS")]
+#[test_case("data.gz.old", FTTGZ8, true, true)]
+#[test_case("data.gzip", FTTGZ8, true, true)]
+#[test_case("log.gz.1", FTTGZ8, true, true)]
+#[test_case("log.gz.2", FTTGZ8, true, true)]
+#[test_case("log.gz.99", FTTGZ8, true, true)]
 #[test_case(
     "log.nmbd.old.gz",
     FTTGZ8,
+    true,
     true
 )]
 #[test_case(
     "192.168.1.100.log.gz",
     FTTGZ8,
+    true,
     true
 )]
 #[test_case(
     "192.168.1.100.log.gz.1",
     FTTGZ8,
+    true,
     true
 )]
 #[test_case(
     "192.168.1.100.log.gz.old.1",
     FTTGZ8,
+    true,
     true
 )]
 // oddities
-#[test_case("_.gz", FTTGZ8, true)]
+#[test_case("_.gz", FTTGZ8, true, true)]
 // TEXT xz
-#[test_case("eipp.log.xz", FTTXZ8, true)]
-#[test_case("eipp.xz", FTTXZ8, true)]
+#[test_case("eipp.log.xz", FTTXZ8, true, true)]
+#[test_case("eipp.xz", FTTXZ8, true, true)]
 // oddities
-#[test_case("-.xz", FTTXZ8, true; "dash xz")]
-#[test_case("--.xz", FTTXZ8, true; "dash dash xz")]
-#[test_case("~.xz", FTTXZ8, true; "tilde xz")]
-#[test_case("~.xz~", FTTXZ8, true; "tilde xz tilde")]
-#[test_case("_.xz", FTTXZ8, true)]
+#[test_case("-.xz", FTTXZ8, true, true; "dash xz")]
+#[test_case("--.xz", FTTXZ8, true, true; "dash dash xz")]
+#[test_case("~.xz", FTTXZ8, true, true; "tilde xz")]
+#[test_case("~.xz~", FTTXZ8, true, true; "tilde xz tilde")]
+#[test_case("_.xz", FTTXZ8, true, true)]
 // TEXT tar
-#[test_case("my.logs.tar", AMTARN, true)]
+#[test_case("my.logs.tar", AMTARN, true, true)]
 // oddities
-#[test_case("-.logs.tar", AMTARN, true; "dash dot logs dot tar")]
-#[test_case("-.tar", AMTARN, true; "dash dot tar")]
+#[test_case("-.logs.tar", AMTARN, true, true; "dash dot logs dot tar")]
+#[test_case("-.tar", AMTARN, true, true; "dash dot tar")]
 //
 // TAR
-#[test_case("data.tar", AMTARN, true)]
-#[test_case("data.xz.tar", AMTARN, true)]
-#[test_case("DATA.TAR", AMTARN, true; "DATA.TAR ALLCAPS")]
-#[test_case("data.tar.old", AMTARN, true)]
-#[test_case("logs.tar", AMTARN, true)]
-#[test_case("LOGS.TAR", AMTARN, true; "LOGS.TAR")]
-#[test_case("log.1.tar", AMTARN, true)]
-#[test_case("utmp.tar", AMTARN, true)]
-#[test_case("LOG.1.TAR", AMTARN, true; "LOG.1.TAR ALLCAPS")]
-#[test_case("tar.tar", AMTARN, true)]
-#[test_case("tgz.tar", AMTARN, true)]
-#[test_case("_.tar", AMTARN, true)]
+#[test_case("data.tar", AMTARN, true, true)]
+#[test_case("data.xz.tar", AMTARN, true, true)]
+#[test_case("DATA.TAR", AMTARN, true, true; "DATA.TAR ALLCAPS")]
+#[test_case("data.tar.old", AMTARN, true, true)]
+#[test_case("logs.tar", AMTARN, true, true)]
+#[test_case("LOGS.TAR", AMTARN, true, true; "LOGS.TAR")]
+#[test_case("log.1.tar", AMTARN, true, true)]
+#[test_case("utmp.tar", AMTARN, true, true)]
+#[test_case("LOG.1.TAR", AMTARN, true, true; "LOG.1.TAR ALLCAPS")]
+#[test_case("tar.tar", AMTARN, true, true)]
+#[test_case("tgz.tar", AMTARN, true, true)]
+#[test_case("_.tar", AMTARN, true, true)]
 // bz2
-#[test_case("data.tar.bz2", AMTARB, true)]
+#[test_case("data.tar.bz2", AMTARB, true, true)]
 // gz
-#[test_case("data.tar.gz", AMTARG, true)]
+#[test_case("data.tar.gz", AMTARG, true, true)]
 // xz
-#[test_case("data.tar.xz", AMTARX, true)]
+#[test_case("data.tar.xz", AMTARX, true, true)]
 //
 // ASL
-#[test_case("2023.10.26.asl", FTASL, true; ".asl true")]
-#[test_case("2023.10.26.asl", FTASL, false; ".asl false")]
-#[test_case("2023.10.26.asl.bz2", FTASLBZ2, true; ".asl.bz2 true")]
-#[test_case("2023.10.26.asl.bz2", FTASLBZ2, false; ".asl.bz2 false")]
-#[test_case("2023.10.26.asl.gz", FTASLGZ, true; "asl.gz true")]
-#[test_case("2023.10.26.asl.gz", FTASLGZ, false; "asl.gz false")]
-#[test_case("2023.10.26.asl.lz4", FTASLLZ4, true; "asl.lz4 true")]
-#[test_case("2023.10.26.asl.lz4", FTASLLZ4, false; "asl.lz4 false")]
-#[test_case("2023.10.26.asl.xz", FTASLXZ, true; "asl.xz true")]
-#[test_case("2023.10.26.asl.xz", FTASLXZ, false; "asl.xz false")]
+#[test_case("2023.10.26.asl", FTASL, true, true; ".asl true")]
+#[test_case("2023.10.26.asl", FTASL, false, true; ".asl false")]
+#[test_case("2023.10.26.asl.bz2", FTASLBZ2, true, true; ".asl.bz2 true")]
+#[test_case("2023.10.26.asl.bz2", FTASLBZ2, false, true; ".asl.bz2 false")]
+#[test_case("2023.10.26.asl.gz", FTASLGZ, true, true; "asl.gz true")]
+#[test_case("2023.10.26.asl.gz", FTASLGZ, false, true; "asl.gz false")]
+#[test_case("2023.10.26.asl.lz4", FTASLLZ4, true, true; "asl.lz4 true")]
+#[test_case("2023.10.26.asl.lz4", FTASLLZ4, false, true; "asl.lz4 false")]
+#[test_case("2023.10.26.asl.xz", FTASLXZ, true, true; "asl.xz true")]
+#[test_case("2023.10.26.asl.xz", FTASLXZ, false, true; "asl.xz false")]
 //
 // ETL
-#[test_case("SIH.20230422.034724.362.1.etl", FTETL, true; ".etl true")]
-#[test_case("SIH.20230422.034724.362.1.etl", FTETL, false; ".etl false")]
-#[test_case("SIH.20230422.034724.362.1.etl.bz2", FTETLBZ2, true; ".etl.bz2 true")]
-#[test_case("SIH.20230422.034724.362.1.etl.bz2", FTETLBZ2, false; ".etl.bz2 false")]
-#[test_case("SIH.20230422.034724.362.1.etl.gz", FTETLGZ, true; "etl.gz true")]
-#[test_case("SIH.20230422.034724.362.1.etl.gz", FTETLGZ, false; "etl.gz false")]
-#[test_case("SIH.20230422.034724.362.1.etl.lz4", FTETLLZ4, true; "etl.lz4 true")]
-#[test_case("SIH.20230422.034724.362.1.etl.lz4", FTETLLZ4, false; "etl.lz4 false")]
+#[test_case("SIH.20230422.034724.362.1.etl", FTETL, true, true; ".etl true")]
+#[test_case("SIH.20230422.034724.362.1.etl", FTETL, false, true; ".etl false")]
+#[test_case("SIH.20230422.034724.362.1.etl.bz2", FTETLBZ2, true, true; ".etl.bz2 true")]
+#[test_case("SIH.20230422.034724.362.1.etl.bz2", FTETLBZ2, false, true; ".etl.bz2 false")]
+#[test_case("SIH.20230422.034724.362.1.etl.gz", FTETLGZ, true, true; "etl.gz true")]
+#[test_case("SIH.20230422.034724.362.1.etl.gz", FTETLGZ, false, true; "etl.gz false")]
+#[test_case("SIH.20230422.034724.362.1.etl.lz4", FTETLLZ4, true, true; "etl.lz4 true")]
+#[test_case("SIH.20230422.034724.362.1.etl.lz4", FTETLLZ4, false, true; "etl.lz4 false")]
 // TODO: add .tar test cases
-#[test_case("SIH.20230422.034724.362.1.etl.xz", FTETLXZ, true; "etl.xz true")]
-#[test_case("SIH.20230422.034724.362.1.etl.xz", FTETLXZ, false; "etl.xz false")]
+#[test_case("SIH.20230422.034724.362.1.etl.xz", FTETLXZ, true, true; "etl.xz true")]
+#[test_case("SIH.20230422.034724.362.1.etl.xz", FTETLXZ, false, true; "etl.xz false")]
 //
 // ODL
-#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl", FTAODL, true; "aodl true")]
-#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl", FTAODL, false; "aodl false")]
-#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl", FTODL, true; "ODL true")]
-#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl", FTODL, false; "ODL false")]
-#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz", FTODLGZ, true; "ODLGZ true")]
-#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz", FTODLGZ, false; "ODLGZ false")]
-#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent", FTODLSENT, true; "ODLSENT true")]
-#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent", FTODLSENT, false; "ODLSENT false")]
+#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl", FTAODL, true, true; "aodl true")]
+#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl", FTAODL, false, true; "aodl false")]
+#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl", FTODL, true, true; "ODL true")]
+#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl", FTODL, false, true; "ODL false")]
+#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz", FTODLGZ, true, true; "ODLGZ true")]
+#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz", FTODLGZ, false, true; "ODLGZ false")]
+#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent", FTODLSENT, true, true; "ODLSENT true")]
+#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent", FTODLSENT, false, true; "ODLSENT false")]
 // .odl.bz2
-#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl.bz2", FTAODL_BZ2, true; "aodl.bz2 true")]
-#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl.bz2", FTAODL_BZ2, false; "aodl.bz2 false")]
-#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl.bz2", FTODL_BZ2, true; "ODL.bz2 true")]
-#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl.bz2", FTODL_BZ2, false; "ODL.bz2 false")]
-#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz.bz2", FTODLGZ_BZ2, true; "ODLGZ.bz2 true")]
-#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz.bz2", FTODLGZ_BZ2, false; "ODLGZ.bz2 false")]
-#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent.bz2", FTODLSENT_BZ2, true; "ODLSENT.bz2 true")]
-#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent.bz2", FTODLSENT_BZ2, false; "ODLSENT.bz2 false")]
+#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl.bz2", FTAODL_BZ2, true, true; "aodl.bz2 true")]
+#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl.bz2", FTAODL_BZ2, false, true; "aodl.bz2 false")]
+#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl.bz2", FTODL_BZ2, true, true; "ODL.bz2 true")]
+#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl.bz2", FTODL_BZ2, false, true; "ODL.bz2 false")]
+#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz.bz2", FTODLGZ_BZ2, true, true; "ODLGZ.bz2 true")]
+#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz.bz2", FTODLGZ_BZ2, false, true; "ODLGZ.bz2 false")]
+#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent.bz2", FTODLSENT_BZ2, true, true; "ODLSENT.bz2 true")]
+#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent.bz2", FTODLSENT_BZ2, false, true; "ODLSENT.bz2 false")]
 // .odl.gz
-#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl.gz", FTAODL_GZ, true; "aodl.gz true")]
-#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl.gz", FTAODL_GZ, false; "aodl.gz false")]
-#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl.gz", FTODL_GZ, true; "ODL.gz true")]
-#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl.gz", FTODL_GZ, false; "ODL.gz false")]
-#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz.gz", FTODLGZ_GZ, true; "ODLGZ.gz true")]
-#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz.gz", FTODLGZ_GZ, false; "ODLGZ.gz false")]
-#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent.gz", FTODLSENT_GZ, true; "ODLSENT.gz true")]
-#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent.gz", FTODLSENT_GZ, false; "ODLSENT.gz false")]
+#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl.gz", FTAODL_GZ, true, true; "aodl.gz true")]
+#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl.gz", FTAODL_GZ, false, true; "aodl.gz false")]
+#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl.gz", FTODL_GZ, true, true; "ODL.gz true")]
+#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl.gz", FTODL_GZ, false, true; "ODL.gz false")]
+#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz.gz", FTODLGZ_GZ, true, true; "ODLGZ.gz true")]
+#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz.gz", FTODLGZ_GZ, false, true; "ODLGZ.gz false")]
+#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent.gz", FTODLSENT_GZ, true, true; "ODLSENT.gz true")]
+#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent.gz", FTODLSENT_GZ, false, true; "ODLSENT.gz false")]
 // .odl.lz4
-#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl.lz4", FTAODL_LZ4, true; "aodl.lz4 true")]
-#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl.lz4", FTAODL_LZ4, false; "aodl.lz4 false")]
-#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl.lz4", FTODL_LZ4, true; "ODL.lz4 true")]
-#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl.lz4", FTODL_LZ4, false; "ODL.lz4 false")]
-#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz.lz4", FTODLGZ_LZ4, true; "ODLGZ.lz4 true")]
-#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz.lz4", FTODLGZ_LZ4, false; "ODLGZ.lz4 false")]
-#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent.lz4", FTODLSENT_LZ4, true; "ODLSENT.lz4 true")]
-#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent.lz4", FTODLSENT_LZ4, false; "ODLSENT.lz4 false")]
+#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl.lz4", FTAODL_LZ4, true, true; "aodl.lz4 true")]
+#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl.lz4", FTAODL_LZ4, false, true; "aodl.lz4 false")]
+#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl.lz4", FTODL_LZ4, true, true; "ODL.lz4 true")]
+#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl.lz4", FTODL_LZ4, false, true; "ODL.lz4 false")]
+#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz.lz4", FTODLGZ_LZ4, true, true; "ODLGZ.lz4 true")]
+#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz.lz4", FTODLGZ_LZ4, false, true; "ODLGZ.lz4 false")]
+#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent.lz4", FTODLSENT_LZ4, true, true; "ODLSENT.lz4 true")]
+#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent.lz4", FTODLSENT_LZ4, false, true; "ODLSENT.lz4 false")]
 // .old.tar
 // TODO: Add test cases for .odl.tar if needed
 // .odl.xz
-#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl.xz", FTAODL_XZ, true; "aodl.xz true")]
-#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl.xz", FTAODL_XZ, false; "aodl.xz false")]
-#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl.xz", FTODL_XZ, true; "ODL.xz true")]
-#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl.xz", FTODL_XZ, false; "ODL.xz false")]
-#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz.xz", FTODLGZ_XZ, true; "ODLGZ.xz true")]
-#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz.xz", FTODLGZ_XZ, false; "ODLGZ.xz false")]
-#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent.xz", FTODLSENT_XZ, true; "ODLSENT.xz true")]
-#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent.xz", FTODLSENT_XZ, false; "ODLSENT.xz false")]
+#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl.xz", FTAODL_XZ, true, true; "aodl.xz true")]
+#[test_case("Nucleus-2025-12-23.1618.7692.3.aodl.xz", FTAODL_XZ, false, true; "aodl.xz false")]
+#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl.xz", FTODL_XZ, true, true; "ODL.xz true")]
+#[test_case("FileCoAuth-2025-12-21.1216.11020.1.odl.xz", FTODL_XZ, false, true; "ODL.xz false")]
+#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz.xz", FTODLGZ_XZ, true, true; "ODLGZ.xz true")]
+#[test_case("Nucleus-2025-12-23.1330.10164.1.odlgz.xz", FTODLGZ_XZ, false, true; "ODLGZ.xz false")]
+#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent.xz", FTODLSENT_XZ, true, true; "ODLSENT.xz true")]
+#[test_case("Sentinel-2025-12-24.0915.1234.2.odlsent.xz", FTODLSENT_XZ, false, true; "ODLSENT.xz false")]
 //
 // FIXEDSTRUCT
 //
 // FixedStruct Utmp
-#[test_case("wtmp", FTUTMPN, true; "wtmp")]
-#[test_case("WTMP", FTUTMPN, true; "WTMP ALLCAPS")]
-#[test_case("btmp", FTUTMPN, true; "btmp")]
-#[test_case("utmp", FTUTMPN, true; "utmp")]
-#[test_case("UTMP", FTUTMPN, true; "UTMP ALLCAPS")]
-#[test_case("UTMP.1", FTUTMPN, true; "UTMP.1 ALLCAPS")]
-#[test_case("UTMP.gz", FTUTMPG, true; "UTMP ALLCAPS GZ")]
-#[test_case("UTMP.tar", AMTARN, true; "UTMP ALLCAPS TAR")]
-#[test_case("UTMP.xz", FTUTMP_X, true; "UTMP ALLCAPS XZ")]
-#[test_case("UTMP.1.GZ", FTUTMPG, true; "UTMP.1.GZ")]
-#[test_case("UTMP.1.XZ", FTUTMP_X, true; "UTMP.1.XZ")]
-#[test_case("UTMP.2.lz4", FTUTMPL4, true)]
+#[test_case("wtmp", FTUTMPN, true, true; "wtmp")]
+#[test_case("WTMP", FTUTMPN, true, true; "WTMP ALLCAPS")]
+#[test_case("btmp", FTUTMPN, true, true; "btmp")]
+#[test_case("utmp", FTUTMPN, true, true; "utmp")]
+#[test_case("UTMP", FTUTMPN, true, true; "UTMP ALLCAPS")]
+#[test_case("UTMP.1", FTUTMPN, true, true; "UTMP.1 ALLCAPS")]
+#[test_case("btmp.1.2", FTUTMPN, true, true; "btmp.1.2")]
+#[test_case("btmp.1.2~", FTUTMPN, true, true; "btmp.1.2 tilde")]
+#[test_case("UTMP.gz", FTUTMPG, true, true; "UTMP ALLCAPS GZ")]
+#[test_case("UTMP.tar", AMTARN, true, true; "UTMP ALLCAPS TAR")]
+#[test_case("UTMP.xz", FTUTMP_X, true, true; "UTMP ALLCAPS XZ")]
+#[test_case("UTMP.1.GZ", FTUTMPG, true, true; "UTMP.1.GZ")]
+#[test_case("UTMP.1.XZ", FTUTMP_X, true, true; "UTMP.1.XZ")]
+#[test_case("UTMP.2.lz4", FTUTMPL4, true, true)]
 // FixedStruct Utmpx
-#[test_case("btmpx", FTUTMPXN, true)]
-#[test_case("utmpx", FTUTMPXN, true)]
-#[test_case("wtmpx", FTUTMPXN, true)]
-#[test_case("wtmpx~",FTUTMPXN, true; "wtmpx_tilde")]
-#[test_case("btmp.1", FTUTMPN, true)]
-#[test_case("utmp.2", FTUTMPN, true)]
-#[test_case("wtmp.1", FTUTMPN, true)]
-#[test_case("WTMP.1", FTUTMPN, true; "WTMP.1 ALLCAPS")]
-#[test_case("host.wtmp", FTUTMPN, true)]
-#[test_case("192.168.1.1.btmp", FTUTMPN, true)]
-#[test_case("file.utmp", FTUTMPN, true)]
-#[test_case("btmpx", FTUTMPXN, true; "btmpx")]
-#[test_case("utmpx", FTUTMPXN, true; "utmpx")]
-#[test_case("utmpx.bak", FTUTMPXN, true; "utmpx.bak")]
-#[test_case("utmpx.2.bak", FTUTMPXN, true; "utmpx.2.bak")]
-#[test_case("wtmpx", FTUTMPXN, true; "wtmpx")]
-#[test_case("wtmpx.1", FTUTMPXN, true; "wtmpx.1")]
-#[test_case("btmpx.xz", FTUTMPXX, true; "btmpx dot xz")]
-#[test_case("btmpx.gz", FTUTMPXG, true; "btmpx dot gz")]
+#[test_case("btmpx", FTUTMPXN, true, true)]
+#[test_case("utmpx", FTUTMPXN, true, true)]
+#[test_case("wtmpx", FTUTMPXN, true, true)]
+#[test_case("wtmpx~",FTUTMPXN, true, true; "wtmpx_tilde")]
+#[test_case("btmp.1", FTUTMPN, true, true)]
+#[test_case("utmp.2", FTUTMPN, true, true)]
+#[test_case("wtmp.1", FTUTMPN, true, true)]
+#[test_case("WTMP.1", FTUTMPN, true, true; "WTMP.1 ALLCAPS")]
+#[test_case("host.wtmp", FTUTMPN, true, true)]
+#[test_case("192.168.1.1.btmp", FTUTMPN, true, true)]
+#[test_case("file.utmp", FTUTMPN, true, true)]
+#[test_case("btmpx", FTUTMPXN, true, true; "btmpx")]
+#[test_case("utmpx", FTUTMPXN, true, true; "utmpx")]
+#[test_case("utmpx.bak", FTUTMPXN, true, true; "utmpx.bak")]
+#[test_case("utmpx.2.bak", FTUTMPXN, true, true; "utmpx.2.bak")]
+#[test_case("wtmpx", FTUTMPXN, true, true; "wtmpx")]
+#[test_case("wtmpx.1", FTUTMPXN, true, true; "wtmpx.1")]
+#[test_case("btmpx.xz", FTUTMPXX, true, true; "btmpx dot xz")]
+#[test_case("btmpx.gz", FTUTMPXG, true, true; "btmpx dot gz")]
 // FixedStruct Lastlog
-#[test_case("lastlog", FTLASTLOGN, true)]
-#[test_case("lastlogx", FTLASTLOGXN, true)]
-#[test_case("lastlog.1", FTLASTLOGN, true)]
-#[test_case("lastlog.bak", FTLASTLOGN,true)]
-#[test_case("lastlog.2.bak", FTLASTLOGN,true)]
-#[test_case("lastlog.gz", FTLASTLOGG, true)]
-#[test_case("lastlog.XZ", FTLASTLOG_X, true)]
-#[test_case("lastlog.1.XZ", FTLASTLOG_X, true)]
+#[test_case("lastlog", FTLASTLOGN, true, true)]
+#[test_case("lastlogx", FTLASTLOGXN, true, true)]
+#[test_case("lastlog.1", FTLASTLOGN, true, true)]
+#[test_case("lastlog.bak", FTLASTLOGN,true, true)]
+#[test_case("lastlog.2.bak", FTLASTLOGN,true, true)]
+#[test_case("lastlog.gz", FTLASTLOGG, true, true)]
+#[test_case("lastlog.XZ", FTLASTLOG_X, true, true)]
+#[test_case("lastlog.1.XZ", FTLASTLOG_X, true, true)]
 // FixedStruct Acct
-#[test_case("acct", FTACCTN, true)]
-#[test_case("acct.2", FTACCTN, true)]
-#[test_case("acct-20220101", FTTN8, true)]
-#[test_case("pacct", FTACCTV3N, true)]
-#[test_case("pacct.1", FTACCTV3N, true)]
-#[test_case("pacct.20220101", FTACCTV3N,true)]
-#[test_case("pacct.bz2", FTACCTV3B, true)]
-#[test_case("pacct.gz", FTACCTV3G, true)]
-#[test_case("pacct.20220101.gz", FTACCTV3G, true)]
-#[test_case("pacct.xz", FTACCTV3X, true)]
+#[test_case("acct", FTACCTN, true, true)]
+#[test_case("acct.2", FTACCTN, true, true)]
+#[test_case("acct-20220101", FTTN8, true, true)]
+#[test_case("pacct", FTACCTV3N, true, true)]
+#[test_case("pacct.1", FTACCTV3N, true, true)]
+#[test_case("pacct.20220101", FTACCTV3N,true, true)]
+#[test_case("pacct.bz2", FTACCTV3B, true, true)]
+#[test_case("pacct.gz", FTACCTV3G, true, true)]
+#[test_case("pacct.20220101.gz", FTACCTV3G, true, true)]
+#[test_case("pacct.xz", FTACCTV3X, true, true)]
 // on FreeBSD 13, there is a log file `utx.log` that is a variable-length utmpx-ish format file
-#[test_case("utx.log", FTTN8, true)]
-#[test_case("utx.log-", FTTN8, true; "utx.log dash")]
-#[test_case("utx.active", FTTN8, true)]
+#[test_case("utx.log", FTTN8, true, true)]
+#[test_case("utx.log-", FTTN8, true, true; "utx.log dash")]
+#[test_case("utx.active", FTTN8, true, true)]
 // File `utx.lastlogin` exists on FreeBSD 13.
-#[test_case("utx.lastlogin", FTTN8, true)]
+#[test_case("utx.lastlogin", FTTN8, true, true)]
 //
 // EVTX
-#[test_case("file.evtx", FTEVTXN, true)]
-#[test_case("FILE.EVTX", FTEVTXN, true; "FILE.EVTX ALLCAPS")]
-#[test_case("file.evtx.1", FTEVTXN, true)]
-#[test_case("file.xz.evtx.1", FTEVTXN, true)]
-#[test_case("xz.evtx", FTEVTXN, true)]
-#[test_case("tar.evtx", FTEVTXN, true)]
-#[test_case("mp3.evtx", FTEVTXN, true)]
-#[test_case("_.evtx", FTEVTXN, true)]
+#[test_case("file.evtx", FTEVTXN, true, true)]
+#[test_case("FILE.EVTX", FTEVTXN, true, true; "FILE.EVTX ALLCAPS")]
+#[test_case("file.evtx.1", FTEVTXN, true, true)]
+#[test_case("file.xz.evtx.1", FTEVTXN, true, true)]
+#[test_case("xz.evtx", FTEVTXN, true, true)]
+#[test_case("tar.evtx", FTEVTXN, true, true)]
+#[test_case("mp3.evtx", FTEVTXN, true, true)]
+#[test_case("_.evtx", FTEVTXN, true, true)]
 // gz
-#[test_case("log.evtx.bz2", FTEVTXB, true)]
+#[test_case("log.evtx.bz2", FTEVTXB, true, true)]
 // gz
-#[test_case("log.evtx.gz", FTEVTXG, true)]
+#[test_case("log.evtx.gz", FTEVTXG, true, true)]
 // lz4
-#[test_case("log.evtx.lz4", FTEVTXL4, true)]
+#[test_case("log.evtx.lz4", FTEVTXL4, true, true)]
 // xz
-#[test_case("log.evtx.xz", FTEVTXX, true)]
-#[test_case("tar.evtx.xz", FTEVTXX, true)]
+#[test_case("log.evtx.xz", FTEVTXX, true, true)]
+#[test_case("tar.evtx.xz", FTEVTXX, true, true)]
 //
 // JOURNAL
-#[test_case("a.journal", FTJOURNALN, true)]
-#[test_case("A.JOURNAL", FTJOURNALN, true; "A.JOURNAL ALLCAPS")]
-#[test_case("a.journal~", FTJOURNALN, true; "a.journal tilde")]
-#[test_case("a.journal~.1", FTJOURNALN, true; "a.journal tilde 1")]
-#[test_case("a.journal~.old", FTJOURNALN, true; "a.journal tilde old")]
-#[test_case("A.JOURNAL~", FTJOURNALN, true; "A.JOURNAL ALLCAPS tilde")]
-#[test_case("user-1000.journal", FTJOURNALN, true)]
+#[test_case("a.journal", FTJOURNALN, true, true)]
+#[test_case("A.JOURNAL", FTJOURNALN, true, true; "A.JOURNAL ALLCAPS")]
+#[test_case("a.journal~", FTJOURNALN, true, true; "a.journal tilde")]
+#[test_case("a.journal~.1", FTJOURNALN, true, true; "a.journal tilde 1")]
+#[test_case("a.journal~.old", FTJOURNALN, true, true; "a.journal tilde old")]
+#[test_case("A.JOURNAL~", FTJOURNALN, true, true; "A.JOURNAL ALLCAPS tilde")]
+#[test_case("user-1000.journal", FTJOURNALN, true, true)]
 #[test_case(
     "user-1000@2feff012228b405bb557ccd80a0ba755-000000005100032b-0006129e5481135e.journal",
     FTJOURNALN,
+    true,
     true
 )]
 #[test_case(
     "system@a8b80590f2654a95aed5c11b3c9e3c48-0000000000000001-0005f6f737b6b0e0.journal",
     FTJOURNALN,
+    true,
     true
 )]
 // bz2
-#[test_case("user-1000.journal.BZ2", FTJOURNALB, true)]
+#[test_case("user-1000.journal.BZ2", FTJOURNALB, true, true)]
 // gz
-#[test_case("user-1000.journal.gz", FTJOURNALG, true)]
-#[test_case("journal.journal.gz", FTJOURNALG, true)]
-#[test_case("journal.gz", FTJOURNALG, true)]
-#[test_case("journal.gz.xz", FTJOURNALG, true)] // Issue #14
+#[test_case("user-1000.journal.gz", FTJOURNALG, true, true)]
+#[test_case("journal.journal.gz", FTJOURNALG, true, true)]
+#[test_case("journal.gz", FTJOURNALG, true, true)]
+#[test_case("journal.gz.xz", FTJOURNALG, true, true)] // Issue #14
 // lz4
-#[test_case("user-1000.journal.lz4", FTJOURNALL4, true)]
+#[test_case("user-1000.journal.lz4", FTJOURNALL4, true, true)]
 // xz
-#[test_case("user-1000.journal.xz", FTJOURNALX, true)]
-#[test_case("journal.journal.xz", FTJOURNALX, true)]
-#[test_case("journal.xz", FTJOURNALX, true)]
-#[test_case("-.journal.xz", FTJOURNALX, true; "dash dot journal dot xz")]
-#[test_case("--.journal.xz", FTJOURNALX, true; "dash dash dot journal dot xz")]
-#[test_case(".journal.xz", FTJOURNALX, true; "dot journal dot xz")]
+#[test_case("user-1000.journal.xz", FTJOURNALX, true, true)]
+#[test_case("journal.journal.xz", FTJOURNALX, true, true)]
+#[test_case("journal.xz", FTJOURNALX, true, true)]
+#[test_case("-.journal.xz", FTJOURNALX, true, true; "dash dot journal dot xz")]
+#[test_case("--.journal.xz", FTJOURNALX, true, true; "dash dash dot journal dot xz")]
+#[test_case(".journal.xz", FTJOURNALX, true, true; "dot journal dot xz")]
 #[test_case(
     "system@a8b80590f2654a95aed5c11b3c9e3c48-0000000000000001-0005f6f737b6b0e0.journal.xz",
     FTJOURNALX,
+    true,
     true
 )]
-#[test_case("journal.xz.gz", FTJOURNALX, true)] // Issue #14
+#[test_case("journal.xz.gz", FTJOURNALX, true, true)] // Issue #14
 //
 // Unparseable
-#[test_case("data.tgz", FTTN8, true)]
-#[test_case("data.tgz", FTUNPARSABLE, false)]
-#[test_case("data.tgz.old", FTUNPARSABLE, false)]
-#[test_case("data.tgz.old", FTTN8, true)]
-#[test_case("data.tgz.old.1", FTUNPARSABLE, false)]
-#[test_case("data.tgz.old.1", FTTN8, true)]
-#[test_case("lib.dll", FTUNPARSABLE, false)]
-#[test_case("lib.dll", FTTN8, true)]
-#[test_case("log.bz", FTUNPARSABLE, false)]
-#[test_case("log.bz", FTTN8, true)]
-#[test_case("logs.tgz", FTTN8, true)]
-#[test_case("logs.tgz", FTUNPARSABLE, false)]
-#[test_case("log.tgz.99", FTUNPARSABLE, false)]
-#[test_case("log.tgz.99", FTTN8, true)]
-#[test_case("logs.2.zip", FTZIP, false)]
-#[test_case("logs.2.zip", FTZIP, true)]
-#[test_case("logs.tgz.99", FTUNPARSABLE, false)]
-#[test_case("logs.tgz.99", FTTN8, true)]
-#[test_case("LOGS.TGZ.99", FTUNPARSABLE, false; "LOGS.TGZ.99 ALLCAPS unparsable")]
-#[test_case("LOGS.TGZ.99", FTTN8, true; "LOGS.TGZ.99 ALLCAPS filetype_utf8")]
-#[test_case("logs.xz.zip", FTZIP, false)]
-#[test_case("logs.xz.zip", FTZIP, true)]
-#[test_case("logs.zip", FTZIP, false)]
-#[test_case("logs.zip", FTZIP, true)]
-#[test_case("logs.zip.2", FTZIP, false)]
-#[test_case("logs.zip.2", FTZIP, true)]
-#[test_case("media.avi", FTUNPARSABLE, false)]
-#[test_case("media.avi", FTTN8, true)]
-#[test_case("media.mp3", FTUNPARSABLE, false)]
-#[test_case("media.mp3", FTTN8, true)]
-#[test_case("mp3", FTTN8, false)]
-#[test_case("mp3", FTTN8, true)]
-#[test_case("media.mp4", FTUNPARSABLE, false)]
-#[test_case("media.mp4", FTTN8, true)]
-#[test_case("pic.jpg", FTUNPARSABLE, false)]
-#[test_case("pic.jpg", FTTN8, true)]
-#[test_case("pic.png", FTUNPARSABLE, false)]
-#[test_case("pic.png", FTTN8, true)]
-#[test_case("prog.exe", FTUNPARSABLE, false)]
-#[test_case("prog.exe", FTTN8, true)]
+#[test_case("data.tgz", FTTN8, true, true)]
+#[test_case("data.tgz", FTUNPARSABLE, false, true)]
+#[test_case("data.tgz.old", FTUNPARSABLE, false, true)]
+#[test_case("data.tgz.old", FTTN8, true, true)]
+#[test_case("data.tgz.old.1", FTUNPARSABLE, false, true)]
+#[test_case("data.tgz.old.1", FTTN8, true, true)]
+#[test_case("lib.dll", FTUNPARSABLE, false, true)]
+#[test_case("lib.dll", FTTN8, true, true)]
+#[test_case("log.bz", FTUNPARSABLE, false, true)]
+#[test_case("log.bz", FTTN8, true, true)]
+#[test_case("logs.tgz", FTTN8, true, true)]
+#[test_case("logs.tgz", FTUNPARSABLE, false, true)]
+#[test_case("log.tgz.99", FTUNPARSABLE, false, true)]
+#[test_case("log.tgz.99", FTTN8, true, true)]
+#[test_case("logs.2.zip", FTZIP, false, true)]
+#[test_case("logs.2.zip", FTZIP, true, true)]
+#[test_case("logs.tgz.99", FTUNPARSABLE, false, true)]
+#[test_case("logs.tgz.99", FTTN8, true, true)]
+#[test_case("LOGS.TGZ.99", FTUNPARSABLE, false, true; "LOGS.TGZ.99 ALLCAPS unparsable")]
+#[test_case("LOGS.TGZ.99", FTTN8, true, true; "LOGS.TGZ.99 ALLCAPS filetype_utf8")]
+#[test_case("logs.xz.zip", FTZIP, false, true)]
+#[test_case("logs.xz.zip", FTZIP, true, true)]
+#[test_case("logs.zip", FTZIP, false, true)]
+#[test_case("logs.zip", FTZIP, true, true)]
+#[test_case("logs.zip.2", FTZIP, false, true)]
+#[test_case("logs.zip.2", FTZIP, true, true)]
+#[test_case("._appledouble.log", FTTN8, true, true)]
+#[test_case("._appledouble.log", FTTN8, true, false)]
+#[test_case("._appledouble.log", FTUNPARSABLE, false, true)]
+#[test_case("._appledouble.log", FTUNPARSABLE, false, false)]
+#[test_case("._utmp", FTTN8, true, true)]
+#[test_case("._utmp", FTTN8, true, false)]
+#[test_case("._utmp", FTUNPARSABLE, false, true)]
+#[test_case("._utmp", FTUNPARSABLE, false, false)]
+#[test_case("32E83046DDB6A", FTTN8, true, true)]
+#[test_case("32E83046DDB6A", FTTN8, false, true)]
+#[test_case("32E83046DDB6A", FTUNPARSABLE, true, false)]
+#[test_case("32E83046DDB6A", FTUNPARSABLE, false, false)]
+#[test_case("sample.mystery", FTTN8, true, true)]
+#[test_case("sample.mystery", FTTN8, false, true)]
+#[test_case("sample.mystery", FTUNPARSABLE, false, false)]
+#[test_case("sample.mystery", FTUNPARSABLE, true, false)]
+#[test_case("sample.log.mystery", FTTN8, true, true)]
+#[test_case("sample.log.mystery", FTTN8, true, false)]
+#[test_case("sample.log.mystery", FTTN8, false, true)]
+#[test_case("sample.log.mystery", FTTN8, false, false)]
+#[test_case("messages", FTTN8, false, false)]
+#[test_case("system.log.1", FTTN8, false, false)]
+#[test_case("sample.log.gz", FTTGZ8, false, false)]
+#[test_case("sample.mystery.gz", FTUNPARSABLE, false, false)]
+#[test_case("capture.plist", FTUNPARSABLE, false, true)]
+#[test_case("capture.plist", FTTN8, true, true)]
+#[test_case("capture.plist", FTTN8, true, false)]
+#[test_case("capture.tracev3", FTUNPARSABLE, false, true)]
+#[test_case("capture.tracev3", FTTN8, true, true)]
+#[test_case("capture.timesync", FTUNPARSABLE, false, true)]
+#[test_case("capture.timesync", FTTN8, true, true)]
+#[test_case("media.avi", FTUNPARSABLE, false, true)]
+#[test_case("media.avi", FTTN8, true, true)]
+#[test_case("media.mp3", FTUNPARSABLE, false, true)]
+#[test_case("media.mp3", FTTN8, true, true)]
+#[test_case("mp3", FTTN8, false, true)]
+#[test_case("mp3", FTTN8, true, true)]
+#[test_case("media.mp4", FTUNPARSABLE, false, true)]
+#[test_case("media.mp4", FTTN8, true, true)]
+#[test_case("pic.jpg", FTUNPARSABLE, false, true)]
+#[test_case("pic.jpg", FTTN8, true, true)]
+#[test_case("pic.png", FTUNPARSABLE, false, true)]
+#[test_case("pic.png", FTTN8, true, true)]
+#[test_case("prog.exe", FTUNPARSABLE, false, true)]
+#[test_case("prog.exe", FTTN8, true, true)]
 // unparseable full name match
-#[test_case("README", FTUNPARSABLE, false)]
-#[test_case("README", FTTN8, true)]
-#[test_case("readme", FTTN8, false)]
-#[test_case("readme", FTTN8, true)]
+#[test_case("README", FTUNPARSABLE, false, true)]
+#[test_case("README", FTTN8, true, true)]
+#[test_case("readme", FTTN8, false, true)]
+#[test_case("readme", FTTN8, true, true)]
 // oddities
-#[test_case("bz2", FTTN8, true)]
-#[test_case("bz2", FTTN8, false)]
-#[test_case("gz", FTTN8, true)]
-#[test_case("gz", FTTN8, false)]
-#[test_case("lz4", FTTN8, true)]
-#[test_case("lz4", FTTN8, false)]
-#[test_case("xz", FTTN8, true)]
-#[test_case("xz", FTTN8, false)]
-#[test_case("-.tgz.99", FTUNPARSABLE, false; "dash tgz 99 Unparsable")]
-#[test_case("-.tgz.99", FTTN8, true; "dash tgz 99 FILETYPE_UTF8")]
-#[test_case("-", FTTN8, true; "dash1 FILETYPE_UTF8")]
-#[test_case("-", FTUNPARSABLE, false; "dash1 Unparsable")]
-#[test_case("--", FTTN8, true; "dash2 FILETYPE_UTF8")]
-#[test_case("--", FTUNPARSABLE, false; "dash2 Unparsable")]
-#[test_case("?", FTTN8, true; "question1 FILETYPE_UTF8")]
-#[test_case("?", FTUNPARSABLE, false; "question1 Unparsable")]
-#[test_case("~", FTTN8, true; "tilde1 FILETYPE_UTF8")]
-#[test_case("~", FTUNPARSABLE, false; "tilde1 Unparsable")]
-#[test_case("~~", FTTN8, true; "tilde2 FILETYPE_UTF8")]
-#[test_case("~~", FTUNPARSABLE, false; "tilde2 Unparsable")]
+#[test_case("bz2", FTTN8, true, true)]
+#[test_case("bz2", FTTN8, false, true)]
+#[test_case("gz", FTTN8, true, true)]
+#[test_case("gz", FTTN8, false, true)]
+#[test_case("lz4", FTTN8, true, true)]
+#[test_case("lz4", FTTN8, false, true)]
+#[test_case("xz", FTTN8, true, true)]
+#[test_case("xz", FTTN8, false, true)]
+#[test_case("-.tgz.99", FTUNPARSABLE, false, true; "dash tgz 99 Unparsable")]
+#[test_case("-.tgz.99", FTTN8, true, true; "dash tgz 99 FILETYPE_UTF8")]
+#[test_case("-", FTTN8, true, true; "dash1 FILETYPE_UTF8")]
+#[test_case("-", FTUNPARSABLE, false, true; "dash1 Unparsable")]
+#[test_case("--", FTTN8, true, true; "dash2 FILETYPE_UTF8")]
+#[test_case("--", FTUNPARSABLE, false, true; "dash2 Unparsable")]
+#[test_case("?", FTTN8, true, true; "question1 FILETYPE_UTF8")]
+#[test_case("?", FTUNPARSABLE, false, true; "question1 Unparsable")]
+#[test_case("~", FTTN8, true, true; "tilde1 FILETYPE_UTF8")]
+#[test_case("~", FTUNPARSABLE, false, true; "tilde1 Unparsable")]
+#[test_case("~~", FTTN8, true, true; "tilde2 FILETYPE_UTF8")]
+#[test_case("~~", FTUNPARSABLE, false, true; "tilde2 Unparsable")]
 // XXX: case `.` is unusual
 //      path.file_name() resolves '/var/log/.' to 'log' which is `FileType::Text``
 //      path.file_name() '.' to '' which is `FileType::Unparsable`
-#[test_case(".", FTUNPARSABLE, false; "dot1 Unparsable")]
-#[test_case(".", FTTN8, true; "dot1 FILETYPE_UTF8")]
-#[test_case("..", FTUNPARSABLE, false; "dot2 Unparsable")]
-#[test_case("..", FTTN8, true; "dot2 FILETYPE_UTF8")]
-#[test_case("...", FTUNPARSABLE, false; "dot3 Unparsable")]
-#[test_case("...", FTTN8, true; "dot3 FILETYPE_UTF8")]
-#[test_case("....", FTUNPARSABLE, false; "dot4 Unparsable")]
-#[test_case("....", FTTN8, true; "dot4 FILETYPE_UTF8")]
-#[test_case(".....", FTUNPARSABLE, false; "dot5 Unparsable")]
-#[test_case(".....", FTTN8, true; "dot5 FILETYPE_UTF8")]
+#[test_case(".", FTUNPARSABLE, false, true; "dot1 Unparsable")]
+#[test_case(".", FTTN8, true, true; "dot1 FILETYPE_UTF8")]
+#[test_case("..", FTUNPARSABLE, false, true; "dot2 Unparsable")]
+#[test_case("..", FTTN8, true, true; "dot2 FILETYPE_UTF8")]
+#[test_case("...", FTUNPARSABLE, false, true; "dot3 Unparsable")]
+#[test_case("...", FTTN8, true, true; "dot3 FILETYPE_UTF8")]
+#[test_case("....", FTUNPARSABLE, false, true; "dot4 Unparsable")]
+#[test_case("....", FTTN8, true, true; "dot4 FILETYPE_UTF8")]
+#[test_case(".....", FTUNPARSABLE, false, true; "dot5 Unparsable")]
+#[test_case(".....", FTTN8, true, true; "dot5 FILETYPE_UTF8")]
 fn test_fpath_to_filetype(
     fname: &str,
     expect_result: PathToFiletypeResult,
     unparseable_are_text: bool,
+    unknown_are_text: bool,
 ) {
     let fpath: FPath = FPath::from(fname);
-    defo!("fpath_to_filetype(fpath={:?}, unparseable_are_text={:?})", fpath, unparseable_are_text);
-    let result: PathToFiletypeResult = fpath_to_filetype(&fpath, unparseable_are_text);
+    defo!(
+        "fpath_to_filetype(fpath={:?}, unparseable_are_text={:?}, unknown_are_text={:?})",
+        fpath,
+        unparseable_are_text,
+        unknown_are_text,
+    );
+    let result: PathToFiletypeResult = fpath_to_filetype(
+        &fpath,
+        unparseable_are_text,
+        unknown_are_text,
+    );
     defo!("fpath_to_filetype returned {:?}", result);
     let (filetype_expect, filetype_result) = match result {
         PathToFiletypeResult::Filetype(ftr) => match expect_result {
             PathToFiletypeResult::Filetype(fte) => (fte, ftr),
-            PathToFiletypeResult::Archive(_ftam, _fta) => {
+            PathToFiletypeResult::Archive(..)
+            | PathToFiletypeResult::AppleUnifiedLogs(..) => {
                 panic!("Expected PathToFiletypeResult::Archive, got PathToFiletypeResult::FileType");
             }
         },
@@ -1007,12 +1088,14 @@ fn test_fpath_to_filetype(
                 defx!();
                 return;
             }
+            PathToFiletypeResult::AppleUnifiedLogs(..) => panic!("Expected Apple Unified Logs"),
         },
+        PathToFiletypeResult::AppleUnifiedLogs(..) => panic!("Unexpected Apple Unified Logs"),
     };
     defo!("filetype {:?}", filetype_result);
     assert_eq!(
         filetype_expect, filetype_result,
-        "\npath {:?}\nexpected FileType::{:?}\nactual FileType::{:?}\n",
+        "\npath {:?}\nexpected FileType::{:?}\nactual   FileType::{:?}\n",
         fpath, filetype_expect, filetype_result
     );
 
@@ -1023,13 +1106,23 @@ fn test_fpath_to_filetype(
         return;
     }
     let fpath_full = FPath::from("/var/log/") + fname;
-    defo!("fpath_to_filetype(fpath_full={:?}, unparseable_are_text={:?})", fpath_full, unparseable_are_text);
-    let result = fpath_to_filetype(&fpath_full, unparseable_are_text);
+    defo!(
+        "fpath_to_filetype(fpath_full={:?}, unparseable_are_text={:?}, unknown_are_text={:?})",
+        fpath_full,
+        unparseable_are_text,
+        unknown_are_text,
+    );
+    let result = fpath_to_filetype(
+        &fpath_full,
+        unparseable_are_text,
+        unknown_are_text,
+    );
     defo!("fpath_to_filetype returned {:?}", result);
     let (filetype_expect, filetype_result) = match result {
         PathToFiletypeResult::Filetype(ft) => match expect_result {
             PathToFiletypeResult::Filetype(fte) => (fte, ft),
-            PathToFiletypeResult::Archive(_ftam, _fta) => {
+            PathToFiletypeResult::Archive(..)
+            | PathToFiletypeResult::AppleUnifiedLogs(..) => {
                 panic!("Expected PathToFiletypeResult::Archive, got PathToFiletypeResult::FileType");
             }
         },
@@ -1042,7 +1135,9 @@ fn test_fpath_to_filetype(
                 defx!();
                 return;
             }
+            PathToFiletypeResult::AppleUnifiedLogs(..) => panic!("Expected Apple Unified Logs"),
         },
+        PathToFiletypeResult::AppleUnifiedLogs(..) => panic!("Unexpected Apple Unified Logs"),
     };
     defo!("filetype {:?}", filetype_result);
     assert_eq!(
@@ -1058,7 +1153,7 @@ fn test_process_path_fpath(
     unparseable_are_text: bool,
 ) {
     defn!("({:?}, …, unparseable_are_text={:?})", path, unparseable_are_text);
-    let results = process_path(path, unparseable_are_text);
+    let results = process_path(path);
     for (i, result) in results.iter().enumerate() {
         defo!("result[{}] = {:?}", i, result);
     }
@@ -1182,17 +1277,15 @@ fn test_process_path_archive_selection(extension: &str, archival_type: FileTypeA
         ("exact", vec!["exact"]),
         ("nested/general.keystore", vec!["nested/general.keystore"]),
     ] {
-        for flag in [true, false] {
-            let results = process_path(&format!("{path}|{selector}"), flag);
-            assert_eq!(results.len(), selected.len(), "{selector}: {results:?}");
-            for name in &selected {
-                assert!(results.contains(&ProcessPathResult::FileValid(
-                    format!("{path}{SUBPATH_SEP}{name}"), text_type,
-                )), "{selector}: {results:?}");
-            }
+        let results = process_path(&format!("{path}|{selector}"));
+        assert_eq!(results.len(), selected.len(), "{selector}: {results:?}");
+        for name in &selected {
+            assert!(results.contains(&ProcessPathResult::FileValid(
+                format!("{path}{SUBPATH_SEP}{name}"), text_type,
+            )), "{selector}: {results:?}");
         }
     }
-    let results = process_path(&format!("{path}|nested"), true);
+    let results = process_path(&format!("{path}|nested"));
     assert_eq!(results.len(), 6, "{results:?}");
     assert!(results.contains(&ProcessPathResult::FileErrNotSupported(
         format!("{path}{SUBPATH_SEP}nested/general.keystore"), None,
@@ -1201,29 +1294,29 @@ fn test_process_path_archive_selection(extension: &str, archival_type: FileTypeA
         format!("{path}{SUBPATH_SEP}nested/event.odl"),
         FileType::Odl { archival_type, odl_sub_type: OdlSubType::Odl },
     )));
-    let results = process_path(&format!("{path}|nested/event.odl"), true);
+    let results = process_path(&format!("{path}|nested/event.odl"));
     assert_eq!(results.len(), 1);
     assert!(matches!(&results[0], ProcessPathResult::FileValid(_, FileType::Odl { .. })));
     assert_eq!(
-        format!("{:?}", process_path(&format!("{path}|"), true)),
-        format!("{:?}", process_path(&path, true)),
+        format!("{:?}", process_path(&format!("{path}|"))),
+        format!("{:?}", process_path(&path)),
     );
     for selector in ["missing", "empty-dir/", "*.log"] {
-        assert_eq!(process_path(&format!("{path}|{selector}"), true), vec![
+        assert_eq!(process_path(&format!("{path}|{selector}")), vec![
             ProcessPathResult::FileErrNotExist(format!("{path}|{selector}")),
         ]);
     }
-    let results = process_path(&format!("{path}|empty.log"), true);
+    let results = process_path(&format!("{path}|empty.log"));
     assert_eq!(results.len(), 1);
     assert!(matches!(&results[0], ProcessPathResult::FileErrEmpty(_, _)));
     for selector in ["unsupported.gz", "nested.zip"] {
-        let results = process_path(&format!("{path}|{selector}"), true);
+        let results = process_path(&format!("{path}|{selector}"));
         assert_eq!(results.len(), 1);
         assert!(matches!(&results[0], ProcessPathResult::FileErrNotSupported(_, _)));
     }
     let corrupt = dir.path().join(format!("corrupt.{extension}"));
     std::fs::write(&corrupt, b"not an archive").unwrap();
-    let results = process_path(&format!("{}|root.log", path_to_fpath(&corrupt)), true);
+    let results = process_path(&format!("{}|root.log", path_to_fpath(&corrupt)));
     assert!(!results.is_empty());
     assert!(results.iter().all(|result| matches!(result, ProcessPathResult::FileErr(_, _))));
 }
@@ -1233,13 +1326,13 @@ fn test_process_path_archive_selection_outer_paths() {
     let dir = create_temp_dir();
     let missing = path_to_fpath(&dir.path().join("missing.zip"));
     let input = format!("{missing}|root.log");
-    assert_eq!(process_path(&input, true), vec![ProcessPathResult::FileErrNotExist(input)]);
+    assert_eq!(process_path(&input), vec![ProcessPathResult::FileErrNotExist(input)]);
     let ordinary = dir.path().join("ordinary.log");
     std::fs::write(&ordinary, b"2000-01-01T00:00:00 log message\n").unwrap();
     let input = format!("{}|root.log", path_to_fpath(&ordinary));
-    assert!(matches!(&process_path(&input, true)[..], [ProcessPathResult::FileErrNotSupported(_, _)]));
+    assert!(matches!(&process_path(&input)[..], [ProcessPathResult::FileErrNotSupported(_, _)]));
     let input = format!("{}|root.log", path_to_fpath(dir.path()));
-    assert!(matches!(&process_path(&input, true)[..], [ProcessPathResult::FileErrNotAFile(_)]));
+    assert!(matches!(&process_path(&input)[..], [ProcessPathResult::FileErrNotAFile(_)]));
 }
 
 #[cfg(unix)]
@@ -1252,7 +1345,7 @@ fn test_process_path_archive_selection_long_component() {
     write_selection_archive(&archive_path, "zip", &[member_name.as_str()]);
 
     let path = path_to_fpath(&archive_path);
-    let results = process_path(&format!("{path}|{member_name}"), true);
+    let results = process_path(&format!("{path}|{member_name}"));
     assert_eq!(
         results,
         vec![ProcessPathResult::FileValid(
@@ -1274,12 +1367,12 @@ fn test_process_path_archive_selection_filesystem_precedence() {
     let literal = dir.path().join("logs.zip|root.log");
     std::fs::write(&literal, b"2000-01-01T00:00:00 literal file\n").unwrap();
     let input = path_to_fpath(&literal);
-    assert_eq!(process_path(&input, true), vec![ProcessPathResult::FileValid(input, FILETYPE_UTF8)]);
+    assert_eq!(process_path(&input), vec![ProcessPathResult::FileValid(input, FILETYPE_UTF8)]);
     let literal_dir = dir.path().join("logs.zip|nested");
     std::fs::create_dir(&literal_dir).unwrap();
     let child = literal_dir.join("child.log");
     std::fs::write(&child, b"2000-01-01T00:00:00 literal child\n").unwrap();
-    assert_eq!(process_path(&path_to_fpath(&literal_dir), true), vec![
+    assert_eq!(process_path(&path_to_fpath(&literal_dir)), vec![
         ProcessPathResult::FileValid(path_to_fpath(&child), FILETYPE_UTF8),
     ]);
 }
@@ -1287,10 +1380,10 @@ fn test_process_path_archive_selection_filesystem_precedence() {
 #[test]
 fn test_process_path_archive_selection_encrypted_zip() {
     let path = "logs/other/test_cases/dtf2-2.log.Deflate.encrypted.zip";
-    let results = process_path(&format!("{path}|dtf2-2.log"), true);
+    let results = process_path(&format!("{path}|dtf2-2.log"));
     assert!(matches!(&results[..], [ProcessPathResult::FileErrNotSupported(_, Some(message))]
         if message.contains("encrypted")));
-    assert_eq!(process_path(&format!("{path}|missing"), true), vec![
+    assert_eq!(process_path(&format!("{path}|missing")), vec![
         ProcessPathResult::FileErrNotExist(format!("{path}|missing")),
     ]);
 }
@@ -1516,6 +1609,171 @@ fn test_process_path_odl_direct_and_directory(
     }
 }
 
+fn create_flattened_aul_capture(root: &std::path::Path) {
+    let traces = root.join("Persist");
+    let timesync = root.join("timesync");
+    std::fs::create_dir_all(&traces).unwrap();
+    std::fs::create_dir_all(&timesync).unwrap();
+    std::fs::write(
+        traces.join("0000000000000001.tracev3"),
+        b"trace",
+    ).unwrap();
+    std::fs::write(
+        timesync.join("0000000000000001.timesync"),
+        b"sync",
+    ).unwrap();
+}
+
+#[test]
+fn test_process_path_aul_layout_is_name_independent() {
+    for name in [
+        "capture.logarchive",
+        "log-collect.logarchive",
+        "capture-20261201",
+        "a",
+    ] {
+        let dir = create_temp_dir();
+        let root = dir.path().join(name);
+        create_flattened_aul_capture(&root);
+        let root_fpath = path_to_fpath(&root);
+        let expected = ProcessPathResult::FileValidAppleUnifiedLogs {
+            diagnostics: root_fpath.clone(),
+            uuidtext: root_fpath,
+            storage_type: AulStorageType::LogArchive,
+            detection: AulDetection::ByTraceTimesync,
+        };
+        for unparseable_are_text in [true, false] {
+            test_process_path_fpath(&path_to_fpath(&root), &[expected.clone()], unparseable_are_text);
+            test_process_path_fpath(&path_to_fpath(dir.path()), &[expected.clone()], unparseable_are_text);
+        }
+    }
+}
+
+#[test]
+fn test_process_path_aul_layout_requires_trace_file() {
+    let dir = create_temp_dir();
+    let root = dir.path().join("logarchive");
+    let traces = root.join("Persist");
+    std::fs::create_dir_all(&traces).unwrap();
+    std::fs::write(
+        traces.join("._0000000000000001.tracev3"),
+        b"apple-double",
+    ).unwrap();
+
+    for path in [root, dir.path().to_owned()] {
+        process_path(&path_to_fpath(&path),).iter().all(
+            |result| !matches!(
+                result,
+                ProcessPathResult::FileValidAppleUnifiedLogs { .. }
+            )
+        );
+    }
+}
+
+#[test]
+fn test_process_path_aul_logarchive_expands_recognized_files() {
+    let dir = create_temp_dir();
+    let root = dir.path().join("log-collect.logarchive");
+    create_flattened_aul_capture(&root);
+    let extra = root.join("Extra");
+    std::fs::create_dir_all(&extra).unwrap();
+    std::fs::write(extra.join("diagnosticd.0.log"), b"log").unwrap();
+    std::fs::write(extra.join("statistics.0.jsonl"), b"jsonl").unwrap();
+    std::fs::write(extra.join("statistics.0.txt"), b"text").unwrap();
+    std::fs::write(extra.join("roles.plist"), b"plist").unwrap();
+    std::fs::write(extra.join("uuid-data"), b"uuid").unwrap();
+    std::fs::write(extra.join("._hidden.log"), b"apple-double").unwrap();
+
+    let root_fpath = path_to_fpath(&root);
+    let expected = [
+        ProcessPathResult::FileValidAppleUnifiedLogs {
+            diagnostics: root_fpath.clone(),
+            uuidtext: root_fpath,
+            storage_type: AulStorageType::LogArchive,
+            detection: AulDetection::ByTraceTimesync,
+        },
+        ProcessPathResult::FileValid(
+            path_to_fpath(&extra.join("diagnosticd.0.log")),
+            FILETYPE_UTF8,
+        ),
+        ProcessPathResult::FileValid(
+            path_to_fpath(&extra.join("statistics.0.jsonl")),
+            FILETYPE_UTF8,
+        ),
+        ProcessPathResult::FileValid(
+            path_to_fpath(&extra.join("statistics.0.txt")),
+            FILETYPE_UTF8,
+        ),
+    ];
+
+    for unparseable_are_text in [true, false] {
+        test_process_path_fpath(&path_to_fpath(&root), &expected, unparseable_are_text);
+        test_process_path_fpath(&path_to_fpath(dir.path()), &expected, unparseable_are_text);
+    }
+}
+
+#[test]
+fn test_process_path_aul_in_place_expands_recognized_files() {
+    let dir = create_temp_dir();
+    let diagnostics = dir.path().join("diagnostics");
+    let uuidtext = dir.path().join("uuidtext");
+    create_flattened_aul_capture(&diagnostics);
+    std::fs::create_dir_all(&uuidtext).unwrap();
+    std::fs::write(
+        diagnostics.join("Extra.log"),
+        b"log",
+    ).unwrap();
+    std::fs::write(
+        diagnostics.join("statistics.jsonl"),
+        b"jsonl",
+    ).unwrap();
+    std::fs::write(
+        diagnostics.join("statistics.txt"),
+        b"text",
+    ).unwrap();
+    std::fs::write(
+        diagnostics.join("roles.plist"),
+        b"plist",
+    ).unwrap();
+    std::fs::write(
+        diagnostics.join("32E83046DDB6A"),
+        b"uuid",
+    ).unwrap();
+
+    let expected = [
+        ProcessPathResult::FileValidAppleUnifiedLogs {
+            diagnostics: path_to_fpath(&diagnostics),
+            uuidtext: path_to_fpath(&uuidtext),
+            storage_type: AulStorageType::InPlace,
+            detection: AulDetection::ByTraceTimesync,
+        },
+        ProcessPathResult::FileValid(
+            path_to_fpath(&diagnostics.join("Extra.log")),
+            FILETYPE_UTF8,
+        ),
+        ProcessPathResult::FileValid(
+            path_to_fpath(&diagnostics.join("statistics.jsonl")),
+            FILETYPE_UTF8,
+        ),
+        ProcessPathResult::FileValid(
+            path_to_fpath(&diagnostics.join("statistics.txt")),
+            FILETYPE_UTF8,
+        ),
+    ];
+    for unparseable_are_text in [true, false] {
+        test_process_path_fpath(
+            &path_to_fpath(&diagnostics),
+            &expected,
+            unparseable_are_text,
+        );
+        test_process_path_fpath(
+            &path_to_fpath(dir.path()),
+            &expected,
+            unparseable_are_text,
+        );
+    }
+}
+
 #[test]
 #[allow(clippy::get_first)]
 fn test_process_path_dirs_file1_txt1_evtx1_journal1() {
@@ -1721,7 +1979,7 @@ fn test_process_path_tar(
     for check in checks.iter() {
         defo!("check {:?}", check);
     }
-    let results = process_path_tar(path, unparseable_are_text, FileTypeArchive::Normal);
+    let results = process_path_tar(path, unparseable_are_text);
     for result in results.iter() {
         defo!("result {:?}", result);
     }
