@@ -13,6 +13,7 @@
 #         -not \( -name '*.gz' -or -name '*xz' -or -name '*.tar' -or -name 'wtmp' -or -name 'btmp' -or -name '*json' -or -name '*xml' -or -name '*.zip' -or -name 'faillog' -or -name 'lastlog' \) \
 #         -printf '%p|%AF %AH:%AM:%AS\n' -exec tail -n2 {} \; -exec echo \;
 #
+# `SKIP_TAIL=1` can be set to skip printing contents of files not listed.
 
 set -euo pipefail
 
@@ -139,7 +140,7 @@ while read -r file_actual; do
     echo -e "\e[1m\e[93m${file_actual}|${file_time}\e[0m" >&2
 done <<< $(find ./logs/ -type f | sort)
 
-if [[ "${#files_not_listed[@]}" -gt 0 ]]; then
+if [[ "${#files_not_listed[@]}" -gt 0 ]] && ! [[ "${SKIP_TAIL+x}" ]]; then
     echo -e "\nFiles found on filesystem but not found in listing '${times_listing}'\n" >&2
     for file in "${files_not_listed[@]}"; do
         echo -e "\e[1m\e[93m${file}\e[0m" >&2
