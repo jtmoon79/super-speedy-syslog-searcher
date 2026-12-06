@@ -17,7 +17,7 @@ cd "$(dirname "${0}")/../.."
 HERE="./tools/compare-current-and-expected"
 source "${HERE}/common.sh"
 
-./tools/log-files-time-update.sh
+env SKIP_TAIL=1 ./tools/log-files-time-update.sh
 
 # verify s4 can run
 (set -x; "${PROGRAM}" --version)
