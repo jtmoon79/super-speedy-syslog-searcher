@@ -173,8 +173,8 @@ echo >&2
 
 # quick check that all files are valid
 for file in "$@"; do
-    if [[ ! -f "$file" ]]; then
-        echo "Path not a file $file" >&2
+    if [[ ! -f "$file" ]] && [[ ! -d "$file" ]]; then
+        echo "Path not a file or directory: $file" >&2
         exit 1
     fi
     if [[ ! -r "$file" ]]; then

@@ -178,6 +178,7 @@
 ./logs/other/tests/syslog.1.log
 ./logs/other/tests/unknown
 ./logs/other/tests/zero100.log
+./logs/programs/AppleUnifiedLogs/log-collect.logarchive
 ./logs/programs/Event_Trace_Log/waasmedic.20251005_113019_195.etl
 ./logs/programs/evtx/Microsoft-Windows-Kernel-PnP__Configuration.evtx
 ./logs/programs/evtx/Microsoft-Windows-Kernel-PnP__Configuration.evtx.bz2

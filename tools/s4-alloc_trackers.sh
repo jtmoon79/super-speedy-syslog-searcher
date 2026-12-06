@@ -32,6 +32,7 @@ declare -a FILES=(
     ./logs/other/tests/gen-1000-3-foobar.UTF-16LE_BOM.log
     ./logs/other/tests/gen-1000-3-foobar.UTF-32LE.log
     ./logs/other/tests/gen-99999-1-Motley_Crue.log
+    ./logs/programs/AppleUnifiedLogs/log-collect.logarchive
     ./logs/programs/Event_Trace_Log/WindowsUpdate.20251008.140245.443.8.etl
     ./logs/programs/evtx/Microsoft-Windows-Kernel-PnP__Configuration.evtx
     ./logs/programs/journal/RHE_91_system.journal
