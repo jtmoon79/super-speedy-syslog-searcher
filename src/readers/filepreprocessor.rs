@@ -1,5 +1,7 @@
 // src/readers/filepreprocssor.rs
 
+// TODO: move this to `src/s4/` ?
+
 //! A collection of functions to search for potentially parseable files,
 //! and prepare data needed to create a [`SyslogProcessor`] instance or other
 //! "Reader" instance for file processing.
@@ -339,7 +341,8 @@ pub const NAME_EXT_UNPARSEABLE: [&str; 137] = [
     "yml",
 ];
 
-// TODO: nice rust feature would be compile-time join over const array
+// TODO: nice rust feature would be compile-time join over const array.
+//       maybe crate `const_str_join` could be used?
 /// user-facing listing of the unparseable file extensions.
 pub const NAME_EXT_UNPARSEABLE_STR: &str = concatcp!(
     NAME_EXT_UNPARSEABLE[0], ", ",
