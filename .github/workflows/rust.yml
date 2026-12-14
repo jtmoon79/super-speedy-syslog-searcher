@@ -643,6 +643,7 @@ jobs:
         ./logs/other/tests/gen-20-1-faces.log
         ./logs/other/tests/gen-20-1-⚀⚁⚂⚃⚄⚅.log
         ./logs/other/tests/gen-20-2-2-faces.log
+        ./logs/programs/AppleUnifiedLogs/
         ./logs/programs/Event_Trace_Log/waasmedic.20251005_113019_195.etl
         ./logs/programs/evtx/Microsoft-Windows-Kernel-PnP__Configuration.evtx
         ./logs/programs/journal/RHE_91_system.journal
