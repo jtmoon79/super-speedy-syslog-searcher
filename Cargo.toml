@@ -118,7 +118,7 @@ memchr = "2.8.3"
 min-max = "0.1.8"
 more-asserts.workspace = true
 mut_static = "5.0.0"
-nix = { version = "0.31.3", features = ["resource"] }
+nix = { version = "0.32.0", features = ["resource"] }
 num-traits = "0.2.19"
 numtoa = "1.0.1"
 pathsearch = "0.2.0"
