@@ -24,6 +24,7 @@ echo
 export FREQ=8000
 
 for FLAMGRAPHOUT_S4FILE in \
+    "flamegraph-AUL__log-collect.logarchive.svg|./logs/programs/AppleUnifiedLogs/log-collect.logarchive" \
     "flamegraph-evtx__Microsoft-Windows-Kernel-PnP__Configuration.evtx.svg|./logs/programs/evtx/Microsoft-Windows-Kernel-PnP__Configuration.evtx" \
     "flamegraph-asl__2023.10.31.asl.svg|./logs/MacOS11/DiagnosticMessages/2023.10.31.asl" \
     "flamegraph-etl__WindowsUpdate.20251008.140245.443.8.etl.svg|./logs/programs/Event_Trace_Log/WindowsUpdate.20251008.140245.443.8.etl" \
