@@ -18,6 +18,3 @@ if [[ ! -e "${FILE}" ]]; then
         xz -kd "$(basename "$FILE_XZ")"
     )
 fi
-
-set -x
-exec ./tools/log-files-time-update.sh

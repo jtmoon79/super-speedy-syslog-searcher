@@ -1,5 +1,4 @@
 #!/usr/bin/env pwsh
-#
 #Requires -Version 5.1
 #
 # miscellaneous tasks for setting up this repository
@@ -29,5 +28,3 @@ if (-not (Test-Path -LiteralPath $file)) {
         throw "xz exited with code $LASTEXITCODE while decompressing $fileXz"
     }
 }
-
-& "$projectRoot/tools/log-files-time-update.ps1"
