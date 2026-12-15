@@ -32,6 +32,10 @@
 
 set -euo pipefail
 
+if [[ "${SCRIPT_DEBUG-}" ]]; then
+    set -x
+fi
+
 # prepare as much as possible before running hyperfine to elicit problems, e.g.
 # missing programs, forgotten environment variables, etc. before starting
 # the hyperfine runs, as they take tens of minutes
@@ -257,8 +261,12 @@ declare -A failed=()
 declare -a manifest_entries=()
 for file_block in "${FILES_BLOCKS[@]}"; do
     IFS='|' read -r file blocks <<< "${file_block}"
-    if [[ ! -s "${file}" || ! -r "${file}" || ! -f "${file}" ]]; then
+    if [[ ! -s "${file}" || ! -r "${file}" ]]; then
         echo "ERROR: missing, empty, or unreadable benchmark input: ${file}" >&2
+        exit 1
+    fi
+    if [[ ! -f "${file}" && ! -d "${file}" ]]; then
+        echo "ERROR: benchmark input is not a regular file or directory: ${file}" >&2
         exit 1
     fi
     if ! "${PROGRAM}" "${file}" &>/dev/null; then
