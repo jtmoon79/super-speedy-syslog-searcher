@@ -1961,6 +1961,10 @@ pub const RP_ANYp: &RegexPattern = ".+";
 pub const RP_LB: &RegexPattern = r"(\[|\(|<|\{)";
 /// [`RegexPattern`] right-side brackets
 pub const RP_RB: &RegexPattern = r"(\]|\)|>|\})";
+/// Field names for datetimestamps for `.jsonl` log messages.
+/// Some substrings were found in real-world files, others are contrived.
+pub const RP_EPOCH_FIELDNAME: &RegexPattern =
+    r"(DATETIMESTAMP|datetimestamp|Datetimestamp|TIMESTAMP|Timestamp|timestamp|UNIXTIME|Unixtime|UnixTime|unixTime|unixtime|DATETIME|datetime|Datetime|DATE|Date|date|TIME|Time|time|EPOCH|Epoch|epoch)";
 
 pub const GROUP_NAMES_LEN: usize = CGN_ALL.len();
 
@@ -4775,7 +4779,7 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     //
     // ---------------------------------------------------------------------------------------------
     //
-    // matches of datetime field commonly found in JSONL files (single-line JSON entries)
+    // matches datetime fields commonly found in JSONL files (single-line JSON entries)
     //
     // example with offset:
     //
@@ -4783,12 +4787,12 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     //     0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890
     //     {"level":"INFO","message":"Started","timestamp":"2024-04-08T21:55:48.726Z"}
     //
-    // "timestamp" with fractional
+    // JSONL field name "timestamp" (or equivalent) with datetime with fractional
     #[cfg(any(regex = "104", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
         104,
         counter!(DP_KEY),
-        concat!(r#""(TIMESTAMP|Timestamp|timestamp)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, D_SF, CGP_FRACTIONAL19, RP_BLANKq, CGP_TZZ, "\""),
+        concat!("\"", RP_EPOCH_FIELDNAME, "\"", RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, D_SF, CGP_FRACTIONAL19, RP_BLANKq, CGP_TZZ, "\""),
         //DfaU8, // 24m22s build time
         FlatLockstepNfaU8,
         DTFSS_YmdHMSfZ,
@@ -4804,7 +4808,7 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     ERE_REGEX_DATETIME!(
         105,
         counter!(DP_KEY),
-        concat!(r#""(TIMESTAMP|Timestamp|timestamp)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, D_SF, CGP_FRACTIONAL19, RP_BLANKq, CGP_TZzc, "\""),
+        concat!("\"", RP_EPOCH_FIELDNAME, "\"", RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, D_SF, CGP_FRACTIONAL19, RP_BLANKq, CGP_TZzc, "\""),
         DfaU8,
         DTFSS_YmdHMSfzc,
         0, 2056,
@@ -4820,7 +4824,7 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     ERE_REGEX_DATETIME!(
         106,
         counter!(DP_KEY),
-        concat!(r#""(TIMESTAMP|Timestamp|timestamp)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, D_SF, CGP_FRACTIONAL19, RP_BLANKq, CGP_TZz, "\""),
+        concat!("\"", RP_EPOCH_FIELDNAME, "\"", RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, D_SF, CGP_FRACTIONAL19, RP_BLANKq, CGP_TZz, "\""),
         // DfaU8, // fails to build; exceeded DFA state limit of 256
         FlatLockstepNfaU8,
         DTFSS_YmdHMSfz,
@@ -4836,7 +4840,7 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     ERE_REGEX_DATETIME!(
         107,
         counter!(DP_KEY),
-        concat!(r#""(TIMESTAMP|Timestamp|timestamp)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, D_SF, CGP_FRACTIONAL19, RP_BLANKq, CGP_TZzp, "\""),
+        concat!("\"", RP_EPOCH_FIELDNAME, "\"", RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, D_SF, CGP_FRACTIONAL19, RP_BLANKq, CGP_TZzp, "\""),
         DfaU8,
         DTFSS_YmdHMSfzp,
         0, 2056,
@@ -4851,7 +4855,7 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     ERE_REGEX_DATETIME!(
         108,
         counter!(DP_KEY),
-        concat!(r#""(TIMESTAMP|Timestamp|timestamp)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, D_SF, CGP_FRACTIONAL19, "\""),
+        concat!("\"", RP_EPOCH_FIELDNAME, "\"", RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, D_SF, CGP_FRACTIONAL19, "\""),
         DfaU8,
         DTFSS_YmdHMSf,
         0, 2056,
@@ -4868,7 +4872,7 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         109,
         counter!(DP_KEY),
         // TODO: declare with separate `CGP_TZZ_U` and `CGP_TZZ_L`
-        concat!(r#""(TIMESTAMP|Timestamp|timestamp)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, RP_BLANKq, CGP_TZZ, "\""),
+        concat!("\"", RP_EPOCH_FIELDNAME, "\"", RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, RP_BLANKq, CGP_TZZ, "\""),
         //DfaU8, // 13m39s build time
         FlatLockstepNfaU8,
         DTFSS_YmdHMSZ,
@@ -4884,7 +4888,7 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     ERE_REGEX_DATETIME!(
         110,
         counter!(DP_KEY),
-        concat!(r#""(TIMESTAMP|Timestamp|timestamp)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, RP_BLANKq, CGP_TZzc, "\""),
+        concat!("\"", RP_EPOCH_FIELDNAME, "\"", RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, RP_BLANKq, CGP_TZzc, "\""),
         DfaU8,
         DTFSS_YmdHMSzc,
         0, 2056,
@@ -4899,7 +4903,7 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     ERE_REGEX_DATETIME!(
         111,
         counter!(DP_KEY),
-        concat!(r#""(TIMESTAMP|Timestamp|timestamp)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, RP_BLANKq, CGP_TZz, "\""),
+        concat!("\"", RP_EPOCH_FIELDNAME, "\"", RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, RP_BLANKq, CGP_TZz, "\""),
         DfaU8,
         DTFSS_YmdHMSz,
         0, 2056,
@@ -4914,7 +4918,7 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     ERE_REGEX_DATETIME!(
         112,
         counter!(DP_KEY),
-        concat!(r#""(TIMESTAMP|Timestamp|timestamp)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, RP_BLANKq, CGP_TZzp, "\""),
+        concat!("\"", RP_EPOCH_FIELDNAME, "\"", RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, RP_BLANKq, CGP_TZzp, "\""),
         DfaU8,
         DTFSS_YmdHMSzp,
         0, 2056,
@@ -4929,7 +4933,7 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     ERE_REGEX_DATETIME!(
         113,
         counter!(DP_KEY),
-        concat!(r#""(TIMESTAMP|Timestamp|timestamp)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, "\""),
+        concat!("\"", RP_EPOCH_FIELDNAME, "\"", RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, "\""),
         DfaU8,
         DTFSS_YmdHMS,
         0, 2056,
@@ -4940,176 +4944,34 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    // "datetime" with fractional
-    #[cfg(any(regex = "114", regex = "ALL"))]
-    ERE_REGEX_DATETIME!(
-        114,
-        counter!(DP_KEY),
-        concat!(r#""(DATETIME|Datetime|datetime)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, D_SF, CGP_FRACTIONAL19, RP_BLANKq, CGP_TZZ, "\""),
-        //DfaU8, // 24m2s build time
-        FlatLockstepNfaU8,
-        DTFSS_YmdHMSfZ,
-        0, 2056,
-        CGN_YEAR, CGN_TZ,
-        &[
-            (50, 74, (O_Z, 2000, 1, 2, 5, 1, 32, 123000000), br#"{"level":"INFO", "message":"Started", "datetime":"2000-01-02T05:01:32.123Z"}"#),
-            (15, 42, (O_M8, 2000, 1, 2, 5, 1, 32, 123000000), br#"{"DATETIME" : "2000/01/02 05-01-32.123 PST", "data" : ""}"#),
-        ],
-        line!(),
-    ),
-    #[cfg(any(regex = "115", regex = "ALL"))]
-    ERE_REGEX_DATETIME!(
-        115,
-        counter!(DP_KEY),
-        concat!(r#""(DATETIME|Datetime|datetime)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, D_SF, CGP_FRACTIONAL19, RP_BLANKq, CGP_TZzc, "\""),
-        DfaU8,
-        DTFSS_YmdHMSfzc,
-        0, 2056,
-        CGN_YEAR, CGN_TZ,
-        &[
-            (50, 79, (O_Z, 2000, 1, 2, 5, 1, 32, 123000000), br#"{"level":"INFO", "message":"Started", "datetime":"2000-01-02T05:01:32.123+00:00"}"#),
-            (15, 45, (O_M8, 2000, 1, 2, 5, 1, 32, 123000000), br#"{"DATETIME" : "2000/01/02 05-01-32.123 -08:00", "data" : ""}"#),
-        ],
-        line!(),
-    ),
-    #[cfg(any(regex = "116", regex = "ALL"))]
-    ERE_REGEX_DATETIME!(
-        116,
-        counter!(DP_KEY),
-        concat!(r#""(DATETIME|Datetime|datetime)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, D_SF, CGP_FRACTIONAL19, RP_BLANKq, CGP_TZz, "\""),
-        // DfaU8, // fails to build; exceeded DFA state limit of 256
-        FlatLockstepNfaU8,
-        DTFSS_YmdHMSfz,
-        0, 2056,
-        CGN_YEAR, CGN_TZ,
-        &[
-            (50, 78, (O_Z, 2000, 1, 2, 5, 1, 32, 123000000), br#"{"level":"INFO", "message":"Started", "datetime":"2000-01-02T05:01:32.123+0000"}"#),
-            (15, 44, (O_M8, 2000, 1, 2, 5, 1, 32, 123000000), br#"{"DATETIME" : "2000/01/02 05-01-32.123 -0800", "data" : ""}"#),
-        ],
-        line!(),
-    ),
-    #[cfg(any(regex = "117", regex = "ALL"))]
-    ERE_REGEX_DATETIME!(
-        117,
-        counter!(DP_KEY),
-        concat!(r#""(DATETIME|Datetime|datetime)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, D_SF, CGP_FRACTIONAL19, RP_BLANKq, CGP_TZzp, "\""),
-        DfaU8,
-        DTFSS_YmdHMSfzp,
-        0, 2056,
-        CGN_YEAR, CGN_TZ,
-        &[
-            (50, 77, (O_Z, 2000, 1, 2, 5, 1, 32, 123000000), br#"{"level":"INFO", "message":"Started", "datetime":"2000-01-02T05:01:32.123 +00"}"#),
-            (15, 41, (O_M8, 2000, 1, 2, 5, 1, 32, 123000000), br#"{"DATETIME" : "2000/01/02 05-01-32.123-08", "data" : ""}"#),
-        ],
-        line!(),
-    ),
-    #[cfg(any(regex = "118", regex = "ALL"))]
-    ERE_REGEX_DATETIME!(
-        118,
-        counter!(DP_KEY),
-        concat!(r#""(DATETIME|Datetime|datetime)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, D_SF, CGP_FRACTIONAL19, "\""),
-        DfaU8,
-        DTFSS_YmdHMSf,
-        0, 2056,
-        CGN_YEAR, CGN_FRACTIONAL,
-        &[
-            (50, 73, (O_L, 2000, 1, 2, 5, 1, 32, 123000000), br#"{"level":"INFO", "message":"Started", "datetime":"2000-01-02T05:01:32.123"}"#),
-            (15, 38, (O_L, 2000, 1, 2, 5, 1, 32, 123000000), br#"{"DATETIME" : "2000/01/02 05-01-32.123", "data" : ""}"#),
-        ],
-        line!(),
-    ),
-    // "datetime" without fractional
-    #[cfg(any(regex = "119", regex = "ALL"))]
-    ERE_REGEX_DATETIME!(
-        119,
-        counter!(DP_KEY),
-        concat!(r#""(DATETIME|Datetime|datetime)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, RP_BLANKq, CGP_TZZ, "\""),
-        // DfaU8, // 13m30s build time
-        FlatLockstepNfaU8,
-        DTFSS_YmdHMSZ,
-        0, 2056,
-        CGN_YEAR, CGN_TZ,
-        &[
-            (50, 70, (O_Z, 2000, 1, 2, 5, 1, 32, 0), br#"{"level":"INFO", "message":"Started", "datetime":"2000-01-02T05:01:32Z"}"#),
-            (15, 38, (O_M8, 2000, 1, 2, 5, 1, 32, 0), br#"{"DATETIME" : "2000/01/02 05-01-32 PST", "data" : ""}"#),
-        ],
-        line!(),
-    ),
-    #[cfg(any(regex = "120", regex = "ALL"))]
-    ERE_REGEX_DATETIME!(
-        120,
-        counter!(DP_KEY),
-        concat!(r#""(DATETIME|Datetime|datetime)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, RP_BLANKq, CGP_TZzc, "\""),
-        DfaU8,
-        DTFSS_YmdHMSzc,
-        0, 2056,
-        CGN_YEAR, CGN_TZ,
-        &[
-            (50, 76, (O_Z, 2000, 1, 2, 5, 1, 32, 0), br#"{"level":"INFO", "message":"Started", "datetime":"2000-01-02T05:01:32 +00:00"}"#),
-            (15, 40, (O_M8, 2000, 1, 2, 5, 1, 32, 0), br#"{"DATETIME" : "2000/01/02 05-01-32-08:00", "data" : ""}"#),
-        ],
-        line!(),
-    ),
-    #[cfg(any(regex = "121", regex = "ALL"))]
-    ERE_REGEX_DATETIME!(
-        121,
-        counter!(DP_KEY),
-        concat!(r#""(DATETIME|Datetime|datetime)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, RP_BLANKq, CGP_TZz, "\""),
-        DfaU8,
-        DTFSS_YmdHMSz,
-        0, 2056,
-        CGN_YEAR, CGN_TZ,
-        &[
-            (50, 74, (O_Z, 2000, 1, 2, 5, 1, 32, 0), br#"{"level":"INFO", "message":"Started", "datetime":"2000-01-02T05:01:32+0000"}"#),
-            (15, 40, (O_M8, 2000, 1, 2, 5, 1, 32, 0), br#"{"DATETIME" : "2000/01/02 05-01-32 -0800", "data" : ""}"#),
-        ],
-        line!(),
-    ),
-    #[cfg(any(regex = "122", regex = "ALL"))]
-    ERE_REGEX_DATETIME!(
-        122,
-        counter!(DP_KEY),
-        concat!(r#""(DATETIME|Datetime|datetime)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, RP_BLANKq, CGP_TZzp, "\""),
-        DfaU8,
-        DTFSS_YmdHMSzp,
-        0, 2056,
-        CGN_YEAR, CGN_TZ,
-        &[
-            (50, 73, (O_Z, 2000, 1, 2, 5, 1, 32, 0), br#"{"level":"INFO", "message":"Started", "datetime":"2000-01-02T05:01:32 +00"}"#),
-            (15, 38, (O_M8, 2000, 1, 2, 5, 1, 32, 0), br#"{"DATETIME" : "2000/01/02 05-01-32 -08", "data" : ""}"#),
-        ],
-        line!(),
-    ),
-    #[cfg(any(regex = "123", regex = "ALL"))]
-    ERE_REGEX_DATETIME!(
-        123,
-        counter!(DP_KEY),
-        concat!(r#""(DATETIME|Datetime|datetime)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, "\""),
-        DfaU8,
-        DTFSS_YmdHMS,
-        0, 2056,
-        CGN_YEAR, CGN_SECOND,
-        &[
-            (50, 69, (O_L, 2000, 1, 2, 5, 1, 32, 0), br#"{"level":"INFO", "message":"Started", "datetime":"2000-01-02T05:01:32"}"#),
-            (15, 34, (O_L, 2000, 1, 2, 5, 1, 32, 0), br#"{"DATETIME" : "2000/01/02 05:01:32", "data" : ""}"#),
-        ],
-        line!(),
-    ),
+    // match Unix Epoch commonly found in JSONL files.
+    //
     // milliseconds since epoch
+    //
     // Found in a ~/.claude/history.jsonl file.
+    //
+    //     {"display":"Testing, testing; is this thing on?","pastedContents":{},"timestamp":1797375800155,"project":"/home/user/Projects/","sessionId":"8d12fdcc-1470-46f8-96c3-c7ed65cf6687"}
+    //
     // Unfortunately, the `timestamp` field is after the `display` field. The `display` field
     // is most of the user prompt (I can't tell if it's truncated)
     // but in the file sample I had the largest `display`  field was ~4000 characters.
     // So this looks in first 10,000 chars.
+    //
+    // Found in Apple Unified Logs `log-collect.logarchive/Extra/logdata.statistics.0.jsonl`
+    // Notably, field `unixTime` is sometimes at the front and sometimes at the back, depends upon the record.
+    //
+    //     {"unixTime":1796439108,"totalBytes":8988601,"processList":[{"process":"\/usr\/libexec\/runningboardd","sizeBytes":2695351},{"process":"\/System\/Library\/PrivateFrameworks\/ChronoCore.framework\/Support\/chronod","sizeBytes":810877},{"process":"\/usr\/libexec\/dasd","sizeBytes":784104},{"process":"\/System\/Library\/PrivateFrameworks\/BiomeStreams.framework\/Support\/BiomeAgent","sizeBytes":560792},{"process":"\/System\/Library\/PrivateFrameworks\/SkyLight.framework\/Versions\/A\/Resources\/WindowServer","sizeBytes":469644},{"process":"\/System\/Library\/CoreServices\/MenuBarAgent.app\/Contents\/MacOS\/MenuBarAgent","sizeBytes":355672},{"process":"\/usr\/libexec\/duetexpertd","sizeBytes":227854},{"process":"\/System\/Library\/PrivateFrameworks\/GeoServices.framework\/Versions\/A\/XPCServices\/com.apple.geod.xpc\/Contents\/MacOS\/com.apple.geod","sizeBytes":227623},{"process":"\/System\/Library\/PrivateFrameworks\/CoreAnalytics.framework\/Support\/analyticsagent","sizeBytes":136224},{"process":"\/usr\/sbin\/coreaudiod","sizeBytes":123622},{"process":"\/usr\/libexec\/biomesyncd","sizeBytes":122060},{"process":"\/usr\/libexec\/rapportd","sizeBytes":116387},{"process":"\/System\/Applications\/Messages.app\/Contents\/MacOS\/Messages","sizeBytes":111528},{"process":"\/usr\/libexec\/storagekitd","sizeBytes":84344},{"process":"\/usr\/libexec\/diskarbitrationd","sizeBytes":77424},{"process":"\/usr\/libexec\/networkserviceproxy","sizeBytes":72384},{"process":"\/System\/Library\/PrivateFrameworks\/CoreSuggestions.framework\/Versions\/A\/Support\/suggestd","sizeBytes":65620},{"process":"\/System\/Library\/CoreServices\/WallpaperAgent.app\/Contents\/MacOS\/WallpaperAgent","sizeBytes":62564},{"process":"\/usr\/libexec\/sharingd","sizeBytes":61376},{"process":"\/System\/Library\/PrivateFrameworks\/GeoAnalytics.framework\/geoanalyticsd","sizeBytes":60348},{"process":"\/System\/Library\/PrivateFrameworks\/PhotoAnalysis.framework\/Versions\/A\/Support\/photoanalysisd","sizeBytes":57615},{"process":"\/System\/Library\/PrivateFrameworks\/CascadeSets.framework\/Versions\/A\/XPCServices\/SetStoreUpdateService.xpc\/Contents\/MacOS\/SetStoreUpdateService","sizeBytes":57424},{"process":"\/System\/Library\/PrivateFrameworks\/PhotoLibraryServices.framework\/Versions\/A\/Support\/photolibraryd","sizeBytes":56333},{"process":"\/usr\/libexec\/locationd","sizeBytes":52967},{"process":"\/System\/Library\/PrivateFrameworks\/DoNotDisturbServer.framework\/Support\/donotdisturbd","sizeBytes":50236},{"process":"\/usr\/libexec\/routined","sizeBytes":47220},{"process":"\/System\/Library\/PrivateFrameworks\/IntelligencePlatformCompute.framework\/Versions\/A\/XPCServices\/IntelligencePlatformComputeService.xpc\/Contents\/MacOS\/IntelligencePlatformComputeService","sizeBytes":44708},{"process":"\/System\/Library\/PrivateFrameworks\/CallHistory.framework\/Support\/CallHistorySyncHelper","sizeBytes":44466},{"process":"\/System\/Library\/PrivateFrameworks\/WeatherDaemon.framework\/weatherd","sizeBytes":44140},{"process":"\/System\/Library\/PrivateFrameworks\/MapsSync.framework\/mapssyncd","sizeBytes":43452},{"process":"\/System\/Library\/PrivateFrameworks\/NewsDaemon.framework\/newsd","sizeBytes":43452},{"process":"\/System\/Library\/PrivateFrameworks\/TrialServer.framework\/Versions\/A\/XPCServices\/TrialArchivingService.xpc\/Contents\/MacOS\/TrialArchivingService","sizeBytes":43452},{"process":"\/usr\/libexec\/airportd","sizeBytes":42791},{"process":"\/System\/Library\/PrivateFrameworks\/DataAccess.framework\/Support\/dataaccessd","sizeBytes":42408},{"process":"\/System\/Library\/PrivateFrameworks\/MediaAnalysis.framework\/Versions\/A\/mediaanalysisd","sizeBytes":41082},{"process":"\/System\/Library\/PrivateFrameworks\/SyncedDefaults.framework\/Support\/syncdefaultsd","sizeBytes":35760},{"process":"\/System\/Library\/CoreServices\/loginwindow.app\/Contents\/MacOS\/loginwindow","sizeBytes":35401},{"process":"\/System\/Library\/PrivateFrameworks\/AgentSessionKitRuntime.framework\/Versions\/A\/agentstored","sizeBytes":33364},{"process":"\/System\/Library\/CoreServices\/ControlCenter.app\/Contents\/MacOS\/ControlCenter","sizeBytes":32191},{"process":"\/System\/Library\/ExtensionKit\/Extensions\/WallpaperImageExtension.appex\/Contents\/MacOS\/WallpaperImageExtension","sizeBytes":32032},{"process":"\/System\/Library\/CoreServices\/UniversalControl.app\/Contents\/MacOS\/UniversalControl","sizeBytes":30038},{"process":"\/usr\/sbin\/bluetoothd","sizeBytes":26821},{"process":"\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd","sizeBytes":26146},{"process":"\/usr\/libexec\/configd","sizeBytes":24601},{"process":"\/System\/Library\/CoreServices\/UIKitSystem.app\/Contents\/MacOS\/UIKitSystem","sizeBytes":22942},{"process":"\/System\/Library\/PrivateFrameworks\/AssistantServices.framework\/Versions\/A\/Support\/assistantd","sizeBytes":22922},{"process":"\/System\/Library\/PrivateFrameworks\/UserActivity.framework\/Agents\/useractivityd","sizeBytes":22846},{"process":"\/System\/Library\/PrivateFrameworks\/CoreParsec.framework\/parsecd","sizeBytes":22070},{"process":"\/System\/Library\/CoreServices\/powerd.bundle\/powerd","sizeBytes":21051},{"process":"\/System\/Applications\/Siri AI.app\/Contents\/MacOS\/Siri AI","sizeBytes":20556}],"type":"File Rotate","record":"logd statistics","file":"Special\/00000000000048f4.tracev3"}
+    //     {"record":"logd snapshot","client":"\/usr\/bin\/log","unixTime":1796439110}
+    //
     // TODO: currently the two constrain ranges, `$sib, $sie`, only accept offset from line
     //       beginning. Allow them to be offset from the end by passing as a negative number.
     //       e.g. values `-256, -1` would constrain the match to be within the last 256 chars
     //       of the line.
-    #[cfg(any(regex = "124", regex = "ALL"))]
+    #[cfg(any(regex = "114", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        124,
+        114,
         counter!(DP_KEY),
-        concat!(r#""(TIMESTAMP|Timestamp|timestamp)""#, RP_BLANKq, ":", RP_BLANKq, CGP_EPOCHms, r"[ ,\}]"),
+        concat!("\"", RP_EPOCH_FIELDNAME, "\"", RP_BLANK12q, ":", RP_BLANKq, CGP_EPOCHms, r"[ ,\}]"),
         DfaU8,
         DTFSS_ms,
         0, 10_000,
@@ -5118,15 +4980,18 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
             (49, 62, (O_L, 2026, 5, 23, 3, 3, 34, 374000000), br#"{"display": "Claude are you alive?", "timestamp":1779505414374}"#),
             (15, 28, (O_L, 2026, 5, 23, 3, 3, 34, 74000000), br#"{"TIMESTAMP" : 1779505414074, "data" : "DATA!!!"}"#),
             (15, 28, (O_L, 2026, 5, 23, 3, 3, 34, 74000000), br#"{"TIMESTAMP" : 1779505414074 , "data" : "DATA!!!"}"#),
+            (81, 94, (O_L, 2026, 12, 15, 23, 3, 20, 155000000), br#"{"display":"Testing, testing; is this thing on?","pastedContents":{},"timestamp":1797375800155,"project":"/home/user/Projects/","sessionId":"8d12fdcc-1470-46f8-96c3-c7ed65cf6687"}"#),
+            (12, 25, (O_L, 2026, 12, 5, 2, 51, 48, 121000000), br#"{"unixTime":1796439108121,"totalBytes":8988601,"processList":[{"process":"\/usr\/libexec\/runningboardd","sizeBytes":2695351},{"process":"\/System\/Library\/PrivateFrameworks\/ChronoCore.framework\/Support\/chronod","sizeBytes":810877},{"process":"\/usr\/libexec\/dasd","sizeBytes":784104},{"process":"\/System\/Library\/PrivateFrameworks\/BiomeStreams.framework\/Support\/BiomeAgent","sizeBytes":560792},{"process":"\/System\/Library\/PrivateFrameworks\/SkyLight.framework\/Versions\/A\/Resources\/WindowServer","sizeBytes":469644},{"process":"\/System\/Library\/CoreServices\/MenuBarAgent.app\/Contents\/MacOS\/MenuBarAgent","sizeBytes":355672},{"process":"\/usr\/libexec\/duetexpertd","sizeBytes":227854},{"process":"\/System\/Library\/PrivateFrameworks\/GeoServices.framework\/Versions\/A\/XPCServices\/com.apple.geod.xpc\/Contents\/MacOS\/com.apple.geod","sizeBytes":227623},{"process":"\/System\/Library\/PrivateFrameworks\/CoreAnalytics.framework\/Support\/analyticsagent","sizeBytes":136224},{"process":"\/usr\/sbin\/coreaudiod","sizeBytes":123622},{"process":"\/usr\/libexec\/biomesyncd","sizeBytes":122060},{"process":"\/usr\/libexec\/rapportd","sizeBytes":116387},{"process":"\/System\/Applications\/Messages.app\/Contents\/MacOS\/Messages","sizeBytes":111528},{"process":"\/usr\/libexec\/storagekitd","sizeBytes":84344},{"process":"\/usr\/libexec\/diskarbitrationd","sizeBytes":77424},{"process":"\/usr\/libexec\/networkserviceproxy","sizeBytes":72384},{"process":"\/System\/Library\/PrivateFrameworks\/CoreSuggestions.framework\/Versions\/A\/Support\/suggestd","sizeBytes":65620},{"process":"\/System\/Library\/CoreServices\/WallpaperAgent.app\/Contents\/MacOS\/WallpaperAgent","sizeBytes":62564},{"process":"\/usr\/libexec\/sharingd","sizeBytes":61376},{"process":"\/System\/Library\/PrivateFrameworks\/GeoAnalytics.framework\/geoanalyticsd","sizeBytes":60348},{"process":"\/System\/Library\/PrivateFrameworks\/PhotoAnalysis.framework\/Versions\/A\/Support\/photoanalysisd","sizeBytes":57615},{"process":"\/System\/Library\/PrivateFrameworks\/CascadeSets.framework\/Versions\/A\/XPCServices\/SetStoreUpdateService.xpc\/Contents\/MacOS\/SetStoreUpdateService","sizeBytes":57424},{"process":"\/System\/Library\/PrivateFrameworks\/PhotoLibraryServices.framework\/Versions\/A\/Support\/photolibraryd","sizeBytes":56333},{"process":"\/usr\/libexec\/locationd","sizeBytes":52967},{"process":"\/System\/Library\/PrivateFrameworks\/DoNotDisturbServer.framework\/Support\/donotdisturbd","sizeBytes":50236},{"process":"\/usr\/libexec\/routined","sizeBytes":47220},{"process":"\/System\/Library\/PrivateFrameworks\/IntelligencePlatformCompute.framework\/Versions\/A\/XPCServices\/IntelligencePlatformComputeService.xpc\/Contents\/MacOS\/IntelligencePlatformComputeService","sizeBytes":44708},{"process":"\/System\/Library\/PrivateFrameworks\/CallHistory.framework\/Support\/CallHistorySyncHelper","sizeBytes":44466},{"process":"\/System\/Library\/PrivateFrameworks\/WeatherDaemon.framework\/weatherd","sizeBytes":44140},{"process":"\/System\/Library\/PrivateFrameworks\/MapsSync.framework\/mapssyncd","sizeBytes":43452},{"process":"\/System\/Library\/PrivateFrameworks\/NewsDaemon.framework\/newsd","sizeBytes":43452},{"process":"\/System\/Library\/PrivateFrameworks\/TrialServer.framework\/Versions\/A\/XPCServices\/TrialArchivingService.xpc\/Contents\/MacOS\/TrialArchivingService","sizeBytes":43452},{"process":"\/usr\/libexec\/airportd","sizeBytes":42791},{"process":"\/System\/Library\/PrivateFrameworks\/DataAccess.framework\/Support\/dataaccessd","sizeBytes":42408},{"process":"\/System\/Library\/PrivateFrameworks\/MediaAnalysis.framework\/Versions\/A\/mediaanalysisd","sizeBytes":41082},{"process":"\/System\/Library\/PrivateFrameworks\/SyncedDefaults.framework\/Support\/syncdefaultsd","sizeBytes":35760},{"process":"\/System\/Library\/CoreServices\/loginwindow.app\/Contents\/MacOS\/loginwindow","sizeBytes":35401},{"process":"\/System\/Library\/PrivateFrameworks\/AgentSessionKitRuntime.framework\/Versions\/A\/agentstored","sizeBytes":33364},{"process":"\/System\/Library\/CoreServices\/ControlCenter.app\/Contents\/MacOS\/ControlCenter","sizeBytes":32191},{"process":"\/System\/Library\/ExtensionKit\/Extensions\/WallpaperImageExtension.appex\/Contents\/MacOS\/WallpaperImageExtension","sizeBytes":32032},{"process":"\/System\/Library\/CoreServices\/UniversalControl.app\/Contents\/MacOS\/UniversalControl","sizeBytes":30038},{"process":"\/usr\/sbin\/bluetoothd","sizeBytes":26821},{"process":"\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd","sizeBytes":26146},{"process":"\/usr\/libexec\/configd","sizeBytes":24601},{"process":"\/System\/Library\/CoreServices\/UIKitSystem.app\/Contents\/MacOS\/UIKitSystem","sizeBytes":22942},{"process":"\/System\/Library\/PrivateFrameworks\/AssistantServices.framework\/Versions\/A\/Support\/assistantd","sizeBytes":22922},{"process":"\/System\/Library\/PrivateFrameworks\/UserActivity.framework\/Agents\/useractivityd","sizeBytes":22846},{"process":"\/System\/Library\/PrivateFrameworks\/CoreParsec.framework\/parsecd","sizeBytes":22070},{"process":"\/System\/Library\/CoreServices\/powerd.bundle\/powerd","sizeBytes":21051},{"process":"\/System\/Applications\/Siri AI.app\/Contents\/MacOS\/Siri AI","sizeBytes":20556}],"type":"File Rotate","record":"logd statistics","file":"Special\/00000000000048f4.tracev3"}"#),
+            (64, 77, (O_L, 2026, 12, 5, 2, 51, 50, 592000000), br#"{"record":"logd snapshot","client":"\/usr\/bin\/log","unixTime":1796439110592}"#),
         ],
         line!(),
     ),
-    // Same as prior but seconds since epoch
-    #[cfg(any(regex = "125", regex = "ALL"))]
+    // seconds since epoch
+    #[cfg(any(regex = "115", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        125,
+        115,
         counter!(DP_KEY),
-        concat!(r#""(TIMESTAMP|Timestamp|timestamp)""#, RP_BLANKq, ":", RP_BLANKq, CGP_EPOCH, r"[ ,\}]"),
+        concat!("\"", RP_EPOCH_FIELDNAME, "\"", RP_BLANK12q, ":", RP_BLANKq, CGP_EPOCH, r"[ ,\}]"),
         DfaU8,
         DTFSS_s,
         0, 10_000,
@@ -5135,11 +5000,12 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
             (49, 59, (O_L, 2026, 5, 23, 3, 3, 34, 0), br#"{"display": "Claude are you alive?", "timestamp":1779505414}"#),
             (15, 25, (O_L, 2026, 5, 23, 3, 3, 34, 0), br#"{"TIMESTAMP" : 1779505414, "data" : "DATA!!!"}"#),
             (15, 25, (O_L, 2026, 5, 23, 3, 3, 34, 0), br#"{"TIMESTAMP" : 1779505414 , "data" : "DATA!!!"}"#),
+            (81, 91, (O_L, 2026, 12, 15, 23, 3, 20, 0), br#"{"display":"Testing, testing; is this thing on?","pastedContents":{},"timestamp":1797375800,"project":"/home/user/Projects/","sessionId":"8d12fdcc-1470-46f8-96c3-c7ed65cf6687"}"#),
+            (12, 22, (O_L, 2026, 12, 5, 2, 51, 48, 0), br#"{"unixTime":1796439108,"totalBytes":8988601,"processList":[{"process":"\/usr\/libexec\/runningboardd","sizeBytes":2695351},{"process":"\/System\/Library\/PrivateFrameworks\/ChronoCore.framework\/Support\/chronod","sizeBytes":810877},{"process":"\/usr\/libexec\/dasd","sizeBytes":784104},{"process":"\/System\/Library\/PrivateFrameworks\/BiomeStreams.framework\/Support\/BiomeAgent","sizeBytes":560792},{"process":"\/System\/Library\/PrivateFrameworks\/SkyLight.framework\/Versions\/A\/Resources\/WindowServer","sizeBytes":469644},{"process":"\/System\/Library\/CoreServices\/MenuBarAgent.app\/Contents\/MacOS\/MenuBarAgent","sizeBytes":355672},{"process":"\/usr\/libexec\/duetexpertd","sizeBytes":227854},{"process":"\/System\/Library\/PrivateFrameworks\/GeoServices.framework\/Versions\/A\/XPCServices\/com.apple.geod.xpc\/Contents\/MacOS\/com.apple.geod","sizeBytes":227623},{"process":"\/System\/Library\/PrivateFrameworks\/CoreAnalytics.framework\/Support\/analyticsagent","sizeBytes":136224},{"process":"\/usr\/sbin\/coreaudiod","sizeBytes":123622},{"process":"\/usr\/libexec\/biomesyncd","sizeBytes":122060},{"process":"\/usr\/libexec\/rapportd","sizeBytes":116387},{"process":"\/System\/Applications\/Messages.app\/Contents\/MacOS\/Messages","sizeBytes":111528},{"process":"\/usr\/libexec\/storagekitd","sizeBytes":84344},{"process":"\/usr\/libexec\/diskarbitrationd","sizeBytes":77424},{"process":"\/usr\/libexec\/networkserviceproxy","sizeBytes":72384},{"process":"\/System\/Library\/PrivateFrameworks\/CoreSuggestions.framework\/Versions\/A\/Support\/suggestd","sizeBytes":65620},{"process":"\/System\/Library\/CoreServices\/WallpaperAgent.app\/Contents\/MacOS\/WallpaperAgent","sizeBytes":62564},{"process":"\/usr\/libexec\/sharingd","sizeBytes":61376},{"process":"\/System\/Library\/PrivateFrameworks\/GeoAnalytics.framework\/geoanalyticsd","sizeBytes":60348},{"process":"\/System\/Library\/PrivateFrameworks\/PhotoAnalysis.framework\/Versions\/A\/Support\/photoanalysisd","sizeBytes":57615},{"process":"\/System\/Library\/PrivateFrameworks\/CascadeSets.framework\/Versions\/A\/XPCServices\/SetStoreUpdateService.xpc\/Contents\/MacOS\/SetStoreUpdateService","sizeBytes":57424},{"process":"\/System\/Library\/PrivateFrameworks\/PhotoLibraryServices.framework\/Versions\/A\/Support\/photolibraryd","sizeBytes":56333},{"process":"\/usr\/libexec\/locationd","sizeBytes":52967},{"process":"\/System\/Library\/PrivateFrameworks\/DoNotDisturbServer.framework\/Support\/donotdisturbd","sizeBytes":50236},{"process":"\/usr\/libexec\/routined","sizeBytes":47220},{"process":"\/System\/Library\/PrivateFrameworks\/IntelligencePlatformCompute.framework\/Versions\/A\/XPCServices\/IntelligencePlatformComputeService.xpc\/Contents\/MacOS\/IntelligencePlatformComputeService","sizeBytes":44708},{"process":"\/System\/Library\/PrivateFrameworks\/CallHistory.framework\/Support\/CallHistorySyncHelper","sizeBytes":44466},{"process":"\/System\/Library\/PrivateFrameworks\/WeatherDaemon.framework\/weatherd","sizeBytes":44140},{"process":"\/System\/Library\/PrivateFrameworks\/MapsSync.framework\/mapssyncd","sizeBytes":43452},{"process":"\/System\/Library\/PrivateFrameworks\/NewsDaemon.framework\/newsd","sizeBytes":43452},{"process":"\/System\/Library\/PrivateFrameworks\/TrialServer.framework\/Versions\/A\/XPCServices\/TrialArchivingService.xpc\/Contents\/MacOS\/TrialArchivingService","sizeBytes":43452},{"process":"\/usr\/libexec\/airportd","sizeBytes":42791},{"process":"\/System\/Library\/PrivateFrameworks\/DataAccess.framework\/Support\/dataaccessd","sizeBytes":42408},{"process":"\/System\/Library\/PrivateFrameworks\/MediaAnalysis.framework\/Versions\/A\/mediaanalysisd","sizeBytes":41082},{"process":"\/System\/Library\/PrivateFrameworks\/SyncedDefaults.framework\/Support\/syncdefaultsd","sizeBytes":35760},{"process":"\/System\/Library\/CoreServices\/loginwindow.app\/Contents\/MacOS\/loginwindow","sizeBytes":35401},{"process":"\/System\/Library\/PrivateFrameworks\/AgentSessionKitRuntime.framework\/Versions\/A\/agentstored","sizeBytes":33364},{"process":"\/System\/Library\/CoreServices\/ControlCenter.app\/Contents\/MacOS\/ControlCenter","sizeBytes":32191},{"process":"\/System\/Library\/ExtensionKit\/Extensions\/WallpaperImageExtension.appex\/Contents\/MacOS\/WallpaperImageExtension","sizeBytes":32032},{"process":"\/System\/Library\/CoreServices\/UniversalControl.app\/Contents\/MacOS\/UniversalControl","sizeBytes":30038},{"process":"\/usr\/sbin\/bluetoothd","sizeBytes":26821},{"process":"\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd","sizeBytes":26146},{"process":"\/usr\/libexec\/configd","sizeBytes":24601},{"process":"\/System\/Library\/CoreServices\/UIKitSystem.app\/Contents\/MacOS\/UIKitSystem","sizeBytes":22942},{"process":"\/System\/Library\/PrivateFrameworks\/AssistantServices.framework\/Versions\/A\/Support\/assistantd","sizeBytes":22922},{"process":"\/System\/Library\/PrivateFrameworks\/UserActivity.framework\/Agents\/useractivityd","sizeBytes":22846},{"process":"\/System\/Library\/PrivateFrameworks\/CoreParsec.framework\/parsecd","sizeBytes":22070},{"process":"\/System\/Library\/CoreServices\/powerd.bundle\/powerd","sizeBytes":21051},{"process":"\/System\/Applications\/Siri AI.app\/Contents\/MacOS\/Siri AI","sizeBytes":20556}],"type":"File Rotate","record":"logd statistics","file":"Special\/00000000000048f4.tracev3"}"#),
+            (64, 74, (O_L, 2026, 12, 5, 2, 51, 50, 0), br#"{"record":"logd snapshot","client":"\/usr\/bin\/log","unixTime":1796439110}"#),
         ],
         line!(),
     ),
-    // TODO: add equivalent with leading "time" field.
-
     // ---------------------------------------------------------------------------------------------
     //
     // Chrome cv_debug.log format
@@ -5150,9 +5016,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     //     01234567890123456789012345678901234567890
     //     {"logTime": "0226/052726", "correlationVector":"C3BF38D097234ED3A46F33A1C497BF65","action":"FETCH_UX_CONFIG", "result":""}
     //
-    #[cfg(any(regex = "126", regex = "ALL"))]
+    #[cfg(any(regex = "116", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        126,
+        116,
         counter!(DP_KEY),
         concat!(r#""(LOGTIME|LogTime|logTime|logtime)""#, RP_BLANKq, ":", RP_BLANKq, "\"", CGP_MONTHm, D_Deq, CGP_DAYde, D_DHcdqus, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, "\""),
         DfaU8,
@@ -5173,9 +5039,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     // to be a datetime but is not the formal log timestamp. In other words, most likely to cause
     // errant matches. One reason they are declared last and so attempted last.
     //
-    #[cfg(any(regex = "127", regex = "ALL"))]
+    #[cfg(any(regex = "117", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        127,
+        117,
         counter!(DP_KEY),
         concat!(RP_LB, CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, D_SF, CGP_FRACTIONAL19, RP_BLANKq, CGP_TZz, RP_RB),
         // DfaU8, // fails to build; exceeded DFA state limit of 226.
@@ -5190,9 +5056,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "128", regex = "ALL"))]
+    #[cfg(any(regex = "118", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        128,
+        118,
         counter!(DP_KEY),
         concat!(RP_LB, CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, D_SF, CGP_FRACTIONAL19, RP_BLANKq, CGP_TZzc, RP_RB),
         DfaU8,
@@ -5206,9 +5072,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "129", regex = "ALL"))]
+    #[cfg(any(regex = "119", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        129,
+        119,
         counter!(DP_KEY),
         concat!(RP_LB, CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, D_SF, CGP_FRACTIONAL369, RP_BLANKq, CGP_TZzp, RP_RB),
         DfaU8,
@@ -5223,9 +5089,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "130", regex = "ALL"))]
+    #[cfg(any(regex = "120", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        130,
+        120,
         counter!(DP_KEY),
         concat!(RP_LB, CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, D_SF, CGP_FRACTIONAL369, RP_BLANKq, CGP_TZZ_U, RP_RB), // reduced
         //DfaU8, // 30+m build time
@@ -5247,9 +5113,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "131", regex = "ALL"))]
+    #[cfg(any(regex = "121", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        131,
+        121,
         counter!(DP_KEY),
         concat!(RP_LB, CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, D_SF, CGP_FRACTIONAL369, RP_RB),
         DfaU8,
@@ -5262,9 +5128,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "132", regex = "ALL"))]
+    #[cfg(any(regex = "122", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        132,
+        122,
         counter!(DP_KEY),
         concat!(RP_NOALNUMb, CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, D_SF, CGP_FRACTIONAL369, RP_BLANKq, CGP_TZz, RP_NODIGIT),
         //DfaU8, // fails to build
@@ -5279,9 +5145,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "133", regex = "ALL"))]
+    #[cfg(any(regex = "123", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        133,
+        123,
         counter!(DP_KEY),
         concat!(RP_NOALNUMb, CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, D_SF, CGP_FRACTIONAL369, RP_BLANKq, CGP_TZzc, RP_NODIGIT),
         //DfaU8, // fails to build
@@ -5296,9 +5162,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "134", regex = "ALL"))]
+    #[cfg(any(regex = "124", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        134,
+        124,
         counter!(DP_KEY),
         concat!(RP_NOALNUMb, CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, D_SF, CGP_FRACTIONAL369, RP_BLANKq, CGP_TZzp, RP_NODIGIT),
         //DfaU8, // fails to build
@@ -5315,9 +5181,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "135", regex = "ALL"))]
+    #[cfg(any(regex = "125", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        135,
+        125,
         counter!(DP_KEY),
         concat!(RP_NOALNUMb, CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, D_SF, CGP_FRACTIONAL369, RP_BLANKq, CGP_TZZ_U, RP_NOALPHA), // reduced
         //DfaU8, // 30+m build time
@@ -5338,9 +5204,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "136", regex = "ALL"))]
+    #[cfg(any(regex = "126", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        136,
+        126,
         counter!(DP_KEY),
         concat!(RP_NOALNUMb, CGP_YEAR, D_Deq, CGP_MONTHm, D_Deq, CGP_DAYde, D_DHcdq, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, D_SF, CGP_FRACTIONAL369, RP_NODIGIT),
         // DfaU8, // fails to build
@@ -5413,9 +5279,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     //
     // dtf7-20-LEVELS.log
     //
-    #[cfg(any(regex = "137", regex = "ALL", regex = "TEST"))]
+    #[cfg(any(regex = "127", regex = "ALL", regex = "TEST"))]
     ERE_REGEX_DATETIME!(
-        137,
+        127,
         counter!(DP_KEY),
         concat!(RP_NOALNUMb, CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANKq, CGP_TZz, RP_NODIGIT),
         // DfaU8, // fails to build
@@ -5430,9 +5296,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "138", regex = "ALL"))]
+    #[cfg(any(regex = "128", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        138,
+        128,
         counter!(DP_KEY),
         concat!(RP_NOALNUMb, CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANKq, CGP_TZzc, RP_NODIGIT),
         // DfaU8, // fails to build
@@ -5448,9 +5314,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "139", regex = "ALL", regex = "TEST"))]
+    #[cfg(any(regex = "129", regex = "ALL", regex = "TEST"))]
     ERE_REGEX_DATETIME!(
-        139,
+        129,
         counter!(DP_KEY),
         concat!(RP_NOALNUMb, CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANKq, CGP_TZzp, RP_NODIGIT),
         //DfaU8, // fails to build
@@ -5465,9 +5331,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "140", regex = "ALL"))]
+    #[cfg(any(regex = "130", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        140,
+        130,
         counter!(DP_KEY),
         concat!(RP_NOALNUMb, CGP_YEAR, D_Dq, CGP_MONTHm, D_Dq, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANKq, CGP_TZZ_U, RP_NOALPHA), // reduced
         //DfaU8, // 19m build time
@@ -5486,9 +5352,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "141", regex = "ALL", regex = "TEST"))]
+    #[cfg(any(regex = "131", regex = "ALL", regex = "TEST"))]
     ERE_REGEX_DATETIME!(
-        141,
+        131,
         counter!(DP_KEY),
         concat!(RP_NOALNUMb, CGP_YEAR, D_Deq, CGP_MONTHm, D_Deq, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_NOALNUM),
         //DfaU8, // fails to build
@@ -5507,9 +5373,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         line!(),
     ),
     // variation of prior using single-digit months and hours; Issue #64
-    #[cfg(any(regex = "142", regex = "ALL"))]
+    #[cfg(any(regex = "132", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        142,
+        132,
         counter!(DP_KEY),
         concat!(RP_NOALNUMb, CGP_YEAR, D_Deq, CGP_MONTHms, D_Deq, CGP_DAYde, D_DHcdqu, CGP_HOUR_sd, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_NOALNUM),
         FlatLockstepNfaU8,
@@ -5534,9 +5400,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     //
     // another general match variation
     //
-    #[cfg(any(regex = "143", regex = "ALL"))]
+    #[cfg(any(regex = "133", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        143,
+        133,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa, RP_dcq, RP_BLANK12, CGP_MONTHBb, RP_BLANK, CGP_DAYde, RP_cq, RP_BLANK12, CGP_YEAR, RP_cq, RP_BLANK12, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK12, CGP_TZz, RP_NODIGIT),
         //DfaU8, // 28m build time
@@ -5557,9 +5423,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "144", regex = "ALL"))]
+    #[cfg(any(regex = "134", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        144,
+        134,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa, RP_dcq, RP_BLANK12, CGP_MONTHBb, RP_BLANK, CGP_DAYde, RP_cq, RP_BLANK12, CGP_YEAR, RP_cq, RP_BLANK12, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK12, CGP_TZzc, RP_NODIGIT),
         // DfaU8, // 29m build time
@@ -5583,9 +5449,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "145", regex = "ALL"))]
+    #[cfg(any(regex = "135", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        145,
+        135,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa, RP_dcq, RP_BLANK12, CGP_MONTHBb, RP_BLANK, CGP_DAYde, RP_cq, RP_BLANK12, CGP_YEAR, RP_cq, RP_BLANK12, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK12, CGP_TZzp, RP_NODIGIT),
         // DfaU8, // 27m build time
@@ -5606,9 +5472,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "146", regex = "ALL"))]
+    #[cfg(any(regex = "136", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        146,
+        136,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa3, RP_BLANK12, CGP_MONTHb, RP_BLANK, CGP_DAYde, RP_cq, RP_BLANK12, CGP_YEAR, RP_cq, RP_BLANK12, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK12, CGP_TZZ_U, RP_NOALPHA), // reduced
         //DfaU8, // 27m build time
@@ -5628,9 +5494,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "147", regex = "ALL"))]
+    #[cfg(any(regex = "137", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        147,
+        137,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa3, RP_BLANK12, CGP_MONTHB, RP_BLANK, CGP_DAYde, RP_cq, RP_BLANK12, CGP_YEAR, RP_cq, RP_BLANK12, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK12, CGP_TZZ_U, RP_NOALPHA), // reduced
         //DfaU8, // 27m build time
@@ -5644,9 +5510,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "148", regex = "ALL"))]
+    #[cfg(any(regex = "138", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        148,
+        138,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa, RP_dcq, RP_BLANK12, CGP_MONTHBb, RP_BLANK, CGP_DAYde, RP_cq, RP_BLANK12, CGP_YEAR, RP_cq, RP_BLANK12, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_NOALNUM),
         // DfaU8, // 19m build time
@@ -5672,9 +5538,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         line!(),
     ),
     //
-    #[cfg(any(regex = "149", regex = "ALL"))]
+    #[cfg(any(regex = "139", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        149,
+        139,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa, RP_dcq, RP_BLANK12, CGP_MONTHBb, RP_BLANK, CGP_DAYde, RP_cq, RP_BLANK12, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK12, CGP_YEAR, RP_BLANK12q, CGP_TZz, RP_NODIGIT),
         // DfaU8, // 29m build time
@@ -5694,9 +5560,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "150", regex = "ALL"))]
+    #[cfg(any(regex = "140", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        150,
+        140,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa, RP_dcq, RP_BLANK12, CGP_MONTHBb, RP_BLANK, CGP_DAYde, RP_cq, RP_BLANK12, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK12, CGP_YEAR, RP_BLANK12q, CGP_TZzc, RP_NODIGIT),
         // DfaU8, // 30+m build time
@@ -5719,9 +5585,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "151", regex = "ALL"))]
+    #[cfg(any(regex = "141", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        151,
+        141,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa, RP_dcq, RP_BLANK12, CGP_MONTHBb, RP_BLANK, CGP_DAYde, RP_cq, RP_BLANK12, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK12, CGP_YEAR, RP_BLANK12q, CGP_TZzp, RP_NODIGIT),
         // DfaU8, // 29m build time
@@ -5741,9 +5607,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "152", regex = "ALL"))]
+    #[cfg(any(regex = "142", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        152,
+        142,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa3, RP_BLANK12, CGP_MONTHb, RP_BLANK, CGP_DAYde, RP_cq, RP_BLANK12, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK12, CGP_YEAR, RP_BLANK12q, CGP_TZZ_U, RP_NOALPHA), // reduced
         // DfaU8, // 28m build time
@@ -5765,9 +5631,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "153", regex = "ALL"))]
+    #[cfg(any(regex = "143", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        153,
+        143,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa, RP_dcq, RP_BLANK12, CGP_MONTHBb, RP_BLANK, CGP_DAYde, RP_cq, RP_BLANK12, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK12, CGP_YEAR, RP_NOALNUM),
         // DfaU8, // 27m build time
@@ -5800,9 +5666,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     //      INFO Jun-16 14:09:58 === Started libdnf-0.31.0 ===
     //      DEBUG Jun-16 14:09:58 fetching rpmdb
     //
-    #[cfg(any(regex = "154", regex = "ALL"))]
+    #[cfg(any(regex = "144", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        154,
+        144,
         counter!(DP_KEY),
         concat!("^", RP_LEVELS, RP_BLANKSq, "[:]?", RP_BLANKSq, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_YEAR, RP_BLANK, CGP_TZZ_U, RP_NOALNUM),
         DfaU8,
@@ -5815,9 +5681,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "155", regex = "ALL"))]
+    #[cfg(any(regex = "145", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        155,
+        145,
         counter!(DP_KEY),
         concat!("^", RP_LEVELS, RP_BLANKSq, "[:]?", RP_BLANKSq, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_YEAR, RP_BLANK, CGP_TZzc, RP_NOALNUM),
         DfaU8,
@@ -5830,9 +5696,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "156", regex = "ALL"))]
+    #[cfg(any(regex = "146", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        156,
+        146,
         counter!(DP_KEY),
         concat!("^", RP_LEVELS, RP_BLANKSq, "[:]?", RP_BLANKSq, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_YEAR, RP_BLANK, CGP_TZz, RP_NOALNUM),
         DfaU8,
@@ -5846,9 +5712,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "157", regex = "ALL"))]
+    #[cfg(any(regex = "147", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        157,
+        147,
         counter!(DP_KEY),
         concat!("^", RP_LEVELS, RP_BLANKSq, "[:]?", RP_BLANKSq, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_YEAR, RP_BLANK, CGP_TZzp, RP_NOALNUM),
         DfaU8,
@@ -5862,9 +5728,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "158", regex = "ALL"))]
+    #[cfg(any(regex = "148", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        158,
+        148,
         counter!(DP_KEY),
         concat!("^", RP_LEVELS, RP_BLANKSq, "[:]?", RP_BLANKSq, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_YEAR, RP_NOALNUM),
         DfaU8,
@@ -5877,9 +5743,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "159", regex = "ALL"))]
+    #[cfg(any(regex = "149", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        159,
+        149,
         counter!(DP_KEY),
         concat!("^", RP_LEVELS, RP_BLANKSq, "[:]?", RP_BLANKSq, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_NOALNUM),
         DfaU8,
@@ -5903,9 +5769,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     //     [    0.000002] kernel: KERNEL supported cpus:
     //     [    0.000002] kernel:   Intel GenuineIntel
     //
-    #[cfg(any(regex = "160", regex = "ALL"))]
+    #[cfg(any(regex = "150", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        160,
+        150,
         counter!(DP_KEY),
         concat!(r"^\[", RP_BLANKSq, CGP_UPTIME_F, r"\]", RP_BLANK),
         DfaU8,
@@ -5928,9 +5794,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     //     [+2.80s] DEBUG: XServer 0: Got signal from X server :0
     //     [+2147.35s] DEBUG: Seat seat0: Display server stopped
     //
-    #[cfg(any(regex = "161", regex = "ALL"))]
+    #[cfg(any(regex = "151", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        161,
+        151,
         counter!(DP_KEY),
         concat!(r"^\[", RP_BLANKSq, r"\+", CGP_UPTIME_F23, r"s\]", RP_BLANK),
         DfaU8,
@@ -5948,9 +5814,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     //
     // same pattern as prior without specifying leading RP_LEVELS, e.g. `DEBUG`, with leading day of week
     //
-    #[cfg(any(regex = "162", regex = "ALL"))]
+    #[cfg(any(regex = "152", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        162,
+        152,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa3, RP_BLANK, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_YEAR, RP_BLANK, CGP_TZZ_U, RP_NOALNUM),
         // DfaU8, // 30+m build time
@@ -5965,9 +5831,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "163", regex = "ALL"))]
+    #[cfg(any(regex = "153", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        163,
+        153,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa3, RP_BLANK, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_YEAR, RP_BLANK, CGP_TZzc, RP_NOALNUM),
         // DfaU8, // 21m build time
@@ -5981,9 +5847,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "164", regex = "ALL"))]
+    #[cfg(any(regex = "154", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        164,
+        154,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa3, RP_BLANK, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_YEAR, RP_BLANK, CGP_TZz, RP_NOALNUM),
         // DfaU8, // 21m build time
@@ -5997,9 +5863,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "165", regex = "ALL"))]
+    #[cfg(any(regex = "155", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        165,
+        155,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa3, RP_BLANK, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_YEAR, RP_BLANK, CGP_TZzp, RP_NOALNUM),
         // DfaU8, // 21m buld time
@@ -6014,9 +5880,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         line!(),
     ),
     // same pattern as prior swapped year and timezone
-    #[cfg(any(regex = "166", regex = "ALL"))]
+    #[cfg(any(regex = "156", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        166,
+        156,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa3, RP_BLANK, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_TZZ_U, RP_BLANK, CGP_YEAR, RP_NOALNUM),
         // DfaU8, // 30+m build time
@@ -6031,9 +5897,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "167", regex = "ALL"))]
+    #[cfg(any(regex = "157", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        167,
+        157,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa3, RP_BLANK, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_TZzc, RP_BLANK, CGP_YEAR, RP_NOALNUM),
         // DfaU8, // 21m build time
@@ -6047,9 +5913,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "168", regex = "ALL"))]
+    #[cfg(any(regex = "158", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        168,
+        158,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa3, RP_BLANK, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_TZz, RP_BLANK, CGP_YEAR, RP_NOALNUM),
         // DfaU8, // 21m build time
@@ -6063,9 +5929,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "169", regex = "ALL"))]
+    #[cfg(any(regex = "159", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        169,
+        159,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_DAYa3, RP_BLANK, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_TZzp, RP_BLANK, CGP_YEAR, RP_NOALNUM),
         // DfaU8, // 21m build time
@@ -6080,9 +5946,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         line!(),
     ),
     // same pattern as prior without leading day of week
-    #[cfg(any(regex = "170", regex = "ALL"))]
+    #[cfg(any(regex = "160", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        170,
+        160,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_YEAR, RP_BLANK, CGP_TZZ_U, RP_NOALNUM),
         // DfaU8, // 27m build time
@@ -6097,9 +5963,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "171", regex = "ALL"))]
+    #[cfg(any(regex = "161", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        171,
+        161,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_YEAR, RP_BLANK, CGP_TZzc, RP_NOALNUM),
         //DfaU8, // 12m build time
@@ -6113,9 +5979,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "172", regex = "ALL"))]
+    #[cfg(any(regex = "162", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        172,
+        162,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_YEAR, RP_BLANK, CGP_TZz, RP_NOALNUM),
         //DfaU8, // 12m build time
@@ -6129,9 +5995,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "173", regex = "ALL"))]
+    #[cfg(any(regex = "163", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        173,
+        163,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_YEAR, RP_BLANK, CGP_TZzp, RP_NOALNUM),
         // DfaU8, // 11m build time
@@ -6146,9 +6012,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         line!(),
     ),
     // same pattern as prior but swapped year and timezone
-    #[cfg(any(regex = "174", regex = "ALL"))]
+    #[cfg(any(regex = "164", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        174,
+        164,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_TZZ_U, RP_BLANK, CGP_YEAR, RP_NOALNUM),
         // DfaU8, // 30+m build time
@@ -6163,9 +6029,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "175", regex = "ALL"))]
+    #[cfg(any(regex = "165", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        175,
+        165,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_TZzc, RP_BLANK, CGP_YEAR, RP_NOALNUM),
         // DfaU8, // 12m build time
@@ -6179,9 +6045,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "176", regex = "ALL"))]
+    #[cfg(any(regex = "166", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        176,
+        166,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_TZz, RP_BLANK, CGP_YEAR, RP_NOALNUM),
         // DfaU8, // 11m build time
@@ -6195,9 +6061,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "177", regex = "ALL"))]
+    #[cfg(any(regex = "167", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        177,
+        167,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_TZzp, RP_BLANK, CGP_YEAR, RP_NOALNUM),
         // DfaU8, // 11m build time
@@ -6212,9 +6078,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         line!(),
     ),
     // same pattern as prior without timezone
-    #[cfg(any(regex = "178", regex = "ALL"))]
+    #[cfg(any(regex = "168", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        178,
+        168,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_BLANK, CGP_YEAR, RP_NOALNUM),
         // DfaU8, // 13m build time
@@ -6229,9 +6095,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         line!(),
     ),
     // same pattern as prior without timezone or year
-    #[cfg(any(regex = "179", regex = "ALL"))]
+    #[cfg(any(regex = "169", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        179,
+        169,
         counter!(DP_KEY),
         concat!(RP_NOALPHAb, CGP_MONTHBb, D_D, CGP_DAYde, D_DHcdqu, CGP_HOUR, D_T, CGP_MINUTE, D_T, CGP_SECOND, RP_NOALNUM),
         // DfaU8, 7m build time
@@ -6252,9 +6118,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     // [29-08-24 13:17:25] info: Program: Starting Squirrel Updater: --install . --rerunningWithoutUAC
     // [29-08-24 13:17:25] info: Program: Starting install, writing to C:\Users\user1\AppData\Local\SquirrelTemp
     //
-    #[cfg(any(regex = "180", regex = "ALL"))]
+    #[cfg(any(regex = "170", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        180,
+        170,
         counter!(DP_KEY),
         concat!(RP_LB, CGP_DAYd, D_D, CGP_MONTHm, D_D, CGP_YEARy, D_DHcd, CGP_HOUR, D_Tcd, CGP_MINUTE, D_Tcd, CGP_SECOND, RP_RB),
         DfaU8,
@@ -6291,9 +6157,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     // worse is it switches formats depending upon the message type. 🙄🙄🙄
     // So the regex here is pretty loose.
     //
-    #[cfg(any(regex = "181", regex = "ALL"))]
+    #[cfg(any(regex = "171", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        181,
+        171,
         counter!(DP_KEY),
         concat!("(^|[[:blank:]])", CGP_YEAR, "-", CGP_MONTHm_sd, "-", CGP_DAYde, r"[\+T]", CGP_HOUR_sd, "-", CGP_MINUTE_sd, "-", CGP_SECOND_sd, D_SF, CGP_FRACTIONAL369, RP_NOALNUMpm),
         DfaU8,
@@ -6327,9 +6193,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     //      INFO   : [04/10/2025 12:45:55:442] [CheckFX                                 ]: Custom Action is starting...
     //      INFO   : [04/10/2025 12:45:55:442] [CheckFX                                 ]: CoInitializeEx - COM initialization Apartment Threaded...
     //
-    #[cfg(any(regex = "182", regex = "ALL"))]
+    #[cfg(any(regex = "172", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        182,
+        172,
         counter!(DP_KEY),
         concat!(RP_LB, CGP_MONTHm, D_D, CGP_DAYd, D_D, CGP_YEAR, D_DHcd, CGP_HOUR, D_Teq, CGP_MINUTE, D_Tcd, CGP_SECOND, D_Tcdc, CGP_FRACTIONAL369, RP_RB),
         DfaU8,
@@ -6347,9 +6213,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     //
     //     [ 2/21/2024 07:06.54] 840.860>  - LsapGenerateRandomDomainSid: RtlAllocateAndInitializeSid returned 0x0
     //
-    #[cfg(any(regex = "183", regex = "ALL"))]
+    #[cfg(any(regex = "173", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        183,
+        173,
         counter!(DP_KEY),
         concat!(RP_LB, RP_BLANKq, CGP_MONTHm_sd, D_D, CGP_DAYd, D_D, CGP_YEAR, D_DHcd, CGP_HOUR, D_Te, CGP_MINUTE, D_Tcd, CGP_SECOND, RP_RB),
         DfaU8,
@@ -6368,9 +6234,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     //      10/11/2022 14:14:04.751 [7712]: Native image used by one or more roots, cannot be uninstalled
     //      10/11/2022 14:14:04.754 [7712]: ngen returning 0x00000000
     //
-    #[cfg(any(regex = "184", regex = "ALL"))]
+    #[cfg(any(regex = "174", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        184,
+        174,
         counter!(DP_KEY),
         concat!("^", CGP_MONTHm_sd, D_D, CGP_DAYd, D_D, CGP_YEAR, D_DHcd, CGP_HOUR_sd, D_Tcd, CGP_MINUTE_sd, D_Tcd, CGP_SECOND_sd, D_Tcdc, CGP_FRACTIONAL369, RP_NOALNUMpm),
         DfaU8,
@@ -6388,9 +6254,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     //      [ 2/21 07:06:54] 840.860>  - In LsapSetRandomDomainSid()
     //      [ 2/21 07:06:55] 840.860>  - LsapGenerateRandomDomainSid: RtlAllocateAndInitializeSid returned 0x0
     //
-    #[cfg(any(regex = "185", regex = "ALL"))]
+    #[cfg(any(regex = "175", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        185,
+        175,
         counter!(DP_KEY),
         concat!(RP_LB, RP_BLANKq, CGP_MONTHm_sd, D_D, CGP_DAYde, D_DHcd, CGP_HOUR, D_Te, CGP_MINUTE, D_Te, CGP_SECOND, RP_RB),
         DfaU8,
@@ -6417,9 +6283,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     //      11/28/2018 19:17:56 - 6 Successful PFRO operations
     //      05-07-2022 05:28 : DTC Install error = 0, Action: None, o
     //
-    #[cfg(any(regex = "186", regex = "ALL"))]
+    #[cfg(any(regex = "176", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        186,
+        176,
         counter!(DP_KEY),
         concat!("^", CGP_MONTHm_sd, D_D, CGP_DAYd, D_D, CGP_YEAR, D_DHcd, CGP_HOUR_sd, D_Te, CGP_MINUTE_sd, D_Te, CGP_SECOND_sd, RP_NOALNUMpm),
         DfaU8,
@@ -6441,9 +6307,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     //      [0509/110534.597:ERROR:installer\mini_installer\setup\install_worker.cc:152] Failed creating a firewall rules. Continuing with install.
     //      [0509/110534.660:VERBOSE1:installer\util\vivaldi_setup_util.cc:445] Initial command line:
     //
-    #[cfg(any(regex = "187", regex = "ALL"))]
+    #[cfg(any(regex = "177", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        187,
+        177,
         counter!(DP_KEY),
         concat!(RP_NOALNUMb, CGP_MONTHm, D_Deq, CGP_DAYd, D_DHcds, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, D_SF, CGP_FRACTIONAL369, RP_NOALNUM),
         // DfaU8, // exceeded DFA state limit of 162
@@ -6463,9 +6329,9 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
     //      {"logTime": "0425/073721", "correlationVector":"63EBBED7FB5845DDB9AF2810D983A3BD","action":"FETCH_UX_CONFIG", "result":""}
     //      {"logTime": "0425/073750", "correlationVector":"8Ffe+ZgWUZAP9cYd0PWnWm","action":"EXTENSION_UPDATE_SERVICE", "result":""}
     //
-    #[cfg(any(regex = "188", regex = "ALL"))]
+    #[cfg(any(regex = "178", regex = "ALL"))]
     ERE_REGEX_DATETIME!(
-        188,
+        178,
         counter!(DP_KEY),
         concat!(RP_NOALNUMb, CGP_MONTHm, D_Deq, CGP_DAYd, D_DHcds, CGP_HOUR, D_Teq, CGP_MINUTE, D_Teq, CGP_SECOND, RP_NOALNUM),
         // DfaU8, // exceeded DFA state limit of 162
@@ -6485,8 +6351,8 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
 /// This value depends upon build cfg of env var `S4_BUILD_REGEX`.
 pub const DATETIME_PARSE_DATAS_LEN: usize = counter_last!(DP_KEY);
 
-/// the maximum possible length of `DATETIME_PARSE_DATAS`, i.e. the last regex ID
-pub const DATETIME_PARSE_DATAS_LEN_MAX: usize = 188;
+/// the maximum possible length of `DATETIME_PARSE_DATAS`, i.e. the last regex ID.
+pub const DATETIME_PARSE_DATAS_LEN_MAX: usize = 178;
 
 /// Check if the `regex_id` is in the compiled `DATETIME_PARSE_DATAS`.
 /// `DATETIME_PARSE_DATAS` may vary depending upon build cfg of env var `REGEX`.
