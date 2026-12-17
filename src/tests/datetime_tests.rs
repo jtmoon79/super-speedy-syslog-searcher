@@ -844,7 +844,7 @@ fn test_DATETIME_PARSE_DATAS_test_cases(regex_id: RegexId) {
                 assert_eq!(
                     (dta, dtb),
                     (a, b),
-                    "For regex #{} dtpd at line {:?} unexpected index returned\n  test data \"{}\"\n  expect {:?} {:?}\n  actual {:?} {:?}\n",
+                    "For regex #{} dtpd at line {:?}, test input index {i}, unexpected index returned\n  test data \"{}\"\n  expect {:?} {:?}\n  actual {:?} {:?}\n",
                     dtpd.regex_id,
                     dtpd._line_num,
                     s,
@@ -874,14 +874,14 @@ fn test_DATETIME_PARSE_DATAS_test_cases(regex_id: RegexId) {
                     );
                     assert_eq!(
                         dt, capdata.dt,
-                        "For regex #{} dtpd at line {:?} unexpected datetime returned\n  test data {:?}\n  expect {:?}\n  actual {:?}\n",
+                        "For regex #{} dtpd at line {:?}, test input index {i}, unexpected datetime returned\n  test data {:?}\n  expect {:?}\n  actual {:?}\n",
                         dtpd.regex_id, dtpd._line_num, s, dt, capdata.dt,
                     );
                 }
             }
             None => {
                 panic!(
-                    "Failed regex #{} dtpd declared at line {}\ntest data {:?}\nregex \"{}\"",
+                    "Failed regex #{} dtpd declared at line {}, test input index {i}\ntest data {:?}\nregex \"{}\"",
                     dtpd.regex_id, dtpd._line_num, s, dtpd.regex_pattern
                 );
             }
