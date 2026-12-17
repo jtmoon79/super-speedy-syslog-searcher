@@ -26,8 +26,8 @@ const ENV_BUILD_REGEX_NO_REBUILD: &str = "S4_BUILD_REGEX_NO_REBUILD";
 const REGEX_ALL: &str = "ALL";
 const REGEX_TEST: &str = "TEST";
 const CONFIG_REGEX: &str = "regex";
-/// This must match `datetime.rs` value `DATETIME_PARSE_DATAS_LEN_MAX`
-pub const DATETIME_PARSE_DATAS_LEN: usize = 188;
+/// XXX: this must match `datetime.rs` value `DATETIME_PARSE_DATAS_LEN_MAX`
+pub const DATETIME_PARSE_DATAS_LEN: usize = 178;
 
 pub const PATH_FILE_TIMESTAMP: &str = "timestamp.txt";
 const PATH_FILE_BUILD_TIME: &str = "build_time.rs";

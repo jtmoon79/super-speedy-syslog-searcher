@@ -25,8 +25,8 @@ const ENV_BUILD_REGEX_NO_REBUILD: &str = "S4_BUILD_REGEX_NO_REBUILD";
 const REGEX_ALL: &str = "ALL";
 const REGEX_TEST: &str = "TEST";
 const CONFIG_REGEX: &str = "regex";
-/// This must match `datetime.rs` value `DATETIME_PARSE_DATAS_LEN_MAX`
-pub const DATETIME_PARSE_DATAS_LEN: usize = 188;
+/// XXX: this must match `datetime.rs` value `DATETIME_PARSE_DATAS_LEN_MAX`
+pub const DATETIME_PARSE_DATAS_LEN: usize = 178;
 
 fn is_env_var_truthy(env_var: &str) -> bool {
     match std::env::var(env_var) {

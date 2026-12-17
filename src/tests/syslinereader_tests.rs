@@ -391,7 +391,7 @@ fn helper_extract_dtpi_info(
 }
 
 /// test `SyslineReader::find_datetime_in_line`
-#[test_matrix(0..191)] // XXX: keep in sync with DATETIME_PARSE_DATAS_LEN_MAX + 1
+#[test_matrix(0..179)] // XXX: keep in sync with DATETIME_PARSE_DATAS_LEN_MAX + 1
 fn test_find_datetime_in_line(regex_id: RegexId) {
     let mut transcode_buffer: Bytes = Bytes::with_capacity(0);
     let mut regex_captures_attempted: Count = 0;
@@ -505,7 +505,7 @@ fn assert_parse_datetime_indexes_reused(
     assert_eq!(indexes, &expected);
 }
 
-#[test_matrix(0..191, (true, false))] // XXX: keep in sync with DATETIME_PARSE_DATAS_LEN_MAX + 1
+#[test_matrix(0..179, (true, false))] // XXX: keep in sync with DATETIME_PARSE_DATAS_LEN_MAX + 1
 /// test `SyslineReader.parse_datetime_in_line_cached`
 fn test_parse_datetime_in_line_cached(
     regex_id: RegexId,
