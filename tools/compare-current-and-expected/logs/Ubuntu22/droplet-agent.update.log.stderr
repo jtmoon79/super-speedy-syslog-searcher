@@ -28,15 +28,15 @@ File: ./logs/Ubuntu22/droplet-agent.update.log
   Processing stores:
     storage: LineReader::find_line() lines                       : hit    0, miss   13,  0.0%
     caching: LineReader::find_line() LRU cache                   : hit    1, miss    7, 12.5%, put    6
-    copying: SyslineReader::get_boxptrs()                        : sgl 1128, dbl     0, mult    0
+    copying: SyslineReader::get_boxptrs()                        : sgl 1068, dbl     0, mult    0
     storage: SyslineReader::find_sysline() syslines              : hit    0, miss    1,  0.0%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss    1,  0.0%, put    0
     caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss    1,  0.0%, put    0
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit    0, miss    7,  0.0%, put    0
     optimize:SyslineReader::ezcheck12                            : hit    0, miss    0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  105, miss   21, 83.3%, largest skipped 77
-    optimize:SyslineReader::ezcheck12d2                          : hit  668, miss  334, 66.7%, largest skipped 77
-    process: regex captures                                      : hit    0, miss  355
+    optimize:SyslineReader::ezcheck12d2                          : hit  628, miss  314, 66.7%, largest skipped 77
+    process: regex captures                                      : hit    0, miss  335
   Processing Drops:
 
 Program summary:
@@ -82,8 +82,8 @@ Managed seek calls     : 1
 Managed metadata calls : 1
 Managed open errors    : 0
 Managed evict fails    : 0
-Regex patterns known   : 188
-Regex patterns compiled: 188
+Regex patterns known   : 178
+Regex patterns compiled: 178
 Datetime filter -a     : 1999-03-03 00:00:00 +00:00 (1999-03-03 00:00:00.000000 +00:00)
 Datetime printed first :
 Datetime printed last  :
