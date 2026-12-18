@@ -73,8 +73,8 @@ Managed seek calls     : 12
 Managed metadata calls : 1
 Managed open errors    : 0
 Managed evict fails    : 0
-Regex patterns known   : 188
-Regex patterns compiled: 188
+Regex patterns known   : 178
+Regex patterns compiled: 178
 Datetime filter -a     : 1999-03-03 00:00:00 +00:00 (1999-03-03 00:00:00.000000 +00:00)
 Datetime printed first : 2025-12-21 20:14:05 +08:00 (2025-12-21 12:14:05.875000 +00:00)
 Datetime printed last  : 2025-12-21 20:14:05 +08:00 (2025-12-21 12:14:05.897000 +00:00)

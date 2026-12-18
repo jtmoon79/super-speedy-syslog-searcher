@@ -32,15 +32,15 @@ File: ./logs/synology-DS6/packages/SurveillanceStation.log
   Processing stores:
     storage: LineReader::find_line() lines                       : hit   0, miss  39,  0.0%
     caching: LineReader::find_line() LRU cache                   : hit  10, miss  20, 33.3%, put  19
-    copying: SyslineReader::get_boxptrs()                        : sgl 843, dbl    2, mult   0
+    copying: SyslineReader::get_boxptrs()                        : sgl 803, dbl    2, mult   0
     storage: SyslineReader::find_sysline() syslines              : hit   0, miss   4,  0.0%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
     caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   4,  0.0%, put   3
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   3, miss  25, 10.7%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  54, miss  35, 60.7%, largest skipped 43
-    optimize:SyslineReader::ezcheck12d2                          : hit 346, miss 410, 45.8%, largest skipped 49
-    process: regex captures                                      : hit   3, miss 442
+    optimize:SyslineReader::ezcheck12d2                          : hit 326, miss 390, 45.5%, largest skipped 49
+    process: regex captures                                      : hit   3, miss 422
   Processing Drops:
 
 Program summary:
@@ -86,8 +86,8 @@ Managed seek calls     : 6
 Managed metadata calls : 1
 Managed open errors    : 0
 Managed evict fails    : 0
-Regex patterns known   : 188
-Regex patterns compiled: 188
+Regex patterns known   : 178
+Regex patterns compiled: 178
 Datetime filter -a     : 1999-03-03 00:00:00 +00:00 (1999-03-03 00:00:00.000000 +00:00)
 Datetime printed first : 2019-06-23 21:13:20 +08:00 (2019-06-23 13:13:20.000000 +00:00)
 Datetime printed last  : 2019-08-18 21:24:50 +08:00 (2019-08-18 13:24:50.000000 +00:00)

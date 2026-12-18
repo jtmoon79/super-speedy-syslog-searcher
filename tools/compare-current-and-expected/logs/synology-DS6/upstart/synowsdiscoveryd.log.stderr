@@ -32,15 +32,15 @@ File: ./logs/synology-DS6/upstart/synowsdiscoveryd.log
   Processing stores:
     storage: LineReader::find_line() lines                       : hit   0, miss  39,  0.0%
     caching: LineReader::find_line() LRU cache                   : hit   6, miss  20, 23.1%, put  19
-    copying: SyslineReader::get_boxptrs()                        : sgl 654, dbl    2, mult   0
+    copying: SyslineReader::get_boxptrs()                        : sgl 624, dbl    2, mult   0
     storage: SyslineReader::find_sysline() syslines              : hit   0, miss   3,  0.0%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
     caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   3,  0.0%, put   2
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   2, miss  22,  8.3%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  54, miss  14, 79.4%, largest skipped 39
-    optimize:SyslineReader::ezcheck12d2                          : hit 345, miss 243, 58.7%, largest skipped 49
-    process: regex captures                                      : hit   2, miss 255
+    optimize:SyslineReader::ezcheck12d2                          : hit 325, miss 233, 58.2%, largest skipped 49
+    process: regex captures                                      : hit   2, miss 245
   Processing Drops:
 
 Program summary:
@@ -86,8 +86,8 @@ Managed seek calls     : 4
 Managed metadata calls : 1
 Managed open errors    : 0
 Managed evict fails    : 0
-Regex patterns known   : 188
-Regex patterns compiled: 188
+Regex patterns known   : 178
+Regex patterns compiled: 178
 Datetime filter -a     : 1999-03-03 00:00:00 +00:00 (1999-03-03 00:00:00.000000 +00:00)
 Datetime printed first : 2019-06-28 21:14:49 -07:00 (2019-06-29 04:14:49.000000 +00:00)
 Datetime printed last  : 2019-09-04 18:38:13 -07:00 (2019-09-05 01:38:13.000000 +00:00)

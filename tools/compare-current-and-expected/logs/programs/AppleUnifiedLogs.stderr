@@ -377,15 +377,15 @@ File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logdata.stat
   Processing stores:
     storage: LineReader::find_line() lines                       : hit    1, miss   60,  1.6%
     caching: LineReader::find_line() LRU cache                   : hit    8, miss   31, 20.5%, put   30
-    copying: SyslineReader::get_boxptrs()                        : sgl 1098, dbl     8, mult    0
+    copying: SyslineReader::get_boxptrs()                        : sgl 1038, dbl     8, mult    0
     storage: SyslineReader::find_sysline() syslines              : hit    0, miss    2,  0.0%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss    2,  0.0%, put    1
     caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss    2,  0.0%, put    1
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit    1, miss   36,  2.7%, put    0
     optimize:SyslineReader::ezcheck12                            : hit    0, miss    0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   63, miss   55, 53.4%, largest skipped 27
-    optimize:SyslineReader::ezcheck12d2                          : hit  507, miss  481, 51.3%, largest skipped 27
-    process: regex captures                                      : hit    2, miss  534
+    optimize:SyslineReader::ezcheck12d2                          : hit  477, miss  451, 51.4%, largest skipped 27
+    process: regex captures                                      : hit    2, miss  504
   Processing Drops:
 
 File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logdata.statistics.1.jsonl
@@ -455,15 +455,15 @@ File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logdata.stat
   Processing stores:
     storage: LineReader::find_line() lines                       : hit   15, miss   30, 33.3%
     caching: LineReader::find_line() LRU cache                   : hit    2, miss   30,  6.2%, put   29
-    copying: SyslineReader::get_boxptrs()                        : sgl 2406, dbl     1, mult    0
+    copying: SyslineReader::get_boxptrs()                        : sgl 2276, dbl     1, mult    0
     storage: SyslineReader::find_sysline() syslines              : hit    0, miss    2,  0.0%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss    2,  0.0%, put    1
     caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss    2,  0.0%, put    1
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit    1, miss   29,  3.3%, put    0
     optimize:SyslineReader::ezcheck12                            : hit    0, miss    0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   94, miss  171, 35.5%, largest skipped 37
-    optimize:SyslineReader::ezcheck12d2                          : hit  685, miss 1457, 32.0%, largest skipped 37
-    process: regex captures                                      : hit    2, miss 1626
+    optimize:SyslineReader::ezcheck12d2                          : hit  645, miss 1367, 32.1%, largest skipped 37
+    process: regex captures                                      : hit    2, miss 1536
   Processing Drops:
 
 File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/shutdown.0.log
@@ -493,15 +493,15 @@ File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/shutdown.0.l
   Processing stores:
     storage: LineReader::find_line() lines                       : hit   0, miss   5,  0.0%
     caching: LineReader::find_line() LRU cache                   : hit   1, miss   3, 25.0%, put   2
-    copying: SyslineReader::get_boxptrs()                        : sgl 376, dbl    0, mult   0
+    copying: SyslineReader::get_boxptrs()                        : sgl 356, dbl    0, mult   0
     storage: SyslineReader::find_sysline() syslines              : hit   0, miss   1,  0.0%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   1,  0.0%, put   0
     caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   1,  0.0%, put   0
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   0, miss   3,  0.0%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   5, miss  37, 11.9%, largest skipped 24
-    optimize:SyslineReader::ezcheck12d2                          : hit   2, miss 332,  0.6%, largest skipped 24
-    process: regex captures                                      : hit   0, miss 369
+    optimize:SyslineReader::ezcheck12d2                          : hit   2, miss 312,  0.6%, largest skipped 24
+    process: regex captures                                      : hit   0, miss 349
   Processing Drops:
 
 Program summary:
@@ -549,8 +549,8 @@ Managed seek calls     : 2435
 Managed metadata calls : 10
 Managed open errors    : 0
 Managed evict fails    : 0
-Regex patterns known   : 188
-Regex patterns compiled: 188
+Regex patterns known   : 178
+Regex patterns compiled: 178
 Datetime filter -a     : 1999-03-03 00:00:00 +00:00 (1999-03-03 00:00:00.000000 +00:00)
 Datetime printed first : 2025-04-04 12:52:16 -07:00 (2025-04-04 19:52:16.000000 +00:00)
 Datetime printed last  : 2025-12-31 12:57:38 -08:00 (2025-12-31 20:57:38.000000 +00:00)

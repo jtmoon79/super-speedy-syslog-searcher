@@ -32,15 +32,15 @@ File: ./logs/Ubuntu18/nvidia-installer.log
   Processing stores:
     storage: LineReader::find_line() lines                       : hit   4, miss  35, 10.3%
     caching: LineReader::find_line() LRU cache                   : hit   9, miss  20, 31.0%, put  19
-    copying: SyslineReader::get_boxptrs()                        : sgl 917, dbl    3, mult   0
+    copying: SyslineReader::get_boxptrs()                        : sgl 867, dbl    3, mult   0
     storage: SyslineReader::find_sysline() syslines              : hit   0, miss   2,  0.0%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
     caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   2,  0.0%, put   1
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   1, miss  26,  3.7%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  68, miss  29, 70.1%, largest skipped 76
-    optimize:SyslineReader::ezcheck12d2                          : hit 516, miss 307, 62.7%, largest skipped 232
-    process: regex captures                                      : hit   1, miss 335
+    optimize:SyslineReader::ezcheck12d2                          : hit 486, miss 287, 62.9%, largest skipped 232
+    process: regex captures                                      : hit   1, miss 315
   Processing Drops:
 
 Program summary:
@@ -86,8 +86,8 @@ Managed seek calls     : 4
 Managed metadata calls : 1
 Managed open errors    : 0
 Managed evict fails    : 0
-Regex patterns known   : 188
-Regex patterns compiled: 188
+Regex patterns known   : 178
+Regex patterns compiled: 178
 Datetime filter -a     : 1999-03-03 00:00:00 +00:00 (1999-03-03 00:00:00.000000 +00:00)
 Datetime printed first : 2019-05-31 13:49:08 +08:00 (2019-05-31 05:49:08.000000 +00:00)
 Datetime printed last  : 2019-05-31 13:49:08 +08:00 (2019-05-31 05:49:08.000000 +00:00)
