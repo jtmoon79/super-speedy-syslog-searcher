@@ -19,8 +19,7 @@ require(($benchmarks | type) == "array" and ($benchmarks | length) > 0
             and (.variant == "FILE_NUM" or .variant == "BLOCKSZ")
             and (.values | type) == "array" and (.values | length) > 0
             and all(.values[]; nonnegative and . > 0 and . == floor)
-            and (.values | unique | length) == (.values | length)
-            and (.variant != "FILE_NUM" or .values == [5, 50]))
+            and (.values | unique | length) == (.values | length))
         and ($benchmarks | map([.name, .variant]) | unique | length) == ($benchmarks | length);
         "benchmark names and variants must be unique; variant values must be unique positive integers")
 | require(($runs | nonnegative) and $runs >= 2 and $runs == ($runs | floor);
