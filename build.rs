@@ -435,6 +435,7 @@ fn dotenv_load() {
 
 fn main() {
     info!("main() build.rs for super_speedy_syslog_searcher");
+    build_println!("cargo::rustc-check-cfg=cfg(cosmo)");
     dotenv_load();
     write_timestamp_file();
     write_rustc_version_file();

@@ -1397,6 +1397,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
 
 [[package]]
+name = "cosmo-compat"
+version = "10.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bcffb17621131ca67417501e5e448d9c3b23204afd253c2df4785cd6b0210075"
+dependencies = [
+ "libc",
+ "rustix 1.1.5",
+]
+
+[[package]]
 name = "cpp_demangle"
 version = "0.4.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5268,6 +5278,7 @@ dependencies = [
  "compact_str",
  "const-str",
  "const_format",
+ "cosmo-compat",
  "crc",
  "criterion 0.8.2",
  "cross",

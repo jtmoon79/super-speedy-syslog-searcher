@@ -45,6 +45,7 @@ fi
 readonly FILE_NUM="5,50"
 readonly FILE_NUM_ARRAY="[5, 50]"
 readonly BLOCKSZ_TEST="4096,8192,65535,131071"
+# TODO: add $FILE_NUM variant to each. For log-collect.logarchive only run with FILE_NUM=5
 declare -ar FILES_BLOCKS=(
     ./logs/Darwin25/var-log/powermanagement/2026.05.30.asl
     "./logs/NetBSD9.3/Xorg.0.log.old|${BLOCKSZ_TEST}"

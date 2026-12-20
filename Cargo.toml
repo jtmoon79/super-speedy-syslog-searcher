@@ -163,6 +163,8 @@ env_logger = { version = "0.11.11", optional = true }
 jetscii = { version = "0.5.3", optional = true }
 regex-automata = { version = "0.4.18", optional = true }
 stringzilla = { version = "3.12.6", optional = true }
+# Actually Portable Executable (Cosmopolitan Libc) build
+cosmo-compat = { version = "10", optional = true }
 
 [build-dependencies]
 build-print.workspace = true
@@ -233,6 +235,8 @@ tcmalloc = ["dep:tcmalloc"]
 alloc_tracker = ["dep:backtrace", "dep:project-root", "dep:rustc-demangle", "dep:thousands", "dep:unit-prefix"]
 # src/subprojects/lzma_rs/
 lzma_rs_enable_logging = ["dep:env_logger"]
+# Actually Portable Executable (Cosmopolitan Libc) shim
+ape = ["dep:cosmo-compat"]
 
 # release build optimizations
 # from https://github.com/johnthagen/min-sized-rust
@@ -303,6 +307,17 @@ inherits = "release"
 
 [profile.x86_64-gnu-v4]
 inherits = "release"
+
+# Actually Portable Executable (Cosmopolitan Libc) profile.
+# Avoids codegen-units=1 / fat LTO (known Cosmopolitan threading issues) and
+# keeps symbols intact for fixupobj / apelink.
+[profile.ape]
+inherits = "release"
+codegen-units = 16
+lto = false
+panic = "abort"
+strip = false
+split-debuginfo = "off"
 
 # profile for faster builds without debug cruft
 [profile.release_Opt0]

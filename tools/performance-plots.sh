@@ -57,6 +57,8 @@ if [[ ! "${DIROUT:-}" ]]; then
     exit 1
 fi
 
+mkdir -vp "${DIROUT}"
+
 declare -i FILE_NUM=${FILE_NUM:-300}
 
 for FILE in "${FILES[@]}"; do

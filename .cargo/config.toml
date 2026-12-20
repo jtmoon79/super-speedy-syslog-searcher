@@ -64,3 +64,29 @@ build-x86_64-gnu-v2 = [
     "--config", 'env.CFLAGS_x86_64_unknown_linux_gnu.value="-march=x86-64-v2"',
     "--config", 'env.CFLAGS_x86_64_unknown_linux_gnu.force=true',
 ]
+
+# Actually Portable Executable (APE / Cosmopolitan Libc) per-architecture builds.
+# Requires nightly rustc with rust-src and Cosmopolitan toolchain (COSMO_DIR,
+# default ~/bin/jart.dev/cosmocc-5.1.0). For a fat x86_64+aarch64 APE (s4.com),
+# run `./tools/ape/build-ape.sh`.
+build-x86_64-ape = [
+    "build",
+    "--bin", "s4",
+    "--features", "ape",
+    "--target", "tools/ape/x86_64-unknown-cosmo.json",
+    "-Z", "json-target-spec",
+    "-Z", "build-std=std,panic_abort",
+    "--config", 'target.x86_64-unknown-cosmo.linker="tools/ape/cosmo-ld-x86_64.sh"',
+    "--config", 'target.x86_64-unknown-cosmo.rustflags=["--cfg", "cosmo", "--cfg", "rustix_use_libc"]',
+]
+
+build-aarch64-ape = [
+    "build",
+    "--bin", "s4",
+    "--features", "ape",
+    "--target", "tools/ape/aarch64-unknown-cosmo.json",
+    "-Z", "json-target-spec",
+    "-Z", "build-std=std,panic_abort",
+    "--config", 'target.aarch64-unknown-cosmo.linker="tools/ape/cosmo-ld-aarch64.sh"',
+    "--config", 'target.aarch64-unknown-cosmo.rustflags=["--cfg", "cosmo", "--cfg", "rustix_use_libc"]',
+]

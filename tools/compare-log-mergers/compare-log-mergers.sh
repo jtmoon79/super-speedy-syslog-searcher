@@ -291,6 +291,7 @@ if [[ ! "${PROGRAMS_S4_LISTING-}" ]]; then
             ./target/x86_64-unknown-linux-gnu/x86_64-gnu-v2/s4 \
             ./target/x86_64-unknown-linux-gnu/x86_64-gnu-v3/s4 \
             ./target/x86_64-unknown-linux-gnu/x86_64-gnu-v4/s4 \
+            ./target/ape/s4.com \
     ; do
         if [[ -e "${p}" ]]; then
             echo "${p}"

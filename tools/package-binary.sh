@@ -44,8 +44,10 @@ if [[ ! -f "${s4_file}" ]]; then
 fi
 
 EXT=''
-if [[ "${s4_file}" =~ .*\.exe ]]; then
+if [[ "${s4_file}" =~ \.exe$ ]]; then
     EXT='.exe'
+elif [[ "${s4_file}" =~ \.com$ ]]; then
+    EXT='.com'
 fi
 readonly EXT
 

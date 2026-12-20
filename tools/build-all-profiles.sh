@@ -133,6 +133,25 @@ archive "./target/x86_64-unknown-linux-gnu/x86_64-gnu-v2/s4" "x86_64-gnu-v2"
 archive "./target/x86_64-unknown-linux-gnu/x86_64-gnu-v3/s4" "x86_64-gnu-v3"
 archive "./target/x86_64-unknown-linux-gnu/x86_64-gnu-v4/s4" "x86_64-gnu-v4"
 
+# Actually Portable Executable (APE / Cosmopolitan Libc)
+
+# shellcheck source=tools/ape/helpers.sh
+source ./tools/ape/helpers.sh
+
+if APE_COSMO_DIR="$(ape_cosmo_dir)" && ape_rust_toolchain >/dev/null; then
+    r ./tools/ape/build-ape.sh -- --quiet --locked
+
+    if ape_needs_loader && APE_LOADER="$(ape_loader_path "${APE_COSMO_DIR}")"; then
+        r "${APE_LOADER}" ./target/ape/s4.com --version
+    else
+        r ./target/ape/s4.com --version
+    fi
+
+    archive "./target/ape/s4.com" "x86_64-aarch64-ape"
+else
+    echo "WARNING: skipping APE build (requires COSMO_DIR='${COSMO_DIR:-${HOME:-}/bin/jart.dev/cosmocc-5.1.0}' and rustup toolchain '${APE_RUST_TOOLCHAIN:-nightly}' with rust-src)" >&2
+fi
+
 # clippy, docs, valgrind, check
 
 PIDs=()
