@@ -40,29 +40,29 @@ fi
 # missing programs, forgotten environment variables, etc. before starting
 # the hyperfine runs, as they take tens of minutes
 
+readonly S='|'
 # FILE_NUM Variant is applied to all files.
 # BLOCKSZ Variant is only applied to files that are processed with a BlockReader.
-readonly FILE_NUM="5,50"
-readonly FILE_NUM_ARRAY="[5, 50]"
-readonly BLOCKSZ_TEST="4096,8192,65535,131071"
-declare -ar FILES_BLOCKS=(
-    ./logs/Darwin25/var-log/powermanagement/2026.05.30.asl
-    "./logs/NetBSD9.3/Xorg.0.log.old|${BLOCKSZ_TEST}"
-    "./logs/OpenBSD7.4/x86_64/utmp|${BLOCKSZ_TEST}"
-    "./logs/other/tests/gen-99999-1-Motley_Crue.log|${BLOCKSZ_TEST}"
-    "./logs/other/tests/gen-99999-1-Motley_Crue.log.bz2|${BLOCKSZ_TEST}"
-    "./logs/other/tests/gen-99999-1-Motley_Crue.log.gz|${BLOCKSZ_TEST}"
-    "./logs/other/tests/gen-99999-1-Motley_Crue.log.lz4|${BLOCKSZ_TEST}"
-    "./logs/other/tests/gen-99999-1-Motley_Crue.log.xz|${BLOCKSZ_TEST}"
-    "./logs/other/tests/gen-99999-1-Motley_Crue.tar|${BLOCKSZ_TEST}"
-    "./logs/other/tests/gen-99999-1-Motley_Crue.zip|${BLOCKSZ_TEST}"
-    ./logs/programs/AppleUnifiedLogs/log-collect.logarchive
-    ./logs/programs/Event_Trace_Log/PITR/PointInTimeRestore.etl
-    ./logs/programs/evtx/Microsoft-Windows-Kernel-PnP__Configuration.evtx
-    ./logs/programs/journal/RHE_91_system.journal
-    ./logs/programs/OneDrive/Local/Microsoft/OneDrive/logs/ListSync/Business1/Nucleus-2025-12-23.1618.7692.3.aodl
-    ./logs/programs/OneDrive/Local/Microsoft/OneDrive/logs/ListSync/Business1/Nucleus-2025-12-21.1217.7692.2.odlgz
-    ./logs/programs/OneDrive/Local/Microsoft/OneDrive/logs/Personal/SyncEngine-2025-12-21.1217.11144.2.odl
+readonly FILE_NUM_DEFAULT="5,50"
+readonly BLOCKSZ_DEFAULT="4096,8192,65535,131071"
+declare -ar FILE_BLOCKS=(
+    "./logs/Darwin25/var-log/powermanagement/2026.05.30.asl${S}${S}${FILE_NUM_DEFAULT}"
+    "./logs/NetBSD9.3/Xorg.0.log.old${S}${BLOCKSZ_DEFAULT}${S}${FILE_NUM_DEFAULT}"
+    "./logs/OpenBSD7.4/x86_64/utmp${S}${BLOCKSZ_DEFAULT}${S}${FILE_NUM_DEFAULT}"
+    "./logs/other/tests/gen-99999-1-Motley_Crue.log${S}${BLOCKSZ_DEFAULT}${S}${FILE_NUM_DEFAULT}"
+    "./logs/other/tests/gen-99999-1-Motley_Crue.log.bz2${S}${BLOCKSZ_DEFAULT}${S}${FILE_NUM_DEFAULT}"
+    "./logs/other/tests/gen-99999-1-Motley_Crue.log.gz${S}${BLOCKSZ_DEFAULT}${S}${FILE_NUM_DEFAULT}"
+    "./logs/other/tests/gen-99999-1-Motley_Crue.log.lz4${S}${BLOCKSZ_DEFAULT}${S}${FILE_NUM_DEFAULT}"
+    "./logs/other/tests/gen-99999-1-Motley_Crue.log.xz${S}${BLOCKSZ_DEFAULT}${S}${FILE_NUM_DEFAULT}"
+    "./logs/other/tests/gen-99999-1-Motley_Crue.tar${S}${BLOCKSZ_DEFAULT}${S}${FILE_NUM_DEFAULT}"
+    "./logs/other/tests/gen-99999-1-Motley_Crue.zip${S}${BLOCKSZ_DEFAULT}${S}${FILE_NUM_DEFAULT}"
+    "./logs/programs/AppleUnifiedLogs/log-collect.logarchive${S}${S}2"
+    "./logs/programs/Event_Trace_Log/PITR/PointInTimeRestore.etl${S}${S}${FILE_NUM_DEFAULT}"
+    "./logs/programs/evtx/Microsoft-Windows-Kernel-PnP__Configuration.evtx${S}${S}${FILE_NUM_DEFAULT}"
+    "./logs/programs/journal/RHE_91_system.journal${S}${S}${FILE_NUM_DEFAULT}"
+    "./logs/programs/OneDrive/Local/Microsoft/OneDrive/logs/ListSync/Business1/Nucleus-2025-12-23.1618.7692.3.aodl${S}${S}${FILE_NUM_DEFAULT}"
+    "./logs/programs/OneDrive/Local/Microsoft/OneDrive/logs/ListSync/Business1/Nucleus-2025-12-21.1217.7692.2.odlgz${S}${S}${FILE_NUM_DEFAULT}"
+    "./logs/programs/OneDrive/Local/Microsoft/OneDrive/logs/Personal/SyncEngine-2025-12-21.1217.11144.2.odl${S}${S}${FILE_NUM_DEFAULT}"
 )
 
 readonly SCRIPT_DIR=$(cd "$(dirname -- "${BASH_SOURCE[0]}")"; pwd)
@@ -187,6 +187,7 @@ if [[ -z "${BENCHER_TESTBED}" \
     exit 1
 fi
 echo "Bencher testbed: ${BENCHER_TESTBED}" >&2
+echo >&2
 
 # print a horizontal line across the terminal
 function echo_line() {
@@ -249,6 +250,7 @@ echo >&2
 
 declare version
 version=$(set -x; "${HYPERFINE}" --version)
+echo "${version}"
 if [[ "${version}" != 'hyperfine 2.'* ]]; then
     echo "ERROR: Hyperfine 2.x required, found ${version}" >&2
     exit 1
@@ -259,8 +261,8 @@ fi
 # that cannot process some of these input files
 declare -A failed=()
 declare -a manifest_entries=()
-for file_block in "${FILES_BLOCKS[@]}"; do
-    IFS='|' read -r file blocks <<< "${file_block}"
+for file_block in "${FILE_BLOCKS[@]}"; do
+    IFS="${S}" read -r file blocks file_nums <<< "${file_block}"
     if [[ ! -s "${file}" || ! -r "${file}" ]]; then
         echo "ERROR: missing, empty, or unreadable benchmark input: ${file}" >&2
         exit 1
@@ -277,8 +279,10 @@ for file_block in "${FILES_BLOCKS[@]}"; do
     fi
     name="${file##*/}"
     manifest_entries+=("$(
-        jq -cn --arg name "${name}" --arg blocks "${blocks}" '
-            [{name: $name, variant: "FILE_NUM", values: '"${FILE_NUM_ARRAY}"'}]
+        jq -cn --arg name "${name}" --arg blocks "${blocks}" --arg file_nums "${file_nums}" '
+            [{name: $name, variant: "FILE_NUM", values: ($file_nums | split(",") | map(
+                if test("^[1-9][0-9]*$") then tonumber
+                else error("invalid file number") end))}]
             + (if $blocks == "" then []
                 else [{
                     name: $name,
@@ -338,10 +342,9 @@ function run_hyperfine() {
     results+=("${result}")
 }
 
-for file_block in "${FILES_BLOCKS[@]}"; do
+for file_block in "${FILE_BLOCKS[@]}"; do
     echo_line
-    file=$(echo -n "${file_block}" | cut -f1 -d'|')
-    blocks=$(echo -n "${file_block}" | cut -s -f2 -d'|')
+    IFS="${S}" read -r file blocks file_nums <<< "${file_block}"
     if [[ -n "${failed["${file}"]-}" ]]; then
         echo "Skipping failed file: ${file}" >&2
         continue
@@ -354,7 +357,7 @@ for file_block in "${FILES_BLOCKS[@]}"; do
     printf -v command 'yes %q | head -n {FILE_NUM} | %q -cn - 1>/dev/null 2>&1' "${file}" "${PROGRAM}"
     command="yes ${file} | head -n {FILE_NUM} | ${PROGRAM} -cn - 1>/dev/null 2>&1"
     # pass extra script arguments to hyperfine
-    run_hyperfine "${name}" "${result}" "${command}" --parameter-list FILE_NUM "${FILE_NUM}" "${@}"
+    run_hyperfine "${name}" "${result}" "${command}" --parameter-list FILE_NUM "${file_nums}" "${@}"
 
     if [[ -z "${blocks}" ]]; then
         continue
