@@ -17,36 +17,41 @@ Manual changelog for [super speedy syslog searcher](https://github.com/jtmoon79/
   - [New](#new)
   - [Changed](#changed)
   - [Fixed](#fixed)
-- [0.11.84](#01184)
+- [0.11.85](#01185-1)
   - [Overview](#overview-1)
   - [New](#new-1)
   - [Changed](#changed-1)
   - [Fixed](#fixed-1)
-- [0.10.83](#01083)
+- [0.11.84](#01184)
+  - [Overview](#overview-2)
   - [New](#new-2)
   - [Changed](#changed-2)
   - [Fixed](#fixed-2)
-- [0.9.82](#0982)
+- [0.10.83](#01083)
   - [New](#new-3)
   - [Changed](#changed-3)
   - [Fixed](#fixed-3)
-- [0.9.81](#0981)
+- [0.9.82](#0982)
   - [New](#new-4)
+  - [Changed](#changed-4)
+  - [Fixed](#fixed-4)
+- [0.9.81](#0981)
+  - [New](#new-5)
   - [Fixes](#fixes)
   - [Changes](#changes)
 - [0.8.80](#0880)
-  - [New](#new-5)
+  - [New](#new-6)
   - [Changes](#changes-1)
   - [Fixes](#fixes-1)
 - [0.7.79](#0779)
-  - [New](#new-6)
+  - [New](#new-7)
   - [Changes](#changes-2)
   - [Fixes](#fixes-2)
 - [0.7.78](#0778)
   - [Changes](#changes-3)
   - [Fixes](#fixes-3)
 - [0.7.77](#0777)
-  - [New](#new-7)
+  - [New](#new-8)
   - [Changes](#changes-4)
 - [0.7.76](#0776)
   - [Changes](#changes-5)
@@ -55,108 +60,108 @@ Manual changelog for [super speedy syslog searcher](https://github.com/jtmoon79/
   - [Changes](#changes-6)
   - [Fixes](#fixes-5)
 - [0.7.74](#0774)
-  - [New](#new-8)
+  - [New](#new-9)
   - [Changes](#changes-7)
   - [Fixes](#fixes-6)
 - [0.7.73](#0773)
-  - [New](#new-9)
+  - [New](#new-10)
   - [Changes](#changes-8)
   - [Fixes](#fixes-7)
 - [0.7.72](#0772)
-  - [New](#new-10)
+  - [New](#new-11)
   - [Changes](#changes-9)
   - [Fixes](#fixes-8)
 - [0.6.71](#0671)
-  - [New](#new-11)
+  - [New](#new-12)
   - [Changes](#changes-10)
   - [Fixes](#fixes-9)
 - [0.6.70](#0670)
-  - [New](#new-12)
+  - [New](#new-13)
   - [Changes](#changes-11)
 - [0.6.69](#0669)
-  - [New](#new-13)
+  - [New](#new-14)
   - [Changes](#changes-12)
 - [0.6.68](#0668)
-  - [New](#new-14)
+  - [New](#new-15)
   - [Changes](#changes-13)
 - [0.6.67](#0667)
-  - [New](#new-15)
+  - [New](#new-16)
   - [Changes](#changes-14)
   - [Fixes](#fixes-10)
 - [0.6.66](#0666)
   - [Changes](#changes-15)
   - [Fixes](#fixes-11)
 - [0.6.65](#0665)
-  - [New](#new-16)
+  - [New](#new-17)
   - [Changes](#changes-16)
 - [0.6.64](#0664)
-  - [New](#new-17)
+  - [New](#new-18)
   - [Changes](#changes-17)
   - [Fixes](#fixes-12)
 - [0.6.63](#0663)
-  - [New](#new-18)
+  - [New](#new-19)
   - [Changes](#changes-18)
   - [Fixes](#fixes-13)
 - [0.6.62](#0662)
   - [Fixes](#fixes-14)
 - [0.6.61](#0661)
-  - [New](#new-19)
+  - [New](#new-20)
   - [Changes](#changes-19)
   - [Fixes](#fixes-15)
 - [0.6.60](#0660)
-  - [New](#new-20)
+  - [New](#new-21)
 - [0.5.59](#0559)
   - [Changes](#changes-20)
   - [Fixes](#fixes-16)
 - [0.5.58](#0558)
-  - [New](#new-21)
+  - [New](#new-22)
   - [Changes](#changes-21)
 - [0.4.57](#0457)
   - [Changes](#changes-22)
   - [Fixes](#fixes-17)
 - [0.4.56](#0456)
-  - [New](#new-22)
+  - [New](#new-23)
   - [Changes](#changes-23)
   - [Fixes](#fixes-18)
 - [0.3.55](#0355)
-  - [New](#new-23)
+  - [New](#new-24)
   - [Changes](#changes-24)
   - [Fixes](#fixes-19)
 - [0.3.54](#0354)
-  - [New](#new-24)
+  - [New](#new-25)
   - [Fixes](#fixes-20)
 - [0.3.53](#0353)
-  - [New](#new-25)
+  - [New](#new-26)
   - [Changes](#changes-25)
 - [0.2.52](#0252)
-  - [New](#new-26)
-- [0.2.51](#0251)
   - [New](#new-27)
-- [0.2.50](#0250)
+- [0.2.51](#0251)
   - [New](#new-28)
+- [0.2.50](#0250)
+  - [New](#new-29)
   - [Changes](#changes-26)
   - [Fixes](#fixes-21)
 - [0.2.49](#0249)
   - [Changes](#changes-27)
   - [Fixes](#fixes-22)
 - [0.2.48](#0248)
-  - [New](#new-29)
+  - [New](#new-30)
   - [Changes](#changes-28)
   - [Fixes](#fixes-23)
 - [0.2.47](#0247)
 - [0.2.46](#0246)
-  - [New](#new-30)
+  - [New](#new-31)
   - [Changes](#changes-29)
   - [Fixes](#fixes-24)
 - [0.1.45](#0145)
-  - [New](#new-31)
+  - [New](#new-32)
   - [Changes](#changes-30)
 - [0.1.44](#0144)
-  - [New](#new-32)
+  - [New](#new-33)
   - [Changes](#changes-31)
   - [Fixes](#fixes-25)
 - [0.1.43](#0143)
-  - [New](#new-33)
+  - [New](#new-34)
   - [Changes](#changes-32)
 - [0.1.42](#0142)
   - [Changes](#changes-33)
@@ -164,66 +169,66 @@ Manual changelog for [super speedy syslog searcher](https://github.com/jtmoon79/
   - [Changes](#changes-34)
   - [Fixes](#fixes-26)
 - [0.1.40](#0140)
-  - [New](#new-34)
+  - [New](#new-35)
   - [Changes](#changes-35)
 - [0.1.39](#0139)
   - [Changes](#changes-36)
 - [0.1.38](#0138)
-  - [New](#new-35)
+  - [New](#new-36)
   - [Changes](#changes-37)
 - [0.0.37](#0037)
-  - [New](#new-36)
+  - [New](#new-37)
   - [Changes](#changes-38)
 - [0.0.36](#0036)
-  - [New](#new-37)
+  - [New](#new-38)
   - [Changes](#changes-39)
   - [Fixes](#fixes-27)
 - [0.0.35](#0035)
-  - [New](#new-38)
+  - [New](#new-39)
   - [Fixes](#fixes-28)
 - [0.0.34](#0034)
-  - [New](#new-39)
+  - [New](#new-40)
   - [Fixes](#fixes-29)
 - [0.0.33](#0033)
-  - [New](#new-40)
-- [0.0.32](#0032)
   - [New](#new-41)
+- [0.0.32](#0032)
+  - [New](#new-42)
   - [Fixes](#fixes-30)
 - [0.0.31](#0031)
-  - [New](#new-42)
-- [0.0.30](#0030)
   - [New](#new-43)
+- [0.0.30](#0030)
+  - [New](#new-44)
   - [Changes](#changes-40)
 - [0.0.29](#0029)
   - [Changes](#changes-41)
 - [0.0.28](#0028)
-  - [New](#new-44)
+  - [New](#new-45)
   - [Changes](#changes-42)
   - [Fixes](#fixes-31)
 - [0.0.27](#0027)
-  - [New](#new-45)
+  - [New](#new-46)
   - [Changes](#changes-43)
 - [0.0.26](#0026)
-  - [New](#new-46)
+  - [New](#new-47)
   - [Changes](#changes-44)
   - [Fixes](#fixes-32)
 - [0.0.25](#0025)
-  - [New](#new-47)
+  - [New](#new-48)
   - [Changes](#changes-45)
   - [Fixes](#fixes-33)
 - [0.0.24](#0024)
-  - [New](#new-48)
+  - [New](#new-49)
   - [Changes](#changes-46)
 - [0.0.23](#0023)
-  - [New](#new-49)
+  - [New](#new-50)
   - [Changes](#changes-47)
   - [Fixes](#fixes-34)
 - [0.0.22](#0022)
-  - [New](#new-50)
+  - [New](#new-51)
   - [Changes](#changes-48)
   - [Fixes](#fixes-35)
 - [0.0.21](#0021)
-  - [New](#new-51)
+  - [New](#new-52)
   - [Fixes](#fixes-36)
 
 ---
@@ -281,6 +286,104 @@ Helpful `git log` command for generating changelog entries:
 <!-- TODO per release: Add Section(s) -->
 
 ---
+
+## 0.11.85
+
+_Released 2026-12-22_
+
+_MSRV 1.99.1_
+
+[0.11.84..0.11.85]
+
+### Overview
+
+- support parsing Apple Unified Logs
+
+### New
+
+- (BENCH) add bench_decompress.rs ([0e37b5321])
+- (CI) bencher-hyperfine-runs.sh add log-collect.logarchive ([06dea0dec])
+- (LIB) parse Apple Unified Logs ([c52d5d61e])
+- (LIB) replace flate2 with faster sirocco for BlockReader, decompress_to_ntf ([b6997b83b])
+- (LIB) linereader.rs use fast memchr to scan UTF8 bytes ([0b85254d7])
+- (LOG) add AppleUnifiedLogs/log-collect.logarchive ([936c85ff7])
+- (TOOLS) bencher-hyperfine-runs.sh set FILE_NUM for AUL logs ([97028d2d0])
+- (TOOL) log-collect.logarchive from flamegraphs.sh performance-plots.sh s4-alloc_trackers.sh stack-size*.sh ([53f774475])
+- (TOOL) s4-easy-install.sh fallback python perl ([686f5f83d])
+
+### Changed
+
+- (CI) job cross only Tier 1 ([ea4ec9a9a])
+- (CI) job cross skip aarch64-apple-darwin ([c628ad0a2])
+- (CI) ps1 $OutputEncoding=System.Text.UTF8Encoding ([3dfff36ff])
+- (CI) rm job_cross_targets; too problematic ([66c7eaa45])
+- (CI) run s4 AppleUnifiedLogs ([ad8581cc2])
+- (DEP) bstr 1.14.0 ([9a4fcaec4])
+- (DEP) clap 4.6.9 ([4138ba7af])
+- (DEP) ctrlc 3.5.4 ([101bf1730])
+- (DEP) lz4_flex 0.14.2 ([8c86a323c])
+- (DEP) nix 0.32.0 ([23c1aa7fe])
+- (DEP) rand 0.10.4 ([08c24e864])
+- (DEP) regex 1.13.2 ([372b59b05])
+- (DEP) upgrade zip 9.6.1, syn 3.0.10 ([c7019a655])
+- (DEP) zeroize 1.9.2 ([6450ecbca])
+- (DEP) zip 9.8.1 ([8fc35a7bd])
+- (LIB) blockreader.rs specific error InvalidFilename ([f960444ec])
+- (LIB) clippy recommendations ([58afbd135])
+- (LIB) datetime.rs debug_panic_if(year>=3000) ([b53dde87f])
+- (LIB) datetime.rs use stack buffer for year string conversion ([2587eda10])
+- (LIB) ere_datetimes_impl.rs refector regex #114 and JSONL epoch matching ([50631d689])
+- (LIB) filehandlemanager.cs sparse allocate LruCache ([345f16a50])
+- (LIB) filepreprocessor.rs ignore more files by name and extension ([8d6fc45ab])
+- (LIB) filepreprocessor.rs skip more extensions ([3fab884cf])
+- (LIB) fixedstructreader.rs delay creating `FixedStruct` until it is confirmed ([c4a950b43])
+- (LIB) line.rs precise Vec reserved capacity ([89fe175bf])
+- (LIB) linereader.rs replace .contains+.get with .get ([546ccabd1])
+- (LIB) printer/summary.rs fix mistaken Some check that dropped Syslines printing ([e5df16c5b])
+- (LIB) printers.rs write DateTime to a stack buffer instead of String ([a0d98ca7e])
+- (LIB) replace (LineIndex, LineIndex) with RangeLineIndex ([48f827667])
+- (LIB) replace `lazy_static!` with `LazyLock` ([488a1caad])
+- (LIB) syslinereader.rs match sysline.get only once, not twice ([f9449d551])
+- (LOG) add Ubuntu26/bootstrap.log ([03dd72b64])
+- (LOG) add other/misc/boot.log.4 ([75f16e03c])
+- (PROJECT) .vscode/settings.json consolidate rust-analyzer --target-dir ([512083adf])
+- (TEST) aulparser_tests.rs fix path log-collect.logarchive ([65876f97b])
+- (TEST) replace `lazy_static!` with `LazyLock` ([4642428ec])
+- (TOOL) add cargo-criterion.sh ([623fb0e19])
+- (TOOL) add repo-setup.ps1 ([e47dad44d])
+- (TOOL) add repo-setup.sh ([797a3cc00])
+- (TOOL) bencher-hyperfine-runs.sh allow -d $file check ([0beac0afe])
+- (TOOL) bencher-hyperfine-runs.sh handle different lscpu, allow UPLOAD_REPORT=1 ([182f892ed])
+- (TOOL) bencher-hyperfine-runs.sh pass $@ to hyperfine ([92ef93da4])
+- (TOOL) build-all-profiles fix missing 'env' ([081899019])
+- (TOOL) build-all-profiles.sh archive binaries ([126bd0f94])
+- (TOOL) build-all-profiles.sh cargo publish ([05bebe73a])
+- (TOOL) cargo-criterion.sh cleanup benchmark.md spacing ([bb8856ac2])
+- (TOOL) compare-current-and-expected use SKIP_TAIL=1 ([ecc14aa4a])
+- (TOOL) consistent function echo_line ([abf823c26])
+- (TOOL) cross-builds.sh refactor for speed and clarity ([2e1540a2b])
+- (TOOL) cross-builds.sh rearrange rustup_component_add ([416cf2e61])
+- (TOOL) cross-builds.sh rustup component add nightly + $MSRV ([1b4237674])
+- (TOOL) cross-builds.sh try regular 'cargo build' ([4f5ce778e])
+- (TOOL) dependencies.apt add croos packages ([8c4a4a539])
+- (TOOL) flamegraphs.sh log-collect.logarchive ([1b9ced8d2])
+- (TOOL) log-files-time-update.sh allow SKIP_TAIL ([91f6730a3])
+- (TOOL) log-files-time-update.sh exit 1 if errors ([d99cf50ac])
+- (TOOL) package-binary.sh do not exit if overwrite ([f17a2c595])
+- (TOOL) repo-setup log-files-time-update ([27c611c48])
+
+### Fixed
+
+- (BENCH) fix declaration of `static const`; should be `LazyLock` ([8b43bd669])
+- (BUILD) fix naming x86_64-musl-vN -> x86_64-vN-musl ([495bfde57])
+- (DOC) fix CHANGELOG short hash matching ([b7fa03c1b])
+- (LIB) alloc_tracker.rs fix missing deref, rm redundant `write(true)` ([ab93efaad])
+- (LIB) printers.rs debug_panic if `DateTimeBuffer` allocates ([512caf8a2])
+- (LIB) printers.rs fix debug_panic during test in DateTimeBuffer ([36c0d78ad])
+- (TOOL) bencher-*.sh: curl use older --fail instead of newer --fail-with-body ([386011ffc])
+- (TOOL) requirements.txt fix yq version ([ef24a7b0f])
+- (TOOL) performance-plot.sh rm errant readonly ([be66a01c6])
+- (TOOL) performance-plot.sh run Python io read with `sudo` ([0ea3b726f])
 
 ## 0.11.85
 
@@ -352,7 +455,7 @@ _MSRV 1.99.1_
 - (TOOL) performance-plot.sh BLOCKSZ_ALIGN_DEFAULT=8192 ([e88567470])
 - (TOOL) performance-plot.sh print time per file, time remaining, do not print JSON ([9d715bf26])
 - (TOOL) performance-plot.sh write info.md, fix disparate var naming ([a5e685210])
-- (TOOL) s4-easy-install.sh fallback to Python for download, unzip ([8049c2501]) ([bb9adbbba])
+- (TOOL) s4-easy-install.sh fallback to Python for download, unzip ([8049c2501])
 - (TOOL) s4-easy-install.sh NixOS setup recommendation ([cfde134ae])
 
 ### Fixed
@@ -3583,10 +3686,12 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [03a2c316c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/03a2c316c112badec32140aec400089035215fe0
 [03b6e2165]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/03b6e2165655f1cc8159c3ca1d267e3fa4019752
 [03bbeb7a5]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/03bbeb7a51556361bbbb8ba40045543322bedc49
+[03dd72b64]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/03dd72b64a04cf1d31e5bd7181520e6347e0b089
 [03eea397b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/03eea397b60ebb1f1ddaf8d3747db1517bd6b9b1
 [04558a305]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/04558a3054bc365543fcc40e33123248cd49f66e
 [0522f1eb3]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0522f1eb34453c68c8f1abca0efeb5dfac5c2bf9
 [0579522ff]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0579522ff7609e22c14b33aa6c6a70cec6372226
+[05bebe73a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/05bebe73a29e1b44115d5090a2859a456702ae41
 [05ca7b4d7]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/05ca7b4d70a8bddc3e505953df9f5d0ce2d28b21
 [05d974c6c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/05d974c6c4ced7b380343cbff1710e99a2a2ce28
 [05f04e30d]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/05f04e30dbf5985f01dabc1daa2fa36d10e900a1
@@ -3595,6 +3700,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [06640e321]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/06640e3218bbbe8bdf97c9a54907fcb1a9491876
 [0664eebcc]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0664eebccafedc636d0c03f67e5098bcad95b99a
 [068a0a289]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/068a0a2893f6007a51aa9e65c997b9e08e72c3a5
+[06dea0dec]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/06dea0dec0455eab321c86e5aa7ca656db4a65f7
 [06e500f1d]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/06e500f1d0148e0f9b50ab5907d7f6103533d5f7
 [07193f74a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/07193f74a6f308eac71969b3d0afea740cb1a2fe
 [07214abde]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/07214abde6479431cc1a9f87f50f3b713e5ea503
@@ -3607,9 +3713,11 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [08005574b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/08005574bef903fa30ab41c07d482014401dc3e0
 [08017c8fe]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/08017c8fecd684def6043848f80e1584938392de
 [0807ecf2c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0807ecf2c83240771f15113c9238b304c02b16c6
+[081899019]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/081899019d30dae136142e53268b69c573379da9
 [082766677]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0827666779e549927d58c54c6afe6234c8b97f63
 [0855ed091]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0855ed091f8ec12502f77d8a1c06518a0d897c8a
 [08738c41a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/08738c41a371749b9aac26c0ab319129d8be0c9f
+[08c24e864]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/08c24e864509927598729b49215f9b33dc0f9f4a
 [08d198ae5]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/08d198ae57fc5b97013bdda5e883d7df383755f9
 [08d1c801c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/08d1c801cdbc6a908ee1dca543289cd6ccccea7f
 [08d2e28d0]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/08d2e28d04cfd075729f9884e96da2eea5ee04b9
@@ -3630,6 +3738,8 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [0b42a8a18]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0b42a8a18e424d18f431a7336a2840441bc9af95
 [0b6faff2b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0b6faff2b763edeba1bc2792ed936c44e8c302d9
 [0b781120a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0b781120aeedae4d4d566508979b7c1d8a51b2fa
+[0b85254d7]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0b85254d75da57c72fbfb4104a87ef02fd476d41
+[0beac0afe]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0beac0afe9c410198084ce334d86c56482bb79bf
 [0bee44925]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0bee4492533b7a88dfb43a9965b9026bcdefc705
 [0c1f5655a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0c1f5655a108865ec3fbccc964d59d455f7e27a1
 [0c6af5d6d]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0c6af5d6d031fd90fd472452bd42ddffab313da4
@@ -3640,7 +3750,9 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [0d6cdb585]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0d6cdb585e84651c45ab654ce096cdbaf2818f83
 [0d9d80be2]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0d9d80be29fc5051429cf53924d4a7ac3f6010a7
 [0da5f9d5a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0da5f9d5a4001a7055e96061d485075e2a9a5cdb
+[0e37b5321]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0e37b5321075f2133a12c1c88f1bb01f0919923b
 [0e55b5dfb]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0e55b5dfbc15a5977145811bbe73e95d1f7eb3d6
+[0ea3b726f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0ea3b726f0a97c5375e99c4507b3c412bafb9b22
 [0ea897a76]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0ea897a7665eff58d9c148ee53559504301e4a52
 [0ee669890]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0ee66989091e9ed2482abe0e6f1aaa4596904eea
 [0f225cee0]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0f225cee04b5443a58369b95bc8e6f10ed3f6401
@@ -3654,6 +3766,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [0f93ff94e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0f93ff94e2b5aa133594cdfcac49abf4770c13f7
 [0fc74dba9]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0fc74dba91bf6f84cc866d7d6aae879d52ff84bc
 [0fceba274]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/0fceba274b8dbefb01ed890d3c211fd85211822b
+[101bf1730]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/101bf17304931fefa10861f55708ad64528e4900
 [101d4e7ab]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/101d4e7ab997813ca3c92a9dff3d360f232a6d0b
 [103075e21]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/103075e21f87d2f05b9dd83d010475e7ce80d98e
 [103899b04]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/103899b047d72a66a6f105075bd6461e49c9dc8d
@@ -3671,6 +3784,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [12217e263]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/12217e26349a4c5a7fec8bf39c4d9e0e13ac34c3
 [123e55517]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/123e5551781c98edf298977e2b4c4c89cd7f127e
 [1250c1191]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/1250c119189b2799394ac64e7d2be4e9307b1c06
+[126bd0f94]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/126bd0f94af0e927a57b55b4dba0e19bf0c7df56
 [12871b740]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/12871b740007754071764243b290be6cc4fe272b
 [1294a79f9]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/1294a79f9c7196d934c0f37d7fc1a617a3cd3be4
 [12a3b476c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/12a3b476c99451f1f00d3fea37df77fc549c2bf4
@@ -3702,6 +3816,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [17cd49730]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/17cd497307d04f3d8a9b058a72e3ea415a9a9f89
 [17f890208]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/17f89020870b8bc8ad8322e314c187b6e0836226
 [18098f47f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/18098f47f2f263a2090bccf2c216fad2a8314a0f
+[182f892ed]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/182f892ed6c4fc44297d213c6d5eea5faa94685c
 [18609e281]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/18609e281c0dc897b9e33e63a475fafd18d6c2aa
 [186c74720]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/186c74720db2b33e5c0df17ee690eddcdee360a7
 [1894f5114]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/1894f51143b54761534c84c894aa91b774c4e687
@@ -3718,8 +3833,10 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [1aed86246]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/1aed86246f06e1e3f68f692d81b45c2e22be60b5
 [1b162a6ca]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/1b162a6ca9741f72b6796da56e08d9700a9c259a
 [1b3b8d344]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/1b3b8d344c83a24a68e21be0d699eb988de7bb50
+[1b4237674]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/1b423767437538b2d743e3e4e32f16938bbab4df
 [1b6b35406]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/1b6b35406cb8e5691f034202bb479d23da9a54fb
 [1b88a1e35]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/1b88a1e35a66004ea5016525bcbb1e125aa64db9
+[1b9ced8d2]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/1b9ced8d202296e2646431efb285c083035dce90
 [1b9e4228c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/1b9e4228c72e5a8cabe7414c478e8043c87e98e2
 [1bf278418]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/1bf2784185df479a3a17975f773e3a505f735e26
 [1c02a8241]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/1c02a82419566264acd9cdeaa69e8d3f8d693a68
@@ -3783,6 +3900,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [2343d2630]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/2343d26300c5a139066081648054e5e299eb8a80
 [236802fa5]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/236802fa5ca3266119e20d4d1dd968a6e5f80a97
 [238df6c7b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/238df6c7b1b569f724778c85bfead20cb14be59d
+[23c1aa7fe]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/23c1aa7fe881ec1c706a04fd69097ee4ee5bc32d
 [23c643449]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/23c643449879aff1dba2ad39c4638e1627029eeb
 [23dfeb32d]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/23dfeb32d0a9d8a7b272ef748fca9b8556b5b0c1
 [241e8fc4e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/241e8fc4e062596c42faf12a02c7b61c2a49b7a3
@@ -3797,6 +3915,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [25060e8bb]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/25060e8bba5a158a6cfa000babdbb67d758f2ddc
 [250e9dee2]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/250e9dee204333647dfbe913c3edc40ae0bfc70f
 [25447169b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/25447169bfe6c6236b8b87e6b3f451a209c7d9d5
+[2587eda10]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/2587eda10344dc469e0a96e5cb3a85506144d8ef
 [25b35ee8e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/25b35ee8e1f7b7ed7d5119bca73becc6ad721617
 [25e4bf65d]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/25e4bf65d9d5af300b99092e189f0caea3164f5f
 [260fcfc92]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/260fcfc924c71e53b568ed13f9339109bda94f71
@@ -3808,6 +3927,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [26ec11b7f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/26ec11b7fff8c478b4aa48ed1a4cec01b683a318
 [2742cc8d6]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/2742cc8d6476edc32037f973e5f0a2bf33308652
 [274d75da9]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/274d75da985e6ca4c6db15b0f316abcb9a32c456
+[27c611c48]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/27c611c488bb6f4a1a0d9d9bb62a55e5f2b51841
 [281adc0d2]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/281adc0d2ebea05a6f47fca2ccabffe865295c16
 [28231bcdc]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/28231bcdcca36990fabd04a68c91a0aa6eb20be2
 [286ce3c2f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/286ce3c2f37b781919012eb673aaa5355d4819d2
@@ -3850,6 +3970,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [2dbedd57c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/2dbedd57c6800558964aa8aaac8d83c3b3652061
 [2dce79d54]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/2dce79d546e4b6455f1d368cdc8af39051e4b876
 [2e10dd1ca]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/2e10dd1cab1dd3a68fa66207f03d66e4e2e72c0c
+[2e1540a2b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/2e1540a2bc1e92e7e3d5643d61c712da3d2b8eb6
 [2e2730a7e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/2e2730a7e305cda9f975d714f8f25707e5609bf6
 [2e60f5f73]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/2e60f5f739db8b42c9bd1fcea663b4e392a176d7
 [2e772970a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/2e772970ab86a9541ad56a1702b4a219412ea88b
@@ -3901,6 +4022,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [3414b8b89]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/3414b8b89e484445d14eb28ee604adf26fffb337
 [34320a798]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/34320a79819fceba1810067606990ab35bcf45b0
 [34595fe26]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/34595fe2693385b0cdff69ecf6306071d058b638
+[345f16a50]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/345f16a5049cd4ea67802678e819c2572f0e439e
 [34b75c5ba]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/34b75c5ba38708d8ed2f63b3135c0b42b57ab065
 [34c117d14]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/34c117d148f64acca022411f346570b8eb70adb5
 [34cd95398]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/34cd953985ba4284988a6ada11fbce177e49baa9
@@ -3924,12 +4046,15 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [368eba9b4]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/368eba9b473b0c31ebd232bd89bc2aabd5a15d53
 [368fc14c7]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/368fc14c74d87b771314bdb96763069a7173b076
 [369ffcdc5]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/369ffcdc5687bce529a4f258f8009bdb37b83dda
+[36c0d78ad]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/36c0d78ad5161f0199621785ce329adc44a1a584
+[372b59b05]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/372b59b05aefc0691110ad98a787b5e456a2fb02
 [37313cdd7]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/37313cdd74523b6bfa9216494cbf47adf9fe43fc
 [376838071]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/37683807155e3e31e204646848a4f70b5679bff0
 [379db5a63]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/379db5a63e89c4285aaf89b94e4ef4102d3d8ca2
 [37a302677]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/37a30267795e98d186745c83446058d6d8e3ec67
 [37af405da]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/37af405da67bbd27550a8df624db09273b454912
 [3805df7db]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/3805df7db5cc3090568a8ae2316b136f758dc962
+[386011ffc]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/386011ffc48310565466283e02d4c73ea8fcd31a
 [3865ae2ff]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/3865ae2ff184e69f2f1983766a9539fd517b2538
 [38d1c4730]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/38d1c47305125d9bd4e9275ef99d9767af3f1380
 [38fe411b1]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/38fe411b19d44090accf6288db987adaaed7c7cd
@@ -3982,12 +4107,14 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [3db6df307]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/3db6df3070332db4b294a2dff6ada5c8def9afe9
 [3dc2d474c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/3dc2d474ce41b8bd872fcd0ef556f5166286f19d
 [3df00ac9e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/3df00ac9e826042b31d9617d81f54df998525031
+[3dfff36ff]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/3dfff36ff2e9e6ab9b9b2f9e9d15f3ceed63f76d
 [3e1607f07]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/3e1607f076afe7a6e10578776a07d3feb0a2b9a8
 [3e5a63bd5]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/3e5a63bd5fc0049d8954d7d2349195e43d9348ba
 [3e70a605e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/3e70a605e7642596337bc49deda5a542c75aaddf
 [3e79847b3]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/3e79847b3635de7759051e8083dbf4b09c5e379c
 [3ee20b9c7]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/3ee20b9c743ac1ab72652b4ea4ab61bd722d8a16
 [3f3dff891]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/3f3dff891afafa09c625b1fe98adeff0aadd90c6
+[3fab884cf]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/3fab884cfb042930a0e8e047b55c5910aa01ce15
 [3fe276980]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/3fe276980d4487b014726f0db989093cf05ef0d1
 [3fe4262ec]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/3fe4262ecb7022fb2e80607f3b4d12bc4d9aa72c
 [401724278]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/40172427877f7a020afebd8aa772810feeba85b3
@@ -3998,7 +4125,9 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [40ad3c39e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/40ad3c39e3531c2e51b34821c27e5120604cf67a
 [40e428d60]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/40e428d6022a4b800d96c72b57f46263d3bf3212
 [410096845]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/410096845dee22b72d8c00929caf05edf44e817e
+[4138ba7af]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/4138ba7af5a43ce445a62dc06da148234b42dc71
 [4154ea439]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/4154ea439782c81ceb482c7beacec470f44587d6
+[416cf2e61]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/416cf2e61e619e634902eca40328c7d3d9b8956b
 [41aebcd00]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/41aebcd0076289c9b5d61352f96406ac54937581
 [41bb25a10]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/41bb25a10b5bc70c228f9f5930d4f0aaba9eafbd
 [41e6294d0]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/41e6294d0967ab5c1e56697cd7e320a9538fde19
@@ -4033,6 +4162,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [45c67a77e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/45c67a77ebf22f8598d3a71ac8678d3416bc0e5e
 [45e88462e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/45e88462e33c69998adbc0a3072ab1644da940a2
 [463d93f30]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/463d93f309ab8a320b53711f67a52072566de69c
+[4642428ec]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/4642428ec1223ae0a1197d2ffbfc6abee10fb846
 [467b14dbc]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/467b14dbc59a60a808e7a71a1083f2490cf31d48
 [46bf32e3f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/46bf32e3f48d826c9b4fc7f597d04f7d87cd42d8
 [46c1502f0]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/46c1502f07d0481c3aaab5e05899296f25c6ea13
@@ -4047,15 +4177,18 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [47d40b498]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/47d40b4983cb14440ea6a6f02416862c5fec9fd5
 [48687e8a6]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/48687e8a65af56cf9c6279702ccaa6a66c127a06
 [487138fca]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/487138fca7e5cac02347e8597f90b9e1237bd531
+[488a1caad]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/488a1caadfc0c9bf99f46690c1a0499d8036b162
 [488ea8b95]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/488ea8b95e76bd58fcaf89c2ebbf30e9ed20b52e
 [48bd3aa9c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/48bd3aa9c24f5420f54ffdddabd061ec5a25d55b
 [48c5a5e40]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/48c5a5e40fcf29e581fb329dd8c2e778a4e08b92
 [48ed1f561]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/48ed1f561cff4dc9a71d186d9a675bcd0bc2b1cc
 [48ef3d884]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/48ef3d884fe81ac3be47c7c10089623997b6c259
+[48f827667]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/48f82766740ebe1e66cb17c7f7d9184cc511b4bb
 [492188bdc]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/492188bdc4240caed845f35a0ca06dd97ab22e55
 [49349571e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/49349571ebf016a24036d07cd12f330b285782cf
 [494e77321]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/494e77321a94d2e7d2ce56c220baa245636d2ce4
 [495b31dde]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/495b31dded216aebb2ba050e6ffd7b20e013b866
+[495bfde57]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/495bfde57e6b7c3edbd02db2107d9e1f53ea25ce
 [49825e223]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/49825e223c11efef97c34fdc2e48692183f807da
 [498ad5f4c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/498ad5f4cc0af31ac552e7aa6f9ee1b7ef030e13
 [498d5f9e6]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/498d5f9e608a3ef6638451119d152da80cafeea3
@@ -4094,18 +4227,22 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [4f2ea4e9c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/4f2ea4e9c9f267b9f14ab6dbfe66f7db7ee03501
 [4f3992cf6]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/4f3992cf6256a7c248f803580909aef4c2c8e39f
 [4f5175c0c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/4f5175c0ce7682bca234704147fd38233281600e
+[4f5ce778e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/4f5ce778ec2929588e8007508f4aa15f3a03bc5d
 [4fc3720a4]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/4fc3720a4f7b8e7af96e703f10b45f03d3dc159d
 [4fda60f22]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/4fda60f22505ebba9ff86873386d0524d364765c
 [5029d0513]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/5029d0513e0a0e52bb0eb43603e41dc07ab7e47b
 [503a5ae0e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/503a5ae0e90160e04a148efb0054e9eafba774b1
 [504d126ef]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/504d126ef2c70bf71ada912ad891c2282c87598f
 [505280afb]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/505280afb5459be37c9905f1e7b23983b2e7e287
+[50631d689]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/50631d689a49018ab6d7194e7d79130ddca1048d
 [50870c1bf]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/50870c1bf3cca434ec2bd03624fd690fa59dd588
 [50877f6a8]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/50877f6a872730a6d99b73d1051a53104e530737
 [50cc3c2d0]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/50cc3c2d086b15af580ec6e190059f2b59c0233c
 [50d4395b0]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/50d4395b0cb1662b4ff53459912a85b6c05da481
 [50e3c5235]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/50e3c5235ab8aa95ffe58b7114bdf257d4bdeff5
 [50fec201f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/50fec201f1094269a1dc53bca88b25e33d7ceec4
+[512083adf]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/512083adf10211b4acac0d059f9bfdfa3a8fa3a4
+[512caf8a2]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/512caf8a2e12b6f8d121cf609b6f99f78c80423a
 [513bb5014]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/513bb50140ac284fd4609e6f7af1a22bf1aef27b
 [518514e97]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/518514e9770a169f75e672382474d32abd4f2173
 [51ba2e8bc]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/51ba2e8bc916886586b0e459cc1ada8836ab3b29
@@ -4131,10 +4268,12 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [53cfb929a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/53cfb929a25cb09e633db86cc1615bc41758ed44
 [53d9cbc7b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/53d9cbc7bba17cda49f1afa774582b3a93b39766
 [53e8a7597]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/53e8a75974dfe4bf11740ad80c0fe769dfa0ebdb
+[53f774475]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/53f77447507824365665fc939868a758ab95a7fe
 [53f8b9094]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/53f8b909430782973609e0daaba70495bfbfbb73
 [5431942b5]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/5431942b57db8b3a20efc3e74edff6f047635141
 [545e28042]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/545e2804233ab290498f26c97beb2833d388e923
 [546311092]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/54631109244f6b6801f4fe337073e247b2babe72
+[546ccabd1]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/546ccabd12c34129a970841cab61cafe3abcc27c
 [54b086030]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/54b0860302e2b691ef6ca54c1bde09fa97e1e3b2
 [54b7d8962]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/54b7d89622e43335c74c730d4df4ca825be27e19
 [54c3e09ce]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/54c3e09ce49771e62fcc3bb2938f259767e002ba
@@ -4170,6 +4309,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [58289d1d1]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/58289d1d168a2afa4e76eb468b0f0be43ea167eb
 [58335e1d7]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/58335e1d7a660a875dd9b690777556ed1eb06403
 [588714cfa]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/588714cfa0cb65119ef07ef226533bdf1dcada58
+[58afbd135]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/58afbd1352fd08b313ebbe08c83487ed192846d2
 [58d2f2059]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/58d2f2059a7f43f7bdaff90043799e64ede338b6
 [58d6ec9e3]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/58d6ec9e31775e24ead4876dd543d8cb9cf559a4
 [58d9d79a5]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/58d9d79a5482fa0d1a555623e33f588de9665bbd
@@ -4243,6 +4383,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [61ce5b458]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/61ce5b458af01d560a5cf22a0949061ba504baa0
 [61f15e13d]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/61f15e13d086a5d6c0e5a18d44c730ebe77a046a
 [6215abed3]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/6215abed351ae52e952811854d1d72d39beda271
+[623fb0e19]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/623fb0e19950cb123d23238bb79229047f5065c6
 [62a6f0c3a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/62a6f0c3a524408acf7086b9523b965cc2e892a7
 [62ce37228]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/62ce37228f6b95a080829b8fcdffee195b030ec7
 [62e89e291]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/62e89e2917a36d73110a860a5f490e4fbb19a6b2
@@ -4252,12 +4393,14 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [63f7d5928]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/63f7d5928d19cf140b9a775b6e9b39d7c6f66d1a
 [640557941]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/64055794118b3e2a7b27d7e83f22efe219fcd9f4
 [6408589ca]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/6408589ca5c49c28822b5fc2e3cacb1903db1fca
+[6450ecbca]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/6450ecbca833e85196ddab80bc5f73ba4c414292
 [646d83351]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/646d833513f8c490213888d47d6c35121cdd2d52
 [64b76e7c0]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/64b76e7c066defc6e22153f7881a41ba5b9df913
 [64c57f635]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/64c57f635dcbd5d22258fd52eb65867c253e2072
 [64ff8e2bb]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/64ff8e2bb0d9beee4b0967e281cb1e02b97a3b82
 [65542aa9e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/65542aa9e547c5e84af301046d7e291cd3205857
 [657948516]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/657948516a05c40cd0d9c35dc639d05eeafa5dc5
+[65876f97b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/65876f97be5a7ec5010a0a38366f03feaa406960
 [659c824e3]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/659c824e36450d279d6fd684bdf848530da137f5
 [65c007844]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/65c007844cc6c275b86b36a2ff1b48340622a681
 [6602a97a0]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/6602a97a01eb9ad37c10fe2828511624d5d43a71
@@ -4267,6 +4410,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [666c3cf2a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/666c3cf2a339e4be7d4f263699fa6664cb2f9b70
 [6671e40e4]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/6671e40e458f0068097135fb37f7f5a279367396
 [66c753ab9]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/66c753ab9e6d46a5ce1c27e1e777e1ed8e78f45e
+[66c7eaa45]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/66c7eaa4569c879ba292a03ffacefae3b62c8a4a
 [66cdfcd52]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/66cdfcd52737ee818319f5b436ace246007463e1
 [66eea98eb]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/66eea98eb83cb5d80ff5ce094c8da7b63e8c74d6
 [671bbeb56]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/671bbeb564cd0b2f055440fc27db09bb1e725c38
@@ -4283,6 +4427,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [684d90435]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/684d9043580b42c3bdb2325b799e7042ac4d8fc8
 [68565361b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/68565361b64dc7ca869b07e5254c5c5ff8c7829a
 [68583d84a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/68583d84a3722a27bec69a77984cd9e1167929bc
+[686f5f83d]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/686f5f83d56d21e46398bf8e167b341d29f280db
 [68725bea1]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/68725bea1a54d7f03cd79e1fe60a218350189f7b
 [68e712a2e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/68e712a2e6d8bfa6441b87353ebaa794832293c7
 [69149fd5c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/69149fd5c6853eb2bf91f832b098e3a516345284
@@ -4383,6 +4528,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [75afb7389]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/75afb738956ea70ba649fe5e2ce3fced28d00495
 [75c16e41b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/75c16e41b15f72d10b8fbf714f5c17c22002a543
 [75d48b0ea]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/75d48b0ea51d6cc73085bd253d1abd7989a3a059
+[75f16e03c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/75f16e03c97d094463d9a239706ba97052dc6016
 [75f7c9fa0]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/75f7c9fa0fdb16e471281c701b71759e728df81d
 [764689fe0]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/764689fe0693c6a8588d13cde1c73f42e08b2a39
 [7662526e2]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/7662526e271d9369d631dbab01dea2ede06571cd
@@ -4410,6 +4556,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [78d268318]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/78d268318289907bd946e3fc1296b4252628a0b2
 [78eea85d6]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/78eea85d6e63e5833550808ea3df1b19d83fdff3
 [79541ee1d]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/79541ee1d81d5fa77f57c0d4c4f23fcbfde0b56f
+[797a3cc00]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/797a3cc002ebe14526439d9c569e57bc0cbf5983
 [797ecd1c4]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/797ecd1c4fe3c45f151700e8c52e01ad2c1364be
 [79c1ea1ed]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/79c1ea1edbed94e3376aed37b382d069144d6fab
 [79f13700e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/79f13700effa9948204e4639ef8fe238471211b9
@@ -4560,6 +4707,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [89dd70d5e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/89dd70d5efd9d2a92645f37196554e43ec8678ad
 [89e91d6b1]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/89e91d6b1a2dd7c97795c4e9e28a01a5f0163fe3
 [89f67f302]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/89f67f3024dd9805313a2cff67ca6e0dc901fb40
+[89fe175bf]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/89fe175bf7e7295c3cb9ffc3b051345f92cf4674
 [8a40accde]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8a40accdeb16238606a202715082af00a61e795d
 [8a47ad83c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8a47ad83cd68c7eec60db4ff734f8ead3d54b977
 [8a50df101]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8a50df10142c2c8d6c81eaabfb10919d1c3efa0b
@@ -4567,6 +4715,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [8ab1f7058]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8ab1f7058ba9257b221da2b9f2646e316b4dbe36
 [8ab4b9092]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8ab4b9092ea46a5728e1a1313a8eb5a026037c51
 [8ae8fdc0c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8ae8fdc0ccfe07678bf6570e24f2360a00ef16ba
+[8b43bd669]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8b43bd669d51eb7cf3363487349d62450d56302f
 [8ba2106c3]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8ba2106c388aa4f785b02962ea408b1945b61280
 [8ba36163e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8ba36163eaf79b9f930a4add0dd575a351e9976e
 [8bdeafddf]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8bdeafddf2131da83ad916da83ddacb27c363132
@@ -4576,10 +4725,12 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [8c0ff0a00]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8c0ff0a007a709d0dd4b08df8f1274f9491dfd0c
 [8c1cd0b9b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8c1cd0b9b9eefc15ec55874aa724ff341b2f75b1
 [8c23fd059]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8c23fd059412310208b811d5d771caf617f3d0c0
+[8c4a4a539]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8c4a4a5394d5dbf80db6bb4ecc0dd96fe1d24358
 [8c4a90d5f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8c4a90d5fe6f0c861598b192638be8c7bbe7d3fc
 [8c5ca504e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8c5ca504e6f5052fe5a23dafea37c96a1f914269
 [8c6d87e87]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8c6d87e87e27b9534a6b50f1c2dba05009ef7622
 [8c7b2393f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8c7b2393ff26eddf56cab7aa8973873549841626
+[8c86a323c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8c86a323cb1103e4f8d733ff76e79947edf7478c
 [8c9a919de]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8c9a919deb3aed74a11f45ca375f28ded421f4c5
 [8cd40b522]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8cd40b522d2e87dd69dd21704c5f128d6d05847b
 [8cd73fc7e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8cd73fc7e4c86689f449a37603673c5cab805ba2
@@ -4590,6 +4741,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [8d5e6860e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8d5e6860ed3b6b5c3743bf5d9a5122a78cdccb3c
 [8d6665b38]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8d6665b388f43063930d2a1d5c3262ca1b372fde
 [8d6eed865]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8d6eed865993e4958b99c29214d13cff9f32be1f
+[8d6fc45ab]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8d6fc45ab254f98dca4526f947f96c9f3fc1fbba
 [8da8ed5c1]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8da8ed5c1b92cc01e9b861dadc962c6dc2c2a5f9
 [8dcf0dcd9]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8dcf0dcd9fe76cdef788dcc5efa22457ba4d52b4
 [8def2f69f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8def2f69f1d0b55c73ccb0fe7e35435b67d79c6f
@@ -4612,6 +4764,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [8f8e8b7a8]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8f8e8b7a856f3b3fd3a529d85830032e73510a88
 [8fb96b181]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8fb96b18146b5ffb8291a5efe36c086b362f9a97
 [8fbb9f8e4]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8fbb9f8e4a058e79ebd9ea45752c62133c14cac8
+[8fc35a7bd]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8fc35a7bd4e0f06838c84dca6799f4b1c94ffec0
 [8fc418181]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8fc4181814ff995835076b5ad2dbb77492c52e6a
 [8fd66f417]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8fd66f41704885a990497436995a1568481ce1ab
 [8fe8c8a21]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/8fe8c8a21dfa4f82ea8b7f4a9c683d82831324b7
@@ -4632,17 +4785,20 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [91d33d020]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/91d33d02013968cc879e6c5d09e3d6e8eb9ee1e6
 [91df1d016]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/91df1d0162814f42958283517137d62f1c0afed2
 [91edf9788]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/91edf9788b8f4d86a2813f27b64a50d894a1d5c3
+[91f6730a3]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/91f6730a3127c026f0c782ab6ed83d7a11c55766
 [9204a453e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/9204a453e1dd592745f9838aeedf904c64a647c4
 [92097a567]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/92097a567c96b6564ef111a0ba1413cd5fcf6241
 [921db4230]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/921db423048193078aa19f381c5d7dcbb7362299
 [927d57b41]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/927d57b41a466970c02854941291d9b1b9d61a4f
 [92af83ad3]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/92af83ad3fcd2d31422abc7dd4d26549bed76ef0
 [92b97540e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/92b97540ecc5b69f957552118a47498022d5a9c1
+[92ef93da4]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/92ef93da43a84e2391582ac066d12be8b1451632
 [93129e273]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/93129e27339a653d4cbb635de37a0bea31a16e99
 [9325865be]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/9325865be02b8698001d116e548cd0a90a612ae0
 [932986c4c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/932986c4c3e7e81c5745d67e1ef8f6cf7602f53a
 [933922657]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/9339226576c0b35bfcb8921e8dcad2a70a96defd
 [93487ee67]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/93487ee67040bd59f020725641431caf092a0eb0
+[936c85ff7]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/936c85ff7a5b55597e18336793bdad1338add004
 [93857c74a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/93857c74abdbcdf26e32f0ba9dcf80cbadb879fd
 [93a58cc02]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/93a58cc0254e8f4965fe7e3d5cd702489a237ee0
 [93db291b5]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/93db291b59076eb10b1568e16d3a3ec95646c797
@@ -4669,6 +4825,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [96781a0a2]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/96781a0a28dbd4860c0256761b5cfb835e8acb80
 [967869ba8]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/967869ba8fd914c70f4c3dd5e0ea41b848b9e958
 [96e36de0a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/96e36de0add3c486c84c075828b58fb6d1540fb5
+[97028d2d0]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/97028d2d07de9987db73c4083782d2d7b60fd198
 [9710f2273]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/9710f22732b3c9ff3f0dafd8188ee3a223687212
 [971162112]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/971162112875af34f584612eed2e29ac2051dab9
 [97329587f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/97329587f89d83d128325c9a06139c27f2faaee1
@@ -4696,6 +4853,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [99b8c469d]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/99b8c469d683365998e278c50e7a4a400cfc61c6
 [9a2384992]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/9a2384992a0bdb78769a7aeba8393ab4767713d1
 [9a37f841a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/9a37f841ad435b4c36bf8b4fe93da7645fe61865
+[9a4fcaec4]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/9a4fcaec400984cd67f612b28135052aa309029a
 [9a7502e59]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/9a7502e591ae25524605d24c48942586c912dd83
 [9a80ee596]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/9a80ee596cb756533680ee2b51b2ecf23e378e93
 [9aa48cb0f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/9aa48cb0ffc3e59a6e3470a4350621ef9bbaeea7
@@ -4746,6 +4904,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [a08cc1dee]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/a08cc1dee13e4e69cecb5d8c70646290b48025b1
 [a09e9f660]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/a09e9f660ce2de3327a34879a5e184b3ef91a79e
 [a0a2af251]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/a0a2af2511cc9245c1fab83a39d4cabeb721ca5f
+[a0d98ca7e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/a0d98ca7e2be88b6d68fcbb4753bc95f1c4fd589
 [a0dc604b4]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/a0dc604b48d50d809a34283c7096cf3eb8759c5c
 [a0edb1579]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/a0edb157905810d46d3418098b829744b3444d0f
 [a0fb0c936]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/a0fb0c9368fd53ec31722473c6384c98041dddf2
@@ -4820,10 +4979,12 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [ab11dae73]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ab11dae73a6e56dd68815c076c1e86cbbf6ac058
 [ab579207e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ab579207ea14141d3d4327f39b5fd23830a89f3a
 [ab724b882]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ab724b8829884fc52b26c611c4370a8c646b8d9d
+[ab93efaad]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ab93efaad307910fe61ef5d4380a6b7164515cd2
 [abb0706e5]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/abb0706e5feb2529fb78c33548bd6e0fbb75b039
 [abcfef71a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/abcfef71af313d60d7218f68ac70d9c7814a66fa
 [abdd5bace]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/abdd5bace78c295e5ac8c5a15fabd39b452b826d
 [abe1dc128]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/abe1dc128af10aaad12f0d125727ef1a04da772f
+[abf823c26]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/abf823c26de5ee54239eee7f3a44893ee8caa946
 [ac0ce9983]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ac0ce9983b621fbd35ee5c7848c8be7f79690af7
 [ac1136b10]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ac1136b107ad83d419777ce496e25bc215e3c394
 [ac39b5e91]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ac39b5e91fd960013187a4242ee73db421079234
@@ -4837,6 +4998,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [ad04de19d]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ad04de19d01c2056fe006249c2de95ed30f4e18a
 [ad5572283]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ad5572283ee4ee8263e337284a82db986f13742a
 [ad5d60de1]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ad5d60de151169d18771b7f1e9cc0895a0500366
+[ad8581cc2]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ad8581cc2d93a33e78a0f5bb21b04d7f20647265
 [ad96b358a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ad96b358a134c80fbcd7a27a5db53ce360f5d666
 [ad985fad7]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ad985fad7258fad128bf761d4d2d4e99a2d51f28
 [add02632b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/add02632b87052635b053ac3c8cdcedc0b07b50d
@@ -4896,6 +5058,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [b461b6472]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b461b6472c5b1db19f550da6142e543d045b599e
 [b4e9cf241]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b4e9cf241b87b9a0aecfea1d59a9e110bf7d7091
 [b50ce9932]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b50ce9932b2b8502a113b85714f6ac9564c2645d
+[b53dde87f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b53dde87fd28df2dc55893ee3cc5d53218df68b2
 [b5433fd42]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b5433fd4236500ea97f5822f0135f671a48875a1
 [b55057301]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b5505730100a9780877eb3e1cb4d280f02845863
 [b55341ecd]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b55341ecd717344211bd79557f56f7fecaad2479
@@ -4905,6 +5068,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [b5dd71e8e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b5dd71e8e19bc0094fa253ef1345a12996ced46d
 [b63af4ed1]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b63af4ed1cef420aa8482a2d7f259d138173ae20
 [b63e84804]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b63e84804022258362d0238f7a5a7b199da524f8
+[b6997b83b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b6997b83b7d7864487151dba43c5a849407107e4
 [b6aa56256]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b6aa56256967d7e434f21b7f454bc62a9d3c8269
 [b6d359fe3]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b6d359fe3efb94ba8f85c7eaa1788665c392021d
 [b6ebdcadf]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b6ebdcadf5c19370c6fab18a3c39e4c3322776ef
@@ -4918,6 +5082,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [b7a25d090]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b7a25d0905f7aa8426eb97ada89a516620d81e77
 [b7d11d371]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b7d11d371b951f3cb4de8f4fa7e01982c433dbbe
 [b7d7f204e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b7d7f204e1cd5db4179c85a618d1a62c7936efa5
+[b7fa03c1b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b7fa03c1bb621205ceed4142ff5ca9d1b7a44c57
 [b8616bc28]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b8616bc2816eda0ccd6beb206e097372cf4a2dec
 [b875e10f8]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b875e10f8792292446465e8855b7dbb7048d4c4a
 [b8989f3f0]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/b8989f3f0e848138b6de90b81b2c774e775a015d
@@ -4943,8 +5108,8 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [bb02aeec2]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/bb02aeec223d51920edf9edecb5ec4e9b087efd9
 [bb32b5171]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/bb32b51717dcd9a812a7e2e1cf77dad46294577b
 [bb3ee6f9e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/bb3ee6f9e9d7821aa04206d2ea3f0cda0394db99
+[bb8856ac2]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/bb8856ac2d9deda5776257986053378493fa425f
 [bb8a1d7dc]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/bb8a1d7dc034737da79753da8e837494f245e046
-[bb9adbbba]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/bb9adbbba8256c5755f3bdf39d9370cd85fc7a87
 [bbab37ca5]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/bbab37ca574a0ff631f3655542afaf4dfdd4000f
 [bbb1418a6]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/bbb1418a64882b32d9c0020f666ffa9764d86b68
 [bbb85cf82]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/bbb85cf82738a77b054c5b063d3f7f5a8c6e6488
@@ -4973,6 +5138,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [bde1f0311]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/bde1f0311d8340ec63eb6fdd42fb19de3d8be6de
 [bdf4b239c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/bdf4b239c3cef91ad0e9074cc323a9f712b3c7ff
 [be4a3ec0f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/be4a3ec0fef53f58fb0267678f7a91abb252135a
+[be66a01c6]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/be66a01c6abfa5943b589d09e133859b438eecfe
 [be67657ec]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/be67657ecc4c9b0271cecd261ca02f80170cd333
 [be7141330]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/be7141330793f4b48865fbf98ca9eba5e65347d0
 [be8f4865b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/be8f4865b83264d91f5d38e3ed64bbd84e8e91a1
@@ -5015,16 +5181,20 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [c442d8225]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c442d8225879a40798eca2032bda23e5a5a9587c
 [c463f6d8c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c463f6d8c25397c6a4fb66bf993b80b320cc7843
 [c4648b6b5]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c4648b6b5bdb4a77dd3c4b0db5b24a090d82642f
+[c4a950b43]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c4a950b436f28b95397d33a0bc6846087fb84c78
 [c4c7f3014]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c4c7f3014b51280932244d5c132031f23642cf79
 [c4d55d306]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c4d55d30691777494d07a7e6661a13b4595ef86f
 [c4f86ec51]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c4f86ec51cd2e3b21260d7314398b34d0661fdd7
+[c52d5d61e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c52d5d61e284d9867322365bb207b8ddff0f0623
 [c5a231bf8]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c5a231bf8673921301928656b36f601c5755ebf5
 [c5db71aa4]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c5db71aa4d80bd0c7713bd41a43bf637220c755e
 [c618a199f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c618a199f59706ad2cfca64e2c37bbe4b615faf1
 [c62217434]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c62217434c9ff7efb5ec9067464d5ba8b841ffb9
+[c628ad0a2]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c628ad0a2119563685c175bd0423e3e3209879fa
 [c63ff966f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c63ff966f75849c14e76187f14288a1b63485490
 [c650d61fd]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c650d61fd5cb968068b38701567952447f231ef3
 [c6f189916]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c6f189916c9fc9cbc4f69ea7a42c110497e7e819
+[c7019a655]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c7019a655d3a128b36c361fa5214dbf001d4fce6
 [c70cf1ba4]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c70cf1ba47c9a09d7f355aed59707e7766b092ce
 [c734d635a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c734d635ac3e72168e1f63e82767960b6a038eda
 [c7e154e51]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/c7e154e51e8a4a074c73e135fec38d8ca6efcf09
@@ -5162,6 +5332,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [d9788a97a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/d9788a97a708b29bb51bed29a6fc5e78af7ab5e2
 [d97f0ab7b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/d97f0ab7ba5ef0cfd4a7ea0ed9cb21f3770fc5da
 [d98ed95e2]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/d98ed95e2ef97ffc4be4ec2dba5d0f468b1d34c1
+[d99cf50ac]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/d99cf50ac89e312b0e653d3943c3721118c67277
 [d9b131dc5]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/d9b131dc53dc20084456139fffb73a5aabf2c31f
 [d9c0b1bd4]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/d9c0b1bd4b737fae136a357190b1f6dee22e0d7a
 [d9c3bf3b1]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/d9c3bf3b11b81434c738b00a40d13fd53a51f250
@@ -5242,6 +5413,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [e456f50c2]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/e456f50c20a6b4052b7e3b83d47461cafb36f8ee
 [e46586589]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/e465865895bb3a07c3a60e2205fda4e9c18f848b
 [e46b1f943]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/e46b1f943753dc0a5bf1b45b458f0fde643ebdf5
+[e47dad44d]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/e47dad44d7f51fc49ec5a6b40a733acfe9df4e10
 [e4b6a981d]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/e4b6a981d366fc6d97a561015f169592355f8ac8
 [e4f8059e9]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/e4f8059e97c3ba25401f8752607a66fea4dee10d
 [e51c30f16]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/e51c30f16a3fb478829bade3350a429d54ee3e94
@@ -5250,6 +5422,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [e58280402]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/e582804025a40e0ce8bcfb5e5f949277b7965c36
 [e594436e6]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/e594436e697b05db2ce27396cc882f332cf65583
 [e5c4c6ed1]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/e5c4c6ed1500f2e5636155f5935dda25e73ae5cb
+[e5df16c5b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/e5df16c5bd86187a07aabc13dac21ed4576aefc8
 [e5e7f45a1]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/e5e7f45a1bc577211908f98bc9a9bbbf335cf332
 [e6048fb30]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/e6048fb30287a2e965c23f7ffd9c9a42f2185040
 [e64e0e478]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/e64e0e478b6dd5695a7094ee4caf648c6dfc29dc
@@ -5293,6 +5466,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [e9b501fc7]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/e9b501fc77259d0c1c050bedc5a61c3516e4c307
 [e9dda18e3]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/e9dda18e3d6686be96e9889c3b174c50beb629bb
 [e9ea121ac]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/e9ea121ac4a53e44e02f63f4f5ffee16c83dd72a
+[ea4ec9a9a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ea4ec9a9a71e856a886ce2a3c1ead4c59f7b21c1
 [ea56625a2]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ea56625a23b270cc5bab87ca6e22541e80b89b34
 [ea7f856e8]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ea7f856e88f0e40914b513e96f8e726c00bb07e0
 [eaf713eea]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/eaf713eeab8a7f617c32e2d3885b03777b3969b1
@@ -5304,6 +5478,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [ebf4fd3f4]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ebf4fd3f494ad12521f1f9ef1d4548282447e8d0
 [ec82a5009]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ec82a5009bcf7a16aaa694eb478216b9567c87c1
 [ecbdca19f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ecbdca19f3817c77ba330e9e6413d3af94713422
+[ecc14aa4a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ecc14aa4a04714f659d991be06c2d8ca945eb907
 [ecc279c96]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ecc279c961f79f18173d8663c6850388a1cb37db
 [ecd0e7247]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ecd0e7247fde331cddf08e3a9f7fb10977774df2
 [ed3d1feb7]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ed3d1feb788121161ba66f9c1826a67ded941337
@@ -5323,6 +5498,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [eeb3632bd]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/eeb3632bd465d4937204f1d4c3e5f72a953bcfa6
 [eed4e97d8]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/eed4e97d82b05b6c45a9d8362e1274de455621fd
 [eeeeb1649]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/eeeeb1649b4d5ffa799c195805e1c5941555aeca
+[ef24a7b0f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ef24a7b0f4b13e20c60ccbe0271c69e6c784fb87
 [ef4e26650]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ef4e26650970e160394b3a6999316ff40b0e427f
 [ef547255a]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ef547255aec7a779e1b4d1f553e9e5adf7fd9156
 [ef6c6d46e]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/ef6c6d46e3133c426ccfc9a36e6e0e370c532d1b
@@ -5345,6 +5521,7 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [f13a0ca74]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/f13a0ca74dbb6d927497acf3f9107cf3047511da
 [f1699120f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/f1699120f9d017ca4dfb4bc8eb32adc42e8390b2
 [f1717a9bf]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/f1717a9bf4bcc57ea17bf6b6028aa7ce157b50f2
+[f17a2c595]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/f17a2c595375123051366d1cbf5b4f45b598ab3f
 [f17c2e5d5]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/f17c2e5d5c40cf7388a7d394122a200714c8b78d
 [f19bab1a9]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/f19bab1a95a2d94a74e54c516b2f2b0b3becf5b4
 [f1a7dd70c]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/f1a7dd70c8bf69a2c1dce07b50800ae51c8f59dc
@@ -5416,7 +5593,9 @@ EVERYTHING AFTER THE FOLLOWING COMMENT WILL BE DELETED AND REPLACED BY `tools/ch
 [f8c1c7d23]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/f8c1c7d2337b89637d64ade1039c85dcd42b4153
 [f8c42de5f]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/f8c42de5f2305276b6113a07359443820b9b2c6b
 [f8f977d1b]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/f8f977d1bde282c350758aa2ebcca56eaef81c4a
+[f9449d551]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/f9449d55118e7fbdd99f452923858cb5e145f303
 [f94d2a0dd]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/f94d2a0dddd5aa8afe73eb06963af6c3b40e3b01
+[f960444ec]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/f960444ec4054852318a00110e32014faae9d8b2
 [f968b462d]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/f968b462d74e05c806bf5560f356799aa40b7104
 [f9ceca94d]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/f9ceca94d49df4dffeef57e0d263a777b701adb0
 [f9d1638d8]: https://github.com/jtmoon79/super-speedy-syslog-searcher/commit/f9d1638d861792c53f4fa0fb656c890d857b6ead
