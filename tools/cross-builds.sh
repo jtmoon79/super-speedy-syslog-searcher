@@ -20,6 +20,8 @@
 #   DIROUT when set, the s4 binary built for each target will be copied to
 #          DIROUT with meaningful names
 #   FILTER when set, only targets matching the regex pattern in FILTER will be built
+#   NIGHTLY_TOOLCHAIN selects the nightly toolchain used for build-std
+#          (default: nightly)
 #
 # Concurrent runs must select different targets. Each target has a separate
 # build cache and a separate probe cache under target/cross-builds/TARGET. Selecting
@@ -390,6 +392,8 @@ if [[ ! "${MSRV-}" ]]; then
     MSRV=$(print_msrv)
 fi
 
+readonly NIGHTLY_TOOLCHAIN="${NIGHTLY_TOOLCHAIN:-nightly}"
+
 readonly CLR_RESET="\e[39m"  # reset color to default
 readonly CLR_LG="\e[92m"  # color light green
 readonly CLR_RED="\e[91m"  # color red
@@ -646,7 +650,7 @@ function rustup_target_add_try() (
 
 function rustup_component_add() (
     local target="$1"
-    (set -eux; rustup component add --toolchain "nightly" --target "${target}" rustc rust-src rust-std) || true
+    (set -eux; rustup component add --toolchain "$NIGHTLY_TOOLCHAIN" --target "${target}" rustc rust-src rust-std) || true
     (set -eux; rustup component add --toolchain "$MSRV" --target "${target}" rustc rust-src rust-std) || true
 )
 
@@ -692,12 +696,12 @@ function cross_build() {
     done
 }
 
-# run `cargo +nightly build`
+# run `cargo +NIGHTLY_TOOLCHAIN build`
 function cargo_build_nightly() {
     local target="$1"
     local stage
     shift
-    printf -v cargo_build_nightly_command '%q ' cargo +nightly build --quiet -Zbuild-std --target "${target}" "$@" "${build_dir_args[@]}"
+    printf -v cargo_build_nightly_command '%q ' cargo "+${NIGHTLY_TOOLCHAIN}" build --quiet -Zbuild-std --target "${target}" "$@" "${build_dir_args[@]}"
     cargo_build_nightly_command="${cargo_build_nightly_command% }"
     for stage in probe regular; do
         (
@@ -708,7 +712,7 @@ function cargo_build_nightly() {
             fi
             set -x
             env S4_BUILD_REGEX_PRINT=${S4_BUILD_REGEX_PRINT} \
-                cargo +nightly build --quiet -Zbuild-std --target "${target}" "$@" "${build_dir_args[@]}"
+                cargo "+${NIGHTLY_TOOLCHAIN}" build --quiet -Zbuild-std --target "${target}" "$@" "${build_dir_args[@]}"
         ) || return $?
     done
 }
