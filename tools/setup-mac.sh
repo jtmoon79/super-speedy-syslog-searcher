@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# mac-setup.sh
+# setup-mac.sh
 #
 # Steps to setup a new Mac environment for basic development.
 # Useful for when I rent a Mac to check stuff in this project.

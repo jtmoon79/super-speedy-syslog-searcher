@@ -20,7 +20,7 @@ if ($trace) {
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-& "$PSScriptRoot/repo-setup.ps1"
+& "$PSScriptRoot/setup-repo.ps1"
 
 $stopWatch = New-Object -TypeName System.Diagnostics.Stopwatch
 $stopWatch.Start()

@@ -328,12 +328,12 @@ jobs:
     steps:
       - name: git checkout
         uses: actions/checkout@v7
-      - name: repo-setup.sh
+      - name: setup-repo.sh
         shell: bash
         run: |
           set -eux
-          chmod -v +x ./tools/repo-setup.sh
-          ./tools/repo-setup.sh
+          chmod -v +x ./tools/setup-repo.sh
+          ./tools/setup-repo.sh
       - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           toolchain: ${{ env.MSRV_UPLOAD }}
@@ -379,12 +379,12 @@ jobs:
     steps:
       - name: git checkout
         uses: actions/checkout@v7
-      - name: repo-setup.sh
+      - name: setup-repo.sh
         shell: bash
         run: |
           set -eux
-          chmod -v +x ./tools/repo-setup.sh
-          ./tools/repo-setup.sh
+          chmod -v +x ./tools/setup-repo.sh
+          ./tools/setup-repo.sh
       - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           toolchain: ${{ env.MSRV_UPLOAD }}
@@ -415,12 +415,12 @@ jobs:
           git config --global core.protectNTFS false
       - name: git checkout
         uses: actions/checkout@v7
-      - name: repo-setup.ps1
+      - name: setup-repo.ps1
         shell: powershell
         run: |
           Set-PSDebug -Trace 1
-          .\tools\repo-setup.ps1
-          if ($LASTEXITCODE -ne 0) { throw "repo-setup.ps1 failed" }
+          .\tools\setup-repo.ps1
+          if ($LASTEXITCODE -ne 0) { throw "setup-repo.ps1 failed" }
       - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           toolchain: ${{ env.MSRV_UPLOAD }}
@@ -684,12 +684,12 @@ jobs:
       # checkout for the log files
       - name: git checkout
         uses: actions/checkout@v7
-      - name: repo-setup.sh
+      - name: setup-repo.sh
         shell: bash
         run: |
           set -eux
-          chmod -v +x ./tools/repo-setup.sh
-          ./tools/repo-setup.sh
+          chmod -v +x ./tools/setup-repo.sh
+          ./tools/setup-repo.sh
       - uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           toolchain: ${{ matrix.msrv }}
