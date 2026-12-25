@@ -1,5 +1,9 @@
 # requirements.txt
-# XXX: these must match the versions listed in the README.md
+# README.md records the versions used for existing benchmark results.
 logmerger==0.13.0
 toolong==1.5.0
 logdissect==3.1.1
+python-evtx==0.8.1
+# for odl.py
+construct==2.10.70
+pycryptodome==4.8.0

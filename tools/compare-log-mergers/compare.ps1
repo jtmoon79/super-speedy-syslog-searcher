@@ -10,17 +10,16 @@
 # Optional environment variables:
 #   PROGRAMS_S4_LISTING   Newline-separated s4 paths, optionally followed by
 #                         a tab and a label. Relative paths start at the repo.
-#   PROGRAM_EVTX_DUMP     Path to the Rust evtx_dump.exe.
-#   PROGRAM_EVTXECMD      Path to EvtxECmd.exe.
-#   PROGRAM_ODL_PY        Path to ydkhatri's odl.py.
-#   PROGRAM_ODE           Path to Beercow's OneDriveExplorer.py.
+#   PROGRAM_EVTX_DUMP     Path to the Rust evtx_dump.exe (`cargo install --locked evtx`)
+#   PROGRAM_EVTXECMD      Path to EvtxECmd.exe (https://github.com/EricZimmerman/evtx).
+#   PROGRAM_ODL_PY        Path to ydkhatri's odl.py (https://github.com/ydkhatri/OneDrive/blob/main/odl.py)
+#   PROGRAM_ODE           Path to Beercow's OneDriveExplorer.exe (https://github.com/Beercow/OneDriveExplorer).
 #   PROGRAM_ODE_CSTRUCTS  Directory of OneDriveExplorer cstruct files.
 #   HRUNS                 Number of measured runs, default 10.
 #   DIROUT                Optional additional directory for the Markdown files.
 #
 # Python comparisons require an activated venv. OneDriveExplorer is timed
-# through its parser API with Python optimization level 1; its CLI can exit
-# without parsing --LOGS, and Cerberus cannot run at optimization level 2.
+# through its standalone CLI with ODL process parallelism disabled.
 # Each compare-<section>.md is written in the caller's current directory.
 # Reports use project-relative input paths, including ../ for files outside
 # the project. Inputs must be on the project's volume. Multiple EVTX inputs
@@ -54,6 +53,7 @@ function Write-Cmd {
 
     $parts = @($Program) + $CommandArgs
     $display = ($parts | ForEach-Object { "'" + ([string] $_).Replace("'", "''") + "'" }) -join ' '
+    [Console]::Error.WriteLine('')
     [Console]::Error.WriteLine("PS> & $display")
 }
 
@@ -463,14 +463,12 @@ function Write-Section {
     [Console]::Error.WriteLine(($Rows | Format-Table -AutoSize | Out-String -Width 4096).TrimEnd())
     $file = Join-Path $OutputDirectory "compare-$Name.md"
     Set-Content -LiteralPath $file -Value $markdown -Encoding utf8 -NoNewline
-    if ($CopyDirectory) {
-        if (-not (Test-Path -LiteralPath $CopyDirectory -PathType Container)) {
-            New-Item -ItemType Directory -Path $CopyDirectory -Force | Out-Null
-        }
-        $copy = Join-Path $CopyDirectory "compare-$Name.md"
-        if (-not [string]::Equals($file, $copy, [StringComparison]::OrdinalIgnoreCase)) {
-            Copy-Item -LiteralPath $file -Destination $copy -Force
-        }
+    if (-not (Test-Path -LiteralPath $CopyDirectory -PathType Container)) {
+        New-Item -ItemType Directory -Path $CopyDirectory -Force | Out-Null
+    }
+    $copy = Join-Path $CopyDirectory "compare-$Name.md"
+    if (-not [string]::Equals($file, $copy, [StringComparison]::OrdinalIgnoreCase)) {
+        Copy-Item -LiteralPath $file -Destination $copy -Force
     }
     Write-Output $markdown
 }
@@ -492,9 +490,8 @@ function Invoke-Comparison {
         else {
             [IO.Path]::GetFullPath((Join-Path $outputDirectory $env:DIROUT))
         }
-    }
-    else {
-        ''
+    } else {
+        Write-Error "Environment variable 'DIROUT' is not set or is not a path."
     }
     $runs = 10
     if ($env:HRUNS -and (-not [int]::TryParse($env:HRUNS, [ref] $runs) -or $runs -lt 1)) {
@@ -591,19 +588,22 @@ function Invoke-Comparison {
     $needsPython = 'evtx' -in $SelectedSections -or 'odl' -in $SelectedSections
     if ($needsPython) {
         if (-not $env:VIRTUAL_ENV) {
-            throw 'Activate a Python virtual environment first, for example: .\.venv\Scripts\Activate.ps1'
+            throw 'run .\tools\compare-log-mergers\.venv\Scripts\Activate.ps1 or .\tools\compare-log-mergers\setup.ps1'
         }
         $venvPython = Require-File (Join-Path $env:VIRTUAL_ENV 'Scripts\python.exe') 'The activated venv has no Python.'
         if ('evtx' -in $SelectedSections) {
-            $evtxPy = Require-File (Join-Path $env:VIRTUAL_ENV 'Scripts\evtx_dump.py') 'Install python-evtx 0.7.4 in the activated venv.'
+            $evtxPy = Require-File (Join-Path $env:VIRTUAL_ENV 'Scripts\evtx_dump.exe') 'Install python-evtx in the activated venv.'
         }
         if ('odl' -in $SelectedSections) {
             $odlPy = if ($env:PROGRAM_ODL_PY) { $env:PROGRAM_ODL_PY } else { Join-Path $env:VIRTUAL_ENV 'Scripts\odl.py' }
-            $odlPy = Require-File $odlPy 'Install odl.py in the venv or set PROGRAM_ODL_PY.'
-            $ode = if ($env:PROGRAM_ODE) { $env:PROGRAM_ODE } else { Join-Path $env:VIRTUAL_ENV 'Scripts\OneDriveExplorer.py' }
-            $ode = Require-File $ode 'Place OneDriveExplorer.py in the venv Scripts directory or set PROGRAM_ODE.'
-            if ([IO.Path]::GetFileName($ode) -ine 'OneDriveExplorer.py') {
-                throw 'PROGRAM_ODE must name OneDriveExplorer.py.'
+            $odlPy = Require-File $odlPy 'Install odl.py in the venv or set PROGRAM_ODL_PY.
+    cd $env:VIRTUAL_ENV\Scripts
+    wget https://raw.githubusercontent.com/ydkhatri/OneDrive/refs/heads/main/odl.py
+'
+            $ode = if ($env:PROGRAM_ODE) { $env:PROGRAM_ODE } else { Join-Path $env:VIRTUAL_ENV 'Scripts\OneDriveExplorer.exe' }
+            $ode = Require-File $ode 'Place OneDriveExplorer.exe in the venv Scripts directory or set PROGRAM_ODE.'
+            if ([IO.Path]::GetFileName($ode) -ine 'OneDriveExplorer.exe') {
+                throw 'PROGRAM_ODE must name OneDriveExplorer.exe.'
             }
             $odeDirectory = Split-Path -Parent $ode
             $cstructs = if ($env:PROGRAM_ODE_CSTRUCTS) {
@@ -653,35 +653,27 @@ function Invoke-Comparison {
         if ($needsPython) {
             $pythonInfoCode = 'import json,sys,sysconfig; print(json.dumps({"base":sys._base_executable,"site":sysconfig.get_path("purelib"),"version":sys.version.split()[0]}))'
             $pythonInfo = (Invoke-Checked $venvPython @('-c', $pythonInfoCode)).Output | ConvertFrom-Json
-            $python = Require-File $pythonInfo.base 'The venv base Python interpreter is missing.'
+            $python = Get-Command 'python.exe'
             if (-not (Test-Path -LiteralPath $pythonInfo.site -PathType Container)) {
                 throw "The venv site-packages directory is missing: $($pythonInfo.site)"
             }
+            Write-Host "`$python=${python}"
             $site = (Resolve-Path -LiteralPath $pythonInfo.site).ProviderPath
             $pythonPlatform = "Python $($pythonInfo.version)"
             $env:PYTHONPATH = $site
             $env:PYTHONOPTIMIZE = '2'
             $compileArgs = @('-m', 'compileall', '-q')
-            if ('odl' -in $SelectedSections) {
-                $compileArgs += @('-o', '1')
-            }
             $compileArgs += @('-o', '2', $site)
             $null = Invoke-Checked $python $compileArgs
             $pythonEnv2 = "PYTHONPATH=$(Quote-CommandArgument $site) PYTHONOPTIMIZE=2"
-            $pythonEnv1 = "PYTHONPATH=$(Quote-CommandArgument $site) PYTHONOPTIMIZE=1"
         }
 
         if ('evtx' -in $SelectedSections) {
             $null = Invoke-Checked $python @($evtxPy, '--help')
-            $evtxVersionCheck = Invoke-Checked $python @('-c', 'import Evtx; print(Evtx.__version__)') -AllowFailure
-            $evtxVersion = if ($evtxVersionCheck.Success) { $evtxVersionCheck.Output.Trim() } else { '' }
-            if (-not $evtxVersion) {
-                Write-Notice 'Evtx.__version__ is unavailable; checking pip metadata.'
-                $pipCheck = Invoke-Checked $python @('-m', 'pip', 'show', 'python-evtx')
-                $evtxVersion = Get-VersionField $pipCheck.Output 'Version'
-            }
-            if ($evtxVersion -ne '0.7.4') {
-                throw "python-evtx 0.7.4 is required; found '$evtxVersion'."
+            $evtxVersionCheck = Invoke-Checked $python @('-c', 'from importlib.metadata import version; print(version("python-evtx"))')
+            $evtxVersion = $evtxVersionCheck.Output.Trim()
+            if ($evtxVersion -ne '0.8.1') {
+                throw "python-evtx 0.8.1 is required; found '$evtxVersion'."
             }
 
             $rustCheck = Invoke-Checked $rustEvtx @('--version')
@@ -705,55 +697,44 @@ function Invoke-Comparison {
 
         if ('odl' -in $SelectedSections) {
             $null = Invoke-Checked $python @($odlPy, '--help')
-            $odlCode = 'import sys; sys.path.insert(0,sys.argv[1]); import odl; print(odl.__version__)'
-            $odlCheck = Invoke-Checked $python @('-c', $odlCode, (Split-Path -Parent $odlPy)) -AllowFailure
-            if (-not $odlCheck.Success) { Write-Notice 'Could not import odl.__version__; checking the source.' }
-            $odlImportedVersion = if ($odlCheck.Success) {
-                [string] ($odlCheck.Output -split '\r?\n' | Where-Object { $_.Trim() } | Select-Object -Last 1)
-            }
-            else {
-                ''
-            }
             $odlSource = Get-Content -LiteralPath $odlPy -Raw
-            if ($odlImportedVersion -and $odlSource -notmatch '(?m)^__version__[ \t]*=') {
-                Write-Notice 'Ignoring odl.__version__ because the script does not declare it; checking its documented version.'
+            $odlImportedVersion = ''
+            if ($odlSource -match '(?m)^__version__[ \t]*=') {
+                $odlCode = 'import sys; sys.path.insert(0,sys.argv[1]); import odl; print(odl.__version__)'
+                $odlCheck = Invoke-Checked $python @('-c', $odlCode, (Split-Path -Parent $odlPy)) -AllowFailure
+                if ($odlCheck.Success) {
+                    $odlImportedVersion = [string] ($odlCheck.Output -split '\r?\n' | Where-Object { $_.Trim() } | Select-Object -Last 1)
+                }
+                else {
+                    Write-Notice 'Could not import odl.__version__; checking the source.'
+                }
             }
             $odlVersion = Get-OdlVersion $odlSource $odlImportedVersion
             if (-not $odlVersion) { Write-Notice 'Could not determine the odl.py version.' }
 
-            $env:PYTHONOPTIMIZE = '1'
-            $odeHelp = Invoke-Checked $python @($ode, '--help')
-            $odeVersionCode = 'import sys; sys.path.insert(0,sys.argv[1]); import OneDriveExplorer; print(OneDriveExplorer.__version__)'
-            $odeCheck = Invoke-Checked $python @('-c', $odeVersionCode, $odeDirectory) -AllowFailure
-            $odeVersion = if ($odeCheck.Success) {
-                [string] ($odeCheck.Output -split '\r?\n' | Where-Object { $_.Trim() } | Select-Object -Last 1)
-            }
-            else {
-                Write-Notice 'Could not import OneDriveExplorer.__version__; checking the help banner.'
-                ''
-            }
-            if (-not $odeVersion) {
-                $odeVersion = Get-MatchedValue $odeHelp.Output '\bv([0-9]+(?:\.[0-9]+)+)'
-            }
-            if (-not $odeVersion) {
-                $odeVersion = Get-MatchedValue (Get-Content -LiteralPath $ode -Raw) '(?m)^__version__[ \t]*=[ \t]*.([0-9][0-9A-Za-z._-]*)'
-            }
+            $env:PYTHONOPTIMIZE = $null
+            $odeHelp = Invoke-Checked $ode @('--help')
+            $odeVersion = Get-MatchedValue $odeHelp.Output '\bv([0-9]+(?:\.[0-9]+)+)'
+            if (-not $odeVersion) { $odeVersion = Get-FileVersion $ode }
             if (-not $odeVersion) { Write-Notice 'Could not determine the OneDriveExplorer version.' }
 
             $odlDirectory = Join-Path $temp 'odl-input'
-            $odeOutput = Join-Path $temp 'ode.csv'
-            New-Item -ItemType Directory -Path $odlDirectory | Out-Null
+            $odeOutput = Join-Path $temp 'ode-output'
+            New-Item -ItemType Directory -Path $odlDirectory, $odeOutput | Out-Null
             Copy-Item -LiteralPath $odlPath, $keyPath -Destination $odlDirectory
-            $loadCstructs = if ($cstructs) { 'load_cparser(sys.argv[4])' } else { 'load_cparser()' }
-            $odeParserCode = 'import sys; sys.path.insert(0,sys.argv[1]); import OneDriveExplorer; from ode.parsers.odl import load_cparser, parse_odl; ' +
-                $loadCstructs + '; df=parse_odl(sys.argv[2]); df.to_csv(sys.argv[3],index=False)'
-            $odeArgs = @('-c', $odeParserCode, $odeDirectory, $odlDirectory, $odeOutput)
-            if ($cstructs) { $odeArgs += $cstructs }
-            $null = Invoke-Checked $python $odeArgs
-            if (-not (Test-Path -LiteralPath $odeOutput -PathType Leaf) -or (Get-Item -LiteralPath $odeOutput).Length -eq 0) {
-                throw 'OneDriveExplorer parser did not produce a CSV file.'
+            $odeArgs = @('--LOGS', $odlDirectory, '--csv', '--output-dir', $odeOutput, '--odl-parallel', 'off')
+            if ($cstructs) { $odeArgs += @('--cstructs', $cstructs) }
+            $null = Invoke-Checked $ode $odeArgs
+            $odeCsv = @(Get-ChildItem -LiteralPath $odeOutput -Filter '*_logs.csv' -File -Recurse)
+            if ($odeCsv.Count -ne 1) {
+                throw "OneDriveExplorer produced $($odeCsv.Count) ODL CSV files; expected one."
             }
-            $env:PYTHONOPTIMIZE = '2'
+            $odeRecord = @(Import-Csv -LiteralPath $odeCsv[0].FullName |
+                Where-Object { $_.Filename -eq [IO.Path]::GetFileName($odlPath) } |
+                Select-Object -First 1)
+            if ($odeRecord.Count -eq 0) {
+                throw 'OneDriveExplorer produced no records for the ODL input.'
+            }
         }
 
         if ('etl' -in $SelectedSections) {
@@ -806,9 +787,9 @@ function Invoke-Comparison {
             $odlOutput = Join-Path $temp 'odl.csv'
             $time = Invoke-Hyperfine $hyperfine $jsonPath $runs @($python, $odlPy, $odlDirectory, '-o', $odlOutput) $pythonEnv2
             $rows.Add((New-Row 'odl.py' $odlVersion '' '' $pythonPlatform '' '2' $time))
-            $time = Invoke-Hyperfine $hyperfine $jsonPath $runs (@($python) + $odeArgs) $pythonEnv1
-            $rows.Add((New-Row 'OneDriveExplorer (parser API)' $odeVersion '' '' $pythonPlatform '' '1' $time))
-            $note = 'OneDriveExplorer uses its parser API at Python optimization level 1; the readers may decode different numbers of messages.'
+            $time = Invoke-Hyperfine $hyperfine $jsonPath $runs (@($ode) + $odeArgs) ''
+            $rows.Add((New-Row 'OneDriveExplorer (CLI)' $odeVersion '' '' 'standalone' '' '' $time))
+            $note = 'OneDriveExplorer uses its standalone CLI with ODL process parallelism disabled; the readers may decode different numbers of messages.'
             if (-not $cstructs) { $note += ' OneDriveExplorer ran without cstructs.' }
             Write-Section 'odl' @($odlReportInput) $rows.ToArray() $note $outputDirectory $copyDirectory $testBed
         }
@@ -833,6 +814,10 @@ function Invoke-Comparison {
         if ($pushed) { Pop-Location }
         if ($created) { Remove-Item -LiteralPath $temp -Recurse -Force }
     }
+}
+
+if ($null -eq ${env:DIROUT}) {
+    throw "Environment variable 'DIROUT' is not set."
 }
 
 if ($MyInvocation.InvocationName -ne '.') {

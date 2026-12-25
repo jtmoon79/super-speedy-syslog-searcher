@@ -20,7 +20,12 @@ if ($trace) {
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-& "$PSScriptRoot/setup-repo.ps1"
+try {
+    & "$PSScriptRoot/setup-repo.ps1"
+} catch {
+    Write-Warning "Error during setup-repo.ps1: $_"
+    Start-Sleep 2
+}
 
 $stopWatch = New-Object -TypeName System.Diagnostics.Stopwatch
 $stopWatch.Start()
