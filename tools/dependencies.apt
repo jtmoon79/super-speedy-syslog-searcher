@@ -67,6 +67,7 @@ binutils
 binutils-common
 binutils-dev
 bison
+clang
 cmake
 dist
 g++
@@ -93,6 +94,7 @@ libc6-dev-sh4-cross
 libc6-dev-sparc64-cross
 libc6-dev-x32-cross
 libtool
+lld
 make
 pkg-config
 pkgconf
