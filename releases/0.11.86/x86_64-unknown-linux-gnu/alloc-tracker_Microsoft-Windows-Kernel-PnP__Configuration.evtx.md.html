@@ -1,0 +1,1152 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>`Microsoft-Windows-Kernel-PnP__Configuration.evtx`</title>
+  <meta name="GENERATOR" content="github.com/gomarkdown/markdown markdown processor for Go" />
+  <meta charset="utf-8" />
+<style>
+table {  border-collapse: collapse; width: 100%;}
+
+th,
+td {
+  border: 1px solid #666;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+th {
+  background: #e9ecef;
+  font-weight: 700;
+  border-bottom: 2px solid #333;
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var columnTypes = ['alpha', 'numeric', 'alpha', 'numeric', 'numeric', 'numeric'];
+
+  function numericValue(text) {
+    var match = String(text).replace(/,/g, '').match(/-?[0-9]+(?:[.][0-9]+)?/);
+    return match ? Number(match[0]) : NaN;
+  }
+
+  function compareCells(aText, bText, type, asc) {
+    if (type === 'numeric') {
+      var aNum = numericValue(aText);
+      var bNum = numericValue(bText);
+      var aNaN = Number.isNaN(aNum);
+      var bNaN = Number.isNaN(bNum);
+
+      if (aNaN && bNaN) {
+        return 0;
+      }
+      if (aNaN) {
+        return 1;
+      }
+      if (bNaN) {
+        return -1;
+      }
+      return asc ? aNum - bNum : bNum - aNum;
+    }
+
+    var cmp = String(aText).localeCompare(String(bText), undefined, {
+      numeric: true,
+      sensitivity: 'base'
+    });
+    return asc ? cmp : -cmp;
+  }
+
+  function getRowsForSort(table) {
+    if (table.tBodies && table.tBodies.length > 0) {
+      return {
+        container: table.tBodies[0],
+        rows: Array.from(table.tBodies[0].rows)
+      };
+    }
+
+    var allRows = Array.from(table.rows);
+    return {
+      container: table,
+      rows: allRows.slice(1)
+    };
+  }
+
+  Array.from(document.querySelectorAll('table')).forEach(function (table) {
+    var headerRow = table.tHead && table.tHead.rows.length > 0
+      ? table.tHead.rows[0]
+      : table.rows[0];
+
+    if (!headerRow) {
+      return;
+    }
+
+    Array.from(headerRow.cells).forEach(function (th, colIndex) {
+      th.style.cursor = 'pointer';
+      th.addEventListener('click', function () {
+        var rowsInfo = getRowsForSort(table);
+        var rows = rowsInfo.rows;
+        var sortType = columnTypes[colIndex] || 'alpha';
+        var currentlyAsc = th.getAttribute('data-sort-dir') === 'asc';
+        var asc = !currentlyAsc;
+
+        Array.from(headerRow.cells).forEach(function (cell) {
+          if (cell !== th) {
+            cell.removeAttribute('data-sort-dir');
+          }
+        });
+
+        rows.sort(function (aRow, bRow) {
+          var aCell = aRow.cells[colIndex];
+          var bCell = bRow.cells[colIndex];
+          var aText = aCell ? aCell.textContent.trim() : '';
+          var bText = bCell ? bCell.textContent.trim() : '';
+          return compareCells(aText, bText, sortType, asc);
+        });
+
+        rows.forEach(function (row) {
+          rowsInfo.container.appendChild(row);
+        });
+
+        th.setAttribute('data-sort-dir', asc ? 'asc' : 'desc');
+      });
+    });
+  });
+});
+</script>
+</head>
+<body>
+
+<h1><code>Microsoft-Windows-Kernel-PnP__Configuration.evtx</code></h1>
+
+<h2><code>--version</code></h2>
+
+<pre><code class="language-text">s4 (Super Speedy Syslog Searcher)
+Version: 0.11.86
+MSRV: 1.99.1
+Profile: alloc_tracker
+Allocator: alloc_tracker
+Features: alloc_tracker
+Platform: x86_64-unknown-linux-gnu
+Target OS: linux
+Target OS Family: unix
+Arch: x86_64
+CPU Target: default
+CPU Features: fxsr,sse,sse2
+Compiled Regular Expressions: 178
+Compiler Version: 1.99.1
+Rust Build Flags: 
+Optimization Level: 0
+Git Commit: 4a8f95caf4163dbdee46f109a5bf175cc91a80af
+Build Date: 2026-12-24T04:44:01Z
+License: MIT
+Repository: https://github.com/jtmoon79/super-speedy-syslog-searcher
+Author: James Thomas Moon
+
+</code></pre>
+
+<h2>Command</h2>
+
+<p><code>$ ./target/alloc_tracker/s4 ./logs/programs/evtx/Microsoft-Windows-Kernel-PnP__Configuration.evtx</code></p>
+
+<h2>Allocator Tracking results</h2>
+
+<table>
+<thead>
+<tr>
+<th align="left"><strong>File:line:col</strong><br/><strong>Call Site</strong></th>
+<th align="right"><strong>Thread<br/>ID</strong></th>
+<th align="left"><strong>Thread<br/>Name</strong></th>
+<th align="right"><strong>Allocations</strong></th>
+<th align="right"><strong>Bytes</strong></th>
+<th align="right"><strong>Bytes<br/>per Allocation</strong></th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3891"><code>src/s4/s4.rs:3891:16</code></a><br/><code>s4[669288a6362bf32b]::s4::cli_process_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">165</td>
+<td align="right">17,951 (17.53 KiB)</td>
+<td align="right">108 (108 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/evtxreader.rs#L370"><code>src/readers/evtxreader.rs:370:50</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::evtxreader::EvtxReader&gt;::new</code></td>
+<td align="right">3</td>
+<td align="left"><code>Microsoft-Windows-Kernel-PnP__Configuration.evtx</code></td>
+<td align="right">156</td>
+<td align="right">55,823 (54.51 KiB)</td>
+<td align="right">357 (357 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L2943"><code>src/s4/s4.rs:2943:10</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">38</td>
+<td align="right">11,663 (11.39 KiB)</td>
+<td align="right">306 (306 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/evtxreader.rs#L510"><code>src/readers/evtxreader.rs:510:50</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::evtxreader::EvtxReader&gt;::analyze</code></td>
+<td align="right">3</td>
+<td align="left"><code>Microsoft-Windows-Kernel-PnP__Configuration.evtx</code></td>
+<td align="right">37</td>
+<td align="right">49,912 (48.74 KiB)</td>
+<td align="right">1,348 (1.32 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/evtxreader.rs#L432"><code>src/readers/evtxreader.rs:432:32</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::evtxreader::EvtxReader&gt;::analyze</code></td>
+<td align="right">3</td>
+<td align="left"><code>Microsoft-Windows-Kernel-PnP__Configuration.evtx</code></td>
+<td align="right">27</td>
+<td align="right">1,325,936 (1.26 MiB)</td>
+<td align="right">49,108 (47.96 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L4203"><code>src/s4/s4.rs:4203:5</code></a><br/><code>s4[669288a6362bf32b]::s4::set_signal_handler</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">6</td>
+<td align="right">149 (149 B)</td>
+<td align="right">24 (24 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/evtxreader.rs#L434"><code>src/readers/evtxreader.rs:434:14</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::evtxreader::EvtxReader&gt;::analyze</code></td>
+<td align="right">3</td>
+<td align="left"><code>Microsoft-Windows-Kernel-PnP__Configuration.evtx</code></td>
+<td align="right">4</td>
+<td align="right">384 (384 B)</td>
+<td align="right">96 (96 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5907"><code>src/s4/s4.rs:5907:14</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">4</td>
+<td align="right">313 (313 B)</td>
+<td align="right">78 (78 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L382"><code>src/s4/s4.rs:382:21</code></a><br/><code>s4[669288a6362bf32b]::s4::LOCAL_NOW::__rust_std_internal_init_fn::{closure#0}</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">3</td>
+<td align="right">5,924 (5.79 KiB)</td>
+<td align="right">1,974 (1.93 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6005"><code>src/s4/s4.rs:6005:66</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop::recv_many_chan</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">3</td>
+<td align="right">240 (240 B)</td>
+<td align="right">80 (80 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L459"><code>src/s4/s4.rs:459:5</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Color_Choice as clap_builder[639015aad05df3ec]::derive::ValueEnum&gt;::to_possible_value</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">3</td>
+<td align="right">24 (24 B)</td>
+<td align="right">8 (8 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5900"><code>src/s4/s4.rs:5900:13</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">2</td>
+<td align="right">3,960 (3.87 KiB)</td>
+<td align="right">1,980 (1.93 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5698"><code>src/s4/s4.rs:5698:38</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">2</td>
+<td align="right">648 (648 B)</td>
+<td align="right">324 (324 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L4349"><code>src/s4/s4.rs:4349:24</code></a><br/><code>s4[669288a6362bf32b]::s4::chan_send</code></td>
+<td align="right">3</td>
+<td align="left"><code>Microsoft-Windows-Kernel-PnP__Configuration.evtx</code></td>
+<td align="right">2</td>
+<td align="right">144 (144 B)</td>
+<td align="right">72 (72 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filehandlemanager.rs#L545"><code>src/readers/filehandlemanager.rs:545:18</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::filehandlemanager::FileHandleManagerState&gt;::touch</code></td>
+<td align="right">3</td>
+<td align="left"><code>Microsoft-Windows-Kernel-PnP__Configuration.evtx</code></td>
+<td align="right">2</td>
+<td align="right">108 (108 B)</td>
+<td align="right">54 (54 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5903"><code>src/s4/s4.rs:5903:47</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">2</td>
+<td align="right">96 (96 B)</td>
+<td align="right">48 (48 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filehandlemanager.rs#L418"><code>src/readers/filehandlemanager.rs:418:48</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::filehandlemanager::FileHandleManagerState&gt;::new</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">2</td>
+<td align="right">48 (48 B)</td>
+<td align="right">24 (24 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3185"><code>src/s4/s4.rs:3185:5</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">20,480 (20.00 KiB)</td>
+<td align="right">20,480 (20.00 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3091"><code>src/s4/s4.rs:3091:5</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">10,240 (10.00 KiB)</td>
+<td align="right">10,240 (10.00 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3029"><code>src/s4/s4.rs:3029:5</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">5,120 (5.00 KiB)</td>
+<td align="right">5,120 (5.00 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5731"><code>src/s4/s4.rs:5731:34</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">2,580 (2.52 KiB)</td>
+<td align="right">2,580 (2.52 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L2979"><code>src/s4/s4.rs:2979:5</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">2,560 (2.50 KiB)</td>
+<td align="right">2,560 (2.50 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/printer/printers.rs#L895"><code>src/printer/printers.rs:895:21</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::printer::printers::PrinterLogMessage&gt;::new</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">2,056 (2.01 KiB)</td>
+<td align="right">2,056 (2.01 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/printer/printers.rs#L896"><code>src/printer/printers.rs:896:32</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::printer::printers::PrinterLogMessage&gt;::new</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">2,056 (2.01 KiB)</td>
+<td align="right">2,056 (2.01 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6200"><code>src/s4/s4.rs:6200:46</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">1,288 (1.26 KiB)</td>
+<td align="right">1,288 (1.26 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/printer/printers.rs#L859"><code>src/printer/printers.rs:859:22</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::printer::printers::PrinterLogMessage&gt;::new</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">1,024 (1.00 KiB)</td>
+<td align="right">1,024 (1.00 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6073"><code>src/s4/s4.rs:6073:34</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">980 (980 B)</td>
+<td align="right">980 (980 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filehandlemanager.rs#L878"><code>src/readers/filehandlemanager.rs:878:20</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::filehandlemanager::FileHandleManager&gt;::new_open_max</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">384 (384 B)</td>
+<td align="right">384 (384 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5625"><code>src/s4/s4.rs:5625:33</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">320 (320 B)</td>
+<td align="right">320 (320 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filehandlemanager.rs#L949"><code>src/readers/filehandlemanager.rs:949:18</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::filehandlemanager::FileHandleManager&gt;::request_open_managed</code></td>
+<td align="right">3</td>
+<td align="left"><code>Microsoft-Windows-Kernel-PnP__Configuration.evtx</code></td>
+<td align="right">1</td>
+<td align="right">276 (276 B)</td>
+<td align="right">276 (276 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5486"><code>src/s4/s4.rs:5486:34</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">276 (276 B)</td>
+<td align="right">276 (276 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5902"><code>src/s4/s4.rs:5902:34</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">232 (232 B)</td>
+<td align="right">232 (232 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L4161"><code>src/s4/s4.rs:4161:51</code></a><br/><code>s4[669288a6362bf32b]::s4::main</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">224 (224 B)</td>
+<td align="right">224 (224 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5493"><code>src/s4/s4.rs:5493:49</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">148 (148 B)</td>
+<td align="right">148 (148 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6046"><code>src/s4/s4.rs:6046:22</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">128 (128 B)</td>
+<td align="right">128 (128 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filepreprocessor.rs#L2460"><code>src/readers/filepreprocessor.rs:2460:31</code></a><br/><code>s4lib[66b7b582ae5b6f6]::readers::filepreprocessor::process_path</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">117 (117 B)</td>
+<td align="right">117 (117 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5495"><code>src/s4/s4.rs:5495:39</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">100 (100 B)</td>
+<td align="right">100 (100 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L2988"><code>src/s4/s4.rs:2988:12</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::FromArgMatches&gt;::from_arg_matches_mut::{closure#0}</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">96 (96 B)</td>
+<td align="right">96 (96 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6051"><code>src/s4/s4.rs:6051:38</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">84 (84 B)</td>
+<td align="right">84 (84 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6050"><code>src/s4/s4.rs:6050:28</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">84 (84 B)</td>
+<td align="right">84 (84 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5733"><code>src/s4/s4.rs:5733:36</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">84 (84 B)</td>
+<td align="right">84 (84 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L4916"><code>src/s4/s4.rs:4916:14</code></a><br/><code>s4[669288a6362bf32b]::s4::exec_evtxprocessor</code></td>
+<td align="right">3</td>
+<td align="left"><code>Microsoft-Windows-Kernel-PnP__Configuration.evtx</code></td>
+<td align="right">1</td>
+<td align="right">69 (69 B)</td>
+<td align="right">69 (69 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/evtxreader.rs#L644"><code>src/readers/evtxreader.rs:644:32</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::evtxreader::EvtxReader&gt;::summary_complete</code></td>
+<td align="right">3</td>
+<td align="left"><code>Microsoft-Windows-Kernel-PnP__Configuration.evtx</code></td>
+<td align="right">1</td>
+<td align="right">69 (69 B)</td>
+<td align="right">69 (69 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filehandlemanager.rs#L372"><code>src/readers/filehandlemanager.rs:372:24</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::filehandlemanager::FileEntryManaged&gt;::new</code></td>
+<td align="right">3</td>
+<td align="left"><code>Microsoft-Windows-Kernel-PnP__Configuration.evtx</code></td>
+<td align="right">1</td>
+<td align="right">69 (69 B)</td>
+<td align="right">69 (69 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filepreprocessor.rs#L2456"><code>src/readers/filepreprocessor.rs:2456:33</code></a><br/><code>s4lib[66b7b582ae5b6f6]::readers::filepreprocessor::process_path</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">69 (69 B)</td>
+<td align="right">69 (69 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3936"><code>src/s4/s4.rs:3936:34</code></a><br/><code>s4[669288a6362bf32b]::s4::cli_process_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">69 (69 B)</td>
+<td align="right">69 (69 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filepreprocessor.rs#L2511"><code>src/readers/filepreprocessor.rs:2511:88</code></a><br/><code>s4lib[66b7b582ae5b6f6]::readers::filepreprocessor::process_path</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">69 (69 B)</td>
+<td align="right">69 (69 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5783"><code>src/s4/s4.rs:5783:18</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">69 (69 B)</td>
+<td align="right">69 (69 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5783"><code>src/s4/s4.rs:5783:26</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">69 (69 B)</td>
+<td align="right">69 (69 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5625"><code>src/s4/s4.rs:5625:61</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">69 (69 B)</td>
+<td align="right">69 (69 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/evtxreader.rs#L373"><code>src/readers/evtxreader.rs:373:42</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::evtxreader::EvtxReader&gt;::new</code></td>
+<td align="right">3</td>
+<td align="left"><code>Microsoft-Windows-Kernel-PnP__Configuration.evtx</code></td>
+<td align="right">1</td>
+<td align="right">56 (56 B)</td>
+<td align="right">56 (56 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/evtxreader.rs#L372"><code>src/readers/evtxreader.rs:372:63</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::evtxreader::EvtxReader&gt;::new</code></td>
+<td align="right">3</td>
+<td align="left"><code>Microsoft-Windows-Kernel-PnP__Configuration.evtx</code></td>
+<td align="right">1</td>
+<td align="right">56 (56 B)</td>
+<td align="right">56 (56 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filepreprocessor.rs#L2511"><code>src/readers/filepreprocessor.rs:2511:49</code></a><br/><code>s4lib[66b7b582ae5b6f6]::readers::filepreprocessor::process_path</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">56 (56 B)</td>
+<td align="right">56 (56 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5729"><code>src/s4/s4.rs:5729:32</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">52 (52 B)</td>
+<td align="right">52 (52 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5510"><code>src/s4/s4.rs:5510:35</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">52 (52 B)</td>
+<td align="right">52 (52 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5508"><code>src/s4/s4.rs:5508:44</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">52 (52 B)</td>
+<td align="right">52 (52 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5512"><code>src/s4/s4.rs:5512:41</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">52 (52 B)</td>
+<td align="right">52 (52 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3909"><code>src/s4/s4.rs:3909:33</code></a><br/><code>s4[669288a6362bf32b]::s4::cli_process_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">48 (48 B)</td>
+<td align="right">48 (48 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5905"><code>src/s4/s4.rs:5905:29</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">48 (48 B)</td>
+<td align="right">48 (48 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/helpers.rs#L198"><code>src/readers/helpers.rs:198:5</code></a><br/><code>s4lib[66b7b582ae5b6f6]::readers::helpers::basename</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">48 (48 B)</td>
+<td align="right">48 (48 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3244"><code>src/s4/s4.rs:3244:10</code></a><br/><code>s4[669288a6362bf32b]::s4::cli_process_tz_offset</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">40 (40 B)</td>
+<td align="right">40 (40 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6052"><code>src/s4/s4.rs:6052:30</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">36 (36 B)</td>
+<td align="right">36 (36 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6079"><code>src/s4/s4.rs:6079:52</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">36 (36 B)</td>
+<td align="right">36 (36 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6394"><code>src/s4/s4.rs:6394:62</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">36 (36 B)</td>
+<td align="right">36 (36 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5750"><code>src/s4/s4.rs:5750:30</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">32 (32 B)</td>
+<td align="right">32 (32 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3243"><code>src/s4/s4.rs:3243:28</code></a><br/><code>s4[669288a6362bf32b]::s4::cli_process_tz_offset</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">20 (20 B)</td>
+<td align="right">20 (20 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L2988"><code>src/s4/s4.rs:2988:12</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3183"><code>src/s4/s4.rs:3183:24</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3123"><code>src/s4/s4.rs:3123:25</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L2998"><code>src/s4/s4.rs:2998:12</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3101"><code>src/s4/s4.rs:3101:23</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3134"><code>src/s4/s4.rs:3134:24</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3027"><code>src/s4/s4.rs:3027:16</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3159"><code>src/s4/s4.rs:3159:21</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3113"><code>src/s4/s4.rs:3113:23</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3089"><code>src/s4/s4.rs:3089:24</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3041"><code>src/s4/s4.rs:3041:17</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3070"><code>src/s4/s4.rs:3070:20</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3055"><code>src/s4/s4.rs:3055:18</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3171"><code>src/s4/s4.rs:3171:19</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3147"><code>src/s4/s4.rs:3147:28</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3193"><code>src/s4/s4.rs:3193:14</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3009"><code>src/s4/s4.rs:3009:13</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/printer/printers.rs#L861"><code>src/printer/printers.rs:861:28</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::printer::printers::PrinterLogMessage&gt;::new</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">14 (14 B)</td>
+<td align="right">14 (14 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5888"><code>src/s4/s4.rs:5888:26</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">8 (8 B)</td>
+<td align="right">8 (8 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3024"><code>src/s4/s4.rs:3024:9</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args::{closure#0}</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">8 (8 B)</td>
+<td align="right">8 (8 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3867"><code>src/s4/s4.rs:3867:51</code></a><br/><code>s4[669288a6362bf32b]::s4::unescape::unescape_str</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">8 (8 B)</td>
+<td align="right">8 (8 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3156"><code>src/s4/s4.rs:3156:9</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args::{closure#3}</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">5 (5 B)</td>
+<td align="right">5 (5 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3180"><code>src/s4/s4.rs:3180:9</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args::{closure#5}</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">5 (5 B)</td>
+<td align="right">5 (5 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3168"><code>src/s4/s4.rs:3168:9</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args::{closure#4}</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">4 (4 B)</td>
+<td align="right">4 (4 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6090"><code>src/s4/s4.rs:6090:26</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">4 (4 B)</td>
+<td align="right">4 (4 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5759"><code>src/s4/s4.rs:5759:10</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">4 (4 B)</td>
+<td align="right">4 (4 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filepreprocessor.rs#L1147"><code>src/readers/filepreprocessor.rs:1147:10</code></a><br/><code>s4lib[66b7b582ae5b6f6]::readers::filepreprocessor::pathbuf_to_filetype_impl</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">4 (4 B)</td>
+<td align="right">4 (4 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3131"><code>src/s4/s4.rs:3131:9</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args::{closure#1}</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">1 (1 B)</td>
+<td align="right">1 (1 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3131"><code>src/s4/s4.rs:3131:27</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args::{closure#1}</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">1 (1 B)</td>
+<td align="right">1 (1 B)</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Allocator Tracking summary</h2>
+
+<table>
+<thead>
+<tr>
+<th align="left"><strong>tracked</strong></th>
+<th align="right"><strong>bytes</strong></th>
+<th align="right"><strong>calls</strong></th>
+<th align="left"><strong>about</strong></th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td align="left">normal allocations</td>
+<td align="right">1,525,939</td>
+<td align="right">536</td>
+<td align="left">normal program allocations; this is the most useful number</td>
+</tr>
+
+<tr>
+<td align="left">total deallocations</td>
+<td align="right">200,840,144</td>
+<td align="right">260,666</td>
+<td align="left">includes normal program deallocations and tracking deallocations</td>
+</tr>
+
+<tr>
+<td align="left">current outstanding</td>
+<td align="right">81,985,665</td>
+<td align="right"></td>
+<td align="left">outstanding allocated bytes as of this print</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Allocator Tracking internals</h2>
+
+<table>
+<thead>
+<tr>
+<th align="left"><strong>tracked</strong></th>
+<th align="right"><strong>bytes</strong></th>
+<th align="right"><strong>calls</strong></th>
+<th align="left"><strong>about</strong></th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td align="left">total from tracking</td>
+<td align="right">281,299,845</td>
+<td align="right">381,031</td>
+<td align="left">tracking allocations; not part of the normal program allocations</td>
+</tr>
+
+<tr>
+<td align="left">tracking from backtrace</td>
+<td align="right">278,469,905</td>
+<td align="right"></td>
+<td align="left">tracking allocations specifically for <code>backtrace::trace</code> and <code>backtrace::resolve_frame</code>; subset of &ldquo;total from tracking&rdquo;</td>
+</tr>
+
+<tr>
+<td align="left">tracking from other</td>
+<td align="right">2,829,940</td>
+<td align="right"></td>
+<td align="left">other tracking allocations, not &ldquo;from backtrace&rdquo;; subset of &ldquo;total from tracking&rdquo;</td>
+</tr>
+
+<tr>
+<td align="left">ratio tracking to normal</td>
+<td align="right">100 to 1</td>
+<td align="right">100 to 0</td>
+<td align="left">ratio of tracking allocations/calls to normal program allocations/calls</td>
+</tr>
+
+<tr>
+<td align="left">diff table vs total</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="left">sanity check of total numbers and table numbers; should be 0</td>
+</tr>
+</tbody>
+</table>
+
+<table>
+<thead>
+<tr>
+<th align="left"><strong>parameter</strong></th>
+<th align="right"><strong>value</strong></th>
+<th align="left"><strong>about</strong></th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td align="left">frame depth</td>
+<td align="right">1</td>
+<td align="left">max depth of backtraced frames for each allocation call site; env var &ldquo;S4_ALLOC_TRACKER_DEPTH&rdquo;</td>
+</tr>
+
+<tr>
+<td align="left">call sites</td>
+<td align="right">95</td>
+<td align="left">entries in the table above</td>
+</tr>
+
+<tr>
+<td align="left">cached file names</td>
+<td align="right">6</td>
+<td align="left"></td>
+</tr>
+
+<tr>
+<td align="left">cached function names</td>
+<td align="right">30</td>
+<td align="left"></td>
+</tr>
+
+<tr>
+<td align="left">cached thread names</td>
+<td align="right">2</td>
+<td align="left"></td>
+</tr>
+</tbody>
+</table>
+<p><em>2026-12-24 22:36:42.632207363 -08:00</em></p>
+
+</body>
+</html>

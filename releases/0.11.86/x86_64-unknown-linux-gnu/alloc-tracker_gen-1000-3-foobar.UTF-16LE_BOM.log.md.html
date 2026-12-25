@@ -1,0 +1,2970 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>`gen-1000-3-foobar.UTF-16LE_BOM.log`</title>
+  <meta name="GENERATOR" content="github.com/gomarkdown/markdown markdown processor for Go" />
+  <meta charset="utf-8" />
+<style>
+table {  border-collapse: collapse; width: 100%;}
+
+th,
+td {
+  border: 1px solid #666;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+th {
+  background: #e9ecef;
+  font-weight: 700;
+  border-bottom: 2px solid #333;
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var columnTypes = ['alpha', 'numeric', 'alpha', 'numeric', 'numeric', 'numeric'];
+
+  function numericValue(text) {
+    var match = String(text).replace(/,/g, '').match(/-?[0-9]+(?:[.][0-9]+)?/);
+    return match ? Number(match[0]) : NaN;
+  }
+
+  function compareCells(aText, bText, type, asc) {
+    if (type === 'numeric') {
+      var aNum = numericValue(aText);
+      var bNum = numericValue(bText);
+      var aNaN = Number.isNaN(aNum);
+      var bNaN = Number.isNaN(bNum);
+
+      if (aNaN && bNaN) {
+        return 0;
+      }
+      if (aNaN) {
+        return 1;
+      }
+      if (bNaN) {
+        return -1;
+      }
+      return asc ? aNum - bNum : bNum - aNum;
+    }
+
+    var cmp = String(aText).localeCompare(String(bText), undefined, {
+      numeric: true,
+      sensitivity: 'base'
+    });
+    return asc ? cmp : -cmp;
+  }
+
+  function getRowsForSort(table) {
+    if (table.tBodies && table.tBodies.length > 0) {
+      return {
+        container: table.tBodies[0],
+        rows: Array.from(table.tBodies[0].rows)
+      };
+    }
+
+    var allRows = Array.from(table.rows);
+    return {
+      container: table,
+      rows: allRows.slice(1)
+    };
+  }
+
+  Array.from(document.querySelectorAll('table')).forEach(function (table) {
+    var headerRow = table.tHead && table.tHead.rows.length > 0
+      ? table.tHead.rows[0]
+      : table.rows[0];
+
+    if (!headerRow) {
+      return;
+    }
+
+    Array.from(headerRow.cells).forEach(function (th, colIndex) {
+      th.style.cursor = 'pointer';
+      th.addEventListener('click', function () {
+        var rowsInfo = getRowsForSort(table);
+        var rows = rowsInfo.rows;
+        var sortType = columnTypes[colIndex] || 'alpha';
+        var currentlyAsc = th.getAttribute('data-sort-dir') === 'asc';
+        var asc = !currentlyAsc;
+
+        Array.from(headerRow.cells).forEach(function (cell) {
+          if (cell !== th) {
+            cell.removeAttribute('data-sort-dir');
+          }
+        });
+
+        rows.sort(function (aRow, bRow) {
+          var aCell = aRow.cells[colIndex];
+          var bCell = bRow.cells[colIndex];
+          var aText = aCell ? aCell.textContent.trim() : '';
+          var bText = bCell ? bCell.textContent.trim() : '';
+          return compareCells(aText, bText, sortType, asc);
+        });
+
+        rows.forEach(function (row) {
+          rowsInfo.container.appendChild(row);
+        });
+
+        th.setAttribute('data-sort-dir', asc ? 'asc' : 'desc');
+      });
+    });
+  });
+});
+</script>
+</head>
+<body>
+
+<h1><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></h1>
+
+<h2><code>--version</code></h2>
+
+<pre><code class="language-text">s4 (Super Speedy Syslog Searcher)
+Version: 0.11.86
+MSRV: 1.99.1
+Profile: alloc_tracker
+Allocator: alloc_tracker
+Features: alloc_tracker
+Platform: x86_64-unknown-linux-gnu
+Target OS: linux
+Target OS Family: unix
+Arch: x86_64
+CPU Target: default
+CPU Features: fxsr,sse,sse2
+Compiled Regular Expressions: 178
+Compiler Version: 1.99.1
+Rust Build Flags: 
+Optimization Level: 0
+Git Commit: 4a8f95caf4163dbdee46f109a5bf175cc91a80af
+Build Date: 2026-12-24T04:44:01Z
+License: MIT
+Repository: https://github.com/jtmoon79/super-speedy-syslog-searcher
+Author: James Thomas Moon
+
+</code></pre>
+
+<h2>Command</h2>
+
+<p><code>$ ./target/alloc_tracker/s4 ./logs/other/tests/gen-1000-3-foobar.UTF-16LE_BOM.log</code></p>
+
+<h2>Allocator Tracking results</h2>
+
+<table>
+<thead>
+<tr>
+<th align="left"><strong>File:line:col</strong><br/><strong>Call Site</strong></th>
+<th align="right"><strong>Thread<br/>ID</strong></th>
+<th align="left"><strong>Thread<br/>Name</strong></th>
+<th align="right"><strong>Allocations</strong></th>
+<th align="right"><strong>Bytes</strong></th>
+<th align="right"><strong>Bytes<br/>per Allocation</strong></th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_79::ere_match_struct_79&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">6,000</td>
+<td align="right">4,896,000 (4.67 MiB)</td>
+<td align="right">816 (816 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/data/line.rs#L553"><code>src/data/line.rs:553:9</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::data::line::LinePart&gt;::block_boxptr_ab</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">3,074</td>
+<td align="right">49,184 (48.03 KiB)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_79::ere_match_struct_79&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">3,000</td>
+<td align="right">1,632,000 (1.56 MiB)</td>
+<td align="right">544 (544 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_79</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">3,000</td>
+<td align="right">432,000 (421.88 KiB)</td>
+<td align="right">144 (144 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L1514"><code>src/readers/syslinereader.rs:1514:34</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::insert_sysline</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">3,000</td>
+<td align="right">288,000 (281.25 KiB)</td>
+<td align="right">96 (96 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/data/line.rs#L643"><code>src/data/line.rs:643:24</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::data::line::Line as core[efd5e57aef94d71e]::default::Default&gt;::default</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">3,000</td>
+<td align="right">144,000 (140.62 KiB)</td>
+<td align="right">48 (48 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/linereader.rs#L698"><code>src/readers/linereader.rs:698:28</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::linereader::LineReader&gt;::insert_line</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">3,000</td>
+<td align="right">120,000 (117.19 KiB)</td>
+<td align="right">40 (40 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/data/sysline.rs#L171"><code>src/data/sysline.rs:171:20</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::data::sysline::Sysline&gt;::new_no_lines_with_offsets</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">3,000</td>
+<td align="right">24,000 (23.44 KiB)</td>
+<td align="right">8 (8 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/linereader.rs#L724"><code>src/readers/linereader.rs:724:14</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::linereader::LineReader&gt;::insert_line</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">497</td>
+<td align="right">102,048 (99.66 KiB)</td>
+<td align="right">205 (205 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/linereader.rs#L708"><code>src/readers/linereader.rs:708:14</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::linereader::LineReader&gt;::insert_line</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">497</td>
+<td align="right">102,048 (99.66 KiB)</td>
+<td align="right">205 (205 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L1522"><code>src/readers/syslinereader.rs:1522:23</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::insert_sysline</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">491</td>
+<td align="right">100,320 (97.97 KiB)</td>
+<td align="right">204 (204 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3891"><code>src/s4/s4.rs:3891:16</code></a><br/><code>s4[669288a6362bf32b]::s4::cli_process_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">165</td>
+<td align="right">17,903 (17.48 KiB)</td>
+<td align="right">108 (108 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L1568"><code>src/readers/syslinereader.rs:1568:44</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::drop_data</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">90</td>
+<td align="right">64,576 (63.06 KiB)</td>
+<td align="right">717 (717 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/blockreader.rs#L3583"><code>src/readers/blockreader.rs:3583:26</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::blockreader::BlockReader&gt;::read_block_File</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">48</td>
+<td align="right">3,140,996 (3.00 MiB)</td>
+<td align="right">65,437 (63.90 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/blockreader.rs#L3604"><code>src/readers/blockreader.rs:3604:30</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::blockreader::BlockReader&gt;::read_block_File</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">48</td>
+<td align="right">1,920 (1.88 KiB)</td>
+<td align="right">40 (40 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/blockreader.rs#L3498"><code>src/readers/blockreader.rs:3498:14</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::blockreader::BlockReader&gt;::store_block_in_LRU_cache</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">48</td>
+<td align="right">1,536 (1.50 KiB)</td>
+<td align="right">32 (32 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/data/line.rs#L732"><code>src/data/line.rs:732:14</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::data::line::Line&gt;::prepend</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">47</td>
+<td align="right">9,024 (8.81 KiB)</td>
+<td align="right">192 (192 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L2943"><code>src/s4/s4.rs:2943:10</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">38</td>
+<td align="right">11,663 (11.39 KiB)</td>
+<td align="right">306 (306 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L982"><code>src/readers/syslinereader.rs:982:32</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::new</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">29</td>
+<td align="right">5,952 (5.81 KiB)</td>
+<td align="right">205 (205 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_78::ere_match_struct_78&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">8</td>
+<td align="right">155,040 (151.41 KiB)</td>
+<td align="right">19,380 (18.93 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/blockreader.rs#L3530"><code>src/readers/blockreader.rs:3530:31</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::blockreader::BlockReader&gt;::store_block_in_storage</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">8</td>
+<td align="right">928 (928 B)</td>
+<td align="right">116 (116 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L2392"><code>src/readers/syslinereader.rs:2392:26</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::parse_datetime_in_line_cached</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">8</td>
+<td align="right">640 (640 B)</td>
+<td align="right">80 (80 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_28::ere_match_struct_28&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">6</td>
+<td align="right">38,304 (37.41 KiB)</td>
+<td align="right">6,384 (6.23 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_30::ere_match_struct_30&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">6</td>
+<td align="right">38,304 (37.41 KiB)</td>
+<td align="right">6,384 (6.23 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_29::ere_match_struct_29&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">6</td>
+<td align="right">38,304 (37.41 KiB)</td>
+<td align="right">6,384 (6.23 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_27::ere_match_struct_27&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">6</td>
+<td align="right">38,304 (37.41 KiB)</td>
+<td align="right">6,384 (6.23 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_32::ere_match_struct_32&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">6</td>
+<td align="right">34,272 (33.47 KiB)</td>
+<td align="right">5,712 (5.58 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_31::ere_match_struct_31&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">6</td>
+<td align="right">34,272 (33.47 KiB)</td>
+<td align="right">5,712 (5.58 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_33::ere_match_struct_33&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">6</td>
+<td align="right">26,208 (25.59 KiB)</td>
+<td align="right">4,368 (4.27 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L4203"><code>src/s4/s4.rs:4203:5</code></a><br/><code>s4[669288a6362bf32b]::s4::set_signal_handler</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">6</td>
+<td align="right">149 (149 B)</td>
+<td align="right">24 (24 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_63::ere_match_struct_63&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">5</td>
+<td align="right">26,784 (26.16 KiB)</td>
+<td align="right">5,356 (5.23 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_65::ere_match_struct_65&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">5</td>
+<td align="right">24,800 (24.22 KiB)</td>
+<td align="right">4,960 (4.84 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_68::ere_match_struct_68&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">5</td>
+<td align="right">24,800 (24.22 KiB)</td>
+<td align="right">4,960 (4.84 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_60::ere_match_struct_60&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">5</td>
+<td align="right">24,800 (24.22 KiB)</td>
+<td align="right">4,960 (4.84 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_62::ere_match_struct_62&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">5</td>
+<td align="right">22,816 (22.28 KiB)</td>
+<td align="right">4,563 (4.46 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_67::ere_match_struct_67&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">5</td>
+<td align="right">22,816 (22.28 KiB)</td>
+<td align="right">4,563 (4.46 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_66::ere_match_struct_66&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">5</td>
+<td align="right">22,816 (22.28 KiB)</td>
+<td align="right">4,563 (4.46 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_61::ere_match_struct_61&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">5</td>
+<td align="right">22,816 (22.28 KiB)</td>
+<td align="right">4,563 (4.46 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_35::ere_match_struct_35&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">5</td>
+<td align="right">20,832 (20.34 KiB)</td>
+<td align="right">4,166 (4.07 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_69::ere_match_struct_69&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">5</td>
+<td align="right">20,832 (20.34 KiB)</td>
+<td align="right">4,166 (4.07 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_34::ere_match_struct_34&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">5</td>
+<td align="right">20,832 (20.34 KiB)</td>
+<td align="right">4,166 (4.07 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_64::ere_match_struct_64&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">5</td>
+<td align="right">20,832 (20.34 KiB)</td>
+<td align="right">4,166 (4.07 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_58::ere_match_struct_58&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">5</td>
+<td align="right">20,832 (20.34 KiB)</td>
+<td align="right">4,166 (4.07 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_36::ere_match_struct_36&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">5</td>
+<td align="right">20,832 (20.34 KiB)</td>
+<td align="right">4,166 (4.07 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_37::ere_match_struct_37&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">5</td>
+<td align="right">20,832 (20.34 KiB)</td>
+<td align="right">4,166 (4.07 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_44::ere_match_struct_44&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">5</td>
+<td align="right">18,848 (18.41 KiB)</td>
+<td align="right">3,769 (3.68 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/linereader.rs#L2390"><code>src/readers/linereader.rs:2390:30</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::linereader::LineReader&gt;::find_line</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">5</td>
+<td align="right">240 (240 B)</td>
+<td align="right">48 (48 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_38::ere_match_struct_38&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">4</td>
+<td align="right">12,000 (11.72 KiB)</td>
+<td align="right">3,000 (2.93 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_39::ere_match_struct_39&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">4</td>
+<td align="right">12,000 (11.72 KiB)</td>
+<td align="right">3,000 (2.93 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_40::ere_match_struct_40&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">4</td>
+<td align="right">12,000 (11.72 KiB)</td>
+<td align="right">3,000 (2.93 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L2131"><code>src/readers/syslinereader.rs:2131:22</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::dt_patterns_indexes_refresh</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">4</td>
+<td align="right">8,560 (8.36 KiB)</td>
+<td align="right">2,140 (2.09 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L1907"><code>src/readers/syslinereader.rs:1907:34</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::find_datetime_in_line</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">4</td>
+<td align="right">400 (400 B)</td>
+<td align="right">100 (100 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5907"><code>src/s4/s4.rs:5907:14</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">4</td>
+<td align="right">299 (299 B)</td>
+<td align="right">74 (74 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/data/line.rs#L511"><code>src/data/line.rs:511:9</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::data::line::LinePart&gt;::block_boxptr_b</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">4</td>
+<td align="right">64 (64 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/data/line.rs#L490"><code>src/data/line.rs:490:9</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::data::line::LinePart&gt;::block_boxptr_a</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">4</td>
+<td align="right">64 (64 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L382"><code>src/s4/s4.rs:382:21</code></a><br/><code>s4[669288a6362bf32b]::s4::LOCAL_NOW::__rust_std_internal_init_fn::{closure#0}</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">3</td>
+<td align="right">5,924 (5.79 KiB)</td>
+<td align="right">1,974 (1.93 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_25::ere_match_struct_25&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">3</td>
+<td align="right">5,152 (5.03 KiB)</td>
+<td align="right">1,717 (1.68 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L991"><code>src/readers/syslinereader.rs:991:65</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::new</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">3</td>
+<td align="right">448 (448 B)</td>
+<td align="right">149 (149 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/linereader.rs#L282"><code>src/readers/linereader.rs:282:50</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::linereader::LineReader&gt;::new</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">3</td>
+<td align="right">384 (384 B)</td>
+<td align="right">128 (128 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L988"><code>src/readers/syslinereader.rs:988:56</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::new</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">3</td>
+<td align="right">248 (248 B)</td>
+<td align="right">82 (82 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6005"><code>src/s4/s4.rs:6005:66</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop::recv_many_chan</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">3</td>
+<td align="right">240 (240 B)</td>
+<td align="right">80 (80 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/blockreader.rs#L2522"><code>src/readers/blockreader.rs:2522:52</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::blockreader::BlockReader&gt;::new</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">3</td>
+<td align="right">216 (216 B)</td>
+<td align="right">72 (72 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L459"><code>src/s4/s4.rs:459:5</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Color_Choice as clap_builder[639015aad05df3ec]::derive::ValueEnum&gt;::to_possible_value</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">3</td>
+<td align="right">24 (24 B)</td>
+<td align="right">8 (8 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5900"><code>src/s4/s4.rs:5900:13</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">2</td>
+<td align="right">3,960 (3.87 KiB)</td>
+<td align="right">1,980 (1.93 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_56::ere_match_struct_56&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,400 (2.34 KiB)</td>
+<td align="right">1,200 (1.17 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_53::ere_match_struct_53&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,400 (2.34 KiB)</td>
+<td align="right">1,200 (1.17 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_51::ere_match_struct_51&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,400 (2.34 KiB)</td>
+<td align="right">1,200 (1.17 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_52::ere_match_struct_52&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,400 (2.34 KiB)</td>
+<td align="right">1,200 (1.17 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_54::ere_match_struct_54&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,208 (2.16 KiB)</td>
+<td align="right">1,104 (1.08 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_49::ere_match_struct_49&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,208 (2.16 KiB)</td>
+<td align="right">1,104 (1.08 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_57::ere_match_struct_57&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,208 (2.16 KiB)</td>
+<td align="right">1,104 (1.08 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_47::ere_match_struct_47&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,208 (2.16 KiB)</td>
+<td align="right">1,104 (1.08 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_48::ere_match_struct_48&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,208 (2.16 KiB)</td>
+<td align="right">1,104 (1.08 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_46::ere_match_struct_46&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,208 (2.16 KiB)</td>
+<td align="right">1,104 (1.08 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_45::ere_match_struct_45&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,016 (1.97 KiB)</td>
+<td align="right">1,008 (1008 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_55::ere_match_struct_55&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,016 (1.97 KiB)</td>
+<td align="right">1,008 (1008 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_72::ere_match_struct_72&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,016 (1.97 KiB)</td>
+<td align="right">1,008 (1008 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_50::ere_match_struct_50&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,016 (1.97 KiB)</td>
+<td align="right">1,008 (1008 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_71::ere_match_struct_71&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,016 (1.97 KiB)</td>
+<td align="right">1,008 (1008 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_73::ere_match_struct_73&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,016 (1.97 KiB)</td>
+<td align="right">1,008 (1008 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_59::ere_match_struct_59&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,016 (1.97 KiB)</td>
+<td align="right">1,008 (1008 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_70::ere_match_struct_70&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">2,016 (1.97 KiB)</td>
+<td align="right">1,008 (1008 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_75::ere_match_struct_75&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">1,824 (1.78 KiB)</td>
+<td align="right">912 (912 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_74::ere_match_struct_74&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">1,824 (1.78 KiB)</td>
+<td align="right">912 (912 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_76::ere_match_struct_76&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">1,824 (1.78 KiB)</td>
+<td align="right">912 (912 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_77::ere_match_struct_77&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">1,824 (1.78 KiB)</td>
+<td align="right">912 (912 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5698"><code>src/s4/s4.rs:5698:38</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">2</td>
+<td align="right">648 (648 B)</td>
+<td align="right">324 (324 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L3721"><code>src/readers/syslinereader.rs:3721:32</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::summary</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">384 (384 B)</td>
+<td align="right">192 (192 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L3715"><code>src/readers/syslinereader.rs:3715:33</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::summary</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">384 (384 B)</td>
+<td align="right">192 (192 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filehandlemanager.rs#L545"><code>src/readers/filehandlemanager.rs:545:18</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::filehandlemanager::FileHandleManagerState&gt;::touch</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">108 (108 B)</td>
+<td align="right">54 (54 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslogprocessor.rs#L1509"><code>src/readers/syslogprocessor.rs:1509:32</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslogprocessor::SyslogProcessor&gt;::summary_complete</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">106 (106 B)</td>
+<td align="right">53 (53 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L3186"><code>src/readers/syslinereader.rs:3186:18</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::find_sysline_year</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">96 (96 B)</td>
+<td align="right">48 (48 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L2875"><code>src/readers/syslinereader.rs:2875:18</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::find_sysline_in_block_year</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">96 (96 B)</td>
+<td align="right">48 (48 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/linereader.rs#L1583"><code>src/readers/linereader.rs:1583:34</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::linereader::LineReader&gt;::find_line_in_block</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">96 (96 B)</td>
+<td align="right">48 (48 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5903"><code>src/s4/s4.rs:5903:47</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">2</td>
+<td align="right">96 (96 B)</td>
+<td align="right">48 (48 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L253"><code>src/readers/syslinereader.rs:253:22</code></a><br/><code>s4lib[66b7b582ae5b6f6]::readers::syslinereader::transcode_bytes_to_utf8_buffer</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">75 (75 B)</td>
+<td align="right">37 (37 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filehandlemanager.rs#L418"><code>src/readers/filehandlemanager.rs:418:48</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::filehandlemanager::FileHandleManagerState&gt;::new</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">2</td>
+<td align="right">48 (48 B)</td>
+<td align="right">24 (24 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L3724"><code>src/readers/syslinereader.rs:3724:18</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::summary</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">2</td>
+<td align="right">32 (32 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3185"><code>src/s4/s4.rs:3185:5</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">20,480 (20.00 KiB)</td>
+<td align="right">20,480 (20.00 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3091"><code>src/s4/s4.rs:3091:5</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">10,240 (10.00 KiB)</td>
+<td align="right">10,240 (10.00 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3029"><code>src/s4/s4.rs:3029:5</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">5,120 (5.00 KiB)</td>
+<td align="right">5,120 (5.00 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5731"><code>src/s4/s4.rs:5731:34</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">2,580 (2.52 KiB)</td>
+<td align="right">2,580 (2.52 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L2979"><code>src/s4/s4.rs:2979:5</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">2,560 (2.50 KiB)</td>
+<td align="right">2,560 (2.50 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/printer/printers.rs#L895"><code>src/printer/printers.rs:895:21</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::printer::printers::PrinterLogMessage&gt;::new</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">2,056 (2.01 KiB)</td>
+<td align="right">2,056 (2.01 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/printer/printers.rs#L896"><code>src/printer/printers.rs:896:32</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::printer::printers::PrinterLogMessage&gt;::new</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">2,056 (2.01 KiB)</td>
+<td align="right">2,056 (2.01 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L980"><code>src/readers/syslinereader.rs:980:38</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::new</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">1,424 (1.39 KiB)</td>
+<td align="right">1,424 (1.39 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L979"><code>src/readers/syslinereader.rs:979:39</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::new</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">1,424 (1.39 KiB)</td>
+<td align="right">1,424 (1.39 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6200"><code>src/s4/s4.rs:6200:46</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">1,288 (1.26 KiB)</td>
+<td align="right">1,288 (1.26 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_78::ere_match_struct_78&gt;::ENGINE_BYTES::exec::transition_symbols_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">1,216 (1.19 KiB)</td>
+<td align="right">1,216 (1.19 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/printer/printers.rs#L859"><code>src/printer/printers.rs:859:22</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::printer::printers::PrinterLogMessage&gt;::new</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">1,024 (1.00 KiB)</td>
+<td align="right">1,024 (1.00 KiB)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6073"><code>src/s4/s4.rs:6073:34</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">980 (980 B)</td>
+<td align="right">980 (980 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_63::ere_match_struct_63&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">864 (864 B)</td>
+<td align="right">864 (864 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_43::ere_match_struct_43&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">864 (864 B)</td>
+<td align="right">864 (864 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_43::ere_match_struct_43&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">864 (864 B)</td>
+<td align="right">864 (864 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_42::ere_match_struct_42&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">864 (864 B)</td>
+<td align="right">864 (864 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_41::ere_match_struct_41&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">864 (864 B)</td>
+<td align="right">864 (864 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_41::ere_match_struct_41&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">864 (864 B)</td>
+<td align="right">864 (864 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_42::ere_match_struct_42&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">864 (864 B)</td>
+<td align="right">864 (864 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_53::ere_match_struct_53&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">800 (800 B)</td>
+<td align="right">800 (800 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_65::ere_match_struct_65&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">800 (800 B)</td>
+<td align="right">800 (800 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_51::ere_match_struct_51&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">800 (800 B)</td>
+<td align="right">800 (800 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_24::ere_match_struct_24&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">800 (800 B)</td>
+<td align="right">800 (800 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_24::ere_match_struct_24&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">800 (800 B)</td>
+<td align="right">800 (800 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_40::ere_match_struct_40&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">800 (800 B)</td>
+<td align="right">800 (800 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_56::ere_match_struct_56&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">800 (800 B)</td>
+<td align="right">800 (800 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_68::ere_match_struct_68&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">800 (800 B)</td>
+<td align="right">800 (800 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_39::ere_match_struct_39&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">800 (800 B)</td>
+<td align="right">800 (800 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_38::ere_match_struct_38&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">800 (800 B)</td>
+<td align="right">800 (800 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_60::ere_match_struct_60&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">800 (800 B)</td>
+<td align="right">800 (800 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_52::ere_match_struct_52&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">800 (800 B)</td>
+<td align="right">800 (800 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_47::ere_match_struct_47&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_62::ere_match_struct_62&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_3::ere_match_struct_3&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_48::ere_match_struct_48&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_2::ere_match_struct_2&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_46::ere_match_struct_46&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_54::ere_match_struct_54&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_67::ere_match_struct_67&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_1::ere_match_struct_1&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_66::ere_match_struct_66&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_4::ere_match_struct_4&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_4::ere_match_struct_4&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_49::ere_match_struct_49&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_57::ere_match_struct_57&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_2::ere_match_struct_2&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_3::ere_match_struct_3&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_61::ere_match_struct_61&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_25::ere_match_struct_25&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_1::ere_match_struct_1&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">736 (736 B)</td>
+<td align="right">736 (736 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_8::ere_match_struct_8&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_34::ere_match_struct_34&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_64::ere_match_struct_64&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_55::ere_match_struct_55&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_10::ere_match_struct_10&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_7::ere_match_struct_7&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_59::ere_match_struct_59&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_6::ere_match_struct_6&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_26::ere_match_struct_26&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_8::ere_match_struct_8&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_45::ere_match_struct_45&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_72::ere_match_struct_72&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_6::ere_match_struct_6&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_70::ere_match_struct_70&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_50::ere_match_struct_50&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_37::ere_match_struct_37&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_9::ere_match_struct_9&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_26::ere_match_struct_26&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_58::ere_match_struct_58&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_73::ere_match_struct_73&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_71::ere_match_struct_71&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_10::ere_match_struct_10&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_35::ere_match_struct_35&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_5::ere_match_struct_5&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_36::ere_match_struct_36&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_7::ere_match_struct_7&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_69::ere_match_struct_69&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_5::ere_match_struct_5&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_9::ere_match_struct_9&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">672 (672 B)</td>
+<td align="right">672 (672 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_77::ere_match_struct_77&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_11::ere_match_struct_11&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_20::ere_match_struct_20&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_44::ere_match_struct_44&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_22::ere_match_struct_22&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_29::ere_match_struct_29&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_14::ere_match_struct_14&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_18::ere_match_struct_18&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_11::ere_match_struct_11&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_14::ere_match_struct_14&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_75::ere_match_struct_75&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_22::ere_match_struct_22&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_20::ere_match_struct_20&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_17::ere_match_struct_17&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_18::ere_match_struct_18&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_30::ere_match_struct_30&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_28::ere_match_struct_28&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_16::ere_match_struct_16&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_74::ere_match_struct_74&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_27::ere_match_struct_27&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_78::ere_match_struct_78&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_21::ere_match_struct_21&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_17::ere_match_struct_17&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_21::ere_match_struct_21&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_76::ere_match_struct_76&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_16::ere_match_struct_16&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">608 (608 B)</td>
+<td align="right">608 (608 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_13::ere_match_struct_13&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">544 (544 B)</td>
+<td align="right">544 (544 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_32::ere_match_struct_32&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">544 (544 B)</td>
+<td align="right">544 (544 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_19::ere_match_struct_19&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">544 (544 B)</td>
+<td align="right">544 (544 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_31::ere_match_struct_31&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">544 (544 B)</td>
+<td align="right">544 (544 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_13::ere_match_struct_13&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">544 (544 B)</td>
+<td align="right">544 (544 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_15::ere_match_struct_15&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">544 (544 B)</td>
+<td align="right">544 (544 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_15::ere_match_struct_15&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">544 (544 B)</td>
+<td align="right">544 (544 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_12::ere_match_struct_12&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">544 (544 B)</td>
+<td align="right">544 (544 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_12::ere_match_struct_12&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">544 (544 B)</td>
+<td align="right">544 (544 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_19::ere_match_struct_19&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">544 (544 B)</td>
+<td align="right">544 (544 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_23::ere_match_struct_23&gt;::ENGINE_BYTES::exec::transition_epsilons_exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">416 (416 B)</td>
+<td align="right">416 (416 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_33::ere_match_struct_33&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">416 (416 B)</td>
+<td align="right">416 (416 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2260"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2260:27</code></a><br/><code>&lt;super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::DATETIME_PARSE_DATAS::ere_match_fn_23::ere_match_struct_23&gt;::ENGINE_BYTES::exec</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">416 (416 B)</td>
+<td align="right">416 (416 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2039"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2039:13</code></a><br/><code>super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::GROUP_NAMES_MAP_STR::{closure#0}</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">416 (416 B)</td>
+<td align="right">416 (416 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filehandlemanager.rs#L878"><code>src/readers/filehandlemanager.rs:878:20</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::filehandlemanager::FileHandleManager&gt;::new_open_max</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">384 (384 B)</td>
+<td align="right">384 (384 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5625"><code>src/s4/s4.rs:5625:33</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">320 (320 B)</td>
+<td align="right">320 (320 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslogprocessor.rs#L180"><code>src/readers/syslogprocessor.rs:180:11</code></a><br/><code>s4lib[66b7b582ae5b6f6]::readers::syslogprocessor::BLOCKZERO_ANALYSIS_LINE_COUNT_MIN_MAP::{closure#0}</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">280 (280 B)</td>
+<td align="right">280 (280 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslogprocessor.rs#L196"><code>src/readers/syslogprocessor.rs:196:11</code></a><br/><code>s4lib[66b7b582ae5b6f6]::readers::syslogprocessor::BLOCKZERO_ANALYSIS_SYSLINE_COUNT_MIN_MAP::{closure#0}</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">280 (280 B)</td>
+<td align="right">280 (280 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L1533"><code>src/readers/syslinereader.rs:1533:18</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::insert_sysline</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">280 (280 B)</td>
+<td align="right">280 (280 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filehandlemanager.rs#L949"><code>src/readers/filehandlemanager.rs:949:18</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::filehandlemanager::FileHandleManager&gt;::request_open_managed</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">276 (276 B)</td>
+<td align="right">276 (276 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5486"><code>src/s4/s4.rs:5486:34</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">276 (276 B)</td>
+<td align="right">276 (276 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5902"><code>src/s4/s4.rs:5902:34</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">232 (232 B)</td>
+<td align="right">232 (232 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L4161"><code>src/s4/s4.rs:4161:51</code></a><br/><code>s4[669288a6362bf32b]::s4::main</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">224 (224 B)</td>
+<td align="right">224 (224 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2035"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2035:13</code></a><br/><code>super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::GROUP_NAMES_MAP_STR::{closure#0}</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">216 (216 B)</td>
+<td align="right">216 (216 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/blockreader.rs#L3518"><code>src/readers/blockreader.rs:3518:14</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::blockreader::BlockReader&gt;::store_block_in_storage</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">192 (192 B)</td>
+<td align="right">192 (192 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L2227"><code>src/readers/syslinereader.rs:2227:35</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::dt_patterns_analysis</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">192 (192 B)</td>
+<td align="right">192 (192 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5493"><code>src/s4/s4.rs:5493:49</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">148 (148 B)</td>
+<td align="right">148 (148 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6046"><code>src/s4/s4.rs:6046:22</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">128 (128 B)</td>
+<td align="right">128 (128 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs#L2032"><code>subprojects/ere/ere_datetimes_impl/src/ere_datetimes_impl.rs:2032:13</code></a><br/><code>super_speedy_syslog_searcher_ere_datetimes_impl[8631086e0b308435]::GROUP_NAMES_MAP_STR::{closure#0}</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">116 (116 B)</td>
+<td align="right">116 (116 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filepreprocessor.rs#L2460"><code>src/readers/filepreprocessor.rs:2460:31</code></a><br/><code>s4lib[66b7b582ae5b6f6]::readers::filepreprocessor::process_path</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">101 (101 B)</td>
+<td align="right">101 (101 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L213"><code>src/readers/syslinereader.rs:213:23</code></a><br/><code>s4lib[66b7b582ae5b6f6]::readers::syslinereader::push_utf8_char</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">100 (100 B)</td>
+<td align="right">100 (100 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5495"><code>src/s4/s4.rs:5495:39</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">100 (100 B)</td>
+<td align="right">100 (100 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L2988"><code>src/s4/s4.rs:2988:12</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::FromArgMatches&gt;::from_arg_matches_mut::{closure#0}</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">96 (96 B)</td>
+<td align="right">96 (96 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6051"><code>src/s4/s4.rs:6051:38</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">84 (84 B)</td>
+<td align="right">84 (84 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6050"><code>src/s4/s4.rs:6050:28</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">84 (84 B)</td>
+<td align="right">84 (84 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5733"><code>src/s4/s4.rs:5733:36</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">84 (84 B)</td>
+<td align="right">84 (84 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filepreprocessor.rs#L2511"><code>src/readers/filepreprocessor.rs:2511:49</code></a><br/><code>s4lib[66b7b582ae5b6f6]::readers::filepreprocessor::process_path</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">56 (56 B)</td>
+<td align="right">56 (56 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/blockreader.rs#L1366"><code>src/readers/blockreader.rs:1366:32</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::blockreader::BlockReader&gt;::new</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">53 (53 B)</td>
+<td align="right">53 (53 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filehandlemanager.rs#L372"><code>src/readers/filehandlemanager.rs:372:24</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::filehandlemanager::FileEntryManaged&gt;::new</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">53 (53 B)</td>
+<td align="right">53 (53 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/blockreader.rs#L1337"><code>src/readers/blockreader.rs:1337:40</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::blockreader::BlockReader&gt;::new</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">53 (53 B)</td>
+<td align="right">53 (53 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L4403"><code>src/s4/s4.rs:4403:14</code></a><br/><code>s4[669288a6362bf32b]::s4::exec_syslogprocessor</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">53 (53 B)</td>
+<td align="right">53 (53 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5783"><code>src/s4/s4.rs:5783:18</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">53 (53 B)</td>
+<td align="right">53 (53 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filepreprocessor.rs#L2511"><code>src/readers/filepreprocessor.rs:2511:88</code></a><br/><code>s4lib[66b7b582ae5b6f6]::readers::filepreprocessor::process_path</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">53 (53 B)</td>
+<td align="right">53 (53 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filepreprocessor.rs#L2456"><code>src/readers/filepreprocessor.rs:2456:33</code></a><br/><code>s4lib[66b7b582ae5b6f6]::readers::filepreprocessor::process_path</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">53 (53 B)</td>
+<td align="right">53 (53 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5625"><code>src/s4/s4.rs:5625:61</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">53 (53 B)</td>
+<td align="right">53 (53 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3936"><code>src/s4/s4.rs:3936:34</code></a><br/><code>s4[669288a6362bf32b]::s4::cli_process_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">53 (53 B)</td>
+<td align="right">53 (53 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5783"><code>src/s4/s4.rs:5783:26</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">53 (53 B)</td>
+<td align="right">53 (53 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5512"><code>src/s4/s4.rs:5512:41</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">52 (52 B)</td>
+<td align="right">52 (52 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5729"><code>src/s4/s4.rs:5729:32</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">52 (52 B)</td>
+<td align="right">52 (52 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5510"><code>src/s4/s4.rs:5510:35</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">52 (52 B)</td>
+<td align="right">52 (52 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5508"><code>src/s4/s4.rs:5508:44</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">52 (52 B)</td>
+<td align="right">52 (52 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/linereader.rs#L1391"><code>src/readers/linereader.rs:1391:26</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::linereader::LineReader&gt;::find_line_in_block</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">48 (48 B)</td>
+<td align="right">48 (48 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3909"><code>src/s4/s4.rs:3909:33</code></a><br/><code>s4[669288a6362bf32b]::s4::cli_process_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">48 (48 B)</td>
+<td align="right">48 (48 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3244"><code>src/s4/s4.rs:3244:10</code></a><br/><code>s4[669288a6362bf32b]::s4::cli_process_tz_offset</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">40 (40 B)</td>
+<td align="right">40 (40 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6079"><code>src/s4/s4.rs:6079:52</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">36 (36 B)</td>
+<td align="right">36 (36 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6052"><code>src/s4/s4.rs:6052:30</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">36 (36 B)</td>
+<td align="right">36 (36 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6394"><code>src/s4/s4.rs:6394:62</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">36 (36 B)</td>
+<td align="right">36 (36 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5905"><code>src/s4/s4.rs:5905:29</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">34 (34 B)</td>
+<td align="right">34 (34 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/helpers.rs#L198"><code>src/readers/helpers.rs:198:5</code></a><br/><code>s4lib[66b7b582ae5b6f6]::readers::helpers::basename</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">34 (34 B)</td>
+<td align="right">34 (34 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5750"><code>src/s4/s4.rs:5750:30</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">32 (32 B)</td>
+<td align="right">32 (32 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3243"><code>src/s4/s4.rs:3243:28</code></a><br/><code>s4[669288a6362bf32b]::s4::cli_process_tz_offset</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">20 (20 B)</td>
+<td align="right">20 (20 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L2230"><code>src/readers/syslinereader.rs:2230:18</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::dt_patterns_analysis</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3147"><code>src/s4/s4.rs:3147:28</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3009"><code>src/s4/s4.rs:3009:13</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3055"><code>src/s4/s4.rs:3055:18</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3027"><code>src/s4/s4.rs:3027:16</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3183"><code>src/s4/s4.rs:3183:24</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L2988"><code>src/s4/s4.rs:2988:12</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3134"><code>src/s4/s4.rs:3134:24</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3041"><code>src/s4/s4.rs:3041:17</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3123"><code>src/s4/s4.rs:3123:25</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3101"><code>src/s4/s4.rs:3101:23</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3171"><code>src/s4/s4.rs:3171:19</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3113"><code>src/s4/s4.rs:3113:23</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3193"><code>src/s4/s4.rs:3193:14</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L2998"><code>src/s4/s4.rs:2998:12</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3070"><code>src/s4/s4.rs:3070:20</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3159"><code>src/s4/s4.rs:3159:21</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3089"><code>src/s4/s4.rs:3089:24</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">16 (16 B)</td>
+<td align="right">16 (16 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/printer/printers.rs#L861"><code>src/printer/printers.rs:861:28</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::printer::printers::PrinterLogMessage&gt;::new</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">14 (14 B)</td>
+<td align="right">14 (14 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L1023"><code>src/readers/syslinereader.rs:1023:41</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::new</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">8 (8 B)</td>
+<td align="right">8 (8 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/syslinereader.rs#L2153"><code>src/readers/syslinereader.rs:2153:33</code></a><br/><code>&lt;s4lib[66b7b582ae5b6f6]::readers::syslinereader::SyslineReader&gt;::dt_patterns_buffer_refresh</code></td>
+<td align="right">3</td>
+<td align="left"><code>gen-1000-3-foobar.UTF-16LE_BOM.log</code></td>
+<td align="right">1</td>
+<td align="right">8 (8 B)</td>
+<td align="right">8 (8 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5888"><code>src/s4/s4.rs:5888:26</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">8 (8 B)</td>
+<td align="right">8 (8 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3024"><code>src/s4/s4.rs:3024:9</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args::{closure#0}</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">8 (8 B)</td>
+<td align="right">8 (8 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3867"><code>src/s4/s4.rs:3867:51</code></a><br/><code>s4[669288a6362bf32b]::s4::unescape::unescape_str</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">8 (8 B)</td>
+<td align="right">8 (8 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3156"><code>src/s4/s4.rs:3156:9</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args::{closure#3}</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">5 (5 B)</td>
+<td align="right">5 (5 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3180"><code>src/s4/s4.rs:3180:9</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args::{closure#5}</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">5 (5 B)</td>
+<td align="right">5 (5 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L6090"><code>src/s4/s4.rs:6090:26</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">4 (4 B)</td>
+<td align="right">4 (4 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L5759"><code>src/s4/s4.rs:5759:10</code></a><br/><code>s4[669288a6362bf32b]::s4::processing_loop</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">4 (4 B)</td>
+<td align="right">4 (4 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3168"><code>src/s4/s4.rs:3168:9</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args::{closure#4}</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">4 (4 B)</td>
+<td align="right">4 (4 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/readers/filepreprocessor.rs#L1147"><code>src/readers/filepreprocessor.rs:1147:10</code></a><br/><code>s4lib[66b7b582ae5b6f6]::readers::filepreprocessor::pathbuf_to_filetype_impl</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">3 (3 B)</td>
+<td align="right">3 (3 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3131"><code>src/s4/s4.rs:3131:9</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args::{closure#1}</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">1 (1 B)</td>
+<td align="right">1 (1 B)</td>
+</tr>
+
+<tr>
+<td align="left"><a href="https://github.com/jtmoon79/super-speedy-syslog-searcher/blob/46833c08105a145b810df02873146f24938c5406/src/s4/s4.rs#L3131"><code>src/s4/s4.rs:3131:27</code></a><br/><code>&lt;s4[669288a6362bf32b]::s4::CLI_Args as clap_builder[639015aad05df3ec]::derive::Args&gt;::augment_args::{closure#1}</code></td>
+<td align="right">1</td>
+<td align="left"><code>main</code></td>
+<td align="right">1</td>
+<td align="right">1 (1 B)</td>
+<td align="right">1 (1 B)</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Allocator Tracking summary</h2>
+
+<table>
+<thead>
+<tr>
+<th align="left"><strong>tracked</strong></th>
+<th align="right"><strong>bytes</strong></th>
+<th align="right"><strong>calls</strong></th>
+<th align="left"><strong>about</strong></th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td align="left">normal allocations</td>
+<td align="right">12,145,879</td>
+<td align="right">29,554</td>
+<td align="left">normal program allocations; this is the most useful number</td>
+</tr>
+
+<tr>
+<td align="left">total deallocations</td>
+<td align="right">213,992,378</td>
+<td align="right">395,914</td>
+<td align="left">includes normal program deallocations and tracking deallocations</td>
+</tr>
+
+<tr>
+<td align="left">current outstanding</td>
+<td align="right">81,965,388</td>
+<td align="right"></td>
+<td align="left">outstanding allocated bytes as of this print</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Allocator Tracking internals</h2>
+
+<table>
+<thead>
+<tr>
+<th align="left"><strong>tracked</strong></th>
+<th align="right"><strong>bytes</strong></th>
+<th align="right"><strong>calls</strong></th>
+<th align="left"><strong>about</strong></th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td align="left">total from tracking</td>
+<td align="right">283,811,862</td>
+<td align="right">487,731</td>
+<td align="left">tracking allocations; not part of the normal program allocations</td>
+</tr>
+
+<tr>
+<td align="left">tracking from backtrace</td>
+<td align="right">282,087,442</td>
+<td align="right"></td>
+<td align="left">tracking allocations specifically for <code>backtrace::trace</code> and <code>backtrace::resolve_frame</code>; subset of &ldquo;total from tracking&rdquo;</td>
+</tr>
+
+<tr>
+<td align="left">tracking from other</td>
+<td align="right">1,724,420</td>
+<td align="right"></td>
+<td align="left">other tracking allocations, not &ldquo;from backtrace&rdquo;; subset of &ldquo;total from tracking&rdquo;</td>
+</tr>
+
+<tr>
+<td align="left">ratio tracking to normal</td>
+<td align="right">100 to 4</td>
+<td align="right">100 to 6</td>
+<td align="left">ratio of tracking allocations/calls to normal program allocations/calls</td>
+</tr>
+
+<tr>
+<td align="left">diff table vs total</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="left">sanity check of total numbers and table numbers; should be 0</td>
+</tr>
+</tbody>
+</table>
+
+<table>
+<thead>
+<tr>
+<th align="left"><strong>parameter</strong></th>
+<th align="right"><strong>value</strong></th>
+<th align="left"><strong>about</strong></th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td align="left">frame depth</td>
+<td align="right">1</td>
+<td align="left">max depth of backtraced frames for each allocation call site; env var &ldquo;S4_ALLOC_TRACKER_DEPTH&rdquo;</td>
+</tr>
+
+<tr>
+<td align="left">call sites</td>
+<td align="right">297</td>
+<td align="left">entries in the table above</td>
+</tr>
+
+<tr>
+<td align="left">cached file names</td>
+<td align="right">12</td>
+<td align="left"></td>
+</tr>
+
+<tr>
+<td align="left">cached function names</td>
+<td align="right">217</td>
+<td align="left"></td>
+</tr>
+
+<tr>
+<td align="left">cached thread names</td>
+<td align="right">2</td>
+<td align="left"></td>
+</tr>
+</tbody>
+</table>
+<p><em>2026-12-24 22:35:15.405292451 -08:00</em></p>
+
+</body>
+</html>
