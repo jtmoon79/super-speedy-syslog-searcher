@@ -48,7 +48,7 @@ Windows Event Logs (`.evtx`),
 Windows Event Trace Logs (`.etl`),
 OneDrive Log files (`.odl`, `.aodl`, `.odlgz`, `.odlsent`),
 Apple System Logs (`.asl`),
-and Apple Unified Logs (captured or live).
+and Apple Unified Logs (AUL), captured or live.
 `s4` can read logs that are compressed (`.bz2`, `.gz`, `.lz4`, `.xz`),
 or archived logs (`.tar`, `.zip`).
 
@@ -507,7 +507,7 @@ s4 --separator '\x1E' /var/log/some.log \
 
 <br/>
 
-Parse Apple Unified Logs on a local Mac
+Parse Apple Unified Logs (AUL) on a local Mac
 
 ```shell
 s4 /var/db
@@ -877,7 +877,7 @@ See the real-world example rationale in the section below,
     ([`acct`, `pacct`], [`lastlog`], [`utmp`, `utmpx`])
     from multiple Operating Systems and CPU architectures
   - binary [Apple System Log] files (`.asl`)
-  - [Apple Unified Logs] directories or `.logarchive`
+  - [Apple Unified Logs] directories or `.logarchive` (AUL)
   - binary [Windows Event Log] files (`.evtx`)
   - binary [Windows Event Trace Log] files (`.etl`)
   - binary [systemd journal] files with printing options matching [`journalctl`]
@@ -1102,13 +1102,13 @@ XXX: I could not get `logdissect.py` to work for any "parser" for any standard R
 
 Binary formats supported:
 
-|Program        |journal|`acct`/<br/>`lastlog`/<br/>`utmp`|`.evtx`|`.pcap`/`.pcapng`|`.jsonl`|`.asl`|`.etl`|`.odl`|
-|-              |-      |-                                |-      |-                |-       |-     |-     |-     |
-|`grep \| sort` |✗      |✗                               |✗      |✗               |✗       |✗    |✗     |✗     |
-|`s4`           |✔      |✔                               |✔      |[✗](https://github.com/jtmoon79/super-speedy-syslog-searcher/issues/255)|✔ |✔ |✔ |✔ |
-|`lnav`         |✗      |✗                               |✗      |✔               |✗       |✗    |✗     |✗     |
-|`logmerger`    |✗      |✗                               |✗      |✔               |✗       |✗    |✗     |✗     |
-|`tl`           |✗      |✗                               |✗      |✗               |✔       |✗    |✗     |✗     |
+|Program        |journal|`acct`/<br/>`lastlog`/<br/>`utmp`|`.evtx`|`.pcap`/`.pcapng`|`.jsonl`|`.asl`|`.etl`|`.odl`|AUL|
+|-              |-      |-                                |-      |-                |-       |-     |-     |-     |-  |
+|`grep \| sort` |✗      |✗                               |✗      |✗               |✗       |✗    |✗     |✗     |✗   |
+|`s4`           |✔      |✔                               |✔      |[✗](https://github.com/jtmoon79/super-speedy-syslog-searcher/issues/255)|✔ |✔ |✔ |✔ |✔|
+|`lnav`         |✗      |✗                               |✗      |✔               |✗       |✗    |✗     |✗     |✗   |
+|`logmerger`    |✗      |✗                               |✗      |✔               |✗       |✗    |✗     |✗     |✗   |
+|`tl`           |✗      |✗                               |✗      |✗               |✔       |✗    |✗     |✗     |✗   |
 
 <br/>
 
