@@ -1,0 +1,4 @@
+[target.x86_64-unknown-netbsd]
+# Cross 0.2.5's default image lacks libexecinfo: cross-rs/cross#1345.
+# Revisit this pin when a released Cross image includes cross-rs/cross#1348.
+image = "ghcr.io/cross-rs/x86_64-unknown-netbsd@sha256:4de20fa53cade6ac8635cc8f70a4bad0d08fe4bcf71210a6c4c47afbae3e1b5e"
