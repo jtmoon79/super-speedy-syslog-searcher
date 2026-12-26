@@ -1044,6 +1044,8 @@ An overview of features of varying log mergers including GNU tools.
 
 #### General Features<!-- omit in toc -->
 
+<div style="font-size: %80">
+
 |Program        |Source|CLI|TUI|Interactive|live tail|merge varying log formats|datetime search range|
 |-              |-     |-  |-  |-          |-        |-                        |-                    |
 |`grep \| sort` |C     |✔  |✗ |✗          |☐ `tail`|✗                        |‼                    |
@@ -1053,9 +1055,13 @@ An overview of features of varying log mergers including GNU tools.
 |`tl`           |Python|✔  |✔ |✔          |✔       |✗                        |✗                    |
 |`logdissect`   |Python|✔  |✗ |✗          |✗       |✗                        |✗                    |
 
+</div>
+
 ---
 
 #### Formal Log DateTime Supported<!-- omit in toc -->
+
+<div style="font-size: %80">
 
 |Program                   |RFC 2822|RFC 3164|RFC 3339|RFC 5424|ISO 8601|
 |-                         |-       |-       |-       |-       |-       |
@@ -1064,6 +1070,8 @@ An overview of features of varying log mergers including GNU tools.
 |`lnav`                    |‼       |✔       |✔       |✔       |✔      |
 |`logmerger`               |✗      |✗       |!       |!       |◒       |
 |`tl`                      |✗      |✗       |✔       |✔      |✔       |
+
+</div>
 
 <!--
   TODO: confirm lnav does not or does not _merge_ these RFC "out of the box"
@@ -1102,6 +1110,8 @@ XXX: I could not get `logdissect.py` to work for any "parser" for any standard R
 
 Binary formats supported:
 
+<div style="font-size: %80">
+
 |Program        |journal|`acct`/<br/>`lastlog`/<br/>`utmp`|`.evtx`|`.pcap`/`.pcapng`|`.jsonl`|`.asl`|`.etl`|`.odl`|AUL|
 |-              |-      |-                                |-      |-                |-       |-     |-     |-     |-  |
 |`grep \| sort` |✗      |✗                               |✗      |✗               |✗       |✗    |✗     |✗     |✗   |
@@ -1110,9 +1120,13 @@ Binary formats supported:
 |`logmerger`    |✗      |✗                               |✗      |✔               |✗       |✗    |✗     |✗     |✗   |
 |`tl`           |✗      |✗                               |✗      |✗               |✔       |✗    |✗     |✗     |✗   |
 
+</div>
+
 <br/>
 
 Ad-hoc text formats:
+
+<div style="font-size: %80">
 
 |Program        |Ad-hoc text formats|Red Hat<br/>Audit Log|strace|Apache<br/>Common<br/>Log Format|dmesg|
 |-              |-                  |-                    |-     |-                               |-    |
@@ -1122,11 +1136,15 @@ Ad-hoc text formats:
 |`logmerger`    |‼                  |‼                    |✔     |‼                               |✗    |
 |`tl`           |✗                  |✗                   |✗     |✔                               |✗    |
 
+</div>
+
 All programs besides `s4` fail to merge different text log formats.
 
 <br/>
 
 Text encodings:
+
+<div style="font-size: %80">
 
 |Program        |UTF-8|UTF-16LE|UTF-16LE BOM|UTF-16BE|UTF-16BE BOM|UTF-32LE|UTF-32LE BOM|UTF-32BE|UTF-32BE BOM|
 |-              |-    |-       |-           |-       |-           |-       |-           |-       |-           |
@@ -1136,9 +1154,13 @@ Text encodings:
 |`logmerger`    |✔    |✗       |✗           |✗       |✗           |✗       |✗           |✗       |✗           |
 |`tl`           |✔    |✔       |✔           |✔       |✔           |✔       |✔           |✔       |✔           |
 
+</div>
+
 ---
 
 #### Archive Formats Supported<!-- omit in toc -->
+
+<div style="font-size: %80">
 
 |Program        |`.gz`     |`.lz`  |`.lz4`   |`.bz`    |`.bz2`       |`.xz`   |`.tar`|`.zip`|
 |-              |-         |-      |-        |-        |-            |-       |-     |-     |
@@ -1148,6 +1170,8 @@ Text encodings:
 |`logmerger`    |✔        |✗      |✗        |✗        |✗            |✗      |✗     |✗     |
 |`tl`           |✔        |✗      |✗        |✔        |✔            |✗      |✗     |✗     |
 |`logdissect`   |✔        |✗      |✗        |✗        |✗            |✗      |✗     |✗     |
+
+</div>
 
 ---
 
@@ -1174,6 +1198,8 @@ Here are two typical log messages from a contrived log file:
 <!--
 Table generated with `tools/compare-log-mergers/compare-log-mergers.sh`
 -->
+
+<div style="font-size: 70%">
 
 |Program    |Version|Profile             |Allocator|Platform                 |CPU Target|CPU Features                                                                                                                                                 |Opt Level|Wall Clock ̅𝓍 (ms)|𝓍 peak RSS (kB)|̅𝓍 CPU cycles (M)|
 |:---       |:---   |:---                |:---     |:---                     |:---      |:---                                                                                                                                                         |:---     |---:             |---:           |---:            |
@@ -1203,6 +1229,8 @@ Table generated with `tools/compare-log-mergers/compare-log-mergers.sh`
 |`lnav`     |0.11.2 |                    |         |x86_64                   |          |                                                                                                                                                             |         |110.0 ± 3.6      |7422.0         |409.091         |
 |`logmerger`|0.13.0 |                    |         |Python 3.12.3            |          |                                                                                                                                                             |2        |275.8 ± 21.8     |78081.2        |1232.530        |
 
+</div>
+
 <sup style="font-size: xxx-small">• _Mean_ is mean runtime in milliseconds</sup>
 <sup style="font-size: xxx-small">• _Max RSS_ is maximum Resident Set Size in Kilobytes</sup>
 
@@ -1211,6 +1239,8 @@ Run on Ubuntu 26 on WSL.
 ##### ETL performance comparison<!-- omit in toc -->
 
 Input: `logs/programs/Event_Trace_Log/PITR/PointInTimeRestore.etl`
+
+<div style="font-size: 70%">
 
 | Program      | Version      | Profile              | Allocator | Platform               | CPU Features                                                                                                                                       | Opt Level | Wall Clock (ms) |
 | ------------ | ------------ | -------------------- | --------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------: |
@@ -1235,6 +1265,8 @@ Input: `logs/programs/Event_Trace_Log/PITR/PointInTimeRestore.etl`
 | tracerpt.exe | 10.0.26100.1 |                      |           | Windows                |                                                                                                                                                    |           |   111.27 ± 6.84 |
 | Get-WinEvent | 7.6.11       |                      |           | pwsh                   |                                                                                                                                                    |           |  427.21 ± 10.83 |
 
+</div>
+
 `Get-WinEvent` timings include PowerShell startup.
 
 Run on Windows 11 Pro.
@@ -1243,6 +1275,8 @@ Run on Windows 11 Pro.
 [`Get-WinEvent`]: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.6
 
 ##### EVTX performance comparison<!-- omit in toc -->
+
+<div style="font-size: 70%">
 
 | Program          | Version   | Profile              | Allocator | Platform               | CPU Features                                                                                                                                       | Opt Level | Wall Clock (ms) |
 | ---------------- | --------- | -------------------- | --------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------: |
@@ -1268,6 +1302,8 @@ Run on Windows 11 Pro.
 | evtx_dump (Rust) | 0.18.0    |                      |           | Windows                |                                                                                                                                                    |           |     6.39 ± 0.25 |
 | EvtxECmd         | 2026.12.0 |                      |           | .NET                   |                                                                                                                                                    |           |   355.55 ± 5.17 |
 
+</div>
+
 Run on Windows 11 Pro.
 
 [evtx_dump.py]: https://github.com/williballenthin/python-evtx/tree/v0.7.4
@@ -1277,6 +1313,8 @@ Run on Windows 11 Pro.
 ##### OneDrive Log performance comparison<!-- omit in toc -->
 
 Input: `logs/programs/OneDrive/Local/Microsoft/OneDrive/logs/Personal/SyncEngine-2025-12-21.1217.11144.2.odl`
+
+<div style="font-size: 70%">
 
 | Program                | Version    | Profile              | Allocator | Platform               | CPU Features                                                                                                                                       | Opt Level | Wall Clock (ms)   |
 | ---------------------- | ---------- | -------------------- | --------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------------: |
@@ -1300,6 +1338,8 @@ Input: `logs/programs/OneDrive/Local/Microsoft/OneDrive/logs/Personal/SyncEngine
 | s4                     | 0.11.86    | x86_64-msvc-v4       | system    | x86_64-pc-windows-msvc | avx,avx2,<br/>avx512bw,avx512cd,avx512dq,avx512f,avx512vl,<br/>bmi1,bmi2,<br/>cmpxchg16b,f16c,fma,fxsr,<br/>lzcnt,movbe,popcnt,<br/>sse,sse2,sse3,sse4.1,sse4.2,ssse3,<br/>xsave | 3         |      20.67 ± 0.69 |
 | odl.py                 | 2.0        |                      |           | Python 3.13.14         |                                                                                                                                                    | 2         |     239.34 ± 6.64 |
 | OneDriveExplorer (CLI) | 2026.12.08 |                      |           | standalone             |                                                                                                                                                    |           | 10086.03 ± 227.34 |
+
+</div>
 
 Run on Windows 11 Pro.
 
