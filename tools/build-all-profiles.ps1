@@ -17,7 +17,12 @@ function Invoke-BuildBatch {
     $builds = [System.Collections.Generic.List[object]]::new()
     try {
         foreach ($profile_ in $Profiles) {
-            $cargoArgs = @('build', '--locked', '--profile', $profile_)
+            $buildCommand = if ($profile_ -in @('x86_64-msvc-v2', 'x86_64-msvc-v3', 'x86_64-msvc-v4')) {
+                "build-$profile_"
+            } else {
+                'build'
+            }
+            $cargoArgs = @($buildCommand, '--locked', '--profile', $profile_)
             if ($profile_ -in @('jemalloc', 'rpmalloc', 'mimalloc', 'tcmalloc', 'alloc_tracker')) {
                 $cargoArgs += @('--features', $profile_)
             }
@@ -76,7 +81,11 @@ function Invoke-BuildBatch {
 
     foreach ($profile_ in $Profiles) {
         $outputProfile = if ($profile_ -eq 'dev') { 'debug' } else { $profile_ }
-        $binary = Join-Path (Join-Path (Join-Path $ProjectRoot 'target') $outputProfile) $BinaryName
+        $targetDirectory = Join-Path $ProjectRoot 'target'
+        if ($profile_ -in @('x86_64-msvc-v2', 'x86_64-msvc-v3', 'x86_64-msvc-v4')) {
+            $targetDirectory = Join-Path $targetDirectory 'x86_64-pc-windows-msvc'
+        }
+        $binary = Join-Path (Join-Path $targetDirectory $outputProfile) $BinaryName
         Write-Host "PS> $binary --version" -ForegroundColor Green
         & $binary --version
         if ($LASTEXITCODE -ne 0) {
@@ -100,6 +109,11 @@ try {
     Invoke-BuildBatch -Profiles @('rpmalloc', 'mimalloc')
     Invoke-BuildBatch -Profiles @('alloc_tracker', 'flamegraph')
     Invoke-BuildBatch -Profiles @('valgrind') -Check
+    if ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT) {
+        Invoke-BuildBatch -Profiles @('x86_64-msvc-v2', 'x86_64-msvc-v3', 'x86_64-msvc-v4')
+    } else {
+        Write-Warning 'Skipping MSVC-specific builds on non-Windows platform.'
+    }
     Invoke-BuildBatch -Profiles @('release_Opt0')
     Invoke-BuildBatch -Profiles @('release_O0_cgu1', 'release_O0_cgu512_pa')
     Invoke-BuildBatch -Profiles @('release_O1_cgu1', 'release_O1_cgu256_pa', 'release_O1_cgu512_pa')

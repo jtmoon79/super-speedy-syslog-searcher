@@ -64,3 +64,37 @@ build-x86_64-gnu-v2 = [
     "--config", 'env.CFLAGS_x86_64_unknown_linux_gnu.value="-march=x86-64-v2"',
     "--config", 'env.CFLAGS_x86_64_unknown_linux_gnu.force=true',
 ]
+
+# MSVC /arch options approximate the x86-64 levels; they are not exact equivalents.
+build-x86_64-msvc-v2 = [
+    "build",
+    "--bin", "s4",
+    "--target", "x86_64-pc-windows-msvc",
+    "--config", 'target.x86_64-pc-windows-msvc.rustflags=["-C", "target-cpu=x86-64-v2"]',
+    "--config", 'env.CFLAGS_x86_64_pc_windows_msvc.value="/arch:SSE4.2"',
+    "--config", 'env.CFLAGS_x86_64_pc_windows_msvc.force=true',
+    "--config", 'env.CXXFLAGS_x86_64_pc_windows_msvc.value="/arch:SSE4.2"',
+    "--config", 'env.CXXFLAGS_x86_64_pc_windows_msvc.force=true',
+]
+
+build-x86_64-msvc-v3 = [
+    "build",
+    "--bin", "s4",
+    "--target", "x86_64-pc-windows-msvc",
+    "--config", 'target.x86_64-pc-windows-msvc.rustflags=["-C", "target-cpu=x86-64-v3"]',
+    "--config", 'env.CFLAGS_x86_64_pc_windows_msvc.value="/arch:AVX2"',
+    "--config", 'env.CFLAGS_x86_64_pc_windows_msvc.force=true',
+    "--config", 'env.CXXFLAGS_x86_64_pc_windows_msvc.value="/arch:AVX2"',
+    "--config", 'env.CXXFLAGS_x86_64_pc_windows_msvc.force=true',
+]
+
+build-x86_64-msvc-v4 = [
+    "build",
+    "--bin", "s4",
+    "--target", "x86_64-pc-windows-msvc",
+    "--config", 'target.x86_64-pc-windows-msvc.rustflags=["-C", "target-cpu=x86-64-v4"]',
+    "--config", 'env.CFLAGS_x86_64_pc_windows_msvc.value="/arch:AVX512"',
+    "--config", 'env.CFLAGS_x86_64_pc_windows_msvc.force=true',
+    "--config", 'env.CXXFLAGS_x86_64_pc_windows_msvc.value="/arch:AVX512"',
+    "--config", 'env.CXXFLAGS_x86_64_pc_windows_msvc.force=true',
+]

@@ -304,6 +304,15 @@ inherits = "release"
 [profile.x86_64-gnu-v4]
 inherits = "release"
 
+[profile.x86_64-msvc-v2]
+inherits = "release"
+
+[profile.x86_64-msvc-v3]
+inherits = "release"
+
+[profile.x86_64-msvc-v4]
+inherits = "release"
+
 # profile for faster builds without debug cruft
 [profile.release_Opt0]
 inherits = "release"
