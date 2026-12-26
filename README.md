@@ -1276,7 +1276,8 @@ Run on Windows 11 Pro.
 
 ##### EVTX performance comparison<!-- omit in toc -->
 
-<div style="font-size: 70%">
+<div style="font-size: xx-small">
+
 
 | Program          | Version   | Profile              | Allocator | Platform               | CPU Features                                                                                                                                       | Opt Level | Wall Clock (ms) |
 | ---------------- | --------- | -------------------- | --------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------: |
