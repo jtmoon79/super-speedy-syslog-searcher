@@ -6,6 +6,8 @@
 #   .\.venv\Scripts\Activate.ps1
 #   .\tools\compare-log-mergers\compare.ps1
 #   .\tools\compare-log-mergers\compare.ps1 -Sections evtx,etl -EvtxFiles C:\logs\one.evtx,C:\logs\two.evtx
+#   .\tools\compare-log-mergers\compare.ps1 --hruns 5 --dirout C:\reports
+#   .\tools\compare-log-mergers\compare.ps1 -Hruns 5 -Dirout C:\reports
 #
 # Optional environment variables:
 #   PROGRAMS_S4_LISTING   Newline-separated s4 paths, optionally followed by
@@ -15,28 +17,111 @@
 #   PROGRAM_ODL_PY        Path to ydkhatri's odl.py (https://github.com/ydkhatri/OneDrive/blob/main/odl.py)
 #   PROGRAM_ODE           Path to Beercow's OneDriveExplorer.exe (https://github.com/Beercow/OneDriveExplorer).
 #   PROGRAM_ODE_CSTRUCTS  Directory of OneDriveExplorer cstruct files.
-#   HRUNS                 Number of measured runs, default 10.
-#   DIROUT                Optional additional directory for the Markdown files.
+#   HRUNS                 Number of measured runs, default 10; overridden by --hruns.
+#   DIROUT                Additional directory for the Markdown files; overridden by --dirout.
 #
 # Python comparisons require an activated venv. OneDriveExplorer is timed
 # through its standalone CLI with ODL process parallelism disabled.
-# Each compare-<section>.md is written in the caller's current directory.
+# Each compare-<section>.md{,.html} is written in the caller's current directory and
+# in the selected output directory.
 # Reports use project-relative input paths, including ../ for files outside
 # the project. Inputs must be on the project's volume. Multiple EVTX inputs
 # are listed with numbers matching the result-row suffixes.
 
-[CmdletBinding()]
+[CmdletBinding(PositionalBinding = $false)]
 param(
     [string[]] $EvtxFiles,
     [string] $OdlFile,
     [string] $EtlFile,
     [ValidateNotNullOrEmpty()]
     [ValidateSet('evtx', 'odl', 'etl')]
-    [string[]] $Sections = @('evtx', 'odl', 'etl')
+    [string[]] $Sections = @('evtx', 'odl', 'etl'),
+    [AllowEmptyString()]
+    [string] $Hruns,
+    [AllowEmptyString()]
+    [string] $Dirout,
+    [Parameter(ValueFromRemainingArguments = $true)]
+    [object[]] $RemainingArguments
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+function Resolve-ComparisonArguments {
+    [OutputType([hashtable])]
+    param([System.Collections.IDictionary] $Bound, [object[]] $Remaining)
+
+    if ($null -eq $Remaining) { $Remaining = @() }
+    $values = @{}
+    foreach ($name in @('EvtxFiles', 'OdlFile', 'EtlFile', 'Sections', 'Hruns', 'Dirout')) {
+        if ($Bound.ContainsKey($name)) {
+            $values[$name] = $Bound[$name]
+        }
+    }
+
+    $positional = [System.Collections.Generic.List[object]]::new()
+    for ($i = 0; $i -lt $Remaining.Count; $i++) {
+        $argument = $Remaining[$i]
+        if ($argument -is [string] -and $argument -match '^--(hruns|dirout)(?:=(.*))?$') {
+            $name = $Matches[1]
+            if ($values.ContainsKey($name)) {
+                throw "Option --$name was specified more than once."
+            }
+            if ($argument.Contains('=')) {
+                $value = $Matches[2]
+            }
+            else {
+                $i++
+                if ($i -ge $Remaining.Count -or [string] $Remaining[$i] -match '^--') {
+                    throw "Option --$name requires a value."
+                }
+                $value = $Remaining[$i]
+            }
+            $values[$name] = [string] $value
+        }
+        elseif ($argument -is [string] -and $argument.StartsWith('-')) {
+            throw "Unknown option: $argument"
+        }
+        else {
+            $positional.Add($argument)
+        }
+    }
+    foreach ($name in @('EvtxFiles', 'OdlFile', 'EtlFile', 'Sections')) {
+        if ($positional.Count -eq 0) { break }
+        if (-not $values.ContainsKey($name)) {
+            $values[$name] = $positional[0]
+            $positional.RemoveAt(0)
+        }
+    }
+    if ($positional.Count -gt 0) {
+        throw 'Too many positional arguments.'
+    }
+    return $values
+}
+
+function Get-ComparisonSettings {
+    [OutputType([pscustomobject])]
+    param([hashtable] $Arguments, [string] $OutputDirectory)
+
+    $runsValue = if ($Arguments.ContainsKey('Hruns')) { $Arguments.Hruns } else { $env:HRUNS }
+    $runs = 10
+    if (($Arguments.ContainsKey('Hruns') -or $runsValue) -and
+        (-not [int]::TryParse($runsValue, [ref] $runs) -or $runs -lt 1)) {
+        throw 'HRUNS / --hruns must be a positive integer.'
+    }
+
+    $directory = if ($Arguments.ContainsKey('Dirout')) { $Arguments.Dirout } else { $env:DIROUT }
+    if ([string]::IsNullOrWhiteSpace($directory)) {
+        throw 'Set --dirout or the DIROUT environment variable to an output directory.'
+    }
+    $copyDirectory = if ([IO.Path]::IsPathRooted($directory)) {
+        [IO.Path]::GetFullPath($directory)
+    }
+    else {
+        [IO.Path]::GetFullPath((Join-Path $OutputDirectory $directory))
+    }
+    return [pscustomobject]@{ Runs = $runs; CopyDirectory = $copyDirectory }
+}
 
 function Quote-CommandArgument {
     [OutputType([string])]
@@ -53,15 +138,15 @@ function Write-Cmd {
 
     $parts = @($Program) + $CommandArgs
     $display = ($parts | ForEach-Object { "'" + ([string] $_).Replace("'", "''") + "'" }) -join ' '
-    [Console]::Error.WriteLine('')
-    [Console]::Error.WriteLine("PS> & $display")
+    Write-Host ''
+    Write-Host "PS> & $display" -ForegroundColor Green
 }
 
 function Write-Notice {
     [OutputType([System.Void])]
     param([string] $Message)
 
-    [Console]::Error.WriteLine("WARNING: $Message")
+    Write-Host "WARNING: $Message" -ForegroundColor Yellow
 }
 
 function Invoke-Checked {
@@ -79,7 +164,7 @@ function Invoke-Checked {
     $exitCode = $LASTEXITCODE
     $stdout = [System.Collections.Generic.List[string]]::new()
     foreach ($line in $lines) {
-        [Console]::Error.WriteLine([string] $line)
+        [Console]::WriteLine([string] $line)
         if ($line -isnot [System.Management.Automation.ErrorRecord]) {
             $stdout.Add([string] $line)
         }
@@ -98,8 +183,7 @@ function Require-File {
     [OutputType([string])]
     param([string] $Path, [string] $Hint)
 
-    if ([string]::IsNullOrWhiteSpace($Path) -or
-        -not (Test-Path -LiteralPath $Path -PathType Leaf)) {
+    if ([string]::IsNullOrWhiteSpace($Path) -or -not (Test-Path -LiteralPath $Path -PathType Leaf)) {
         throw "$Hint Path: $Path"
     }
     return (Resolve-Path -LiteralPath $Path).ProviderPath
@@ -290,7 +374,7 @@ function ConvertFrom-HyperfineDocument {
 
         $culture = [Globalization.CultureInfo]::InvariantCulture
         $mean = [string]::Format($culture, '{0:F2}', 1000 * $summary.mean)
-        $stddev = if ($null -eq $summary.stddev) {
+        $stddev = if ([string]::IsNullOrWhiteSpace($summary.stddev)) {
             'N/A'
         }
         else {
@@ -316,7 +400,7 @@ function Invoke-Hyperfine {
     $commandLine = ($Command | ForEach-Object { Quote-CommandArgument $_ }) -join ' '
     $hyperfineArgs = @(
         '-N',
-        '--warmup', '2',
+        '--warmup', '1',
         '--runs', [string] $Runs,
         '--metrics', 'time_wall_clock:ms',
         '--style', 'basic',
@@ -470,57 +554,35 @@ function Write-Section {
     if (-not [string]::Equals($file, $copy, [StringComparison]::OrdinalIgnoreCase)) {
         Copy-Item -LiteralPath $file -Destination $copy -Force
     }
+    $mdtohtml = Require-File (Join-Path $PSScriptRoot '..\mdtohtml.ps1') 'The Markdown-to-HTML converter script is missing.'
+    & $mdtohtml $copy
+    if (-not $?) {
+        throw "Failed to create HTML for $copy"
+    }
     Write-Output $markdown
 }
 
-function Invoke-Comparison {
-    [OutputType([string])]
-    param([string[]] $EvtxInputs, [string] $OdlInput, [string] $EtlInput, [string[]] $SelectedSections)
-
-    if ($PSVersionTable.PSVersion.Major -lt 7 -or -not $IsWindows) {
-        throw 'This comparison requires Windows and PowerShell 7.'
-    }
-    $testBed = Get-TestBed
-    $projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).ProviderPath
-    $outputDirectory = (Get-Location).ProviderPath
-    $copyDirectory = if ($env:DIROUT) {
-        if ([IO.Path]::IsPathRooted($env:DIROUT)) {
-            [IO.Path]::GetFullPath($env:DIROUT)
-        }
-        else {
-            [IO.Path]::GetFullPath((Join-Path $outputDirectory $env:DIROUT))
-        }
-    } else {
-        Write-Error "Environment variable 'DIROUT' is not set or is not a path."
-    }
-    $runs = 10
-    if ($env:HRUNS -and (-not [int]::TryParse($env:HRUNS, [ref] $runs) -or $runs -lt 1)) {
-        throw 'HRUNS must be a positive integer.'
-    }
-
-    $hyperfine = Find-Application 'hyperfine.exe' 'Install hyperfine 2.x and add it to PATH.'
-    $hyperfineVersion = Invoke-Checked $hyperfine @('--version')
-    if ($hyperfineVersion.Output -notmatch '(?m)^hyperfine 2\.') {
-        throw 'hyperfine 2.x is required.'
-    }
+function Get-S4Entries {
+    [OutputType([pscustomobject])]
+    param([string] $ProjectRoot, [string] $Listing)
 
     $entries = [System.Collections.Generic.List[object]]::new()
-    if ($env:PROGRAMS_S4_LISTING) {
-        foreach ($line in ($env:PROGRAMS_S4_LISTING -split '\r?\n')) {
+    if ($Listing) {
+        foreach ($line in ($Listing -split '\r?\n')) {
             if (-not $line.Trim() -or $line.TrimStart().StartsWith('#')) {
                 continue
             }
             $parts = $line -split "`t", 2
             $path = $parts[0].Trim()
             if (-not [IO.Path]::IsPathRooted($path)) {
-                $path = Join-Path $projectRoot $path
+                $path = Join-Path $ProjectRoot $path
             }
             $extra = if ($parts.Count -gt 1) { $parts[1].Trim() } else { '' }
             $entries.Add([pscustomobject]@{ Path = $path; Extra = $extra })
         }
     }
     else {
-        $target = Join-Path $projectRoot 'target'
+        $target = Join-Path $ProjectRoot 'target'
         if (Test-Path -LiteralPath $target -PathType Container) {
             foreach ($directory in (Get-ChildItem -LiteralPath $target -Directory | Sort-Object Name)) {
                 if ($directory.Name -notmatch '^(release(?:_.+)?|jemalloc|mimalloc|rpmalloc|tcmalloc)$') {
@@ -531,8 +593,39 @@ function Invoke-Comparison {
                     $entries.Add([pscustomobject]@{ Path = $path; Extra = '' })
                 }
             }
+            $msvcTarget = Join-Path $target 'x86_64-pc-windows-msvc'
+            foreach ($profile_ in @('x86_64-msvc-v2', 'x86_64-msvc-v3', 'x86_64-msvc-v4')) {
+                $path = Join-Path (Join-Path $msvcTarget $profile_) 's4.exe'
+                if (Test-Path -LiteralPath $path -PathType Leaf) {
+                    $entries.Add([pscustomobject]@{ Path = $path; Extra = '' })
+                }
+            }
         }
     }
+    return $entries
+}
+
+function Invoke-Comparison {
+    [OutputType([string])]
+    param([string[]] $EvtxInputs, [string] $OdlInput, [string] $EtlInput, [string[]] $SelectedSections,
+        [pscustomobject] $Settings)
+
+    if ($PSVersionTable.PSVersion.Major -lt 7 -or -not $IsWindows) {
+        throw 'This comparison requires Windows and PowerShell 7.'
+    }
+    $testBed = Get-TestBed
+    $projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).ProviderPath
+    $outputDirectory = (Get-Location).ProviderPath
+    $copyDirectory = $Settings.CopyDirectory
+    $runs = $Settings.Runs
+
+    $hyperfine = Find-Application 'hyperfine.exe' 'Install hyperfine 2.x and add it to PATH.'
+    $hyperfineVersion = Invoke-Checked $hyperfine @('--version')
+    if ($hyperfineVersion.Output -notmatch '(?m)^hyperfine 2\.') {
+        throw 'hyperfine 2.x is required.'
+    }
+
+    $entries = @(Get-S4Entries $projectRoot $env:PROGRAMS_S4_LISTING)
     if ($entries.Count -eq 0) {
         throw 'No s4 builds found. Set PROGRAMS_S4_LISTING or build s4.'
     }
@@ -816,10 +909,17 @@ function Invoke-Comparison {
     }
 }
 
-if ($null -eq ${env:DIROUT}) {
-    throw "Environment variable 'DIROUT' is not set."
-}
-
 if ($MyInvocation.InvocationName -ne '.') {
-    Invoke-Comparison $EvtxFiles $OdlFile $EtlFile $Sections
+    $arguments = Resolve-ComparisonArguments $PSBoundParameters $RemainingArguments
+    if ($arguments.ContainsKey('EvtxFiles')) { $EvtxFiles = [string[]] $arguments.EvtxFiles }
+    if ($arguments.ContainsKey('OdlFile')) { $OdlFile = [string] $arguments.OdlFile }
+    if ($arguments.ContainsKey('EtlFile')) { $EtlFile = [string] $arguments.EtlFile }
+    if ($arguments.ContainsKey('Sections')) {
+        $Sections = [string[]] $arguments.Sections
+        if ($Sections.Count -eq 0 -or @($Sections | Where-Object { $_ -notin @('evtx', 'odl', 'etl') }).Count -gt 0) {
+            throw 'Sections must contain evtx, odl, or etl.'
+        }
+    }
+    $settings = Get-ComparisonSettings $arguments (Get-Location).ProviderPath
+    Invoke-Comparison $EvtxFiles $OdlFile $EtlFile $Sections $settings
 }
