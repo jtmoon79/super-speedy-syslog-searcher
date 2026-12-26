@@ -1,0 +1,376 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title></title>
+  <meta name="GENERATOR" content="github.com/gomarkdown/markdown markdown processor for Go" />
+  <meta charset="utf-8" />
+<style>
+table {  border-collapse: collapse; width: 100%;}
+
+th,
+td {
+  border: 1px solid #666;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+th {
+  background: #e9ecef;
+  font-weight: 700;
+  border-bottom: 2px solid #333;
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var columnTypes = ['alpha', 'numeric', 'alpha', 'numeric', 'numeric', 'numeric'];
+
+  function numericValue(text) {
+    var match = String(text).replace(/,/g, '').match(/-?[0-9]+(?:[.][0-9]+)?/);
+    return match ? Number(match[0]) : NaN;
+  }
+
+  function compareCells(aText, bText, type, asc) {
+    if (type === 'numeric') {
+      var aNum = numericValue(aText);
+      var bNum = numericValue(bText);
+      var aNaN = Number.isNaN(aNum);
+      var bNaN = Number.isNaN(bNum);
+
+      if (aNaN && bNaN) {
+        return 0;
+      }
+      if (aNaN) {
+        return 1;
+      }
+      if (bNaN) {
+        return -1;
+      }
+      return asc ? aNum - bNum : bNum - aNum;
+    }
+
+    var cmp = String(aText).localeCompare(String(bText), undefined, {
+      numeric: true,
+      sensitivity: 'base'
+    });
+    return asc ? cmp : -cmp;
+  }
+
+  function getRowsForSort(table) {
+    if (table.tBodies && table.tBodies.length > 0) {
+      return {
+        container: table.tBodies[0],
+        rows: Array.from(table.tBodies[0].rows)
+      };
+    }
+
+    var allRows = Array.from(table.rows);
+    return {
+      container: table,
+      rows: allRows.slice(1)
+    };
+  }
+
+  Array.from(document.querySelectorAll('table')).forEach(function (table) {
+    var headerRow = table.tHead && table.tHead.rows.length > 0
+      ? table.tHead.rows[0]
+      : table.rows[0];
+
+    if (!headerRow) {
+      return;
+    }
+
+    Array.from(headerRow.cells).forEach(function (th, colIndex) {
+      th.style.cursor = 'pointer';
+      th.addEventListener('click', function () {
+        var rowsInfo = getRowsForSort(table);
+        var rows = rowsInfo.rows;
+        var sortType = columnTypes[colIndex] || 'alpha';
+        var currentlyAsc = th.getAttribute('data-sort-dir') === 'asc';
+        var asc = !currentlyAsc;
+
+        Array.from(headerRow.cells).forEach(function (cell) {
+          if (cell !== th) {
+            cell.removeAttribute('data-sort-dir');
+          }
+        });
+
+        rows.sort(function (aRow, bRow) {
+          var aCell = aRow.cells[colIndex];
+          var bCell = bRow.cells[colIndex];
+          var aText = aCell ? aCell.textContent.trim() : '';
+          var bText = bCell ? bCell.textContent.trim() : '';
+          return compareCells(aText, bText, sortType, asc);
+        });
+
+        rows.forEach(function (row) {
+          rowsInfo.container.appendChild(row);
+        });
+
+        th.setAttribute('data-sort-dir', asc ? 'asc' : 'desc');
+      });
+    });
+  });
+});
+</script>
+</head>
+<body>
+
+<h2>EVTX</h2>
+
+<p>Input: <code>logs/programs/evtx/Microsoft-Windows-Kernel-PnP__Configuration.evtx</code></p>
+
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Version</th>
+<th>Profile</th>
+<th>Allocator</th>
+<th>Platform</th>
+<th>CPU Features</th>
+<th>Opt Level</th>
+<th align="right">Wall Clock (ms)</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>mimalloc</td>
+<td>mimalloc</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>cmpxchg16b,fxsr,sse,sse2,sse3</td>
+<td>3</td>
+<td align="right">11.31 ± 0.48</td>
+</tr>
+
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>release</td>
+<td>system</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>cmpxchg16b,fxsr,sse,sse2,sse3</td>
+<td>3</td>
+<td align="right">10.31 ± 0.74</td>
+</tr>
+
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>release_O0_cgu1</td>
+<td>system</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>cmpxchg16b,fxsr,sse,sse2,sse3</td>
+<td>0</td>
+<td align="right">13.41 ± 0.44</td>
+</tr>
+
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>release_O0_cgu512_pa</td>
+<td>system</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>cmpxchg16b,fxsr,sse,sse2,sse3</td>
+<td>0</td>
+<td align="right">13.96 ± 0.48</td>
+</tr>
+
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>release_O1_cgu1</td>
+<td>system</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>cmpxchg16b,fxsr,sse,sse2,sse3</td>
+<td>1</td>
+<td align="right">9.34 ± 0.39</td>
+</tr>
+
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>release_O1_cgu256_pa</td>
+<td>system</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>cmpxchg16b,fxsr,sse,sse2,sse3</td>
+<td>1</td>
+<td align="right">9.84 ± 0.31</td>
+</tr>
+
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>release_O1_cgu512_pa</td>
+<td>system</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>cmpxchg16b,fxsr,sse,sse2,sse3</td>
+<td>1</td>
+<td align="right">10.30 ± 0.48</td>
+</tr>
+
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>release_O2_cgu1</td>
+<td>system</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>cmpxchg16b,fxsr,sse,sse2,sse3</td>
+<td>2</td>
+<td align="right">9.75 ± 0.28</td>
+</tr>
+
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>release_O2_cgu256_pa</td>
+<td>system</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>cmpxchg16b,fxsr,sse,sse2,sse3</td>
+<td>2</td>
+<td align="right">9.65 ± 0.77</td>
+</tr>
+
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>release_O2_cgu512_pa</td>
+<td>system</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>cmpxchg16b,fxsr,sse,sse2,sse3</td>
+<td>2</td>
+<td align="right">9.53 ± 0.40</td>
+</tr>
+
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>release_O3_cgu1_pa</td>
+<td>system</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>cmpxchg16b,fxsr,sse,sse2,sse3</td>
+<td>3</td>
+<td align="right">8.95 ± 0.27</td>
+</tr>
+
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>release_O3_cgu256_pa</td>
+<td>system</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>cmpxchg16b,fxsr,sse,sse2,sse3</td>
+<td>3</td>
+<td align="right">9.29 ± 0.37</td>
+</tr>
+
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>release_O3_cgu512_pa</td>
+<td>system</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>cmpxchg16b,fxsr,sse,sse2,sse3</td>
+<td>3</td>
+<td align="right">8.79 ± 0.22</td>
+</tr>
+
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>release_Opt0</td>
+<td>system</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>cmpxchg16b,fxsr,sse,sse2,sse3</td>
+<td>0</td>
+<td align="right">13.11 ± 0.64</td>
+</tr>
+
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>rpmalloc</td>
+<td>rpmalloc</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>cmpxchg16b,fxsr,sse,sse2,sse3</td>
+<td>3</td>
+<td align="right">10.51 ± 0.65</td>
+</tr>
+
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>x86_64-msvc-v2</td>
+<td>system</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>cmpxchg16b,fxsr,popcnt,sse,sse2,sse3,sse4.1,sse4.2,ssse3</td>
+<td>3</td>
+<td align="right">9.31 ± 0.55</td>
+</tr>
+
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>x86_64-msvc-v3</td>
+<td>system</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>avx,avx2,bmi1,bmi2,cmpxchg16b,f16c,fma,fxsr,lzcnt,movbe,popcnt,sse,sse2,sse3,sse4.1,sse4.2,ssse3,xsave</td>
+<td>3</td>
+<td align="right">9.31 ± 0.51</td>
+</tr>
+
+<tr>
+<td>s4</td>
+<td>0.11.86</td>
+<td>x86_64-msvc-v4</td>
+<td>system</td>
+<td>x86_64-pc-windows-msvc</td>
+<td>avx,avx2,avx512bw,avx512cd,avx512dq,avx512f,avx512vl,bmi1,bmi2,cmpxchg16b,f16c,fma,fxsr,lzcnt,movbe,popcnt,sse,sse2,sse3,sse4.1,sse4.2,ssse3,xsave</td>
+<td>3</td>
+<td align="right">9.29 ± 0.37</td>
+</tr>
+
+<tr>
+<td>evtx_dump.py</td>
+<td>0.8.1</td>
+<td></td>
+<td></td>
+<td>Python 3.13.14</td>
+<td></td>
+<td>2</td>
+<td align="right">442.51 ± 11.14</td>
+</tr>
+
+<tr>
+<td>evtx_dump (Rust)</td>
+<td>0.18.0</td>
+<td></td>
+<td></td>
+<td>Windows</td>
+<td></td>
+<td></td>
+<td align="right">6.39 ± 0.25</td>
+</tr>
+
+<tr>
+<td>EvtxECmd</td>
+<td>2026.12.0</td>
+<td></td>
+<td></td>
+<td>.NET</td>
+<td></td>
+<td></td>
+<td align="right">355.55 ± 5.17</td>
+</tr>
+</tbody>
+</table>
+<p>CPU Model: AMD Ryzen 7 9700X 8-Core Processor</p>
+
+<p>CPU Cores: 16</p>
+
+<p>Operating System: Windows 11 Pro</p>
+
+</body>
+</html>

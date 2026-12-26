@@ -1210,15 +1210,30 @@ Run on Ubuntu 26 on WSL.
 
 ##### ETL performance comparison<!-- omit in toc -->
 
-Input: `.\logs\programs\Event_Trace_Log\PITR\PointInTimeRestore.etl`
+Input: `logs/programs/Event_Trace_Log/PITR/PointInTimeRestore.etl`
 
-| Program         | Version         | Allocator | Platform               | CPU Features                  | Opt Level | Wall Clock (ms) |
-| --------------- | --------------- | --------- | ---------------------- | ----------------------------- | --------- | --------------: |
-| s4              | 0.11.84         | system    | x86_64-pc-windows-msvc | cmpxchg16b,fxsr,<br/>sse,sse2,sse3 | 3         |   13.57 ±  0.55 |
-| s4              | 0.11.84         | mimalloc  | x86_64-pc-windows-msvc | cmpxchg16b,fxsr,<br/>sse,sse2,sse3 | 3         |   13.68 ±  0.94 |
-| s4              | 0.11.84         | rpmalloc  | x86_64-pc-windows-msvc | cmpxchg16b,fxsr,<br/>sse,sse2,sse3 | 3         |   14.52 ±  1.77 |
-| [tracerpt.exe]  | 10.0.26100.1    |           | Windows                |                               |           |  120.84 ± 25.55 |
-| [`Get-WinEvent`]| 7.6.0           |           | pwsh                   |                               |           |  454.66 ± 17.71 |
+| Program      | Version      | Profile              | Allocator | Platform               | CPU Features                                                                                                                                       | Opt Level | Wall Clock (ms) |
+| ------------ | ------------ | -------------------- | --------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------: |
+| s4           | 0.11.86      | mimalloc             | mimalloc  | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |    13.03 ± 0.99 |
+| s4           | 0.11.86      | release              | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |    12.72 ± 0.52 |
+| s4           | 0.11.86      | release_O0_cgu1      | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 0         |    16.99 ± 1.12 |
+| s4           | 0.11.86      | release_O0_cgu512_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 0         |    18.25 ± 1.24 |
+| s4           | 0.11.86      | release_O1_cgu1      | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 1         |    14.64 ± 1.08 |
+| s4           | 0.11.86      | release_O1_cgu256_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 1         |    16.18 ± 0.84 |
+| s4           | 0.11.86      | release_O1_cgu512_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 1         |    16.67 ± 0.60 |
+| s4           | 0.11.86      | release_O2_cgu1      | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 2         |    15.04 ± 0.84 |
+| s4           | 0.11.86      | release_O2_cgu256_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 2         |    16.53 ± 1.99 |
+| s4           | 0.11.86      | release_O2_cgu512_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 2         |    18.56 ± 3.92 |
+| s4           | 0.11.86      | release_O3_cgu1_pa   | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |    14.13 ± 0.50 |
+| s4           | 0.11.86      | release_O3_cgu256_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |    14.96 ± 0.88 |
+| s4           | 0.11.86      | release_O3_cgu512_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |    14.58 ± 0.91 |
+| s4           | 0.11.86      | release_Opt0         | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 0         |    18.63 ± 0.79 |
+| s4           | 0.11.86      | rpmalloc             | rpmalloc  | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |    13.68 ± 0.48 |
+| s4           | 0.11.86      | x86_64-msvc-v2       | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,popcnt,sse,sse2,sse3,sse4.1,sse4.2,ssse3                                                                                           | 3         |    17.47 ± 2.69 |
+| s4           | 0.11.86      | x86_64-msvc-v3       | system    | x86_64-pc-windows-msvc | avx,avx2,<br/>bmi1,bmi2,cmpxchg16b,<br/>f16c,fma,fxsr,<br/>lzcnt,movbe,<br/>popcnt,sse,sse2,sse3,sse4.1,sse4.2,ssse3,<br/>xsave                                             | 3         |    14.10 ± 1.42 |
+| s4           | 0.11.86      | x86_64-msvc-v4       | system    | x86_64-pc-windows-msvc | avx,avx2,<br/>avx512bw,avx512cd,avx512dq,<br/>avx512f,avx512vl,<br/>bmi1,bmi2,<br/>cmpxchg16b,<br/>f16c,fma,fxsr,<br/>lzcnt,movbe,popcnt,<br/>sse,sse2,sse3,sse4.1,sse4.2,ssse3,<br/>xsave | 3         |    12.31 ± 0.65 |
+| tracerpt.exe | 10.0.26100.1 |                      |           | Windows                |                                                                                                                                                    |           |   111.27 ± 6.84 |
+| Get-WinEvent | 7.6.11       |                      |           | pwsh                   |                                                                                                                                                    |           |  427.21 ± 10.83 |
 
 `Get-WinEvent` timings include PowerShell startup.
 
@@ -1229,16 +1244,29 @@ Run on Windows 11 Pro.
 
 ##### EVTX performance comparison<!-- omit in toc -->
 
-Input: `.\logs\programs\evtx\Microsoft-Windows-Kernel-PnP__Configuration.evtx`
-
-| Program                   | Version   | Allocator | Platform               | CPU Features                  | Opt Level | Wall Clock (ms)  |
-| ------------------------- | --------- | --------- | ---------------------- | ----------------------------- | --------- | ---------------: |
-| s4                        | 0.11.84   | system    | x86_64-pc-windows-msvc | cmpxchg16b,fxsr,<br/>sse,sse2,sse3 | 3         |    10.25 ±  0.48 |
-| s4                        | 0.11.84   | mimalloc  | x86_64-pc-windows-msvc | cmpxchg16b,fxsr,<br/>sse,sse2,sse3 | 3         |    11.48 ±  0.61 |
-| s4                        | 0.11.84   | rpmalloc  | x86_64-pc-windows-msvc | cmpxchg16b,fxsr,<br/>sse,sse2,sse3 | 3         |    13.26 ±  0.92 |
-| [evtx_dump.py]            | 0.7.4     |           | Python 3.13.14         |                               | 2         |   549.29 ± 28.78 |
-| [evtx_dump]               | 0.15.1    |           | x86_64-pc-windows-msvc |                               |           |     6.97 ±  0.48 |
-| [EvtxECmd]                | 2026.10.2 |           | .NET                   |                               |           |   478.86 ± 15.48 |
+| Program          | Version   | Profile              | Allocator | Platform               | CPU Features                                                                                                                                       | Opt Level | Wall Clock (ms) |
+| ---------------- | --------- | -------------------- | --------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------: |
+| s4               | 0.11.86   | mimalloc             | mimalloc  | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |    11.31 ± 0.48 |
+| s4               | 0.11.86   | release              | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |    10.31 ± 0.74 |
+| s4               | 0.11.86   | release_O0_cgu1      | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 0         |    13.41 ± 0.44 |
+| s4               | 0.11.86   | release_O0_cgu512_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 0         |    13.96 ± 0.48 |
+| s4               | 0.11.86   | release_O1_cgu1      | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 1         |     9.34 ± 0.39 |
+| s4               | 0.11.86   | release_O1_cgu256_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 1         |     9.84 ± 0.31 |
+| s4               | 0.11.86   | release_O1_cgu512_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 1         |    10.30 ± 0.48 |
+| s4               | 0.11.86   | release_O2_cgu1      | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 2         |     9.75 ± 0.28 |
+| s4               | 0.11.86   | release_O2_cgu256_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 2         |     9.65 ± 0.77 |
+| s4               | 0.11.86   | release_O2_cgu512_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 2         |     9.53 ± 0.40 |
+| s4               | 0.11.86   | release_O3_cgu1_pa   | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |     8.95 ± 0.27 |
+| s4               | 0.11.86   | release_O3_cgu256_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |     9.29 ± 0.37 |
+| s4               | 0.11.86   | release_O3_cgu512_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |     8.79 ± 0.22 |
+| s4               | 0.11.86   | release_Opt0         | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 0         |    13.11 ± 0.64 |
+| s4               | 0.11.86   | rpmalloc             | rpmalloc  | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |    10.51 ± 0.65 |
+| s4               | 0.11.86   | x86_64-msvc-v2       | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,popcnt,sse,sse2,sse3,sse4.1,sse4.2,ssse3                                                                                           | 3         |     9.31 ± 0.55 |
+| s4               | 0.11.86   | x86_64-msvc-v3       | system    | x86_64-pc-windows-msvc | avx,avx2,<br/>bmi1,bmi2,<br/>cmpxchg16b,f16c,fma,fxsr,<br/>lzcnt,movbe,popcnt,<br/>sse,sse2,sse3,sse4.1,sse4.2,ssse3,<br/>xsave                                             | 3         |     9.31 ± 0.51 |
+| s4               | 0.11.86   | x86_64-msvc-v4       | system    | x86_64-pc-windows-msvc | avx,avx2,<br/>avx512bw,avx512cd,avx512dq,avx512f,avx512vl,<br/>bmi1,bmi2,<br/>cmpxchg16b,<br/>f16c,fma,fxsr,<br/>lzcnt,movbe,popcnt,<br/>sse,sse2,sse3,sse4.1,sse4.2,ssse3,<br/>xsave | 3         |     9.29 ± 0.37 |
+| evtx_dump.py     | 0.8.1     |                      |           | Python 3.13.14         |                                                                                                                                                    | 2         |  442.51 ± 11.14 |
+| evtx_dump (Rust) | 0.18.0    |                      |           | Windows                |                                                                                                                                                    |           |     6.39 ± 0.25 |
+| EvtxECmd         | 2026.12.0 |                      |           | .NET                   |                                                                                                                                                    |           |   355.55 ± 5.17 |
 
 Run on Windows 11 Pro.
 
@@ -1248,15 +1276,30 @@ Run on Windows 11 Pro.
 
 ##### OneDrive Log performance comparison<!-- omit in toc -->
 
-Input: `.\logs\programs\OneDrive\Local\Microsoft\OneDrive\logs\Personal\SyncEngine-2025-12-21.1217.11144.2.odl`
+Input: `logs/programs/OneDrive/Local/Microsoft/OneDrive/logs/Personal/SyncEngine-2025-12-21.1217.11144.2.odl`
 
-| Program                       | Version    | Allocator | Platform               | CPU Features                  | Opt Level | Wall Clock (ms) |
-| ----------------------------- | ---------- | --------- | ---------------------- | ----------------------------- | --------- | --------------: |
-| s4                            | 0.11.84    | system    | x86_64-pc-windows-msvc | cmpxchg16b,fxsr,<br/>sse,sse2,sse3 | 3         |   27.47 ±  2.61 |
-| s4                            | 0.11.84    | mimalloc  | x86_64-pc-windows-msvc | cmpxchg16b,fxsr,<br/>sse,sse2,sse3 | 3         |   31.86 ± 11.33 |
-| s4                            | 0.11.84    | rpmalloc  | x86_64-pc-windows-msvc | cmpxchg16b,fxsr,<br/>sse,sse2,sse3 | 3         |   31.29 ± 11.84 |
-| [odl.py]                      | 2.0        |           | Python 3.13.14         |                               | 2         |  243.82 ± 11.71 |
-| [OneDriveExplorer]            | 2026.09.15 |           | Python 3.13.14         |                               | 1         |  756.27 ± 42.62 |
+| Program                | Version    | Profile              | Allocator | Platform               | CPU Features                                                                                                                                       | Opt Level | Wall Clock (ms)   |
+| ---------------------- | ---------- | -------------------- | --------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------------: |
+| s4                     | 0.11.86    | mimalloc             | mimalloc  | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |      21.91 ± 1.07 |
+| s4                     | 0.11.86    | release              | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |      21.29 ± 0.98 |
+| s4                     | 0.11.86    | release_O0_cgu1      | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 0         |      40.80 ± 2.55 |
+| s4                     | 0.11.86    | release_O0_cgu512_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 0         |      41.88 ± 3.08 |
+| s4                     | 0.11.86    | release_O1_cgu1      | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 1         |      25.49 ± 3.47 |
+| s4                     | 0.11.86    | release_O1_cgu256_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 1         |      24.50 ± 1.52 |
+| s4                     | 0.11.86    | release_O1_cgu512_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 1         |      23.16 ± 1.14 |
+| s4                     | 0.11.86    | release_O2_cgu1      | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 2         |      22.50 ± 1.28 |
+| s4                     | 0.11.86    | release_O2_cgu256_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 2         |      21.75 ± 0.42 |
+| s4                     | 0.11.86    | release_O2_cgu512_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 2         |      21.03 ± 0.98 |
+| s4                     | 0.11.86    | release_O3_cgu1_pa   | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |      20.95 ± 0.64 |
+| s4                     | 0.11.86    | release_O3_cgu256_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |      20.84 ± 0.52 |
+| s4                     | 0.11.86    | release_O3_cgu512_pa | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |     25.97 ± 15.85 |
+| s4                     | 0.11.86    | release_Opt0         | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 0         |      38.00 ± 1.07 |
+| s4                     | 0.11.86    | rpmalloc             | rpmalloc  | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,sse,sse2,sse3                                                                                                                      | 3         |      22.25 ± 0.87 |
+| s4                     | 0.11.86    | x86_64-msvc-v2       | system    | x86_64-pc-windows-msvc | cmpxchg16b,<br/>fxsr,popcnt,sse,sse2,sse3,sse4.1,sse4.2,ssse3                                                                                           | 3         |      21.46 ± 0.50 |
+| s4                     | 0.11.86    | x86_64-msvc-v3       | system    | x86_64-pc-windows-msvc | avx,avx2,<br/>bmi1,bmi2,<br/>cmpxchg16b,f16c,fma,fxsr,<br/>lzcnt,movbe,popcnt,<br/>sse,sse2,sse3,sse4.1,sse4.2,ssse3,<br/>xsave                                             | 3         |      20.50 ± 0.44 |
+| s4                     | 0.11.86    | x86_64-msvc-v4       | system    | x86_64-pc-windows-msvc | avx,avx2,<br/>avx512bw,avx512cd,avx512dq,avx512f,avx512vl,<br/>bmi1,bmi2,<br/>cmpxchg16b,f16c,fma,fxsr,<br/>lzcnt,movbe,popcnt,<br/>sse,sse2,sse3,sse4.1,sse4.2,ssse3,<br/>xsave | 3         |      20.67 ± 0.69 |
+| odl.py                 | 2.0        |                      |           | Python 3.13.14         |                                                                                                                                                    | 2         |     239.34 ± 6.64 |
+| OneDriveExplorer (CLI) | 2026.12.08 |                      |           | standalone             |                                                                                                                                                    |           | 10086.03 ± 227.34 |
 
 Run on Windows 11 Pro.
 
