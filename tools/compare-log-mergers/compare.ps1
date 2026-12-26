@@ -217,13 +217,13 @@ function Get-TracerptPath {
     param()
 
     if ([Environment]::Is64BitOperatingSystem -and -not [Environment]::Is64BitProcess) {
-        $sysnative = Join-Path $env:SystemRoot 'Sysnative\tracerpt.exe'
+        $sysnative = Join-Path $env:SystemRoot 'Sysnative' 'tracerpt.exe'
         if (Test-Path -LiteralPath $sysnative -PathType Leaf) {
             return $sysnative
         }
     }
 
-    $system32 = Join-Path $env:SystemRoot 'System32\tracerpt.exe'
+    $system32 = Join-Path $env:SystemRoot 'System32' 'tracerpt.exe'
     if (Test-Path -LiteralPath $system32 -PathType Leaf) {
         return $system32
     }
@@ -554,7 +554,7 @@ function Write-Section {
     if (-not [string]::Equals($file, $copy, [StringComparison]::OrdinalIgnoreCase)) {
         Copy-Item -LiteralPath $file -Destination $copy -Force
     }
-    $mdtohtml = Require-File (Join-Path $PSScriptRoot '..\mdtohtml.ps1') 'The Markdown-to-HTML converter script is missing.'
+    $mdtohtml = Require-File (Join-Path $PSScriptRoot '..' 'mdtohtml.ps1') 'The Markdown-to-HTML converter script is missing.'
     & $mdtohtml $copy
     if (-not $?) {
         throw "Failed to create HTML for $copy"
@@ -614,7 +614,7 @@ function Invoke-Comparison {
         throw 'This comparison requires Windows and PowerShell 7.'
     }
     $testBed = Get-TestBed
-    $projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).ProviderPath
+    $projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..' '..')).ProviderPath
     $outputDirectory = (Get-Location).ProviderPath
     $copyDirectory = $Settings.CopyDirectory
     $runs = $Settings.Runs
@@ -683,17 +683,17 @@ function Invoke-Comparison {
         if (-not $env:VIRTUAL_ENV) {
             throw 'run .\tools\compare-log-mergers\.venv\Scripts\Activate.ps1 or .\tools\compare-log-mergers\setup.ps1'
         }
-        $venvPython = Require-File (Join-Path $env:VIRTUAL_ENV 'Scripts\python.exe') 'The activated venv has no Python.'
+        $venvPython = Require-File (Join-Path $env:VIRTUAL_ENV 'Scripts' 'python.exe') 'The activated venv has no Python.'
         if ('evtx' -in $SelectedSections) {
-            $evtxPy = Require-File (Join-Path $env:VIRTUAL_ENV 'Scripts\evtx_dump.exe') 'Install python-evtx in the activated venv.'
+            $evtxPy = Require-File (Join-Path $env:VIRTUAL_ENV 'Scripts' 'evtx_dump.exe') 'Install python-evtx in the activated venv.'
         }
         if ('odl' -in $SelectedSections) {
-            $odlPy = if ($env:PROGRAM_ODL_PY) { $env:PROGRAM_ODL_PY } else { Join-Path $env:VIRTUAL_ENV 'Scripts\odl.py' }
+            $odlPy = if ($env:PROGRAM_ODL_PY) { $env:PROGRAM_ODL_PY } else { Join-Path $env:VIRTUAL_ENV 'Scripts' 'odl.py' }
             $odlPy = Require-File $odlPy 'Install odl.py in the venv or set PROGRAM_ODL_PY.
     cd $env:VIRTUAL_ENV\Scripts
     wget https://raw.githubusercontent.com/ydkhatri/OneDrive/refs/heads/main/odl.py
 '
-            $ode = if ($env:PROGRAM_ODE) { $env:PROGRAM_ODE } else { Join-Path $env:VIRTUAL_ENV 'Scripts\OneDriveExplorer.exe' }
+            $ode = if ($env:PROGRAM_ODE) { $env:PROGRAM_ODE } else { Join-Path $env:VIRTUAL_ENV 'Scripts' 'OneDriveExplorer.exe' }
             $ode = Require-File $ode 'Place OneDriveExplorer.exe in the venv Scripts directory or set PROGRAM_ODE.'
             if ([IO.Path]::GetFileName($ode) -ine 'OneDriveExplorer.exe') {
                 throw 'PROGRAM_ODE must name OneDriveExplorer.exe.'

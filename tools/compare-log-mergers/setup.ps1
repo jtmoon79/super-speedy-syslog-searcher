@@ -11,17 +11,20 @@ $ErrorActionPreference = 'Stop'
 
 try {
     # work from path .\tools\compare-log-mergers\
-    $projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSCommandPath '..')).ProviderPath
+    $projectRoot = (Resolve-Path -LiteralPath $(Join-Path $PSCommandPath '..')).ProviderPath
     Set-Location $projectRoot
     Write-Host "Setting up environment in project root: $projectRoot"
 
     # setup venv
-    remove-item -recurse .venv -force
-    python.exe -m venv .venv --prompt ".venv" --copies --clear
+    $venvd = ".venv"
+    if (Test-Path $venvd) {
+        Remove-Item -Recurse -Path $venvd -Force
+    }
+    python.exe -m venv $venvd --prompt ".venv" --copies --clear
     if ($LASTEXITCODE -ne 0) {
         throw "Failed to create virtual environment."
     }
-    & '.\.venv\Scripts\Activate.ps1'
+    & ".\${venvd}\Scripts\Activate.ps1"
     if ($LASTEXITCODE -ne 0) {
         throw "Failed to activate virtual environment."
     }
@@ -55,8 +58,8 @@ try {
     New-Item -ItemType Directory -Path $evtxScripts | Out-Null
     Invoke-WebRequest `
         -Uri "https://raw.githubusercontent.com/williballenthin/python-evtx/v0.8.1/scripts/evtx_dump.py" `
-        -OutFile (Join-Path $evtxScripts 'evtx_dump.py')
-    & '.\.venv\Scripts\evtx_dump.exe' --help
+        -OutFile $(Join-Path $evtxScripts 'evtx_dump.py')
+    & $(Join-Path $venvd 'Scripts' 'evtx_dump.exe') --help
     if ($LASTEXITCODE -ne 0) {
         throw "Failed to run evtx_dump.exe --help."
     }
@@ -66,13 +69,13 @@ try {
     # EvtxECmd requires the .NET 10 runtime and its accompanying files.
     Invoke-WebRequest `
         -Uri "https://download.ericzimmermanstools.com/net/EvtxECmd.zip" `
-        -OutFile ".venv\EvtxECmd.zip"
-    Expand-Archive -LiteralPath ".venv\EvtxECmd.zip" -DestinationPath ".venv"
-    Get-ChildItem -LiteralPath ".venv\EvtxeCmd" -Force | ForEach-Object {
-        Move-Item -LiteralPath $_.FullName -Destination ".venv\Scripts"
+        -OutFile $(Join-Path $venvd 'EvtxECmd.zip')
+    Expand-Archive -LiteralPath $(Join-Path $venvd 'EvtxECmd.zip') -DestinationPath $venvd
+    Get-ChildItem -LiteralPath $(Join-Path $venvd 'EvtxeCmd') -Force | ForEach-Object {
+        Move-Item -LiteralPath $_.FullName -Destination $(Join-Path $venvd 'Scripts')
     }
-    Remove-Item -LiteralPath ".venv\EvtxeCmd", ".venv\EvtxECmd.zip"
-    & '.\.venv\Scripts\EvtxECmd.exe' --version
+    Remove-Item -LiteralPath (Join-Path $venvd 'EvtxeCmd'), $(Join-Path $venvd 'EvtxECmd.zip')
+    & $(Join-Path $venvd 'Scripts' 'EvtxECmd.exe') --version
     if ($LASTEXITCODE -ne 0) {
         throw "Failed to run EvtxECmd.exe --version. Ensure the .NET 10 runtime is installed."
     }
@@ -80,12 +83,12 @@ try {
     # OneDrive parser
     Invoke-WebRequest `
         -Uri "https://raw.githubusercontent.com/ydkhatri/OneDrive/refs/heads/main/odl.py" `
-        -OutFile ".venv\Scripts\odl.py"
-    python.exe '.\.venv\Scripts\odl.py' --help
+        -OutFile $(Join-Path $venvd 'Scripts' 'odl.py')
+    python.exe $(Join-Path $venvd 'Scripts' 'odl.py') --help
     if ($LASTEXITCODE -ne 0) {
         throw "Failed to run odl.py --help."
     }
-    python.exe -c "import sys; sys.path.insert(0, sys.argv[1]); import odl" (Join-Path $projectRoot '.venv\Scripts')
+    python.exe -c "import sys; sys.path.insert(0, sys.argv[1]); import odl" $(Join-Path $projectRoot $venvd 'Scripts')
     if ($LASTEXITCODE -ne 0) {
         throw "Failed to import odl.py."
     }
@@ -93,25 +96,25 @@ try {
     # OneDriveExplorer
     Invoke-WebRequest `
         -Uri "https://github.com/Beercow/OneDriveExplorer/releases/download/v2026.12.08/ODE.zip" `
-        -OutFile ".venv\Scripts\ODE.zip"
-    Expand-Archive -Path ".venv\Scripts\ODE.zip" -DestinationPath ".venv\Scripts" -Force
-    & '.\.venv\Scripts\OneDriveExplorer.exe' --help
+        -OutFile (Join-Path $venvd 'Scripts' 'ODE.zip')
+    Expand-Archive -Path $(Join-Path $venvd 'Scripts' 'ODE.zip') -DestinationPath $(Join-Path $venvd 'Scripts') -Force
+    & $(Join-Path $venvd 'Scripts' 'OneDriveExplorer.exe') --help
     if ($LASTEXITCODE -ne 0) {
         throw "Failed to run OneDriveExplorer.exe --help."
     }
     $cstructRevision = 'b37968f6e6823323f6c5e246477eab147bf8687f'
-    $cstructArchive = ".venv\ODEFiles.zip"
-    $cstructExtracted = ".venv\ODEFiles-$cstructRevision"
+    $cstructArchive = (Join-Path $venvd 'ODEFiles.zip')
+    $cstructExtracted = (Join-Path $venvd "ODEFiles-$cstructRevision")
     Invoke-WebRequest `
         -Uri "https://github.com/Beercow/ODEFiles/archive/$cstructRevision.zip" `
         -OutFile $cstructArchive
-    Expand-Archive -LiteralPath $cstructArchive -DestinationPath ".venv"
+    Expand-Archive -LiteralPath $cstructArchive -DestinationPath $venvd
     $cstructSource = Join-Path $cstructExtracted 'cstructs'
     if (-not (Test-Path -LiteralPath $cstructSource -PathType Container) -or
         @(Get-ChildItem -LiteralPath $cstructSource -Filter '*.cstruct' -File).Count -eq 0) {
         throw "The ODEFiles archive contains no CStruct definitions."
     }
-    Move-Item -LiteralPath $cstructSource -Destination ".venv\Scripts\cstructs"
+    Move-Item -LiteralPath $cstructSource -Destination $(Join-Path $venvd 'Scripts' 'cstructs')
     Remove-Item -LiteralPath $cstructExtracted -Recurse
     Remove-Item -LiteralPath $cstructArchive
 
