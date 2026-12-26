@@ -4,6 +4,7 @@
 #
 #     go install github.com/gomarkdown/mdtohtml@latest
 #
+# Same as `mdtohtml.ps1`.
 
 set -eu
 
