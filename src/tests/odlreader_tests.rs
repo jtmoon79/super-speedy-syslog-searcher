@@ -77,14 +77,14 @@ fn test_odlreader_out_of_order_max(timestamps: &[u64], count: u64, maximum: DurO
         let stats = reader.summary();
         assert_eq!(stats.odlreader_events_processed, timestamps.len() as u64);
         assert_eq!(stats.odlreader_events_accepted, if before.is_some() { 0 } else { timestamps.len() as u64 });
-        assert_eq!(stats.odlreader_out_of_order, count);
-        assert_eq!(stats.odlreader_out_of_order_max, maximum);
+        assert_eq!(stats.odlreader_out_of_order, if before.is_some() { 0 } else { count });
+        assert_eq!(stats.odlreader_out_of_order_max, if before.is_some() { None } else { maximum });
         let summary = reader.summary_complete();
         assert_eq!(summary.error, None);
         let SummaryReaderData::Odl(stats) = summary.readerdata else {
             panic!("expected ODL summary")
         };
-        assert_eq!(stats.odlreader_out_of_order_max, maximum);
+        assert_eq!(stats.odlreader_out_of_order_max, if before.is_some() { None } else { maximum });
     }
 }
 

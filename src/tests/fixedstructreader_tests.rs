@@ -1333,11 +1333,11 @@ fn test_FixedStructReader_process_entry_at_between_datetime_filters(
     };
 
     if path == &*NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH {
-        assert_eq!(fixedstructreader.entries_out_of_order, 2);
+        assert_eq!(fixedstructreader.entries_out_of_order, 0);
         assert_eq!(
             fixedstructreader.summary().fixedstructreader_out_of_order_max,
-            Some(DurOutOfOrderMax::new(2, 123_636_000)),
-            "maximum includes entries excluded by datetime filters",
+            None,
+            "out-of-order stats ignore entries excluded by datetime filters",
         );
     }
     let result: ResultFindFixedStruct = fixedstructreader.process_entry_at(fo, &mut buffer);

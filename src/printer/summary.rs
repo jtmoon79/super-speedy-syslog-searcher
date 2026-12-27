@@ -12,10 +12,7 @@ use std::collections::{
 use std::fmt;
 use std::path::PathBuf;
 use std::str;
-use std::time::{
-    Duration,
-    Instant,
-};
+use std::time::Instant;
 
 use ::chrono::{
     DateTime,
@@ -1080,6 +1077,11 @@ pub fn print_summary(
             _ => None,
         })
         .sum();
+    let aulreader_out_of_order: Count = map_pathid_summary
+        .values()
+        .filter(|summary| summary.logmessagetype == LogMessageType::Aul)
+        .map(Summary::datetime_out_of_order)
+        .sum();
     let etlreader_out_of_order: Count = map_pathid_summary
         .values()
         .filter_map(|summary| match &summary.logmessagetype {
@@ -1155,6 +1157,11 @@ pub fn print_summary(
             )
         );
 
+    let aulreader_out_of_order_max = map_pathid_summary
+        .iter()
+        .filter(|(_, summary)| summary.logmessagetype == LogMessageType::Aul)
+        .filter_map(|(&pid, summary)| summary.datetime_out_of_order_max().map(|duration| (duration, pid)))
+        .max();
     let etlreader_pathid_outofordermax_fpath: Option<(PathId, DurOutOfOrderMax, FPath)> = map_pathid_summary
         .iter()
         .filter_map(|(pid, summary)| match summary.logmessagetype {
@@ -1286,11 +1293,14 @@ pub fn print_summary(
     eprintln!("Printed ODL events     : {}", summaryprinted.odlentries);
     if map_pathid_filetype.values().any(|ft| matches!(ft, FileType::Aul { .. })) {
         eprintln!("Printed AUL events     : {}", summaryprinted.aulentries);
-        let out_of_order: Count = map_pathid_summary.values()
-            .filter(|summary| summary.logmessagetype == LogMessageType::Aul)
-            .map(Summary::datetime_out_of_order)
-            .sum();
-        eprintln!("AUL events out of order: {}", out_of_order);
+        eprint!("AUL events out of order: ");
+        eprint_display_color_error(&aulreader_out_of_order, aulreader_out_of_order > 0, &color_choice);
+        if let Some((duration, pid)) = aulreader_out_of_order_max {
+            let path = map_pathid_path.get(&pid).unwrap_or(&empty);
+            eprintln!(" largest {} ({})", seconds_to_dhmsm(duration), fpath_to_prependpath(path));
+        } else {
+            eprintln!();
+        }
     }
     eprintln!("Line Maximum                   : {}", LINE_SEARCH_MAX);
     eprintln!("Line longest                   : {}", longest_line);
@@ -1833,10 +1843,6 @@ fn print_summary_opt_processed(
             );
             eprintln!("{}Events processed   : {}", indent2, summaryaslreader.aslreader_events_processed);
             eprintln!("{}Events accepted    : {}", indent2, summaryaslreader.aslreader_events_accepted);
-            eprintln!("{}Out of order       : {}", indent2, summaryaslreader.aslreader_out_of_order);
-            if let Some(duration) = summaryaslreader.aslreader_out_of_order_max {
-                eprintln!("{}Out of order max   : {}", indent2, seconds_to_dhmsm(duration));
-            }
         }
         SummaryReaderData::Etl(summaryetlreader) => {
             eprintln!(
@@ -1896,6 +1902,9 @@ fn print_summary_opt_processed(
                 |n| *n != 0,
                 color_choice,
             );
+            if let Some(duration) = summary.datetime_out_of_order_max() {
+                eprintln!("{indent2}Out of order max         : {}", seconds_to_dhmsm(duration));
+            }
             if let Some(dt) = stats.datetime_first_processed {
                 eprint!("{indent2}Datetime first           : ");
                 print_datetime_asis_utc_dimmed(&dt, Some(*color_choice));
@@ -2038,12 +2047,7 @@ fn print_summary_opt_processed(
     let dt_out_of_order = summary.datetime_out_of_order();
     eprint!("{}out of order  : ", indent2);
     eprintln_display_color_error(&dt_out_of_order, |n| *n != 0, color_choice);
-    let out_of_order_max: Option<Duration> = match &summary.readerdata {
-        SummaryReaderData::FixedStruct((_, stats)) => stats.fixedstructreader_out_of_order_max,
-        SummaryReaderData::Syslog((_, _, stats, _)) => stats.syslinereader_out_of_order_max,
-        _ => None,
-    };
-    if let Some(duration) = out_of_order_max {
+    if let Some(duration) = summary.datetime_out_of_order_max() {
         eprintln!("{}out of order max: {}", indent2, seconds_to_dhmsm(duration));
     }
 

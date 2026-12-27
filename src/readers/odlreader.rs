@@ -291,7 +291,7 @@ impl<R: Read> OdlReader<R> {
             self.statistics
                 .odlreader_compressed = parser.header().compressed;
         });
-        let mut previous: DateTimeLOpt = None;
+        let mut previous_accepted: DateTimeLOpt = None;
         let mut decoding_failures: Count = 0;
         loop {
             if cancel.load(Ordering::Relaxed) {
@@ -348,7 +348,13 @@ impl<R: Read> OdlReader<R> {
                 {
                     stats.odlreader_datetime_last_processed = Some(dt);
                 }
-                if let Some(time) = previous.filter(|time| *time > dt) {
+            });
+            if !matches!(dt_pass_filters(&dt, after, before), Result_Filter_DateTime2::InRange) {
+                continue;
+            }
+            summary_stat!({
+                let stats = &mut self.statistics;
+                if let Some(time) = previous_accepted.filter(|time| *time > dt) {
                     stats.odlreader_out_of_order += 1;
                     let duration: DurOutOfOrderMax = match (time - dt).to_std() {
                         Ok(dur) => dur,
@@ -357,17 +363,9 @@ impl<R: Read> OdlReader<R> {
                             DurOutOfOrderMax::new(0, 0)
                         }
                     };
-                    stats.odlreader_out_of_order_max = DurOutOfOrderMaxOpt::Some(
-                        stats.odlreader_out_of_order_max.map_or(duration, |prior_dur: DurOutOfOrderMax| prior_dur.max(duration)),
-                    );
+                    stats.odlreader_out_of_order_max = stats.odlreader_out_of_order_max.max(Some(duration));
                 }
-                previous = Some(dt);
-            });
-            if !matches!(dt_pass_filters(&dt, after, before), Result_Filter_DateTime2::InRange) {
-                continue;
-            }
-            summary_stat!({
-                let stats = &mut self.statistics;
+                previous_accepted = Some(dt);
                 stats.odlreader_events_accepted += 1;
                 stats.odlreader_event_largest_accepted = stats
                     .odlreader_event_largest_accepted

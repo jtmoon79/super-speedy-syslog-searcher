@@ -83,8 +83,8 @@ fn aslreader_out_of_order_max() {
             };
             assert_eq!(stats.aslreader_events_processed, 5);
             assert_eq!(stats.aslreader_events_accepted, if after.is_some() { 1 } else { 5 });
-            assert_eq!(stats.aslreader_out_of_order, count);
-            assert_eq!(stats.aslreader_out_of_order_max, maximum);
+            assert_eq!(stats.aslreader_out_of_order, if after.is_some() { 0 } else { count });
+            assert_eq!(stats.aslreader_out_of_order_max, if after.is_some() { None } else { maximum });
         }
     }
 }

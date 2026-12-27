@@ -140,7 +140,7 @@ pub struct EtlReader {
     pub(crate) dt_first_accepted: DateTimeLOpt,
     pub(crate) dt_last_accepted: DateTimeLOpt,
     pub(crate) out_of_order: Count,
-    /// Largest backward timestamp jump between consecutive processed events.
+    /// Largest backward timestamp jump between consecutive accepted events.
     pub(crate) out_of_order_max: DurOutOfOrderMaxOpt,
     pub(crate) buffers_read: Count,
     pub(crate) buffers_compressed: Count,
@@ -322,7 +322,7 @@ impl EtlReader {
             .header()
             .session_name
             .clone();
-        let mut dt_last: DateTimeLOpt = None;
+        let mut dt_last_accepted: DateTimeLOpt = None;
         let mut index: usize = 0;
         while let Some(result) = parser.next_event() {
             let event: EtlEvent = match result {
@@ -370,8 +370,12 @@ impl EtlReader {
             {
                 self.dt_last_processed = Some(dt);
             });
-            summary_stat!(if let Some(last) = dt_last {
-                if last > dt {
+            match dt_pass_filters(&dt, dt_filter_after, dt_filter_before) {
+                Result_Filter_DateTime2::InRange => {}
+                Result_Filter_DateTime2::BeforeRange | Result_Filter_DateTime2::AfterRange => continue,
+            }
+            summary_stat!({
+                if let Some(last) = dt_last_accepted && last > dt {
                     self.out_of_order += 1;
                     let duration: DurOutOfOrderMax = match (last - dt).to_std() {
                         Ok(dur) => dur,
@@ -380,16 +384,10 @@ impl EtlReader {
                             DurOutOfOrderMax::new(0, 0)
                         }
                     };
-                    self.out_of_order_max = DurOutOfOrderMaxOpt::Some(
-                        self.out_of_order_max.map_or(duration, |prior_dur: DurOutOfOrderMax| prior_dur.max(duration)));
+                    self.out_of_order_max = self.out_of_order_max.max(Some(duration));
                 }
+                dt_last_accepted = Some(dt);
             });
-            dt_last = Some(dt);
-
-            match dt_pass_filters(&dt, dt_filter_after, dt_filter_before) {
-                Result_Filter_DateTime2::InRange => {}
-                Result_Filter_DateTime2::BeforeRange | Result_Filter_DateTime2::AfterRange => continue,
-            }
             summary_stat!(self.events_accepted += 1);
             summary_stat!(
                 self.event_largest_accepted = self

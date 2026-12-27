@@ -660,11 +660,11 @@ pub struct SyslineReader {
     pub(super) dt_last_prev: DateTimeLOpt,
     pub(super) dt_last_prev_offset: FileOffset,
     /// Summary statistic.
-    /// Count of syslinereader entries found to be not in chronological order.
+    /// Count of backward jumps between consecutive accepted syslines at increasing offsets.
     pub(super) out_of_order: Count,
-    /// Largest backward timestamp jump between consecutive forward-offset parses.
+    /// Largest such backward timestamp jump.
     pub(super) out_of_order_max: DurOutOfOrderMaxOpt,
-    dt_previous_processed: Option<(DateTimeL, FileOffset)>,
+    dt_previous_accepted: Option<(DateTimeL, FileOffset)>,
     /// `Count`s found patterns stored in `dt_patterns`.
     /// "mirrors" the global [`DATETIME_PARSE_DATAS`].
     /// Keys are indexes into `DATETIME_PARSE_DATAS`,
@@ -883,9 +883,9 @@ pub struct SummarySyslineReader {
     pub syslinereader_datetime_first: DateTimeLOpt,
     /// datetime latest seen (not necessarily reflective of entire file)
     pub syslinereader_datetime_last: DateTimeLOpt,
-    /// `SyslineReader::out_of_order`
+    /// Count of backward jumps between consecutive accepted syslines at increasing offsets.
     pub syslinereader_datetime_out_of_order: Count,
-    /// Largest backward jump between forward-offset parses, or `None`.
+    /// Largest such backward jump, or `None` if none was observed.
     pub syslinereader_out_of_order_max: DurOutOfOrderMaxOpt,
     /// `SyslineReader::find_sysline`
     pub syslinereader_find_sysline_lru_cache_hit: Count,
@@ -1015,7 +1015,7 @@ impl SyslineReader {
             dt_last_prev_offset: 0,
             out_of_order: 0,
             out_of_order_max: None,
-            dt_previous_processed: None,
+            dt_previous_accepted: None,
             dt_patterns_counts,
             dt_patterns_indexes,
             dt_patterns_buffer,
@@ -1412,7 +1412,7 @@ impl SyslineReader {
         summary_stat!(self.dt_last_prev_offset = 0);
         summary_stat!(self.out_of_order = 0);
         summary_stat!(self.out_of_order_max = None);
-        summary_stat!(self.dt_previous_processed = None);
+        summary_stat!(self.dt_previous_accepted = None);
         if cache_enable {
             self.LRU_cache_enable();
         }
@@ -1453,7 +1453,6 @@ impl SyslineReader {
                 summary_stat!(self.dt_first = self.dt_first_prev);
                 summary_stat!(self.dt_last = self.dt_last_prev);
                 summary_stat!(self.dt_last_offset = self.dt_last_prev_offset);
-                summary_stat!(self.dt_previous_processed = None);
             }
             None => {
                 defo!("syslines failed to remove {}", fileoffset);
@@ -1466,40 +1465,6 @@ impl SyslineReader {
         defx!("({:?}) return {:?}", fileoffset, ret);
 
         ret
-    }
-
-    /// Recompute ordering statistics from retained syslines after year correction.
-    pub(crate) fn out_of_order_recompute(&mut self) {
-        if !summary_stats_enabled() {
-            return;
-        }
-        self.out_of_order = 0;
-        self.out_of_order_max = None;
-        self.dt_previous_processed = None;
-        let mut previous: Option<DateTimeL> = None;
-        let mut latest: Option<DateTimeL> = None;
-        for syslinep in self.syslines.values() {
-            let datetime = *(*syslinep).dt();
-            if latest.is_some_and(|latest| latest > datetime) {
-                self.out_of_order += 1;
-            } else {
-                latest = Some(datetime);
-            }
-            if let Some(previous) = previous {
-                if previous > datetime {
-                    let duration = match (previous - datetime).to_std() {
-                        Ok(duration) => duration,
-                        Err(_) => {
-                            debug_panic!("backward timestamp jump is positive");
-                            DurOutOfOrderMax::new(0, 0)
-                        }
-                    };
-                    self.out_of_order_max = DurOutOfOrderMaxOpt::Some(
-                        self.out_of_order_max.map_or(duration, |prior_dur: DurOutOfOrderMax| prior_dur.max(duration)));
-                }
-            }
-            previous = Some(datetime);
-        }
     }
 
     /// Store the passed `Sysline` in `self.syslines`.
@@ -2027,20 +1992,6 @@ impl SyslineReader {
             return;
         }
         defñ!("({:?})", datetime);
-        if let Some((previous, previous_offset)) = self.dt_previous_processed {
-            if previous_offset < offset && previous > *datetime {
-                let duration: DurOutOfOrderMax = match (previous - *datetime).to_std() {
-                    Ok(dur) => dur,
-                    Err(_) => {
-                        debug_panic!("backward timestamp jump is positive");
-                        DurOutOfOrderMax::new(0, 0)
-                    }
-                };
-                self.out_of_order_max = DurOutOfOrderMaxOpt::Some(
-                    self.out_of_order_max.map_or(duration, |prior_dur: DurOutOfOrderMax| prior_dur.max(duration)));
-            }
-        }
-        self.dt_previous_processed = Some((*datetime, offset));
         match self.dt_first {
             Some(dt_first_) => {
                 if &dt_first_ > datetime {
@@ -2057,15 +2008,8 @@ impl SyslineReader {
                 if &dt_last_ <= datetime {
                     self.dt_last_prev = self.dt_last;
                     self.dt_last = Some(*datetime);
-                    if self.dt_last_offset > offset {
-                        self.out_of_order += 1;
-                    }
                     self.dt_last_prev_offset = self.dt_last_offset;
                     self.dt_last_offset = offset;
-                } else {
-                    if self.dt_last_offset < offset {
-                        self.out_of_order += 1;
-                    }
                 }
             }
             None => {
@@ -2073,6 +2017,30 @@ impl SyslineReader {
                 self.dt_last_offset = offset;
             }
         }
+    }
+
+    pub(crate) fn dt_accepted_out_of_order_update(
+        &mut self,
+        datetime: &DateTimeL,
+        offset: FileOffset,
+    ) {
+        if let Some((previous, previous_offset)) = self.dt_previous_accepted {
+            if offset <= previous_offset {
+                return;
+            }
+            if previous > *datetime {
+                self.out_of_order += 1;
+                let duration = match (previous - *datetime).to_std() {
+                    Ok(duration) => duration,
+                    Err(_) => {
+                        debug_panic!("backward timestamp jump is positive");
+                        DurOutOfOrderMax::new(0, 0)
+                    }
+                };
+                self.out_of_order_max = self.out_of_order_max.max(Some(duration));
+            }
+        }
+        self.dt_previous_accepted = Some((*datetime, offset));
     }
 
     /// current count of `DateTimeParseInstrs` that have been used as tracked
@@ -3667,6 +3635,7 @@ impl SyslineReader {
                 match Self::sysline_pass_filters(&syslinep, dt_filter_after, dt_filter_before) {
                     Result_Filter_DateTime2::InRange => {
                         defo!("sysline_pass_filters(…) returned InRange;");
+                        summary_stat!(self.dt_accepted_out_of_order_update(syslinep.dt(), syslinep.fileoffset_begin()));
                         defx!("return ResultFindSysline::Found(({}, {:?}))", fo, syslinep);
                         SyslineReader::debug_assert_gt_fo_syslineend(&fo, &syslinep);
                         return ResultFindSysline::Found((fo, syslinep));

@@ -950,6 +950,7 @@ pub struct JournalReader {
     /// Summary statistic.
     /// Last (latest) accepted (printed) `EpochMicroseconds`.
     pub(super) ts_last_accepted: EpochMicrosecondsOpt,
+    ts_previous_accepted: EpochMicrosecondsOpt,
     /// Summary statistic.
     /// First (soonest) processed `EpochMicroseconds`.
     pub(super) ts_first_processed: EpochMicrosecondsOpt,
@@ -969,11 +970,10 @@ pub struct JournalReader {
     /// Number of systemd API calls that returned an unexpected error.
     api_call_errors: Count,
     /// Summary statistic.
-    /// Out of chronological order.
+    /// Count of backward jumps between consecutive accepted entries.
     out_of_order: Count,
-    /// Largest backward timestamp jump between consecutive processed entries.
+    /// Largest backward timestamp jump between consecutive accepted entries.
     out_of_order_max: DurOutOfOrderMaxOpt,
-    ts_previous_processed: EpochMicrosecondsOpt,
     /// The last [`Error`], if any, as a `String`
     ///
     /// Annoyingly, cannot [Clone or Copy `Error`].
@@ -1195,6 +1195,7 @@ impl<'a> JournalReader {
             journal_event_largest_accepted: 0,
             ts_first_accepted: EpochMicrosecondsOpt::None,
             ts_last_accepted: EpochMicrosecondsOpt::None,
+            ts_previous_accepted: EpochMicrosecondsOpt::None,
             ts_first_processed: EpochMicrosecondsOpt::None,
             ts_last_processed: EpochMicrosecondsOpt::None,
             filesz,
@@ -1204,7 +1205,6 @@ impl<'a> JournalReader {
             api_call_errors: 0,
             out_of_order: 0,
             out_of_order_max: DurOutOfOrderMaxOpt::None,
-            ts_previous_processed: None,
             error: None,
             #[cfg(test)]
             force_error_range_opt: None,
@@ -2860,13 +2860,12 @@ impl<'a> JournalReader {
         self.filesz
     }
 
-    /// Update the two statistic `EpochMicroseconds` of
-    /// `self.ts_first_accepted` and `self.ts_last_accepted`.
+    /// Update accepted timestamp extrema and consecutive backward jumps.
     ///
     /// Similar to [`dt_first_last_update`].
     ///
     /// [`dt_first_last_update`]: crate::readers::syslinereader::SyslineReader#method.dt_first_last_update
-    fn em_first_last_update_accepted(
+    pub(crate) fn em_first_last_update_accepted(
         &mut self,
         em: &EpochMicroseconds,
     ) {
@@ -2874,6 +2873,12 @@ impl<'a> JournalReader {
             return;
         }
         defñ!("({:?})", em);
+        if let Some(previous) = self.ts_previous_accepted.filter(|previous| previous > em) {
+            self.out_of_order += 1;
+            let duration = DurOutOfOrderMax::from_micros(previous - *em);
+            self.out_of_order_max = self.out_of_order_max.max(Some(duration));
+        }
+        self.ts_previous_accepted = Some(*em);
         match self.ts_first_accepted {
             Some(first) => {
                 if &first > em {
@@ -2936,21 +2941,12 @@ impl<'a> JournalReader {
             return;
         }
         defñ!("({:?})", em);
-        if let Some(previous) = self.ts_previous_processed {
-            if previous > *em {
-                let duration = DurOutOfOrderMax::from_micros(previous - *em);
-                self.out_of_order_max = DurOutOfOrderMaxOpt::Some(
-                    self.out_of_order_max.map_or(duration, |prior_dur: DurOutOfOrderMax| prior_dur.max(duration)));
-            }
-        }
-        self.ts_previous_processed = Some(*em);
         // TODO: the `em_first` and `em_last` are only for `--summary`,
         //       no need to always copy datetimes.
         //       Would be good to only run this when `if self.do_summary {...}`
         match self.ts_first_processed {
             Some(first) => {
                 if &first > em {
-                    summary_stat!(self.out_of_order += 1);
                     self.ts_first_processed = Some(*em);
                 }
             }
@@ -2962,8 +2958,6 @@ impl<'a> JournalReader {
             Some(last) => {
                 if &last < em {
                     self.ts_last_processed = Some(*em);
-                } else if &last > em {
-                    summary_stat!(self.out_of_order += 1);
                 }
             }
             None => {

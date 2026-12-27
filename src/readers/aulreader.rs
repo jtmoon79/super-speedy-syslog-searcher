@@ -65,6 +65,7 @@ use ::si_trace_print::{
 use crate::common::{
     AulDetection,
     Count,
+    DurOutOfOrderMaxOpt,
     FPath,
     JsonBytes,
     PathId,
@@ -303,7 +304,10 @@ pub struct SummaryAulReader {
     pub records_failed: Count,
     pub records_incomplete: Count,
     pub records_skipped_no_calibration: Count,
+    /// Count of backward jumps between consecutive successfully sent records.
     pub out_of_order: Count,
+    /// Largest such backward jump, or `None` if none was observed.
+    pub aulreader_out_of_order_max: DurOutOfOrderMaxOpt,
     pub records_oversize_hold_max: Count,
     pub records_oversize_total: Count,
     pub records_oversize_unfound_hi: Count,
@@ -996,8 +1000,10 @@ impl<C: StringCache> Scan<'_, C> {
                 return false;
             }
             summary_stat!({
-                if self.stats.datetime_last_accepted.is_some_and(|last| dt < last) {
+                if let Some(last) = self.stats.datetime_last_accepted.filter(|last| dt < *last) {
                     self.stats.out_of_order += 1;
+                    let duration = (last - dt).to_std().expect("backward timestamp jump is positive");
+                    self.stats.aulreader_out_of_order_max = self.stats.aulreader_out_of_order_max.max(Some(duration));
                 }
                 self.stats.datetime_first_accepted.get_or_insert(dt);
                 self.stats.datetime_last_accepted = Some(dt);
