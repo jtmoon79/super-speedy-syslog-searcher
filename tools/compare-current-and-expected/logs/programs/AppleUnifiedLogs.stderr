@@ -293,8 +293,8 @@ File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logd_helper.
     Syslines high : 11
     Datetime first: 2025-04-04 12:52:16 -07:00 (2025-04-04 19:52:16.000000 +00:00)
     Datetime last : 2026-01-10 10:51:22 -08:00 (2026-01-10 18:51:22.000000 +00:00)
-    out of order  : 9
-    out of order max: 5s
+    out of order  : 8
+    out of order max: 4s
   Parsers:
   Processing stores:
     storage: LineReader::find_line() lines                       : hit  4797, miss 18312, 20.8%
@@ -533,7 +533,7 @@ Journal event largest processed: 0
 Journal event largest accepted : 0
 ODL event largest processed    : 0
 ODL event largest accepted     : 0
-Syslines out of order          : 9 largest 5s (./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logd_helper.1.log)
+Syslines out of order          : 8 largest 4s (./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logd_helper.1.log)
 ASL events out of order        : 0
 ETL events out of order        : 0
 EVTX events out of order       : 0

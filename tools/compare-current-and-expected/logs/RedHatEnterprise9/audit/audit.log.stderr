@@ -27,7 +27,7 @@ File: ./logs/RedHatEnterprise9/audit/audit.log
     Syslines high : 19
     Datetime first: 2023-04-10 20:56:34 +08:00 (2023-04-10 12:56:34.260000 +00:00)
     Datetime last : 2023-05-08 06:09:57 +08:00 (2023-05-07 22:09:57.145000 +00:00)
-    out of order  : 5
+    out of order  : 1
     out of order max: 30s 482ms
   Parsers:
       datetime format missing year; estimated year of last sysline 2023
@@ -72,7 +72,7 @@ Journal event largest processed: 0
 Journal event largest accepted : 0
 ODL event largest processed    : 0
 ODL event largest accepted     : 0
-Syslines out of order          : 5 largest 30s 482ms (./logs/RedHatEnterprise9/audit/audit.log)
+Syslines out of order          : 1 largest 30s 482ms (./logs/RedHatEnterprise9/audit/audit.log)
 ASL events out of order        : 0
 ETL events out of order        : 0
 EVTX events out of order       : 0

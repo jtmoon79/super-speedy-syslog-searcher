@@ -2840,7 +2840,6 @@ File: ./logs/MacOS11/powermanagement/2023.10.26.asl
     File size          : 3366 (0xD26) (bytes)
     Events processed   : 10
     Events accepted    : 10
-    Out of order       : 0
     Datetime first: 2023-10-26 12:27:25 +08:00 (2023-10-26 04:27:25.731612 +00:00)
     Datetime last : 2023-10-26 12:31:31 +08:00 (2023-10-26 04:31:31.898057 +00:00)
     out of order  : 0
@@ -3580,7 +3579,7 @@ File: ./logs/OpenSUSE15/zypp/history
     Syslines high : 7
     Datetime first: 2017-09-15 13:48:27 +08:00 (2017-09-15 05:48:27.000000 +00:00)
     Datetime last : 2017-09-15 13:51:18 +08:00 (2017-09-15 05:51:18.000000 +00:00)
-    out of order  : 14
+    out of order  : 2
     out of order max: 2m 35s
   Parsers:
   Processing stores:
@@ -3665,7 +3664,7 @@ File: ./logs/Orbi/tmp/auto_fw_upgrade_log
     Syslines high : 8
     Datetime first: 2022-04-04 16:37:20 +08:00 (2022-04-04 08:37:20.000000 +00:00)
     Datetime last : 2022-04-04 23:37:16 +08:00 (2022-04-04 15:37:16.000000 +00:00)
-    out of order  : 4
+    out of order  : 1
     out of order max: 6h 59m 56s
   Parsers:
   Processing stores:
@@ -4768,7 +4767,7 @@ File: ./logs/other/tests/dtf10-10a.log
     Syslines high : 8
     Datetime first: 2022-06-28 01:51:17 +04:00 (2022-06-27 21:51:17.000000 +00:00)
     Datetime last : 2022-06-28 01:51:11 +00:30 (2022-06-28 01:21:11.000000 +00:00)
-    out of order  : 7
+    out of order  : 6
     out of order max: 59m 59s
   Parsers:
   Processing stores:
@@ -4811,7 +4810,7 @@ File: ./logs/other/tests/dtf10-10b.log
     Syslines high : 8
     Datetime first: 2022-06-28 01:51:17 +04:00 (2022-06-27 21:51:17.000000 +00:00)
     Datetime last : 2022-06-28 01:51:11 +00:30 (2022-06-28 01:21:11.000000 +00:00)
-    out of order  : 7
+    out of order  : 6
     out of order max: 59m 59s
   Parsers:
   Processing stores:
@@ -10921,7 +10920,6 @@ File: ./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log
     Datetime first: 1972-01-01 00:00:00 -02:00 (1972-01-01 02:00:00.000000 +00:00)
     Datetime last : 2000-01-01 16:00:00 -02:00 (2000-01-01 18:00:00.000000 +00:00)
     out of order  : 0
-    out of order max: 365d 23h 59m 59s
   Parsers:
       datetime format missing year; estimated year of last sysline 2000
   Processing stores:
@@ -12374,8 +12372,8 @@ File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logd_helper.
     Syslines high : 11
     Datetime first: 2025-04-04 12:52:16 -07:00 (2025-04-04 19:52:16.000000 +00:00)
     Datetime last : 2026-01-10 10:51:22 -08:00 (2026-01-10 18:51:22.000000 +00:00)
-    out of order  : 9
-    out of order max: 5s
+    out of order  : 8
+    out of order max: 4s
   Parsers:
   Processing stores:
     storage: LineReader::find_line() lines                       : hit  4797, miss 18312, 20.8%
@@ -12729,8 +12727,7 @@ File: ./logs/programs/Event_Trace_Log/PITR/PointInTimeRestore.etl
     Records skipped    : 0
     Datetime first     : 2026-07-15 09:44:35 +08:00 (2026-07-15 01:44:35.869889 +00:00)
     Datetime last      : 2026-09-25 02:36:59 +08:00 (2026-09-24 18:36:59.288322 +00:00)
-    Out of order       : 21
-    Out of order max   : 967.8103ms
+    Out of order       : 0
 
 File: ./logs/programs/Event_Trace_Log/waasmedic.20251005_113019_195.etl
   About:
@@ -14802,7 +14799,7 @@ File: ./logs/RedHatEnterprise9/audit/audit.log
     Syslines high : 19
     Datetime first: 2023-04-10 20:56:34 +08:00 (2023-04-10 12:56:34.260000 +00:00)
     Datetime last : 2023-05-08 06:09:57 +08:00 (2023-05-07 22:09:57.145000 +00:00)
-    out of order  : 5
+    out of order  : 1
     out of order max: 30s 482ms
   Parsers:
       datetime format missing year; estimated year of last sysline 2023
@@ -24787,7 +24784,7 @@ File: ./logs/Ubuntu18/vmware/hostd-62.log
     Syslines high : 8
     Datetime first: 2019-07-26 10:40:29 -07:00 (2019-07-26 17:40:29.678000 +00:00)
     Datetime last : 2019-07-26 10:40:29 -07:00 (2019-07-26 17:40:29.682000 +00:00)
-    out of order  : 2
+    out of order  : 1
     out of order max: 3ms
   Parsers:
   Processing stores:
@@ -24830,7 +24827,7 @@ File: ./logs/Ubuntu18/vmware/hostd.log
     Syslines high : 8
     Datetime first: 2019-07-26 10:40:29 -07:00 (2019-07-26 17:40:29.678000 +00:00)
     Datetime last : 2019-07-26 10:40:29 -07:00 (2019-07-26 17:40:29.682000 +00:00)
-    out of order  : 2
+    out of order  : 1
     out of order max: 3ms
   Parsers:
   Processing stores:
@@ -27161,9 +27158,9 @@ Journal event largest processed: 1321
 Journal event largest accepted : 1321
 ODL event largest processed    : 6406
 ODL event largest accepted     : 6406
-Syslines out of order          : 105 largest 612d 56m 22s (./logs/RancherOS-1.5.8/boot/respawn.log)
+Syslines out of order          : 81 largest 612d 56m 22s (./logs/RancherOS-1.5.8/boot/respawn.log)
 ASL events out of order        : 0
-ETL events out of order        : 21 largest 967.8103ms (./logs/programs/Event_Trace_Log/PITR/PointInTimeRestore.etl)
+ETL events out of order        : 0
 EVTX events out of order       : 3 largest 59m 59s 8.9551ms (./logs/programs/evtx/Microsoft-Windows-Kernel-PnP__Configuration.tar|Microsoft-Windows-Kernel-PnP__Configuration.evtx)
 FixedStruct out of order       : 19 largest 78d 22h 53m 37s (./logs/CentOS7/x86_64/lastlog)
 Journal events out of order    : 0
