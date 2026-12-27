@@ -758,6 +758,7 @@
 ./logs/other/test_cases/dt1.UTF-32LE.log|2000-01-01 00:00:05 -0700
 ./logs/other/test_cases/dt1.UTF-8_BOM.log|2000-01-01 00:00:05 -0700
 ./logs/other/test_cases/dt1.UTF-8.log|2000-01-01 00:00:05 -0700
+./logs/other/tests/dtf2-2_WITH_TAR_LABEL.log.tar|2000-01-01 00:00:01 -0800
 ./logs/other/test_cases/dtf2-2.Deflate.timestamp100ns.zip|2000-01-01 00:00:01 -0800
 ./logs/other/test_cases/dtf2-2.Deflate.timestampNone.zip|2000-01-01 00:00:01 -0800
 ./logs/other/test_cases/dtf2-2.Deflate.timestampOnlyAccessTime.zip|2000-01-01 00:00:01 -0800
