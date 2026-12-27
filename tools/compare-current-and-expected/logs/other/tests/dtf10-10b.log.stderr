@@ -27,7 +27,7 @@ File: ./logs/other/tests/dtf10-10b.log
     Syslines high : 8
     Datetime first: 2022-06-28 01:51:17 +04:00 (2022-06-27 21:51:17.000000 +00:00)
     Datetime last : 2022-06-28 01:51:11 +00:30 (2022-06-28 01:21:11.000000 +00:00)
-    out of order  : 7
+    out of order  : 6
     out of order max: 59m 59s
   Parsers:
   Processing stores:
@@ -71,7 +71,7 @@ Journal event largest processed: 0
 Journal event largest accepted : 0
 ODL event largest processed    : 0
 ODL event largest accepted     : 0
-Syslines out of order          : 7 largest 59m 59s (./logs/other/tests/dtf10-10b.log)
+Syslines out of order          : 6 largest 59m 59s (./logs/other/tests/dtf10-10b.log)
 ASL events out of order        : 0
 ETL events out of order        : 0
 EVTX events out of order       : 0

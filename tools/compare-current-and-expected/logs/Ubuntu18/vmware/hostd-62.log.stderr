@@ -27,7 +27,7 @@ File: ./logs/Ubuntu18/vmware/hostd-62.log
     Syslines high : 8
     Datetime first: 2019-07-26 10:40:29 -07:00 (2019-07-26 17:40:29.678000 +00:00)
     Datetime last : 2019-07-26 10:40:29 -07:00 (2019-07-26 17:40:29.682000 +00:00)
-    out of order  : 2
+    out of order  : 1
     out of order max: 3ms
   Parsers:
   Processing stores:
@@ -71,7 +71,7 @@ Journal event largest processed: 0
 Journal event largest accepted : 0
 ODL event largest processed    : 0
 ODL event largest accepted     : 0
-Syslines out of order          : 2 largest 3ms (./logs/Ubuntu18/vmware/hostd-62.log)
+Syslines out of order          : 1 largest 3ms (./logs/Ubuntu18/vmware/hostd-62.log)
 ASL events out of order        : 0
 ETL events out of order        : 0
 EVTX events out of order       : 0

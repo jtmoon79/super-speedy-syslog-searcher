@@ -15,7 +15,6 @@ File: ./logs/MacOS11/powermanagement/2023.10.26.asl
     File size          : 3366 (0xD26) (bytes)
     Events processed   : 10
     Events accepted    : 10
-    Out of order       : 0
     Datetime first: 2023-10-26 12:27:25 +08:00 (2023-10-26 04:27:25.731612 +00:00)
     Datetime last : 2023-10-26 12:31:31 +08:00 (2023-10-26 04:31:31.898057 +00:00)
     out of order  : 0

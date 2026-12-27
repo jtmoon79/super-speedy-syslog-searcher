@@ -24,8 +24,7 @@ File: ./logs/programs/Event_Trace_Log/PITR/PointInTimeRestore.etl
     Records skipped    : 0
     Datetime first     : 2026-07-15 09:44:35 +08:00 (2026-07-15 01:44:35.869889 +00:00)
     Datetime last      : 2026-09-25 02:36:59 +08:00 (2026-09-24 18:36:59.288322 +00:00)
-    Out of order       : 21
-    Out of order max   : 967.8103ms
+    Out of order       : 0
 
 Program summary:
 
@@ -56,7 +55,7 @@ ODL event largest processed    : 0
 ODL event largest accepted     : 0
 Syslines out of order          : 0
 ASL events out of order        : 0
-ETL events out of order        : 21 largest 967.8103ms (./logs/programs/Event_Trace_Log/PITR/PointInTimeRestore.etl)
+ETL events out of order        : 0
 EVTX events out of order       : 0
 FixedStruct out of order       : 0
 Journal events out of order    : 0
