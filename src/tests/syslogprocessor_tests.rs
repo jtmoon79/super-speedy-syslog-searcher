@@ -654,6 +654,14 @@ fn test_process_missing_year_out_of_order_max_uses_final_syslines(
         slp.process_missing_year(seconds_to_systemtime(&1_609_459_200), &None),
         FileProcessingResultBlockZero::FileOk,
     );
+    let mut offset = 0;
+    loop {
+        match slp.find_sysline_between_datetime_filters(offset) {
+            ResultFindSysline::Found((next_offset, _)) => offset = next_offset,
+            ResultFindSysline::Done => break,
+            ResultFindSysline::Err(err) => panic!("Error {err}"),
+        }
+    }
     let summary = slp.summary_complete();
     match summary.readerdata {
         SummaryReaderData::Syslog((_, _, summarysyslinereader, _)) => {
@@ -678,7 +686,7 @@ fn test_process_missing_year_out_of_order_multi_year(blocksz: BlockSz) {
     let mut previous = None;
     let mut count = 0;
     loop {
-        match slp.find_sysline(offset) {
+        match slp.find_sysline_between_datetime_filters(offset) {
             ResultFindSysline::Found((next_offset, syslinep)) => {
                 if let Some(previous) = previous {
                     assert!(previous <= *syslinep.dt(), "retained timestamps must be ordered");

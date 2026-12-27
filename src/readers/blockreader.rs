@@ -36,8 +36,15 @@ use std::thread::{self, JoinHandle};
 
 use ::bzip2_rs::DecoderReader as Bz2DecoderReader;
 use ::const_format::assertcp;
-use ::crc::{Crc, CRC_32_ISO_HDLC};
-use ::crossbeam_channel::{bounded, Receiver, Sender};
+use ::crc::{
+    Crc,
+    CRC_32_ISO_HDLC,
+};
+use ::crossbeam_channel::{
+    bounded,
+    Receiver,
+    Sender,
+};
 use ::lru::LruCache;
 // `lz4_flex` is for lz4 files.
 use ::lz4_flex;

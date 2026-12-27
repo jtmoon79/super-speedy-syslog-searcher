@@ -775,27 +775,26 @@ fn test_PrinterLogMessage_print_journal(
     assert_eq!(printed_flushed, expected_flushed, "Expected {} flushed, got {}", expected_flushed, printed_flushed,);
 }
 
-#[test]
-fn test_print_summary_empty() {
-    summary_stats_enable();
+fn print_test_summary(summaries: MapPathIdSummary, color_choice: ColorChoice) {
     let utc_ = Utc::now();
     let local_ = Local::now();
+    let paths_total = summaries.len();
     print_summary(
         MapPathIdToProcessPathResult::new(),
         MapPathIdToProcessPathResultOrdered::new(),
-        MapPathIdToFPath::new(),
-        MapPathIdToModifiedTime::new(),
+        MapPathIdToFPath::from_iter(summaries.iter().map(|(&id, s)| (id, s.path.clone()))),
+        MapPathIdToModifiedTime::from_iter(summaries.keys().map(|&id| (id, None))),
         MapPathIdToFileProcessingResultBlockZero::new(),
-        MapPathIdToFileType::new(),
-        MapPathIdToStackSize::new(),
-        MapPathIdToLogMessageType::new(),
-        MapPathIdToColor::new(),
-        MapPathIdSummary::new(),
+        MapPathIdToFileType::from_iter(summaries.iter().map(|(&id, s)| (id, s.filetype.unwrap()))),
+        MapPathIdToStackSize::from_iter(summaries.keys().map(|&id| (id, 0))),
+        MapPathIdToLogMessageType::from_iter(summaries.iter().map(|(&id, s)| (id, s.logmessagetype))),
+        MapPathIdToColor::from_iter(summaries.keys().map(|&id| (id, Color::Black))),
+        summaries,
         MapPathIdSummaryPrint::new(),
         FILE_HANDLE_MANAGER.summary(),
-        ColorChoice::Always,
+        color_choice,
         Color::Black,
-        0,
+        paths_total,
         SetPathId::new(),
         SummaryPrinted::new(LogMessageType::All),
         &None,
@@ -811,6 +810,12 @@ fn test_print_summary_empty() {
         0,
         AllocatorChosen::System,
     );
+}
+
+#[test]
+fn test_print_summary_empty() {
+    summary_stats_enable();
+    print_test_summary(MapPathIdSummary::new(), ColorChoice::Always);
 }
 
 #[test_case("bar", "bar")]

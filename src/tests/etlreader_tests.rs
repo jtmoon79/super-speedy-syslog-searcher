@@ -115,19 +115,24 @@ fn test_etlreader_out_of_order_max(filtered: bool) {
     let after = filtered.then(|| *ETL_FILE1_DATA[7].dt());
     reader.analyze(&after, &None);
     let maximum = Some(DurOutOfOrderMax::new(1, 25_143_900));
-    assert_eq!(reader.out_of_order, 2);
-    assert_eq!(reader.out_of_order_max, maximum);
+    let accepted_maximum = if filtered {
+        Some(DurOutOfOrderMax::new(0, 687_328_600))
+    } else {
+        maximum
+    };
+    assert_eq!(reader.out_of_order, if filtered { 1 } else { 2 });
+    assert_eq!(reader.out_of_order_max, accepted_maximum);
     let stats = reader.summary();
     assert_eq!(stats.etlreader_events_processed, 12);
     assert_eq!(stats.etlreader_events_accepted, if filtered { 5 } else { 12 });
-    assert_eq!(stats.etlreader_out_of_order, 2);
-    assert_eq!(stats.etlreader_out_of_order_max, maximum);
+    assert_eq!(stats.etlreader_out_of_order, if filtered { 1 } else { 2 });
+    assert_eq!(stats.etlreader_out_of_order_max, accepted_maximum);
     let summary = reader.summary_complete();
     assert_eq!(summary.error, None);
     let SummaryReaderData::Etl(stats) = summary.readerdata else {
         panic!("expected ETL summary")
     };
-    assert_eq!(stats.etlreader_out_of_order_max, maximum);
+    assert_eq!(stats.etlreader_out_of_order_max, accepted_maximum);
 }
 
 #[test]

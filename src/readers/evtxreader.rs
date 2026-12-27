@@ -61,7 +61,6 @@ use ::tempfile::TempPath;
 use crate::common::{
     debug_panic,
     Count,
-    DurOutOfOrderMax,
     DurOutOfOrderMaxOpt,
     FPath,
     FileMetadata,
@@ -239,7 +238,7 @@ pub struct EvtxReader {
     /// Count of EVTX entries found to be out of order.
     out_of_order: Count,
     /// Summary statistic.
-    /// Largest backward timestamp jump between consecutive processed entries.
+    /// Largest backward timestamp jump between consecutive accepted entries.
     out_of_order_max: DurOutOfOrderMaxOpt,
     /// has `self.analyze()` been called?
     analyzed: bool,
@@ -428,7 +427,7 @@ impl EvtxReader {
         defn!("({:?}, {:?})", dt_filter_after, dt_filter_before);
         let ts_filter_after: TimestampOpt = datetimelopt_to_timestampopt(dt_filter_after);
         let ts_filter_before: TimestampOpt = datetimelopt_to_timestampopt(dt_filter_before);
-        let mut timestamp_last: TimestampOpt = TimestampOpt::None;
+        let mut timestamp_last_accepted: TimestampOpt = TimestampOpt::None;
         for (index, result) in self
             .evtxparser
             .records()
@@ -464,19 +463,6 @@ impl EvtxReader {
                             None => self.ts_last_processed = Some(timestamp),
                         }
                     );
-                    // update "out of order" counter
-                    if let Some(ts_last_) = timestamp_last.as_ref() {
-                        summary_stat!(
-                            if ts_last_ > &timestamp {
-                                self.out_of_order += 1;
-                                let duration = ts_last_.duration_since(timestamp).unsigned_abs();
-                                self.out_of_order_max = DurOutOfOrderMaxOpt::Some(
-                                    self.out_of_order_max.map_or(duration, |prior_dur: DurOutOfOrderMax| prior_dur.max(duration)));
-                            }
-                        );
-                    }
-                    timestamp_last = Some(timestamp);
-
                     // filter by date
                     match ts_pass_filters(&timestamp, &ts_filter_after, &ts_filter_before) {
                         Result_Filter_DateTime2::InRange => {
@@ -511,6 +497,14 @@ impl EvtxReader {
                         debug_panic!("Duplicate key {:?} found in events BTreeMap, this should not happen: {:?}", key, e);
                     }
 
+                    summary_stat!({
+                        if let Some(ts_last_) = timestamp_last_accepted.as_ref() && ts_last_ > &timestamp {
+                            self.out_of_order += 1;
+                            let duration = ts_last_.duration_since(timestamp).unsigned_abs();
+                            self.out_of_order_max = self.out_of_order_max.max(Some(duration));
+                        }
+                        timestamp_last_accepted = Some(timestamp);
+                    });
                     summary_stat!(self.events_accepted += 1);
                     summary_stat!(self.event_largest_accepted = std::cmp::max(self.event_largest_accepted, record_data_len));
 

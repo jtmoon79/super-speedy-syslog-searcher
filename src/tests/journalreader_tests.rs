@@ -39,6 +39,7 @@ use crate::data::datetime::{
 use crate::data::journal::{
     EpochMicroseconds,
     EpochMicrosecondsOpt,
+    realtime_timestamp_to_datetimel,
 };
 #[cfg(target_family = "unix")]
 use crate::debug::helpers::create_temp_file_no_permissions;
@@ -108,15 +109,16 @@ const FT_NORM: FileType = FileType::Journal {
     archival_type: FileTypeArchive::Normal,
 };
 
-#[test_case(&[100_000_000, 90_250_000, 110_000_000, 80_500_000, 79_000_000], Some(DurOutOfOrderMax::new(29, 500_000_000)); "largest consecutive backward jump")]
-#[test_case(&[100_000_000, 90_000_000, 95_000_000, 94_000_000], Some(DurOutOfOrderMax::new(10, 0)); "not running maximum difference")]
-#[test_case(&[1, 0], Some(DurOutOfOrderMax::new(0, 1000)); "microsecond")]
-#[test_case(&[0, 1, 1, 2], None; "ordered and equal")]
-#[test_case(&[], None; "empty")]
+#[test_case(&[100_000_000, 90_250_000, 110_000_000, 80_500_000, 79_000_000], 3, Some(DurOutOfOrderMax::new(29, 500_000_000)); "largest consecutive backward jump")]
+#[test_case(&[100_000_000, 90_000_000, 95_000_000, 94_000_000], 2, Some(DurOutOfOrderMax::new(10, 0)); "not running maximum difference")]
+#[test_case(&[1, 0], 1, Some(DurOutOfOrderMax::new(0, 1000)); "microsecond")]
+#[test_case(&[0, 1, 1, 2], 0, None; "ordered and equal")]
+#[test_case(&[], 0, None; "empty")]
 fn test_journalreader_out_of_order_max(
     timestamps: &[EpochMicroseconds],
-    expected_out_of_order_max: DurOutOfOrderMaxOpt)
-{
+    expected_count: Count,
+    expected_out_of_order_max: DurOutOfOrderMaxOpt,
+) {
     if SYSTEMD_NOT_AVAILABLE {
         return;
     }
@@ -130,13 +132,23 @@ fn test_journalreader_out_of_order_max(
         FT_NORM,
     ).unwrap();
     assert_eq!(reader.summary().journalreader_out_of_order_max, None);
-    for timestamp in timestamps {
+    for (index, timestamp) in timestamps.iter().enumerate() {
+        if index == 1 {
+            // A skipped entry must not become the baseline for the next accepted entry.
+            reader.em_first_last_update_processed(&120_000_000);
+        }
         reader.em_first_last_update_processed(timestamp);
+        reader.em_first_last_update_accepted(timestamp);
     }
-    assert_eq!(reader.summary().journalreader_out_of_order_max, expected_out_of_order_max);
+    let summary = reader.summary();
+    assert_eq!(summary.journalreader_out_of_order, expected_count);
+    assert_eq!(summary.journalreader_out_of_order_max, expected_out_of_order_max);
+    assert_eq!(summary.journalreader_datetime_first_accepted, timestamps.iter().min().map(|ts| realtime_timestamp_to_datetimel(&FO_0, ts)));
+    assert_eq!(summary.journalreader_datetime_last_accepted, timestamps.iter().max().map(|ts| realtime_timestamp_to_datetimel(&FO_0, ts)));
     let SummaryReaderData::Journal(stats) = reader.summary_complete().readerdata else {
         panic!("expected journal summary")
     };
+    assert_eq!(stats.journalreader_out_of_order, expected_count);
     assert_eq!(stats.journalreader_out_of_order_max, expected_out_of_order_max);
 }
 const FT_GZ: FileType = FileType::Journal {

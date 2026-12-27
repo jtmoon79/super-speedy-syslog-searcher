@@ -576,20 +576,20 @@ impl Summary {
         }
     }
 
+    /// Count strict backward jumps between consecutive accepted timestamps.
+    /// Sysline lookups at or before the highest accepted start offset are ignored.
     pub fn datetime_out_of_order(&self) -> Count {
         match &self.readerdata {
             SummaryReaderData::Dummy => {
                 // XXX: this occurs for files with invalid data
                 0
             }
-            // BUG: TODO: `SummaryReaderData::Syslog` does not distinguish between accepted and processed datetimes
             SummaryReaderData::Syslog((
                 _summaryblockreader,
                 _summarylinereader,
                 summarysyslinereader,
                 _summarysyslogprocessor,
             )) => summarysyslinereader.syslinereader_datetime_out_of_order,
-            // BUG: TODO: `SummaryReaderData::FixedStruct` does not distinguish between accepted and processed datetimes
             SummaryReaderData::FixedStruct((_, summaryfixedstructreader)) => {
                 summaryfixedstructreader.fixedstructreader_entries_out_of_order as Count
             }
@@ -602,24 +602,23 @@ impl Summary {
         }
     }
 
+    /// Largest jump counted by [`Self::datetime_out_of_order`], or `None` if there were none.
     pub fn datetime_out_of_order_max(&self) -> DurOutOfOrderMaxOpt {
         match &self.readerdata {
             SummaryReaderData::Dummy => {
                 // XXX: this occurs for files with invalid data
                 None
             }
-            // BUG: TODO: `SummaryReaderData::Syslog` does not distinguish between accepted and processed datetimes
             SummaryReaderData::Syslog((
                 _summaryblockreader,
                 _summarylinereader,
                 summarysyslinereader,
                 _summarysyslogprocessor,
             )) => summarysyslinereader.syslinereader_out_of_order_max,
-            // BUG: TODO: `SummaryReaderData::FixedStruct` does not distinguish between accepted and processed datetimes
             SummaryReaderData::FixedStruct((_, summaryfixedstructreader)) => summaryfixedstructreader.fixedstructreader_out_of_order_max,
             SummaryReaderData::Etl(summaryetlreader) => summaryetlreader.etlreader_out_of_order_max,
             SummaryReaderData::Odl(summaryodlreader) => summaryodlreader.odlreader_out_of_order_max,
-            SummaryReaderData::Aul(_) => None,
+            SummaryReaderData::Aul(stats) => stats.aulreader_out_of_order_max,
             SummaryReaderData::Evtx(summaryevtxreader) => summaryevtxreader.evtxreader_out_of_order_max,
             SummaryReaderData::Journal(summaryjournalreader) => summaryjournalreader.journalreader_out_of_order_max,
             SummaryReaderData::Asl(summaryaslreader) => summaryaslreader.aslreader_out_of_order_max,

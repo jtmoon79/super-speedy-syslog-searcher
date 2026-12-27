@@ -28,7 +28,6 @@ use crate::common::{
     LogMessageType,
     PathId,
     summary_stat,
-    DurOutOfOrderMax,
     DurOutOfOrderMaxOpt,
 };
 use crate::data::asl::Asl;
@@ -185,7 +184,7 @@ impl<R: Read + Seek> AslReader<R> {
             .take()
             .ok_or_else(|| Error::new(ErrorKind::InvalidInput, "ASL reader has no input"))?;
         let mut parser = AslParser::new(reader).map_err(|error| self.record_error(error))?;
-        let mut previous: DateTimeLOpt = None;
+        let mut previous_accepted: DateTimeLOpt = None;
         loop {
             if cancel.load(Ordering::Relaxed) {
                 return Err(self.record_error(Error::new(ErrorKind::Interrupted, "ASL analysis cancelled")));
@@ -218,20 +217,18 @@ impl<R: Read + Seek> AslReader<R> {
                 {
                     stats.aslreader_datetime_last_processed = Some(dt);
                 }
-                if let Some(time) = previous.filter(|time| *time > dt) {
-                    stats.aslreader_out_of_order += 1;
-                    let duration = (time - dt).to_std().expect("backward timestamp jump is positive");
-                    stats.aslreader_out_of_order_max = Some(
-                        stats.aslreader_out_of_order_max.map_or(duration, |prior_dur: DurOutOfOrderMax| prior_dur.max(duration)),
-                    );
-                }
-                previous = Some(dt);
             });
             if !matches!(dt_pass_filters(&dt, after, before), Result_Filter_DateTime2::InRange) {
                 continue;
             }
             summary_stat!({
                 let stats = &mut self.statistics;
+                if let Some(time) = previous_accepted.filter(|time| *time > dt) {
+                    stats.aslreader_out_of_order += 1;
+                    let duration = (time - dt).to_std().expect("backward timestamp jump is positive");
+                    stats.aslreader_out_of_order_max = stats.aslreader_out_of_order_max.max(Some(duration));
+                }
+                previous_accepted = Some(dt);
                 stats.aslreader_events_accepted += 1;
                 stats.aslreader_event_largest_accepted = stats
                     .aslreader_event_largest_accepted

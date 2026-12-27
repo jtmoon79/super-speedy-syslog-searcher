@@ -247,7 +247,7 @@ pub struct FixedStructReader {
     /// "high watermark" of `FixedStruct` stored in `self.cache_entries`
     pub(crate) entries_stored_highest: usize,
     pub(crate) entries_out_of_order: Count,
-    /// Largest backward timestamp jump between consecutive preprocessed entries.
+    /// Largest backward timestamp jump between consecutive accepted entries.
     pub(crate) out_of_order_max: DurOutOfOrderMaxOpt,
     /// Internal stats - hits of `self.cache_entries` in `find_entry*` functions.
     pub(super) entries_hits: Count,
@@ -1231,7 +1231,7 @@ impl FixedStructReader {
         let tv_offset: usize = fixedstruct_type.offset_tv();
         let slice_: &mut [u8] = &mut buffer[..tv_sz];
         let mut fo: FileOffset = 0;
-        let mut tv_pair_prev: Option<tv_pair_type> = None;
+        let mut tv_pair_prev_accepted: Option<tv_pair_type> = None;
         loop {
             // 2. jump to each offset, grab datetime bytes,
             let beg: FileOffset = fo + tv_offset as FileOffset;
@@ -1271,33 +1271,6 @@ impl FixedStructReader {
                 fo += entry_sz;
                 continue;
             }
-            summary_stat!(
-                if let Some(tv_pair_prev_) = tv_pair_prev {
-                    if tv_pair < tv_pair_prev_ {
-                        out_of_order += 1;
-                        let micros: i128 = (i128::from(tv_pair_prev_.0) - i128::from(tv_pair.0)) * 1_000_000
-                            + i128::from(tv_pair_prev_.1) - i128::from(tv_pair.1);
-                         if micros > 0 {
-                             if let (Ok(seconds), Ok(subsec_micros)) = (
-                                 u64::try_from(micros / 1_000_000),
-                                 u32::try_from(micros % 1_000_000),
-                             ) {
-                                let duration = DurOutOfOrderMax::new(seconds, subsec_micros * 1000);
-                                out_of_order_max = DurOutOfOrderMaxOpt::Some(
-                                    out_of_order_max.map_or(duration, |prior_dur: DurOutOfOrderMax| prior_dur.max(duration))
-                                );
-                            }
-                        }
-                        defo!(
-                            "out_of_order = {}; tv_pair = {:?}, tv_pair_prev = {:?}",
-                            out_of_order,
-                            tv_pair,
-                            tv_pair_prev_,
-                        );
-                    }
-                }
-            );
-            tv_pair_prev = Some(tv_pair);
             total_entries += 1;
             // 4. compare to time value filters
             if let Some(tv_filter) = tv_filter_after {
@@ -1320,6 +1293,29 @@ impl FixedStructReader {
             }
             // 5. save entries that pass the time value filters
             defo!("tv_pair {:?} @{} passes time value filters", tv_pair, fo);
+            summary_stat!({
+                if let Some(tv_pair_prev_) = tv_pair_prev_accepted && tv_pair < tv_pair_prev_ {
+                    out_of_order += 1;
+                    let micros: i128 = (i128::from(tv_pair_prev_.0) - i128::from(tv_pair.0)) * 1_000_000
+                        + i128::from(tv_pair_prev_.1) - i128::from(tv_pair.1);
+                    if micros > 0
+                        && let (Ok(seconds), Ok(subsec_micros)) = (
+                            u64::try_from(micros / 1_000_000),
+                            u32::try_from(micros % 1_000_000),
+                        )
+                    {
+                        let duration = DurOutOfOrderMax::new(seconds, subsec_micros * 1000);
+                        out_of_order_max = out_of_order_max.max(Some(duration));
+                    }
+                    defo!(
+                        "out_of_order = {}; tv_pair = {:?}, tv_pair_prev = {:?}",
+                        out_of_order,
+                        tv_pair,
+                        tv_pair_prev_,
+                    );
+                }
+                tv_pair_prev_accepted = Some(tv_pair);
+            });
             map_tv_pair_fo.insert(tv_pair, fo);
 
             fo += entry_sz;

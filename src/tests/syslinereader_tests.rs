@@ -207,27 +207,64 @@ fn test_new_SyslineReader_1() {
     new_SyslineReader(&NTF_LOG_EMPTY_FPATH, 1024, FO_P8);
 }
 
-#[test_case(&[(0, 100_000), (10, 90_250), (20, 110_000), (30, 80_500), (40, 79_000)], Some(DurOutOfOrderMax::from_millis(29_500)); "maximum consecutive jump")]
-#[test_case(&[(20, 110_000), (10, 80_000), (30, 79_000)], Some(DurOutOfOrderMax::from_secs(1)); "backward seek resets previous parse")]
-#[test_case(&[(10, 110_000), (10, 80_000), (20, 79_000)], Some(DurOutOfOrderMax::from_secs(1)); "equal offset ignored")]
-#[test_case(&[(30, 110_000), (20, 80_000), (10, 79_000)], None; "backward offsets only")]
-#[test_case(&[(0, 79_000), (10, 80_000), (20, 80_000)], None; "ordered and equal datetimes")]
-#[test_case(&[(0, 1), (10, 0)], Some(DurOutOfOrderMax::from_millis(1)); "millisecond")]
-#[test_case(&[], None; "empty")]
-fn test_syslinereader_out_of_order_max(parses: &[(FileOffset, u32)], expected_out_of_order_max: DurOutOfOrderMaxOpt) {
+#[test_case(&[(0, 100_000), (10, 90_250), (20, 110_000), (30, 80_500), (40, 79_000)], 3, Some(DurOutOfOrderMax::from_millis(29_500)); "maximum consecutive jump")]
+#[test_case(&[(0, 100_000), (10, 90_000), (20, 95_000)], 1, Some(DurOutOfOrderMax::from_secs(10)); "partial recovery")]
+#[test_case(&[(20, 110_000), (10, 80_000), (30, 79_000)], 1, Some(DurOutOfOrderMax::from_secs(31)); "ignore backward offset")]
+#[test_case(&[(10, 110_000), (10, 80_000), (20, 79_000)], 1, Some(DurOutOfOrderMax::from_secs(31)); "ignore equal offset")]
+#[test_case(&[(30, 110_000), (20, 80_000), (10, 79_000)], 0, None; "backward offsets only")]
+#[test_case(&[(0, 79_000), (10, 80_000), (20, 80_000)], 0, None; "ordered and equal datetimes")]
+#[test_case(&[(0, 1), (10, 0)], 1, Some(DurOutOfOrderMax::from_millis(1)); "millisecond")]
+#[test_case(&[], 0, None; "empty")]
+fn test_syslinereader_out_of_order_max(
+    parses: &[(FileOffset, u32)],
+    expected_count: Count,
+    expected_out_of_order_max: DurOutOfOrderMaxOpt,
+) {
     summary_stats_enable();
     let mut reader = new_SyslineReader(&NTF_LOG_EMPTY_FPATH, 1024, FO_0);
     assert_eq!(reader.summary().syslinereader_out_of_order_max, None);
     for &(offset, millis) in parses {
         let dt = ymdhmsn(&FO_0, 2020, 1, 1, 0, millis / 60_000, millis / 1000 % 60, i64::from(millis % 1000) * 1_000_000);
         reader.dt_first_last_update(&dt, offset);
+        reader.dt_accepted_out_of_order_update(&dt, offset);
     }
+    assert_eq!(reader.summary().syslinereader_datetime_out_of_order, expected_count);
     assert_eq!(reader.summary().syslinereader_out_of_order_max, expected_out_of_order_max);
     reader.clear_syslines();
+    assert_eq!(reader.summary().syslinereader_datetime_out_of_order, 0);
     assert_eq!(reader.summary().syslinereader_out_of_order_max, None);
-    let dt = ymdhms(&FO_0, 2020, 1, 1, 0, 0, 0);
-    reader.dt_first_last_update(&dt, 1000);
-    assert_eq!(reader.summary().syslinereader_out_of_order_max, None, "previous parse reset");
+    reader.dt_accepted_out_of_order_update(&ymdhms(&FO_0, 2020, 1, 1, 0, 0, 1), 0);
+    reader.dt_accepted_out_of_order_update(&ymdhms(&FO_0, 2020, 1, 1, 0, 0, 0), 1);
+    assert_eq!(reader.summary().syslinereader_out_of_order_max, Some(DurOutOfOrderMax::from_secs(1)));
+}
+
+#[test]
+fn test_syslinereader_out_of_order_cached_revisit() {
+    if !regex_id_compiled(REGEX_ID_NTF5) {
+        eprintln!("Regex #{} not compiled", REGEX_ID_NTF5);
+        return;
+    }
+    summary_stats_enable();
+    let file = create_temp_file(concat!(
+        "[20200113-08:00:00] first\n",
+        "[20200113-10:00:00] second\n",
+        "[20200113-09:00:00] third\n",
+    ));
+    let mut reader = new_SyslineReader(&ntf_fpath(&file), 1024, FO_0);
+    let find = |reader: &mut SyslineReader, offset| {
+        let ResultFindSysline::Found((next, _)) = reader.find_sysline_between_datetime_filters(offset, &None, &None) else {
+            panic!("expected sysline at {offset}");
+        };
+        next
+    };
+    let second = find(&mut reader, 0);
+    let third = find(&mut reader, second);
+    assert_eq!(find(&mut reader, 0), second);
+    assert_eq!(reader.summary().syslinereader_datetime_out_of_order, 0);
+    assert_eq!(reader.summary().syslinereader_out_of_order_max, None);
+    find(&mut reader, third);
+    assert_eq!(reader.summary().syslinereader_datetime_out_of_order, 1);
+    assert_eq!(reader.summary().syslinereader_out_of_order_max, Some(DurOutOfOrderMax::from_secs(3600)));
 }
 
 #[test]
