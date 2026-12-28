@@ -2079,6 +2079,12 @@ fn print_summary_opt_processed(
                     OPT_SUMMARY_PRINT_INDENT3, year
                 );
             }
+            if let Some(year) = summarysyslogprocessor.leap_day_year_from_mtime {
+                eprintln!(
+                    "{}estimated February 29 year: {} (later leap day was more than 25 hours after file modification time)",
+                    OPT_SUMMARY_PRINT_INDENT3, year
+                );
+            }
         }
         _ => {}
     }
