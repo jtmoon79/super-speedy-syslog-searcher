@@ -848,6 +848,36 @@ fn test_process_missing_year_out_of_order_max_uses_final_syslines(
     }
 }
 
+#[test_case(ymdhms0(2024, 1, 6, 0, 0, 0), Some(2020); "leap day after January mtime")]
+#[test_case(ymdhms0(2024, 2, 28, 10, 59, 59), Some(2020); "more than 25 hours after mtime")]
+#[test_case(ymdhms0(2024, 2, 28, 11, 0, 0), None; "exactly 25 hours after mtime")]
+#[test_case(ymdhms0(2024, 12, 31, 0, 0, 0), None; "leap day before mtime")]
+fn test_process_missing_year_leap_day_mtime(
+    mtime: DateTimeL,
+    inferred: Option<Year>,
+) {
+    summary_stats_enable();
+    let ntf = create_temp_file("Feb 28 12:00:00 before\nFeb 29 12:00:00 leap day\nJan 5 12:00:00 after\n");
+    let mut slp = new_SyslogProcessor(&ntf_fpath(&ntf), SZ);
+    assert_eq!(slp.process_missing_year(mtime.into()), FILEOK);
+
+    let year = inferred.unwrap_or(2024);
+    let mut offset = 0;
+    for expected in [
+        ymdhms0(year, 2, 28, 12, 0, 0),
+        ymdhms0(year, 2, 29, 12, 0, 0),
+        ymdhms0(2024, 1, 5, 12, 0, 0),
+    ] {
+        let ResultFindSysline::Found((next, syslinep)) = slp.find_sysline(offset) else {
+            panic!("expected sysline at {offset}");
+        };
+        assert_eq!(*syslinep.dt(), expected);
+        offset = next;
+    }
+    assert_eq!(slp.summary().syslogprocessor_missing_year, Some(2024));
+    assert_eq!(slp.summary().leap_day_year_from_mtime, inferred);
+}
+
 #[test_case(
     "Feb 29 12:00:00 first\nJan 5 12:00:00 next\nDec 31 12:00:00 end\nJan 1 12:00:00 start\n\
      Dec 31 12:00:00 end\nJan 1 12:00:00 start\nDec 31 12:00:00 end\n\
@@ -1565,6 +1595,7 @@ fn test_SyslogProcessor_summary_empty(
     },
     SummarySyslogProcessor {
         syslogprocessor_missing_year: None,
+        leap_day_year_from_mtime: None,
     }; "NTF5X4_PATH 0x64"
 )]
 fn test_Reader_summary(

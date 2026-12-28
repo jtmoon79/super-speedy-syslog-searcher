@@ -57,6 +57,7 @@ use crate::common::{
     FileType,
     FileTypeTextEncoding,
     PathId,
+    summary_stat,
     SYSLOG_SZ_MAX,
 };
 use crate::data::datetime::{
@@ -234,6 +235,7 @@ fn resolve_year(
     hint: YearHint,
     dt: &DateTimeL,
     next_in_file: Option<&DateTimeL>,
+    mtime: &DateTimeL,
 ) -> YearResolution {
     defn!("year_start={}, hint={:?}, dt={}, next_in_file={:?}", year_start, hint, dt, next_in_file);
     let year = hint.year();
@@ -255,9 +257,11 @@ fn resolve_year(
             defx!("return Retry({})", year - 1);
             return YearResolution::Retry(year - 1);
         }
-        // A second leap day across a rollover can have unobserved intervening years.
-        // Never remove a valid February 29 to retry it in a non-leap year.
-        if !matches!(hint, YearHint::InferFrom(_)) && let Some(earlier) = previous_leap_year(year) {
+        // A sparse log can skip intervening years. Keep the first valid leap
+        // day unless it also falls implausibly far beyond the file's mtime.
+        if (!matches!(hint, YearHint::InferFrom(_)) || *dt - *mtime > BACKWARDS_TIME_JUMP_MEANS_NEW_YEAR)
+            && let Some(earlier) = previous_leap_year(year)
+        {
             defx!("return Retry({})", earlier);
             return YearResolution::Retry(earlier);
         }
@@ -306,6 +310,8 @@ pub struct SyslogProcessor {
     /// Optional `Year` value used to start `process_missing_year()`.
     /// Only needed for syslog files with datetime format without a year.
     missing_year: Option<Year>,
+    /// Earlier leap year selected because the presumed February 29 was after `mtime`.
+    leap_day_year_from_mtime: Option<Year>,
     /// The last [`Error`], if any, as a `String`. Set by [`set_error`].
     ///
     /// Annoyingly, cannot [Clone or Copy `Error`].
@@ -343,6 +349,8 @@ impl Debug for SyslogProcessor {
 pub struct SummarySyslogProcessor {
     /// `SyslogProcessor::missing_year`
     pub syslogprocessor_missing_year: Option<Year>,
+    /// Earlier leap year inferred from the file modification time, if needed.
+    pub leap_day_year_from_mtime: Option<Year>,
 }
 
 impl SyslogProcessor {
@@ -437,6 +445,7 @@ impl SyslogProcessor {
             blockzero_analysis_done: false,
             drop_block_last: 0,
             missing_year: None,
+            leap_day_year_from_mtime: None,
             error: None,
         })
     }
@@ -670,6 +679,10 @@ impl SyslogProcessor {
     /// sysline belongs to the next year. Only a remaining discrepancy with
     /// the presumed year requires a restart from the end.
     ///
+    /// If the first valid _Feb 29_ precedes a backwards jump of more than
+    /// 25 hours and is also more than 25 hours after `mtime`, move it to
+    /// the previous leap year without changing the following timestamps.
+    ///
     /// After a restart or an accepted leap day, the starting year is fixed.
     /// [`YearHint::InferRolloverFrom`] then permits February 29 in a non-leap
     /// year's predecessor only across a rollover. If two valid leap days in
@@ -749,12 +762,15 @@ impl SyslogProcessor {
                 }
             };
             let dt = syslinep.dt();
-            match resolve_year(year_start, year_hint, dt, next_in_file.as_ref()) {
+            match resolve_year(year_start, year_hint, dt, next_in_file.as_ref(), &dt_mtime) {
                 YearResolution::Accept(resolved) => {
                     year = resolved;
                     year_start_fixed |= is_leap_day(dt);
                 }
                 YearResolution::Retry(earlier) => {
+                    summary_stat!(if !year_start_fixed && is_leap_day(dt) {
+                        self.leap_day_year_from_mtime = Some(earlier);
+                    });
                     year = earlier;
                     defo!("year updated {:?}", year);
                     self.syslinereader.remove_sysline(syslinep.fileoffset_begin());
@@ -1547,6 +1563,7 @@ impl SyslogProcessor {
 
         SummarySyslogProcessor {
             syslogprocessor_missing_year,
+            leap_day_year_from_mtime: self.leap_day_year_from_mtime,
         }
     }
 
