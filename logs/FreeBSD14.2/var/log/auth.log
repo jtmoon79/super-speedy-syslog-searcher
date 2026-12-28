@@ -1,0 +1,19 @@
+Dec 28 04:34:07  sshd[861]: Received disconnect from 172.16.19.4 port 35066:11: disconnected by user
+Dec 28 04:34:07  sshd[895]: Accepted publickey for root from 172.16.19.4 port 44038 ssh2: RSA SHA256:uLFwf5WlB1evttevkqQ+O8I3yWS5jpfdr0wmzQD3ISs
+Dec 28 04:34:07  sshd[895]: Received disconnect from 172.16.19.4 port 44038:11: disconnected by user
+Dec 28 04:34:07  sshd[895]: Disconnected from user root 172.16.19.4 port 44038
+Dec 28 04:34:28  sshd[825]: Received signal 15; terminating.
+Dec 28 04:36:02 vs15453 sshd[765]: Server listening on :: port 22.
+Dec 28 04:36:02 vs15453 sshd[765]: Server listening on 0.0.0.0 port 22.
+Dec 28 04:46:58 vs15453 sshd[803]: error: Fssh_kex_exchange_identification: read: Connection reset by peer
+Dec 28 04:46:58 vs15453 sshd[803]: Connection reset by 14.103.118.106 port 47020
+Dec 28 05:00:35 vs15453 sshd[826]: reverse mapping checking getaddrinfo for ip-112-74.4vendeta.com [78.128.112.74] failed.
+Dec 28 05:00:35 vs15453 sshd[826]: Connection closed by 78.128.112.74 port 49276 [preauth]
+Dec 28 05:35:29 vs15453 sshd[870]: reverse mapping checking getaddrinfo for 0017eeca575f.click-network.com [131.191.78.45] failed.
+Dec 28 05:35:36 vs15453 sshd[870]: Accepted keyboard-interactive/pam for root from 131.191.78.45 port 53889 ssh2
+Dec 28 05:52:41 vs15453 login[1567]: 2 LOGIN FAILURES ON pts/0
+Dec 28 05:52:41 vs15453 login[1567]: 2 LOGIN FAILURES ON pts/0, asdf
+Dec 28 05:52:46 vs15453 login[1567]: 2 LOGIN FAILURES ON pts/0
+Dec 28 05:52:46 vs15453 login[1567]: 2 LOGIN FAILURES ON pts/0, ert
+Dec 28 05:53:11 vs15453 login[1567]: 2 LOGIN FAILURES ON pts/0
+Dec 28 05:53:11 vs15453 login[1567]: 2 LOGIN FAILURES ON pts/0, rew

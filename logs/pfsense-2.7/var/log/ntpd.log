@@ -1,0 +1,46 @@
+Dec 28 06:13:04 pfSense ntpd[85411]: ntpd 4.2.8p17@1.4004-o Wed Nov 29 06:04:45 UTC 2023 (1): Starting
+Dec 28 06:13:04 pfSense ntpd[85411]: Command line: /usr/local/sbin/ntpd -g -q -c /dev/null 216.239.35.0 216.239.35.4 216.239.35.8 216.239.35.12
+Dec 28 06:13:04 pfSense ntpd[85411]: ----------------------------------------------------
+Dec 28 06:13:04 pfSense ntpd[85411]: ntp-4 is maintained by Network Time Foundation,
+Dec 28 06:13:04 pfSense ntpd[85411]: Inc. (NTF), a non-profit 501(c)(3) public-benefit
+Dec 28 06:13:04 pfSense ntpd[85411]: corporation.  Support and training for ntp-4 are
+Dec 28 06:13:04 pfSense ntpd[85411]: available at https://www.nwtime.org/support
+Dec 28 06:13:04 pfSense ntpd[85411]: ----------------------------------------------------
+Dec 28 06:13:04 pfSense ntpd[85411]: proto: precision = 0.750 usec (-20)
+Dec 28 06:13:04 pfSense ntpd[85411]: line 0 column 0 syntax error
+Dec 28 06:13:04 pfSense ntpd[85411]: basedate set to 2023-11-17
+Dec 28 06:13:04 pfSense ntpd[85411]: gps base set to 2023-11-19 (week 2289)
+Dec 28 06:13:04 pfSense ntpd[85411]: Listen and drop on 0 v6wildcard [::]:123
+Dec 28 06:13:04 pfSense ntpd[85411]: Listen and drop on 1 v4wildcard 0.0.0.0:123
+Dec 28 06:13:04 pfSense ntpd[85411]: Listen normally on 2 em0 [fe80::25e:edff:fe0e:4302%1]:123
+Dec 28 06:13:04 pfSense ntpd[85411]: Listen normally on 3 em0 206.206.103.65:123
+Dec 28 06:13:04 pfSense ntpd[85411]: Listen normally on 4 lo0 [::1]:123
+Dec 28 06:13:04 pfSense ntpd[85411]: Listen normally on 5 lo0 [fe80::1%3]:123
+Dec 28 06:13:04 pfSense ntpd[85411]: Listen normally on 6 lo0 127.0.0.1:123
+Dec 28 06:13:04 pfSense ntpd[85411]: Listening on routing socket on fd #27 for interface updates
+Dec 28 06:13:12 pfSense ntpd[85411]: ntpd: time slew +0.000960 s
+Dec 28 06:13:12 pfSense ntpd[85650]: ntpd 4.2.8p17@1.4004-o Wed Nov 29 06:04:45 UTC 2023 (1): Starting
+Dec 28 06:13:12 pfSense ntpd[85650]: Command line: /usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid
+Dec 28 06:13:12 pfSense ntpd[85650]: ----------------------------------------------------
+Dec 28 06:13:12 pfSense ntpd[85650]: ntp-4 is maintained by Network Time Foundation,
+Dec 28 06:13:12 pfSense ntpd[85650]: Inc. (NTF), a non-profit 501(c)(3) public-benefit
+Dec 28 06:13:12 pfSense ntpd[85650]: corporation.  Support and training for ntp-4 are
+Dec 28 06:13:12 pfSense ntpd[85650]: available at https://www.nwtime.org/support
+Dec 28 06:13:12 pfSense ntpd[85650]: ----------------------------------------------------
+Dec 28 06:13:12 pfSense ntpd[85766]: proto: precision = 0.998 usec (-20)
+Dec 28 06:13:12 pfSense ntpd[85766]: basedate set to 2023-11-17
+Dec 28 06:13:12 pfSense ntpd[85766]: gps base set to 2023-11-19 (week 2289)
+Dec 28 06:13:12 pfSense ntpd[85766]: Listen and drop on 0 v6wildcard [::]:123
+Dec 28 06:13:12 pfSense ntpd[85766]: Listen and drop on 1 v4wildcard 0.0.0.0:123
+Dec 28 06:13:12 pfSense ntpd[85766]: Listen normally on 2 em0 [fe80::25e:edff:fe0e:4302%1]:123
+Dec 28 06:13:12 pfSense ntpd[85766]: Listen normally on 3 em0 206.206.103.65:123
+Dec 28 06:13:12 pfSense ntpd[85766]: Listen normally on 4 lo0 [::1]:123
+Dec 28 06:13:12 pfSense ntpd[85766]: Listen normally on 5 lo0 [fe80::1%3]:123
+Dec 28 06:13:12 pfSense ntpd[85766]: Listen normally on 6 lo0 127.0.0.1:123
+Dec 28 06:13:12 pfSense ntpd[85766]: Listening on routing socket on fd #27 for interface updates
+Dec 28 06:13:12 pfSense ntpd[85766]: kernel reports TIME_ERROR: 0x41: Clock Unsynchronized
+Dec 28 06:13:12 pfSense ntpd[85766]: kernel reports TIME_ERROR: 0x41: Clock Unsynchronized
+Dec 28 06:13:17 pfSense ntpd[85766]: Soliciting pool server 2607:f710:35::29c:0:2
+Dec 28 06:14:20 pfSense ntpd[85766]: Soliciting pool server 2602:81c:1300::1
+Dec 28 06:15:27 pfSense ntpd[85766]: Soliciting pool server 2600:3c02::f03c:94ff:fee2:9c6a
+Dec 28 06:16:34 pfSense ntpd[85766]: Soliciting pool server 2607:f1c0:f075:9900::1

@@ -1,0 +1,162 @@
+Dec 28 04:41:49 vs15455 syslogd[863]: restart
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000000] Copyright (c) 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003,
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000000]     2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013,
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000000]     2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023,
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000000]     2024
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000000]     The NetBSD Foundation, Inc.  All rights reserved.
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000000] Copyright (c) 1982, 1986, 1989, 1991, 1993
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000000]     The Regents of the University of California.  All rights reserved.
+Dec 28 04:41:49 vs15455 /netbsd: 
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000000] NetBSD 10.1 (GENERIC) #0: Mon Dec 16 13:08:11 UTC 2024
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000000] 	mkrepro@mkrepro.NetBSD.org:/usr/src/sys/arch/amd64/compile/GENERIC
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000000] total memory = 1023 MB
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000000] avail memory = 962 MB
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000000] timecounter: Timecounters tick every 10.000 msec
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000000] Kernelized RAIDframe activated
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000000] timecounter: Timecounter "i8254" frequency 1193182 Hz quality 100
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] mainbus0 (root)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] ACPI: RSDP 0x00000000000F52B0 000014 (v00 BOCHS )
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] ACPI: RSDT 0x000000003FFE3BBC 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] ACPI: FACP 0x000000003FFE39A6 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] ACPI: DSDT 0x000000003FFDF040 004966 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] ACPI: FACS 0x000000003FFDF000 000040
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] ACPI: APIC 0x000000003FFE3A1A 000078 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] ACPI: SSDT 0x000000003FFE3A92 0000CA (v01 BOCHS  VMGENID  00000001 BXPC 00000001)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] ACPI: HPET 0x000000003FFE3B5C 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] ACPI: WAET 0x000000003FFE3B94 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] ACPI: 2 ACPI AML tables successfully acquired and loaded
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] ioapic0 at mainbus0 apid 0: pa 0xfec00000, version 0x11, 24 pins
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] cpu0 at mainbus0 apid 0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] cpu0: Use lfence to serialize rdtsc
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] cpu0: Intel Core Processor (Broadwell), id 0x306d2
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] cpu0: node 0, package 0, core 0, smt 0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] acpi0 at mainbus0: Intel ACPICA 20221020
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] acpi0: X/RSDT: OemId <BOCHS ,BXPC    ,00000001>, AslId <BXPC,00000001>
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] LNKS: ACPI: Found matching pin for 0.1.INTA at func 3: 9
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] LNKD: ACPI: Found matching pin for 0.1.INTD at func 2: 11
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] LNKC: ACPI: Found matching pin for 0.3.INTA at func 0: 11
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] LNKB: ACPI: Found matching pin for 0.10.INTA at func 0: 10
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] LNKB: ACPI: Found matching pin for 0.18.INTA at func 0: 10
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] LNKB: ACPI: Found matching pin for 0.30.INTA at func 0: 10
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] LNKC: ACPI: Found matching pin for 0.31.INTA at func 0: 11
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] acpi0: SCI interrupting at int 9
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] acpi0: fixed power button present
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0000040] timecounter: Timecounter "ACPI-Fast" frequency 3579545 Hz quality 1000
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0530177] hpet0 at acpi0: high precision event timer (mem 0xfed00000-0xfed00400)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0530177] timecounter: Timecounter "hpet0" frequency 100000000 Hz quality 2000
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] qemufwcfg0 at acpi0 (FWCF, QEMU0002): io 0x510-0x51b
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] qemufwcfg0: <QEMU>
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] pckbc1 at acpi0 (KBD, PNP0303) (kbd port): io 0x60,0x64 irq 1
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] pckbc2 at acpi0 (MOU, PNP0F13) (aux port): irq 12
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] fdc0 at acpi0 (FDC0, PNP0700): io 0x3f2-0x3f5,0x3f7 irq 6 drq 2
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] acpivmgenid0 at acpi0 (VGEN, QEMUVGID): ACPI VM Generation ID
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] acpivmgenid0: paddr=0x3ffff028
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] acpivmgenid0: initial: d64dac081a594749ac8d5fbf5614a7a3
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] ACPI: Enabled 3 GPEs in block 00 to 0F
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] pckbd0 at pckbc1 (kbd slot)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] pckbc1: using irq 1 for kbd slot
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] wskbd0 at pckbd0: console keyboard
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] pms0 at pckbc1 (aux slot)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] pckbc1: using irq 12 for aux slot
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] wsmouse0 at pms0 mux 0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] pci0 at mainbus0 bus 0: configuration mode 1
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] pci0: i/o space, memory space enabled, rd/line, rd/mult, wr/inv ok
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] pchb0 at pci0 dev 0 function 0: Intel 82441FX (PMC) PCI and Memory Controller (rev. 0x02)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] pcib0 at pci0 dev 1 function 0: Intel 82371SB (PIIX3) PCI-ISA Bridge (rev. 0x00)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] piixide0 at pci0 dev 1 function 1: Intel 82371SB IDE Interface (PIIX3) (rev. 0x00)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] piixide0: bus-master DMA support present
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] piixide0: primary channel wired to compatibility mode
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] piixide0: primary channel interrupting at ioapic0 pin 14
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] atabus0 at piixide0 channel 0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] piixide0: secondary channel wired to compatibility mode
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] piixide0: secondary channel interrupting at ioapic0 pin 15
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] atabus1 at piixide0 channel 1
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] uhci0 at pci0 dev 1 function 2: Intel 82371SB (PIIX3) USB Host Controller (rev. 0x01)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] uhci0: interrupting at ioapic0 pin 11
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] usb0 at uhci0: USB revision 1.0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] piixpm0 at pci0 dev 1 function 3: Intel 82371AB (PIIX4) Power Management Controller (rev. 0x03)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] timecounter: Timecounter "piixpm0" frequency 3579545 Hz quality 1000
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] piixpm0: 24-bit timer
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] piixpm0: interrupting at ioapic0 pin 9
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] iic0 at piixpm0 port 0: I2C bus
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] vga0 at pci0 dev 2 function 0: vendor 1234 product 1111 (rev. 0x02)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] wsdisplay0 at vga0 kbdmux 1: console (80x25, vt100 emulation), using wskbd0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] wsmux1: connecting to wsdisplay0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] drm at vga0 not configured
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio0 at pci0 dev 3 function 0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio0: memory balloon device (id 5, rev. 0x00)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] viomb0 at virtio0: features: 0x10000000<INDIRECT_DESC>
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio0: allocated 8192 byte for virtqueue 0 for inflate, size 128
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio0: allocated 8192 byte for virtqueue 1 for deflate, size 128
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio0: interrupting at ioapic0 pin 11
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio1 at pci0 dev 10 function 0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio1: block device (id 2, rev. 0x00)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] ld0 at virtio1: features: 0x10000a54<INDIRECT_DESC,CONFIG_WCE,FLUSH,BLK_SIZE,GEOMETRY,SEG_MAX>
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] ld0: Unknown SIZE_MAX, assuming 65536
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] ld0: max 254 segs of max 65536 bytes
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio1: allocated 1060864 byte for virtqueue 0 for I/O request, size 256
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio1: using 1048576 byte (65536 entries) indirect descriptors
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio1: config interrupting at msix0 vec 0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio1: queues interrupting at msix0 vec 1
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] ld0: 20480 MB, 16383 cyl, 16 head, 63 sec, 512 bytes/sect x 41943040 sectors
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio2 at pci0 dev 18 function 0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio2: network device (id 1, rev. 0x00)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] vioif0 at virtio2: features: 0x31870020<EVENT_IDX,INDIRECT_DESC,NOTIFY_ON_EMPTY,CTRL_MAC,CTRL_RX,CTRL_VQ,STATUS,MAC>
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] vioif0: Ethernet address 00:d2:48:be:ac:4a
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio2: allocated 65536 byte for virtqueue 0 for rx0, size 1024
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio2: using 32768 byte (2048 entries) indirect descriptors
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio2: allocated 20480 byte for virtqueue 1 for tx0, size 256
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio2: using 8192 byte (512 entries) indirect descriptors
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio2: allocated 8192 byte for virtqueue 2 for control, size 64
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio2: config interrupting at msix1 vec 0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio2: queues interrupting at msix1 vec 1
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] ppb0 at pci0 dev 30 function 0: Red Hat Qemu PCI-PCI (rev. 0x00)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] pci1 at ppb0 bus 1
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] pci1: i/o space, memory space enabled
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] ppb1 at pci1 dev 28 function 0: Red Hat Qemu PCI-PCI (rev. 0x00)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] pci2 at ppb1 bus 2
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] pci2: i/o space, memory space enabled
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio3 at pci1 dev 29 function 0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio3: entropy device (id 4, rev. 0x00)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] viornd0 at virtio3: features: 0x10000000<INDIRECT_DESC>
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio3: allocated 8192 byte for virtqueue 0 for Entropy request, size 8
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] virtio3: interrupting at ioapic0 pin 11
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] ppb2 at pci0 dev 31 function 0: Red Hat Qemu PCI-PCI (rev. 0x00)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] pci3 at ppb2 bus 3
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] pci3: i/o space, memory space enabled
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] isa0 at pcib0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] attimer0 at isa0 port 0x40-0x43
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] pcppi0 at isa0 port 0x61
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] spkr0 at pcppi0: PC Speaker
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] wsbell at spkr0 not configured
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] midi0 at pcppi0: PC speaker
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] sysbeep0 at pcppi0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] attimer0: attached to pcppi0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] acpicpu0 at cpu0: ACPI CPU
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] acpicpu0: C1: HLT, lat   0 us, pow     0 mW
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] vmt0 at cpu0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] vmt0: UUID: 13535a97-1761-445c-9b7f-4ce77550d80c
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] vmware: open failed, eax=0xffffffff, ecx=0x1e, edx=0x5658
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] vmt0: autoconfiguration error: failed to open backdoor RPC channel (TCLO protocol)
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] timecounter: Timecounter "clockinterrupt" frequency 100 Hz quality 0
+Dec 28 04:41:49 vs15455 /netbsd: [   1.0541164] IPsec: Initialized Security Association Processing.
+Dec 28 04:41:49 vs15455 /netbsd: [   1.2643154] uhub0 at usb0: NetBSD (0x0000) UHCI root hub (0x0000), class 9/0, rev 1.00/1.00, addr 1
+Dec 28 04:41:49 vs15455 /netbsd: [   1.2643154] uhub0: 2 ports with 2 removable, self powered
+Dec 28 04:41:49 vs15455 /netbsd: [   2.9542798] uhidev0 at uhub0 port 1 configuration 1 interface 0
+Dec 28 04:41:49 vs15455 /netbsd: [   2.9542798] uhidev0: QEMU (0x0627) QEMU USB Tablet (0x0001), rev 2.00/0.00, addr 2, iclass 3/0
+Dec 28 04:41:49 vs15455 /netbsd: [   2.9642961] ums0 at uhidev0: 5 buttons and Z dir
+Dec 28 04:41:49 vs15455 /netbsd: [   2.9642961] wsmouse1 at ums0 mux 0
+Dec 28 04:41:49 vs15455 /netbsd: [   4.2443370] atapibus0 at atabus1: 2 targets
+Dec 28 04:41:49 vs15455 /netbsd: [   4.2542876] cd0 at atapibus0 drive 0: <QEMU DVD-ROM, QM00003, 2.5+> cdrom removable
+Dec 28 04:41:49 vs15455 /netbsd: [   4.2542876] cd0: 32-bit data port
+Dec 28 04:41:49 vs15455 /netbsd: [   4.2542876] cd0: drive supports PIO mode 4, DMA mode 2, Ultra-DMA mode 5 (Ultra/100)
+Dec 28 04:41:49 vs15455 /netbsd: [   4.2542876] cd0(piixide0:1:0): using PIO mode 4, DMA mode 2 (using DMA)
+Dec 28 04:41:49 vs15455 /netbsd: [   4.2542876] swwdog0: software watchdog initialized
+Dec 28 04:41:49 vs15455 /netbsd: [   4.2542876] WARNING: 1 error while detecting hardware; check system log.
+Dec 28 04:41:49 vs15455 /netbsd: [   4.2542876] boot device: ld0
+Dec 28 04:41:49 vs15455 /netbsd: [   4.2542876] root on ld0a dumps on ld0b
+Dec 28 04:41:49 vs15455 /netbsd: [   4.2642891] root file system type: ffs
+Dec 28 04:41:49 vs15455 /netbsd: [   4.2642891] kern.module.path=/stand/amd64/10.1/modules
+Dec 28 04:41:49 vs15455 root: /etc/rc: WARNING: No swap space configured!
+Dec 28 04:41:50 vs15455 savecore: /dev/rld0b: Device not configured
+Dec 28 05:00:00 vs15455 syslogd[863]: restart

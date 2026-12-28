@@ -1,0 +1,130 @@
+Dec 28 04:41:05 vs15454 syslogd[36584]: start
+Dec 28 04:41:05 vs15454 /bsd: OpenBSD 7.9 (GENERIC.MP) #449: Wed May  6 13:17:25 MDT 2026
+Dec 28 04:41:05 vs15454 /bsd:     deraadt@amd64.openbsd.org:/usr/src/sys/arch/amd64/compile/GENERIC.MP
+Dec 28 04:41:05 vs15454 /bsd: real mem = 1056808960 (1007MB)
+Dec 28 04:41:05 vs15454 /bsd: avail mem = 997355520 (951MB)
+Dec 28 04:41:05 vs15454 /bsd: random: good seed from bootblocks
+Dec 28 04:41:05 vs15454 /bsd: mpath0 at root
+Dec 28 04:41:05 vs15454 /bsd: scsibus0 at mpath0: 256 targets
+Dec 28 04:41:05 vs15454 /bsd: mainbus0 at root
+Dec 28 04:41:05 vs15454 /bsd: bios0 at mainbus0: SMBIOS rev. 2.8 @ 0xf52f0 (9 entries)
+Dec 28 04:41:05 vs15454 /bsd: bios0: vendor SeaBIOS version "rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org" date 04/01/2014
+Dec 28 04:41:05 vs15454 /bsd: bios0: QEMU Standard PC (i440FX + PIIX, 1996)
+Dec 28 04:41:05 vs15454 /bsd: acpi0 at bios0: ACPI 1.0
+Dec 28 04:41:05 vs15454 /bsd: acpi0: sleep states S5
+Dec 28 04:41:05 vs15454 /bsd: acpi0: tables DSDT FACP APIC SSDT HPET WAET
+Dec 28 04:41:05 vs15454 /bsd: acpi0: wakeup devices
+Dec 28 04:41:05 vs15454 /bsd: acpitimer0 at acpi0: 3579545 Hz, 24 bits
+Dec 28 04:41:05 vs15454 /bsd: acpimadt0 at acpi0 addr 0xfee00000: PC-AT compat
+Dec 28 04:41:05 vs15454 /bsd: cpu0 at mainbus0: apid 0 (boot processor)
+Dec 28 04:41:05 vs15454 /bsd: cpu0: Intel Core Processor (Broadwell), 2400.30 MHz, 06-3d-02
+Dec 28 04:41:05 vs15454 /bsd: cpu0: cpuid 1 edx=78bfbff<FPU,VME,DE,PSE,TSC,MSR,PAE,MCE,CX8,APIC,SEP,MTRR,PGE,MCA,CMOV,PAT,PSE36,CFLUSH,MMX,FXSR,SSE,SSE2> ecx=f7fa3203<SSE3,PCLMUL,SSSE3,FMA3,CX16,PCID,SSE4.1,SSE4.2,x2APIC,MOVBE,POPCNT,DEADLINE,AES,XSAVE,AVX,F16C,RDRAND,HV>
+Dec 28 04:41:05 vs15454 /bsd: cpu0: cpuid 6 eax=4<ARAT>
+Dec 28 04:41:05 vs15454 /bsd: cpu0: cpuid 7.0 ebx=1c0fb9<FSGSBASE,BMI1,HLE,AVX2,SMEP,BMI2,ERMS,INVPCID,RTM,RDSEED,ADX,SMAP>
+Dec 28 04:41:05 vs15454 /bsd: cpu0: cpuid d.1 eax=1<XSAVEOPT>
+Dec 28 04:41:05 vs15454 /bsd: cpu0: cpuid 80000001 edx=28100800<NXE,RDTSCP,LONG> ecx=121<LAHF,ABM,3DNOWP>
+Dec 28 04:41:05 vs15454 /bsd: cpu0: MELTDOWN
+Dec 28 04:41:05 vs15454 /bsd: cpu0: 32KB 64b/line 8-way D-cache, 32KB 64b/line 8-way I-cache, 4MB 64b/line 16-way L2 cache, 16MB 64b/line 16-way L3 cache
+Dec 28 04:41:05 vs15454 /bsd: cpu0: smt 0, core 0, package 0, type P
+Dec 28 04:41:05 vs15454 /bsd: mtrr: Pentium Pro MTRR support, 8 var ranges, 88 fixed ranges
+Dec 28 04:41:05 vs15454 /bsd: cpu0: apic clock running at 1000MHz
+Dec 28 04:41:05 vs15454 /bsd: ioapic0 at mainbus0: apid 0 pa 0xfec00000, version 11, 24 pins
+Dec 28 04:41:05 vs15454 /bsd: acpihpet0 at acpi0: 100000000 Hz
+Dec 28 04:41:05 vs15454 /bsd: acpiprt0 at acpi0: bus 0 (PCI0)
+Dec 28 04:41:05 vs15454 /bsd: "ACPI0006" at acpi0 not configured
+Dec 28 04:41:05 vs15454 /bsd: acpipci0 at acpi0 PCI0
+Dec 28 04:41:05 vs15454 /bsd: "PNP0A06" at acpi0 not configured
+Dec 28 04:41:05 vs15454 last message repeated 2 times
+Dec 28 04:41:05 vs15454 /bsd: "QEMU0002" at acpi0 not configured
+Dec 28 04:41:05 vs15454 /bsd: "PNP0303" at acpi0 not configured
+Dec 28 04:41:05 vs15454 /bsd: "PNP0F13" at acpi0 not configured
+Dec 28 04:41:05 vs15454 /bsd: acpicmos0 at acpi0
+Dec 28 04:41:05 vs15454 /bsd: "ACPI0010" at acpi0 not configured
+Dec 28 04:41:05 vs15454 /bsd: "QEMUVGID" at acpi0 not configured
+Dec 28 04:41:05 vs15454 /bsd: acpicpu0 at acpi0: C1(@1 halt!)
+Dec 28 04:41:05 vs15454 /bsd: cpu0: using Broadwell MDS workaround
+Dec 28 04:41:05 vs15454 /bsd: pvbus0 at mainbus0: KVM
+Dec 28 04:41:05 vs15454 /bsd: pvclock0 at pvbus0
+Dec 28 04:41:05 vs15454 /bsd: pci0 at mainbus0 bus 0
+Dec 28 04:41:05 vs15454 /bsd: pchb0 at pci0 dev 0 function 0 "Intel 82441FX" rev 0x02
+Dec 28 04:41:05 vs15454 /bsd: pcib0 at pci0 dev 1 function 0 "Intel 82371SB ISA" rev 0x00
+Dec 28 04:41:05 vs15454 /bsd: pciide0 at pci0 dev 1 function 1 "Intel 82371SB IDE" rev 0x00: DMA, channel 0 wired to compatibility, channel 1 wired to compatibility
+Dec 28 04:41:05 vs15454 /bsd: pciide0: channel 0 disabled (no drives)
+Dec 28 04:41:05 vs15454 /bsd: atapiscsi0 at pciide0 channel 1 drive 0
+Dec 28 04:41:05 vs15454 /bsd: scsibus1 at atapiscsi0: 2 targets
+Dec 28 04:41:05 vs15454 /bsd: cd0 at scsibus1 targ 0 lun 0: <QEMU, QEMU DVD-ROM, 2.5+> removable
+Dec 28 04:41:05 vs15454 /bsd: cd0(pciide0:1:0): using PIO mode 4, DMA mode 2
+Dec 28 04:41:05 vs15454 /bsd: uhci0 at pci0 dev 1 function 2 "Intel 82371SB USB" rev 0x01: apic 0 int 11
+Dec 28 04:41:05 vs15454 /bsd: piixpm0 at pci0 dev 1 function 3 "Intel 82371AB Power" rev 0x03: apic 0 int 9
+Dec 28 04:41:05 vs15454 /bsd: iic0 at piixpm0
+Dec 28 04:41:05 vs15454 /bsd: vga1 at pci0 dev 2 function 0 "Bochs VGA" rev 0x02
+Dec 28 04:41:05 vs15454 /bsd: wsdisplay0 at vga1 mux 1: console (80x25, vt100 emulation)
+Dec 28 04:41:05 vs15454 /bsd: wsdisplay0: screen 1-5 added (80x25, vt100 emulation)
+Dec 28 04:41:05 vs15454 /bsd: virtio0 at pci0 dev 3 function 0 "Qumranet Virtio Memory Balloon" rev 0x00
+Dec 28 04:41:05 vs15454 /bsd: viomb0 at virtio0
+Dec 28 04:41:05 vs15454 /bsd: virtio0: msix shared
+Dec 28 04:41:05 vs15454 /bsd: virtio1 at pci0 dev 10 function 0 "Qumranet Virtio Storage" rev 0x00
+Dec 28 04:41:05 vs15454 /bsd: vioblk0 at virtio1
+Dec 28 04:41:05 vs15454 /bsd: virtio1: msix per-VQ
+Dec 28 04:41:05 vs15454 /bsd: scsibus2 at vioblk0: 1 targets
+Dec 28 04:41:05 vs15454 /bsd: sd0 at scsibus2 targ 0 lun 0: <VirtIO, Block Device, >
+Dec 28 04:41:05 vs15454 /bsd: sd0: 20480MB, 512 bytes/sector, 41943040 sectors
+Dec 28 04:41:05 vs15454 /bsd: virtio2 at pci0 dev 18 function 0 "Qumranet Virtio Network" rev 0x00
+Dec 28 04:41:05 vs15454 /bsd: vio0 at virtio2: 1 queue, address 00:40:c3:c9:fa:05, mtu 1500
+Dec 28 04:41:05 vs15454 /bsd: virtio2: msix per-VQ
+Dec 28 04:41:05 vs15454 /bsd: ppb0 at pci0 dev 30 function 0 "Red Hat Qemu PCI-PCI" rev 0x00
+Dec 28 04:41:05 vs15454 /bsd: pci1 at ppb0 bus 1
+Dec 28 04:41:05 vs15454 /bsd: ppb1 at pci1 dev 28 function 0 "Red Hat Qemu PCI-PCI" rev 0x00
+Dec 28 04:41:05 vs15454 /bsd: pci2 at ppb1 bus 2
+Dec 28 04:41:05 vs15454 /bsd: virtio3 at pci1 dev 29 function 0 "Qumranet Virtio RNG" rev 0x00
+Dec 28 04:41:05 vs15454 /bsd: viornd0 at virtio3
+Dec 28 04:41:05 vs15454 /bsd: virtio3: msix per-VQ
+Dec 28 04:41:05 vs15454 /bsd: ppb2 at pci0 dev 31 function 0 "Red Hat Qemu PCI-PCI" rev 0x00
+Dec 28 04:41:05 vs15454 /bsd: pci3 at ppb2 bus 3
+Dec 28 04:41:05 vs15454 /bsd: isa0 at pcib0
+Dec 28 04:41:05 vs15454 /bsd: isadma0 at isa0
+Dec 28 04:41:05 vs15454 /bsd: fdc0 at isa0 port 0x3f0/6 irq 6 drq 2
+Dec 28 04:41:05 vs15454 /bsd: pckbc0 at isa0 port 0x60/5 irq 1 irq 12
+Dec 28 04:41:05 vs15454 /bsd: pckbd0 at pckbc0 (kbd slot)
+Dec 28 04:41:05 vs15454 /bsd: wskbd0 at pckbd0: console keyboard, using wsdisplay0
+Dec 28 04:41:05 vs15454 /bsd: pms0 at pckbc0 (aux slot)
+Dec 28 04:41:05 vs15454 /bsd: wsmouse0 at pms0 mux 0
+Dec 28 04:41:05 vs15454 /bsd: pcppi0 at isa0 port 0x61
+Dec 28 04:41:05 vs15454 /bsd: spkr0 at pcppi0
+Dec 28 04:41:05 vs15454 /bsd: usb0 at uhci0: USB revision 1.0
+Dec 28 04:41:05 vs15454 /bsd: uhub0 at usb0 configuration 1 interface 0 "Intel UHCI root hub" rev 1.00/1.00 addr 1
+Dec 28 04:41:05 vs15454 /bsd: uhidev0 at uhub0 port 1 configuration 1 interface 0 "QEMU QEMU USB Tablet" rev 2.00/0.00 addr 2
+Dec 28 04:41:05 vs15454 /bsd: uhidev0: iclass 3/0
+Dec 28 04:41:05 vs15454 /bsd: ums0 at uhidev0: 5 buttons, Z dir
+Dec 28 04:41:05 vs15454 /bsd: wsmouse1 at ums0 mux 0
+Dec 28 04:41:05 vs15454 /bsd: vscsi0 at root
+Dec 28 04:41:05 vs15454 /bsd: scsibus3 at vscsi0: 256 targets
+Dec 28 04:41:05 vs15454 /bsd: softraid0 at root
+Dec 28 04:41:05 vs15454 /bsd: scsibus4 at softraid0: 256 targets
+Dec 28 04:41:05 vs15454 /bsd: root on sd0a (f6a77471660bdf1f.a) swap on sd0b dump on sd0b
+Dec 28 04:41:05 vs15454 /bsd: WARNING: / was not properly unmounted
+Dec 28 04:41:05 vs15454 /bsd: fd0 at fdc0 drive 1: density unknown
+Dec 28 04:41:05 vs15454 ntpd[17288]: /var/db/ntpd.drift is empty
+Dec 28 04:41:07 vs15454 savecore: /dev/sd0b: Device not configured
+Dec 28 04:41:51 vs15454 reorder_kernel: kernel relinking done
+Dec 28 04:46:08 vs15454 ntpd[1959]: constraint 9.9.9.9; terminated with signal 13 (Broken pipe)
+Dec 28 05:00:01 vs15454 syslogd[36584]: restart
+Dec 28 05:01:14 vs15454 ntpd[1959]: constraint 9.9.9.9; terminated with signal 13 (Broken pipe)
+Dec 28 05:16:15 vs15454 ntpd[1959]: constraint 9.9.9.9; terminated with signal 13 (Broken pipe)
+Dec 28 05:31:15 vs15454 ntpd[1959]: constraint 9.9.9.9; terminated with signal 13 (Broken pipe)
+Dec 28 05:37:42 vs15454 pkg_add: Added updatedb-0p0
+Dec 28 05:37:42 vs15454 pkg_add: Added quirks-7.194
+Dec 28 05:37:43 vs15454 pkg_add: Added nghttp2-1.68.1
+Dec 28 05:37:43 vs15454 pkg_add: Added nghttp3-1.15.0
+Dec 28 05:37:43 vs15454 pkg_add: Added ngtcp2-1.22.1
+Dec 28 05:37:45 vs15454 pkg_add: Added curl-8.22.0
+Dec 28 05:37:49 vs15454 pkg_add: Added libiconv-1.19
+Dec 28 05:37:50 vs15454 pkg_add: Added gettext-runtime-1.0
+Dec 28 05:37:51 vs15454 pkg_add: Added bash-5.3.9
+Dec 28 05:42:00 vs15454 pkg_add: Added tree-0.62
+Dec 28 05:46:16 vs15454 ntpd[1959]: constraint 9.9.9.9; terminated with signal 13 (Broken pipe)
+Dec 28 05:47:08 vs15454 useradd[93731]: new group added: name=foo, gid=1000
+Dec 28 05:47:08 vs15454 useradd[93731]: new user added: name=foo, uid=1000, gid=1000, home=/home/foo, shell=/bin/ksh
+Dec 28 05:49:38 vs15454 login: 1 LOGIN FAILURE ON ttyp0
+Dec 28 05:50:28 vs15454 login: 3 LOGIN FAILURES ON ttyp0
+Dec 28 05:50:36 vs15454 login: 1 LOGIN FAILURE ON ttyp0

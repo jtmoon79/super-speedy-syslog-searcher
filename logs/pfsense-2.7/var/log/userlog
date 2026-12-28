@@ -1,0 +1,14 @@
+2023-12-06 21:09:49 [root:groupadd] cyrus(60)
+2023-12-06 21:09:49 [root:useradd] cyrus(60):cyrus(60):the cyrus mail server:/nonexistent:/usr/sbin/nologin
+2023-12-06 21:09:52 [root:groupadd] messagebus(556)
+2023-12-06 21:09:52 [root:useradd] messagebus(556):messagebus(556):D-BUS Daemon User:/nonexistent:/usr/sbin/nologin
+2023-12-06 21:09:54 [root:groupadd] openvpn(301)
+2023-12-06 21:09:54 [root:useradd] openvpn(301):openvpn(301):OpenVPN pseudo-user:/nonexistent:/usr/sbin/nologin
+2023-12-06 21:09:54 [root:groupadd] dhcpd(136)
+2023-12-06 21:09:54 [root:useradd] dhcpd(136):dhcpd(136):ISC DHCP daemon:/nonexistent:/usr/sbin/nologin
+2026-12-28 06:13:04 [unknown:groupadd] all(1998)
+2026-12-28 06:13:04 [unknown:usermod] root(0):wheel(0):Charlie &:/root:/bin/sh
+2026-12-28 06:13:04 [unknown:useradd] admin(0):wheel(0):System Administrator:/root:/etc/rc.initial
+2026-12-28 06:13:04 [unknown:useradd] admin(0) home /root made
+2026-12-28 06:13:04 [unknown:groupmod] all(1998)
+2026-12-28 06:13:04 [unknown:groupadd] admins(1999)

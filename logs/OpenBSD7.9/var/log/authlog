@@ -1,0 +1,201 @@
+2026-12-28T05:00:01.352Z vs15454 newsyslog[7859]: logfile turned over
+Dec 28 05:02:13 vs15454 sshd-session[11690]: Connection closed by 94.158.58.71 port 20002 [preauth]
+Dec 28 05:04:40 vs15454 sshd-session[34414]: Failed password for root from 20.243.208.191 port 36640 ssh2
+Dec 28 05:04:40 vs15454 sshd-session[34414]: Received disconnect from 20.243.208.191 port 36640:11:  [preauth]
+Dec 28 05:04:40 vs15454 sshd-session[34414]: Disconnected from authenticating user root 20.243.208.191 port 36640 [preauth]
+Dec 28 05:04:41 vs15454 sshd-session[93529]: Invalid user sftpuser from 20.243.208.191 port 36648
+Dec 28 05:04:41 vs15454 sshd-session[93529]: Failed password for invalid user sftpuser from 20.243.208.191 port 36648 ssh2
+Dec 28 05:04:41 vs15454 sshd-session[93529]: Received disconnect from 20.243.208.191 port 36648:11:  [preauth]
+Dec 28 05:04:41 vs15454 sshd-session[93529]: Disconnected from invalid user sftpuser 20.243.208.191 port 36648 [preauth]
+Dec 28 05:04:42 vs15454 sshd-session[83204]: Invalid user debian from 20.243.208.191 port 36654
+Dec 28 05:04:43 vs15454 sshd-session[83204]: Failed password for invalid user debian from 20.243.208.191 port 36654 ssh2
+Dec 28 05:04:43 vs15454 sshd-session[83204]: Received disconnect from 20.243.208.191 port 36654:11:  [preauth]
+Dec 28 05:04:43 vs15454 sshd-session[83204]: Disconnected from invalid user debian 20.243.208.191 port 36654 [preauth]
+Dec 28 05:04:44 vs15454 sshd-session[96948]: Invalid user paul from 20.243.208.191 port 58234
+Dec 28 05:04:44 vs15454 sshd-session[96948]: Failed password for invalid user paul from 20.243.208.191 port 58234 ssh2
+Dec 28 05:04:44 vs15454 sshd-session[96948]: Received disconnect from 20.243.208.191 port 58234:11:  [preauth]
+Dec 28 05:04:44 vs15454 sshd-session[96948]: Disconnected from invalid user paul 20.243.208.191 port 58234 [preauth]
+Dec 28 05:04:44 vs15454 sshd[46455]: srclimit_penalise: 20.243.208.191/32: activating ipv4 penalty of 15.889 seconds for penalty: failed authentication
+Dec 28 05:15:11 vs15454 sshd-session[74210]: Failed password for root from 20.243.208.191 port 51910 ssh2
+Dec 28 05:15:11 vs15454 sshd-session[74210]: Received disconnect from 20.243.208.191 port 51910:11:  [preauth]
+Dec 28 05:15:11 vs15454 sshd-session[74210]: Disconnected from authenticating user root 20.243.208.191 port 51910 [preauth]
+Dec 28 05:15:12 vs15454 sshd-session[87795]: Invalid user noc from 20.243.208.191 port 51922
+Dec 28 05:15:12 vs15454 sshd-session[87795]: Failed password for invalid user noc from 20.243.208.191 port 51922 ssh2
+Dec 28 05:15:12 vs15454 sshd-session[87795]: Received disconnect from 20.243.208.191 port 51922:11:  [preauth]
+Dec 28 05:15:12 vs15454 sshd-session[87795]: Disconnected from invalid user noc 20.243.208.191 port 51922 [preauth]
+Dec 28 05:15:13 vs15454 sshd-session[68687]: Invalid user adit from 20.243.208.191 port 41262
+Dec 28 05:15:14 vs15454 sshd-session[68687]: Failed password for invalid user adit from 20.243.208.191 port 41262 ssh2
+Dec 28 05:15:14 vs15454 sshd-session[68687]: Received disconnect from 20.243.208.191 port 41262:11:  [preauth]
+Dec 28 05:15:14 vs15454 sshd-session[68687]: Disconnected from invalid user adit 20.243.208.191 port 41262 [preauth]
+Dec 28 05:15:15 vs15454 sshd-session[31594]: Invalid user mo from 20.243.208.191 port 41268
+Dec 28 05:15:15 vs15454 sshd-session[31594]: Failed password for invalid user mo from 20.243.208.191 port 41268 ssh2
+Dec 28 05:15:15 vs15454 sshd-session[31594]: Received disconnect from 20.243.208.191 port 41268:11:  [preauth]
+Dec 28 05:15:15 vs15454 sshd-session[31594]: Disconnected from invalid user mo 20.243.208.191 port 41268 [preauth]
+Dec 28 05:15:15 vs15454 sshd[46455]: srclimit_penalise: 20.243.208.191/32: activating ipv4 penalty of 15.894 seconds for penalty: failed authentication
+Dec 28 05:17:43 vs15454 sshd-session[79163]: Invalid user nodeuser from 104.248.6.99 port 56636
+Dec 28 05:17:43 vs15454 sshd-session[79163]: Failed password for invalid user nodeuser from 104.248.6.99 port 56636 ssh2
+Dec 28 05:17:43 vs15454 sshd-session[79163]: Received disconnect from 104.248.6.99 port 56636:11:  [preauth]
+Dec 28 05:17:43 vs15454 sshd-session[79163]: Disconnected from invalid user nodeuser 104.248.6.99 port 56636 [preauth]
+Dec 28 05:17:44 vs15454 sshd-session[42504]: Invalid user bun from 104.248.6.99 port 56652
+Dec 28 05:17:44 vs15454 sshd-session[42504]: Failed password for invalid user bun from 104.248.6.99 port 56652 ssh2
+Dec 28 05:17:44 vs15454 sshd-session[42504]: Received disconnect from 104.248.6.99 port 56652:11:  [preauth]
+Dec 28 05:17:44 vs15454 sshd-session[42504]: Disconnected from invalid user bun 104.248.6.99 port 56652 [preauth]
+Dec 28 05:17:45 vs15454 sshd-session[24285]: Invalid user foundry from 104.248.6.99 port 56666
+Dec 28 05:17:45 vs15454 sshd-session[24285]: Failed password for invalid user foundry from 104.248.6.99 port 56666 ssh2
+Dec 28 05:17:45 vs15454 sshd-session[24285]: Received disconnect from 104.248.6.99 port 56666:11:  [preauth]
+Dec 28 05:17:45 vs15454 sshd-session[24285]: Disconnected from invalid user foundry 104.248.6.99 port 56666 [preauth]
+Dec 28 05:17:46 vs15454 sshd-session[42815]: Invalid user azureuser from 104.248.6.99 port 56670
+Dec 28 05:17:46 vs15454 sshd-session[42815]: Failed password for invalid user azureuser from 104.248.6.99 port 56670 ssh2
+Dec 28 05:17:46 vs15454 sshd-session[42815]: Received disconnect from 104.248.6.99 port 56670:11:  [preauth]
+Dec 28 05:17:46 vs15454 sshd-session[42815]: Disconnected from invalid user azureuser 104.248.6.99 port 56670 [preauth]
+Dec 28 05:17:46 vs15454 sshd[46455]: srclimit_penalise: 104.248.6.99/32: activating ipv4 penalty of 16.937 seconds for penalty: failed authentication
+Dec 28 05:24:32 vs15454 sshd-session[73775]: Invalid user hspark from 203.25.210.146 port 40170
+Dec 28 05:24:33 vs15454 sshd-session[73775]: Failed password for invalid user hspark from 203.25.210.146 port 40170 ssh2
+Dec 28 05:24:33 vs15454 sshd-session[73775]: Received disconnect from 203.25.210.146 port 40170:11: Bye Bye [preauth]
+Dec 28 05:24:33 vs15454 sshd-session[73775]: Disconnected from invalid user hspark 203.25.210.146 port 40170 [preauth]
+Dec 28 05:25:06 vs15454 sshd-session[61438]: Invalid user elise from 20.243.208.191 port 46874
+Dec 28 05:25:07 vs15454 sshd-session[61438]: Failed password for invalid user elise from 20.243.208.191 port 46874 ssh2
+Dec 28 05:25:07 vs15454 sshd-session[61438]: Received disconnect from 20.243.208.191 port 46874:11:  [preauth]
+Dec 28 05:25:07 vs15454 sshd-session[61438]: Disconnected from invalid user elise 20.243.208.191 port 46874 [preauth]
+Dec 28 05:25:08 vs15454 sshd-session[16209]: Failed password for root from 20.243.208.191 port 46880 ssh2
+Dec 28 05:25:08 vs15454 sshd-session[16209]: Failed password for root from 20.243.208.191 port 46880 ssh2
+Dec 28 05:25:08 vs15454 sshd-session[16209]: Received disconnect from 20.243.208.191 port 46880:11:  [preauth]
+Dec 28 05:25:08 vs15454 sshd-session[16209]: Disconnected from authenticating user root 20.243.208.191 port 46880 [preauth]
+Dec 28 05:25:09 vs15454 sshd-session[23194]: Invalid user jay from 20.243.208.191 port 46894
+Dec 28 05:25:10 vs15454 sshd-session[23194]: Failed password for invalid user jay from 20.243.208.191 port 46894 ssh2
+Dec 28 05:25:10 vs15454 sshd-session[23194]: Received disconnect from 20.243.208.191 port 46894:11:  [preauth]
+Dec 28 05:25:10 vs15454 sshd-session[23194]: Disconnected from invalid user jay 20.243.208.191 port 46894 [preauth]
+Dec 28 05:27:07 vs15454 sshd-session[69601]: Failed password for root from 104.248.6.99 port 52882 ssh2
+Dec 28 05:27:07 vs15454 sshd-session[69601]: Received disconnect from 104.248.6.99 port 52882:11:  [preauth]
+Dec 28 05:27:07 vs15454 sshd-session[69601]: Disconnected from authenticating user root 104.248.6.99 port 52882 [preauth]
+Dec 28 05:27:08 vs15454 sshd-session[21850]: Invalid user morteza from 104.248.6.99 port 52890
+Dec 28 05:27:08 vs15454 sshd-session[21850]: Failed password for invalid user morteza from 104.248.6.99 port 52890 ssh2
+Dec 28 05:27:08 vs15454 sshd-session[21850]: Received disconnect from 104.248.6.99 port 52890:11:  [preauth]
+Dec 28 05:27:08 vs15454 sshd-session[21850]: Disconnected from invalid user morteza 104.248.6.99 port 52890 [preauth]
+Dec 28 05:27:09 vs15454 sshd-session[13561]: Failed password for root from 104.248.6.99 port 53192 ssh2
+Dec 28 05:27:09 vs15454 sshd-session[13561]: Received disconnect from 104.248.6.99 port 53192:11:  [preauth]
+Dec 28 05:27:09 vs15454 sshd-session[13561]: Disconnected from authenticating user root 104.248.6.99 port 53192 [preauth]
+Dec 28 05:27:10 vs15454 sshd-session[85788]: Invalid user nick from 104.248.6.99 port 53200
+Dec 28 05:27:10 vs15454 sshd-session[85788]: Failed password for invalid user nick from 104.248.6.99 port 53200 ssh2
+Dec 28 05:27:10 vs15454 sshd-session[85788]: Received disconnect from 104.248.6.99 port 53200:11:  [preauth]
+Dec 28 05:27:10 vs15454 sshd-session[85788]: Disconnected from invalid user nick 104.248.6.99 port 53200 [preauth]
+Dec 28 05:27:10 vs15454 sshd[46455]: srclimit_penalise: 104.248.6.99/32: activating ipv4 penalty of 16.834 seconds for penalty: failed authentication
+Dec 28 05:30:49 vs15454 sshd-session[41035]: Invalid user tomcat from 193.24.211.213 port 59937
+Dec 28 05:30:49 vs15454 sshd-session[41035]: Failed password for invalid user tomcat from 193.24.211.213 port 59937 ssh2
+Dec 28 05:30:49 vs15454 sshd-session[41035]: Received disconnect from 193.24.211.213 port 59937:11: Client disconnecting normally [preauth]
+Dec 28 05:30:49 vs15454 sshd-session[41035]: Disconnected from invalid user tomcat 193.24.211.213 port 59937 [preauth]
+Dec 28 05:34:39 vs15454 sshd-session[43588]: Invalid user administrator from 203.25.210.146 port 33422
+Dec 28 05:34:39 vs15454 sshd-session[43588]: Failed password for invalid user administrator from 203.25.210.146 port 33422 ssh2
+Dec 28 05:34:39 vs15454 sshd-session[43588]: Received disconnect from 203.25.210.146 port 33422:11: Bye Bye [preauth]
+Dec 28 05:34:39 vs15454 sshd-session[43588]: Disconnected from invalid user administrator 203.25.210.146 port 33422 [preauth]
+Dec 28 05:34:51 vs15454 sshd-session[93491]: Invalid user camila from 104.248.6.99 port 47760
+Dec 28 05:34:51 vs15454 sshd-session[93491]: Failed password for invalid user camila from 104.248.6.99 port 47760 ssh2
+Dec 28 05:34:51 vs15454 sshd-session[93491]: Received disconnect from 104.248.6.99 port 47760:11:  [preauth]
+Dec 28 05:34:51 vs15454 sshd-session[93491]: Disconnected from invalid user camila 104.248.6.99 port 47760 [preauth]
+Dec 28 05:34:52 vs15454 sshd-session[2156]: Invalid user ubuntu from 104.248.6.99 port 47766
+Dec 28 05:34:52 vs15454 sshd-session[2156]: Failed password for invalid user ubuntu from 104.248.6.99 port 47766 ssh2
+Dec 28 05:34:52 vs15454 sshd-session[2156]: Received disconnect from 104.248.6.99 port 47766:11:  [preauth]
+Dec 28 05:34:52 vs15454 sshd-session[2156]: Disconnected from invalid user ubuntu 104.248.6.99 port 47766 [preauth]
+Dec 28 05:34:53 vs15454 sshd-session[66693]: Invalid user ec2-user from 104.248.6.99 port 47774
+Dec 28 05:34:53 vs15454 sshd-session[66693]: Failed password for invalid user ec2-user from 104.248.6.99 port 47774 ssh2
+Dec 28 05:34:53 vs15454 sshd-session[66693]: Received disconnect from 104.248.6.99 port 47774:11:  [preauth]
+Dec 28 05:34:53 vs15454 sshd-session[66693]: Disconnected from invalid user ec2-user 104.248.6.99 port 47774 [preauth]
+Dec 28 05:34:54 vs15454 sshd-session[16621]: Invalid user deployer from 104.248.6.99 port 47776
+Dec 28 05:34:54 vs15454 sshd-session[16621]: Failed password for invalid user deployer from 104.248.6.99 port 47776 ssh2
+Dec 28 05:34:55 vs15454 sshd-session[16621]: Received disconnect from 104.248.6.99 port 47776:11:  [preauth]
+Dec 28 05:34:55 vs15454 sshd-session[16621]: Disconnected from invalid user deployer 104.248.6.99 port 47776 [preauth]
+Dec 28 05:34:55 vs15454 sshd[46455]: srclimit_penalise: 104.248.6.99/32: activating ipv4 penalty of 16.909 seconds for penalty: failed authentication
+Dec 28 05:35:47 vs15454 sshd-session[31241]: Failed password for root from 20.243.208.191 port 55052 ssh2
+Dec 28 05:35:47 vs15454 sshd-session[31241]: Received disconnect from 20.243.208.191 port 55052:11:  [preauth]
+Dec 28 05:35:47 vs15454 sshd-session[31241]: Disconnected from authenticating user root 20.243.208.191 port 55052 [preauth]
+Dec 28 05:35:48 vs15454 sshd-session[40928]: Invalid user admin from 20.243.208.191 port 55068
+Dec 28 05:35:48 vs15454 sshd-session[40928]: Failed password for invalid user admin from 20.243.208.191 port 55068 ssh2
+Dec 28 05:35:48 vs15454 sshd-session[40928]: Received disconnect from 20.243.208.191 port 55068:11:  [preauth]
+Dec 28 05:35:48 vs15454 sshd-session[40928]: Disconnected from invalid user admin 20.243.208.191 port 55068 [preauth]
+Dec 28 05:35:49 vs15454 sshd-session[97486]: Invalid user ryan from 20.243.208.191 port 55080
+Dec 28 05:35:49 vs15454 sshd-session[97486]: Failed password for invalid user ryan from 20.243.208.191 port 55080 ssh2
+Dec 28 05:35:49 vs15454 sshd-session[97486]: Received disconnect from 20.243.208.191 port 55080:11:  [preauth]
+Dec 28 05:35:49 vs15454 sshd-session[97486]: Disconnected from invalid user ryan 20.243.208.191 port 55080 [preauth]
+Dec 28 05:35:51 vs15454 sshd-session[34089]: Failed password for root from 20.243.208.191 port 55092 ssh2
+Dec 28 05:35:51 vs15454 sshd-session[34089]: Received disconnect from 20.243.208.191 port 55092:11:  [preauth]
+Dec 28 05:35:51 vs15454 sshd-session[34089]: Disconnected from authenticating user root 20.243.208.191 port 55092 [preauth]
+Dec 28 05:35:51 vs15454 sshd[46455]: srclimit_penalise: 20.243.208.191/32: activating ipv4 penalty of 15.870 seconds for penalty: failed authentication
+Dec 28 05:37:33 vs15454 sshd-session[46824]: Accepted password for root from 131.191.78.45 port 53922 ssh2
+Dec 28 05:40:12 vs15454 sshd-session[72562]: Accepted password for root from 131.191.78.45 port 53892 ssh2
+Dec 28 05:40:12 vs15454 sshd-session[43799]: Received disconnect from 131.191.78.45 port 53892:11: disconnected by user
+Dec 28 05:40:12 vs15454 sshd-session[43799]: Disconnected from user root 131.191.78.45 port 53892
+Dec 28 05:40:20 vs15454 sshd-session[10235]: Accepted password for root from 131.191.78.45 port 53878 ssh2
+Dec 28 05:40:20 vs15454 sshd-session[58399]: Received disconnect from 131.191.78.45 port 53878:11: disconnected by user
+Dec 28 05:40:20 vs15454 sshd-session[58399]: Disconnected from user root 131.191.78.45 port 53878
+Dec 28 05:42:10 vs15454 sshd[46455]: Timeout before authentication for connection from 203.25.210.146 to 206.206.103.65, pid = 74074
+Dec 28 05:42:57 vs15454 sshd-session[94981]: Invalid user feedback from 104.248.6.99 port 37884
+Dec 28 05:42:57 vs15454 sshd-session[94981]: Failed password for invalid user feedback from 104.248.6.99 port 37884 ssh2
+Dec 28 05:42:57 vs15454 sshd-session[94981]: Received disconnect from 104.248.6.99 port 37884:11:  [preauth]
+Dec 28 05:42:57 vs15454 sshd-session[94981]: Disconnected from invalid user feedback 104.248.6.99 port 37884 [preauth]
+Dec 28 05:42:58 vs15454 sshd-session[60757]: Invalid user radio from 104.248.6.99 port 37898
+Dec 28 05:42:58 vs15454 sshd-session[60757]: Failed password for invalid user radio from 104.248.6.99 port 37898 ssh2
+Dec 28 05:42:58 vs15454 sshd-session[60757]: Received disconnect from 104.248.6.99 port 37898:11:  [preauth]
+Dec 28 05:42:58 vs15454 sshd-session[60757]: Disconnected from invalid user radio 104.248.6.99 port 37898 [preauth]
+Dec 28 05:42:59 vs15454 sshd-session[59991]: Failed password for root from 104.248.6.99 port 37910 ssh2
+Dec 28 05:42:59 vs15454 sshd-session[59991]: Received disconnect from 104.248.6.99 port 37910:11:  [preauth]
+Dec 28 05:42:59 vs15454 sshd-session[59991]: Disconnected from authenticating user root 104.248.6.99 port 37910 [preauth]
+Dec 28 05:43:00 vs15454 sshd-session[94322]: Invalid user mohsen from 104.248.6.99 port 54344
+Dec 28 05:43:00 vs15454 sshd-session[94322]: Failed password for invalid user mohsen from 104.248.6.99 port 54344 ssh2
+Dec 28 05:43:00 vs15454 sshd-session[94322]: Received disconnect from 104.248.6.99 port 54344:11:  [preauth]
+Dec 28 05:43:00 vs15454 sshd-session[94322]: Disconnected from invalid user mohsen 104.248.6.99 port 54344 [preauth]
+Dec 28 05:43:00 vs15454 sshd[46455]: srclimit_penalise: 104.248.6.99/32: activating ipv4 penalty of 16.882 seconds for penalty: failed authentication
+Dec 28 05:44:30 vs15454 sshd-session[23020]: Failed password for root from 131.191.78.45 port 53954 ssh2
+Dec 28 05:44:31 vs15454 last message repeated 2 times
+Dec 28 05:44:31 vs15454 sshd-session[23020]: Connection closed by authenticating user root 131.191.78.45 port 53954 [preauth]
+Dec 28 05:45:37 vs15454 sshd-session[86924]: Failed password for root from 203.25.210.146 port 39546 ssh2
+Dec 28 05:45:40 vs15454 sshd-session[86924]: Received disconnect from 203.25.210.146 port 39546:11: Bye Bye [preauth]
+Dec 28 05:45:40 vs15454 sshd-session[86924]: Disconnected from authenticating user root 203.25.210.146 port 39546 [preauth]
+Dec 28 05:46:14 vs15454 sshd-session[27290]: Invalid user maj from 20.243.208.191 port 57570
+Dec 28 05:46:14 vs15454 sshd-session[27290]: Failed password for invalid user maj from 20.243.208.191 port 57570 ssh2
+Dec 28 05:46:14 vs15454 sshd-session[27290]: Received disconnect from 20.243.208.191 port 57570:11:  [preauth]
+Dec 28 05:46:14 vs15454 sshd-session[27290]: Disconnected from invalid user maj 20.243.208.191 port 57570 [preauth]
+Dec 28 05:46:16 vs15454 sshd-session[46109]: Invalid user oem from 20.243.208.191 port 57584
+Dec 28 05:46:16 vs15454 sshd-session[46109]: Failed password for invalid user oem from 20.243.208.191 port 57584 ssh2
+Dec 28 05:46:16 vs15454 sshd-session[46109]: Received disconnect from 20.243.208.191 port 57584:11:  [preauth]
+Dec 28 05:46:16 vs15454 sshd-session[46109]: Disconnected from invalid user oem 20.243.208.191 port 57584 [preauth]
+Dec 28 05:46:17 vs15454 sshd-session[94768]: Invalid user leonardo from 20.243.208.191 port 57596
+Dec 28 05:46:17 vs15454 sshd-session[94768]: Failed password for invalid user leonardo from 20.243.208.191 port 57596 ssh2
+Dec 28 05:46:17 vs15454 sshd-session[94768]: Received disconnect from 20.243.208.191 port 57596:11:  [preauth]
+Dec 28 05:46:17 vs15454 sshd-session[94768]: Disconnected from invalid user leonardo 20.243.208.191 port 57596 [preauth]
+Dec 28 05:46:18 vs15454 sshd-session[52837]: Invalid user ubuntu from 20.243.208.191 port 57610
+Dec 28 05:46:18 vs15454 sshd-session[52837]: Failed password for invalid user ubuntu from 20.243.208.191 port 57610 ssh2
+Dec 28 05:46:19 vs15454 sshd-session[52837]: Received disconnect from 20.243.208.191 port 57610:11:  [preauth]
+Dec 28 05:46:19 vs15454 sshd-session[52837]: Disconnected from invalid user ubuntu 20.243.208.191 port 57610 [preauth]
+Dec 28 05:46:19 vs15454 sshd[46455]: srclimit_penalise: 20.243.208.191/32: activating ipv4 penalty of 15.879 seconds for penalty: failed authentication
+Dec 28 05:48:18 vs15454 su: BAD SU foo to root on /dev/ttyp0
+Dec 28 05:48:41 vs15454 su: BAD SU foo to adfs on /dev/ttyp0
+Dec 28 05:48:43 vs15454 su: BAD SU foo to asdf on /dev/ttyp0
+Dec 28 05:48:45 vs15454 last message repeated 2 times
+Dec 28 05:48:45 vs15454 su: BAD SU foo to asd on /dev/ttyp0
+Dec 28 05:48:46 vs15454 su: BAD SU foo to sf on /dev/ttyp0
+Dec 28 05:48:46 vs15454 su: BAD SU foo to das on /dev/ttyp0
+Dec 28 05:48:46 vs15454 su: BAD SU foo to f on /dev/ttyp0
+Dec 28 05:48:47 vs15454 su: BAD SU foo to f on /dev/ttyp0
+Dec 28 05:48:47 vs15454 su: BAD SU foo to asf on /dev/ttyp0
+Dec 28 05:48:48 vs15454 su: BAD SU foo to ds on /dev/ttyp0
+Dec 28 05:48:48 vs15454 su: BAD SU foo to asd on /dev/ttyp0
+Dec 28 05:48:48 vs15454 su: BAD SU foo to fd on /dev/ttyp0
+Dec 28 05:48:49 vs15454 su: BAD SU foo to dsfd on /dev/ttyp0
+Dec 28 05:48:49 vs15454 su: BAD SU foo to f on /dev/ttyp0
+Dec 28 05:48:50 vs15454 su: BAD SU foo to as on /dev/ttyp0
+Dec 28 05:48:50 vs15454 su: BAD SU foo to f on /dev/ttyp0
+Dec 28 05:48:55 vs15454 login: invalid flag ?
+Dec 28 05:49:31 vs15454 last message repeated 2 times
+Dec 28 05:50:14 vs15454 last message repeated 2 times
+Dec 28 05:50:18 vs15454 sshd-session[66729]: Invalid user ftpuser2 from 104.248.6.99 port 43552
+Dec 28 05:50:18 vs15454 sshd-session[66729]: Failed password for invalid user ftpuser2 from 104.248.6.99 port 43552 ssh2
+Dec 28 05:50:19 vs15454 sshd-session[66729]: Received disconnect from 104.248.6.99 port 43552:11:  [preauth]
+Dec 28 05:50:19 vs15454 sshd-session[66729]: Disconnected from invalid user ftpuser2 104.248.6.99 port 43552 [preauth]
+Dec 28 05:50:19 vs15454 sshd-session[2088]: Invalid user edwin from 104.248.6.99 port 52004
+Dec 28 05:50:19 vs15454 sshd-session[2088]: Failed password for invalid user edwin from 104.248.6.99 port 52004 ssh2
+Dec 28 05:50:20 vs15454 sshd-session[2088]: Received disconnect from 104.248.6.99 port 52004:11:  [preauth]
+Dec 28 05:50:20 vs15454 sshd-session[2088]: Disconnected from invalid user edwin 104.248.6.99 port 52004 [preauth]
+Dec 28 05:50:21 vs15454 sshd-session[83443]: Failed password for root from 104.248.6.99 port 52008 ssh2
+Dec 28 05:50:21 vs15454 sshd-session[83443]: Failed password for root from 104.248.6.99 port 52008 ssh2
+Dec 28 05:50:21 vs15454 sshd-session[83443]: Received disconnect from 104.248.6.99 port 52008:11:  [preauth]
+Dec 28 05:50:21 vs15454 sshd-session[83443]: Disconnected from authenticating user root 104.248.6.99 port 52008 [preauth]

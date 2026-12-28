@@ -1,0 +1,8 @@
+Dec 28 06:13:21 pfSense login[75900]: login on ttyv0 as root
+Dec 28 06:13:21 pfSense sshguard[77803]: Now monitoring attacks.
+Dec 28 06:13:43 pfSense sshd[46778]: Server listening on :: port 22.
+Dec 28 06:13:43 pfSense sshd[46778]: Server listening on 0.0.0.0 port 22.
+Dec 28 06:14:05 pfSense sshd[47431]: Connection closed by 131.191.78.45 port 53938 [preauth]
+Dec 28 06:14:05 pfSense sshguard[77803]: Attack from "131.191.78.45" on service SSH with danger 2.
+Dec 28 06:14:40 pfSense sshd[47589]: fatal: Timeout before authentication for 131.191.78.45 port 53962
+Dec 28 06:14:56 pfSense sshd[67827]: Accepted keyboard-interactive/pam for root from 131.191.78.45 port 53904 ssh2

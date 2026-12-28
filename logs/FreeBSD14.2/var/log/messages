@@ -1,0 +1,137 @@
+Dec 28 04:34:28  kernel: .
+Dec 28 04:34:28  syslogd: exiting on signal 15
+Dec 28 04:35:00 vs15453 syslogd: kernel boot file is /boot/kernel/kernel
+Dec 28 04:35:00 vs15453 kernel: ---<<BOOT>>---
+Dec 28 04:35:00 vs15453 kernel: Copyright (c) 1992-2023 The FreeBSD Project.
+Dec 28 04:35:00 vs15453 kernel: Copyright (c) 1979, 1980, 1983, 1986, 1988, 1989, 1991, 1992, 1993, 1994
+Dec 28 04:35:00 vs15453 kernel: 	The Regents of the University of California. All rights reserved.
+Dec 28 04:35:00 vs15453 kernel: FreeBSD is a registered trademark of The FreeBSD Foundation.
+Dec 28 04:35:00 vs15453 kernel: FreeBSD 14.2-RELEASE releng/14.2-n269506-c8918d6c7412 GENERIC amd64
+Dec 28 04:35:00 vs15453 kernel: FreeBSD clang version 18.1.6 (https://github.com/llvm/llvm-project.git llvmorg-18.1.6-0-g1118c2e05e67)
+Dec 28 04:35:00 vs15453 kernel: VT(vga): text 80x25
+Dec 28 04:35:00 vs15453 kernel: CPU: Intel Core Processor (Broadwell) (2400.09-MHz K8-class CPU)
+Dec 28 04:35:00 vs15453 kernel:   Origin="GenuineIntel"  Id=0x306d2  Family=0x6  Model=0x3d  Stepping=2
+Dec 28 04:35:00 vs15453 kernel:   Features=0x783fbff<FPU,VME,DE,PSE,TSC,MSR,PAE,MCE,CX8,APIC,SEP,MTRR,PGE,MCA,CMOV,PAT,PSE36,MMX,FXSR,SSE,SSE2>
+Dec 28 04:35:00 vs15453 kernel:   Features2=0xfffa3203<SSE3,PCLMULQDQ,SSSE3,FMA,CX16,PCID,SSE4.1,SSE4.2,x2APIC,MOVBE,POPCNT,TSCDLT,AESNI,XSAVE,OSXSAVE,AVX,F16C,RDRAND,HV>
+Dec 28 04:35:00 vs15453 kernel:   AMD Features=0x28100800<SYSCALL,NX,RDTSCP,LM>
+Dec 28 04:35:00 vs15453 kernel:   AMD Features2=0x121<LAHF,ABM,Prefetch>
+Dec 28 04:35:00 vs15453 kernel:   Structured Extended Features=0x1c0fb9<FSGSBASE,BMI1,HLE,AVX2,SMEP,BMI2,ERMS,INVPCID,RTM,RDSEED,ADX,SMAP>
+Dec 28 04:35:00 vs15453 kernel:   XSAVE Features=0x1<XSAVEOPT>
+Dec 28 04:35:00 vs15453 kernel: Hypervisor: Origin = "KVMKVMKVM"
+Dec 28 04:35:00 vs15453 kernel: real memory  = 1073741824 (1024 MB)
+Dec 28 04:35:00 vs15453 kernel: avail memory = 1003241472 (956 MB)
+Dec 28 04:35:00 vs15453 kernel: Event timer "LAPIC" quality 600
+Dec 28 04:35:00 vs15453 kernel: ACPI APIC Table: <BOCHS  BXPC    >
+Dec 28 04:35:00 vs15453 kernel: random: registering fast source Intel Secure Key RNG
+Dec 28 04:35:00 vs15453 kernel: random: fast provider: "Intel Secure Key RNG"
+Dec 28 04:35:00 vs15453 kernel: random: unblocking device.
+Dec 28 04:35:00 vs15453 kernel: ioapic0 <Version 1.1> irqs 0-23
+Dec 28 04:35:00 vs15453 kernel: random: entropy device external interface
+Dec 28 04:35:00 vs15453 kernel: kbd1 at kbdmux0
+Dec 28 04:35:00 vs15453 kernel: vtvga0: <VT VGA driver>
+Dec 28 04:35:00 vs15453 kernel: kvmclock0: <KVM paravirtual clock>
+Dec 28 04:35:00 vs15453 kernel: Timecounter "kvmclock" frequency 1000000000 Hz quality 975
+Dec 28 04:35:00 vs15453 kernel: kvmclock0: registered as a time-of-day clock, resolution 0.000001s
+Dec 28 04:35:00 vs15453 kernel: smbios0: <System Management BIOS> at iomem 0xf52d0-0xf52ee
+Dec 28 04:35:00 vs15453 kernel: smbios0: Version: 2.8, BCD Revision: 2.8
+Dec 28 04:35:00 vs15453 kernel: aesni0: <AES-CBC,AES-CCM,AES-GCM,AES-ICM,AES-XTS>
+Dec 28 04:35:00 vs15453 kernel: acpi0: <BOCHS BXPC>
+Dec 28 04:35:00 vs15453 kernel: acpi0: Power Button (fixed)
+Dec 28 04:35:00 vs15453 kernel: cpu0: <ACPI CPU> on acpi0
+Dec 28 04:35:00 vs15453 kernel: atrtc0: <AT realtime clock> port 0x70-0x77 irq 8 on acpi0
+Dec 28 04:35:00 vs15453 kernel: atrtc0: registered as a time-of-day clock, resolution 1.000000s
+Dec 28 04:35:00 vs15453 kernel: Event timer "RTC" frequency 32768 Hz quality 0
+Dec 28 04:35:00 vs15453 kernel: hpet0: <High Precision Event Timer> iomem 0xfed00000-0xfed003ff on acpi0
+Dec 28 04:35:00 vs15453 kernel: Timecounter "HPET" frequency 100000000 Hz quality 950
+Dec 28 04:35:00 vs15453 kernel: Timecounter "ACPI-fast" frequency 3579545 Hz quality 900
+Dec 28 04:35:00 vs15453 kernel: acpi_timer0: <24-bit timer at 3.579545MHz> port 0x608-0x60b on acpi0
+Dec 28 04:35:00 vs15453 kernel: pcib0: <ACPI Host-PCI bridge> port 0xcf8-0xcff on acpi0
+Dec 28 04:35:00 vs15453 kernel: pci0: <ACPI PCI bus> on pcib0
+Dec 28 04:35:00 vs15453 kernel: isab0: <PCI-ISA bridge> at device 1.0 on pci0
+Dec 28 04:35:00 vs15453 kernel: isa0: <ISA bus> on isab0
+Dec 28 04:35:00 vs15453 kernel: atapci0: <Intel PIIX3 WDMA2 controller> port 0x1f0-0x1f7,0x3f6,0x170-0x177,0x376,0xf120-0xf12f at device 1.1 on pci0
+Dec 28 04:35:00 vs15453 kernel: ata0: <ATA channel> at channel 0 on atapci0
+Dec 28 04:35:00 vs15453 kernel: ata1: <ATA channel> at channel 1 on atapci0
+Dec 28 04:35:00 vs15453 kernel: uhci0: <Intel 82371SB (PIIX3) USB controller> port 0xf100-0xf11f irq 11 at device 1.2 on pci0
+Dec 28 04:35:00 vs15453 kernel: usbus0 on uhci0
+Dec 28 04:35:00 vs15453 kernel: pci0: <bridge> at device 1.3 (no driver attached)
+Dec 28 04:35:00 vs15453 kernel: vgapci0: <VGA-compatible display> mem 0xfc000000-0xfcffffff,0xfea50000-0xfea50fff at device 2.0 on pci0
+Dec 28 04:35:00 vs15453 kernel: vgapci0: Boot video device
+Dec 28 04:35:00 vs15453 kernel: virtio_pci0: <VirtIO PCI (legacy) Balloon adapter> port 0xf080-0xf0bf mem 0xfea51000-0xfea51fff,0xfd600000-0xfd603fff irq 11 at device 3.0 on pci0
+Dec 28 04:35:00 vs15453 kernel: vtballoon0: <VirtIO Balloon Adapter> on virtio_pci0
+Dec 28 04:35:00 vs15453 kernel: virtio_pci1: <VirtIO PCI (legacy) Block adapter> port 0xf000-0xf07f mem 0xfea52000-0xfea52fff,0xfd604000-0xfd607fff irq 10 at device 10.0 on pci0
+Dec 28 04:35:00 vs15453 kernel: vtblk0: <VirtIO Block Adapter> on virtio_pci1
+Dec 28 04:35:00 vs15453 kernel: vtblk0: 20480MB (41943040 512 byte sectors)
+Dec 28 04:35:00 vs15453 kernel: virtio_pci2: <VirtIO PCI (legacy) Network adapter> port 0xf0c0-0xf0ff mem 0xfea53000-0xfea53fff,0xfd608000-0xfd60bfff irq 10 at device 18.0 on pci0
+Dec 28 04:35:00 vs15453 kernel: vtnet0: <VirtIO Networking Adapter> on virtio_pci2
+Dec 28 04:35:00 vs15453 kernel: vtnet0: Ethernet address: 00:98:17:93:fe:87
+Dec 28 04:35:00 vs15453 kernel: vtnet0: netmap queues/slots: TX 1/256, RX 1/512
+Dec 28 04:35:00 vs15453 kernel: 000.000084 [ 452] vtnet_netmap_attach       vtnet attached txq=1, txd=256 rxq=1, rxd=512
+Dec 28 04:35:00 vs15453 kernel: pcib1: <ACPI PCI-PCI bridge> mem 0xfea54000-0xfea540ff irq 10 at device 30.0 on pci0
+Dec 28 04:35:00 vs15453 kernel: pci1: <ACPI PCI bus> on pcib1
+Dec 28 04:35:00 vs15453 kernel: pcib2: <ACPI PCI-PCI bridge> mem 0xfe600000-0xfe6000ff irq 10 at device 28.0 on pci1
+Dec 28 04:35:00 vs15453 kernel: pci2: <ACPI PCI bus> on pcib2
+Dec 28 04:35:00 vs15453 kernel: virtio_pci3: <VirtIO PCI (legacy) Entropy adapter> port 0xd000-0xd01f mem 0xfe601000-0xfe601fff,0xfd200000-0xfd203fff irq 11 at device 29.0 on pci1
+Dec 28 04:35:00 vs15453 kernel: pcib3: <ACPI PCI-PCI bridge> mem 0xfea55000-0xfea550ff irq 11 at device 31.0 on pci0
+Dec 28 04:35:00 vs15453 kernel: pci3: <ACPI PCI bus> on pcib3
+Dec 28 04:35:00 vs15453 kernel: acpi_syscontainer0: <System Container> on acpi0
+Dec 28 04:35:00 vs15453 kernel: vmgenc0: <VM Generation Counter> on acpi0
+Dec 28 04:35:00 vs15453 kernel: acpi_syscontainer1: <System Container> port 0xaf00-0xaf0b on acpi0
+Dec 28 04:35:00 vs15453 kernel: acpi_syscontainer2: <System Container> port 0xafe0-0xafe3 on acpi0
+Dec 28 04:35:00 vs15453 kernel: acpi_syscontainer3: <System Container> port 0xae00-0xae17 on acpi0
+Dec 28 04:35:00 vs15453 kernel: atkbdc0: <Keyboard controller (i8042)> port 0x60,0x64 irq 1 on acpi0
+Dec 28 04:35:00 vs15453 kernel: atkbd0: <AT Keyboard> irq 1 on atkbdc0
+Dec 28 04:35:00 vs15453 kernel: kbd0 at atkbd0
+Dec 28 04:35:00 vs15453 kernel: atkbd0: [GIANT-LOCKED]
+Dec 28 04:35:00 vs15453 kernel: psm0: <PS/2 Mouse> irq 12 on atkbdc0
+Dec 28 04:35:00 vs15453 kernel: psm0: [GIANT-LOCKED]
+Dec 28 04:35:00 vs15453 kernel: WARNING: Device "psm" is Giant locked and may be deleted before FreeBSD 15.0.
+Dec 28 04:35:00 vs15453 kernel: psm0: model IntelliMouse Explorer, device ID 4
+Dec 28 04:35:00 vs15453 kernel: fdc0: <floppy drive controller (FDE)> port 0x3f2-0x3f5,0x3f7 irq 6 drq 2 on acpi0
+Dec 28 04:35:00 vs15453 kernel: fdc0: does not respond
+Dec 28 04:35:00 vs15453 kernel: device_attach: fdc0 attach returned 6
+Dec 28 04:35:00 vs15453 kernel: orm0: <ISA Option ROM> at iomem 0xe8800-0xeffff pnpid ORM0000 on isa0
+Dec 28 04:35:00 vs15453 kernel: vga0: <Generic ISA VGA> at port 0x3c0-0x3df iomem 0xa0000-0xbffff pnpid PNP0900 on isa0
+Dec 28 04:35:00 vs15453 kernel: attimer0: <AT timer> at port 0x40 on isa0
+Dec 28 04:35:00 vs15453 kernel: Timecounter "i8254" frequency 1193182 Hz quality 0
+Dec 28 04:35:00 vs15453 kernel: Event timer "i8254" frequency 1193182 Hz quality 100
+Dec 28 04:35:00 vs15453 kernel: attimer0: non-PNP ISA device will be removed from GENERIC in FreeBSD 15.
+Dec 28 04:35:00 vs15453 kernel: Timecounter "TSC-low" frequency 1199998777 Hz quality 800
+Dec 28 04:35:00 vs15453 kernel: Timecounters tick every 10.000 msec
+Dec 28 04:35:00 vs15453 kernel: usbus0: 12Mbps Full Speed USB v1.0
+Dec 28 04:35:00 vs15453 kernel: ugen0.1: <Intel UHCI root HUB> at usbus0
+Dec 28 04:35:00 vs15453 kernel: uhub0 on usbus0
+Dec 28 04:35:00 vs15453 kernel: uhub0: <Intel UHCI root HUB, class 9/0, rev 1.00/1.00, addr 1> on usbus0
+Dec 28 04:35:00 vs15453 kernel: Trying to mount root from ufs:/dev/vtbd0s1a [rw]...
+Dec 28 04:35:00 vs15453 kernel: cd0 at ata1 bus 0 scbus1 target 0 lun 0
+Dec 28 04:35:00 vs15453 kernel: cd0: <QEMU QEMU DVD-ROM 2.5+> Removable CD-ROM SCSI device
+Dec 28 04:35:00 vs15453 kernel: cd0: Serial Number QM00003
+Dec 28 04:35:00 vs15453 kernel: cd0: 16.700MB/s transfers (WDMA2, ATAPI 12bytes, PIO 65534bytes)
+Dec 28 04:35:00 vs15453 kernel: cd0: Attempt to query device size failed: NOT READY, Medium not present
+Dec 28 04:35:00 vs15453 kernel: uhub0: 2 ports with 2 removable, self powered
+Dec 28 04:35:00 vs15453 kernel: ugen0.2: <QEMU QEMU USB Tablet> at usbus0
+Dec 28 04:35:00 vs15453 kernel: intsmb0: <Intel PIIX4 SMBUS Interface> irq 9 at device 1.3 on pci0
+Dec 28 04:35:00 vs15453 kernel: intsmb0: intr IRQ 9 enabled revision 0
+Dec 28 04:35:00 vs15453 kernel: smbus0: <System Management Bus> on intsmb0
+Dec 28 04:35:00 vs15453 kernel: vtrnd0: <VirtIO Entropy Adapter> on virtio_pci3
+Dec 28 04:35:00 vs15453 kernel: random: registering fast source VirtIO Entropy Adapter
+Dec 28 04:35:00 vs15453 kernel: lo0: link state changed to UP
+Dec 28 04:35:00 vs15453 kernel: vtnet0: link state changed to UP
+Dec 28 04:35:00 vs15453 kernel: uhid0 on uhub0
+Dec 28 04:35:00 vs15453 kernel: uhid0: <QEMU QEMU USB Tablet, class 0/0, rev 2.00/0.00, addr 2> on usbus0
+Dec 28 04:46:58 vs15453 sshd[803]: error: Fssh_kex_exchange_identification: read: Connection reset by peer
+Dec 28 05:36:10 vs15453 pkg-static[878]: pkg-2.9.2 installed
+Dec 28 05:39:19 vs15453 pkg[908]: brotli-1.2.1_1,1 installed
+Dec 28 05:39:19 vs15453 pkg[908]: indexinfo-0.3.1_1 installed
+Dec 28 05:39:19 vs15453 pkg[908]: gettext-runtime-1.0_2 installed
+Dec 28 05:39:20 vs15453 pkg[908]: bash-5.3.20_1 installed
+Dec 28 05:39:20 vs15453 pkg[908]: liblz4-1.10.0_3,1 installed
+Dec 28 05:39:21 vs15453 pkg[908]: libnghttp2-1.70.0_1 installed
+Dec 28 05:39:22 vs15453 pkg[908]: libssh2-1.11.1_2,3 installed
+Dec 28 05:39:23 vs15453 pkg[908]: libunistring-1.4.2_1 installed
+Dec 28 05:39:23 vs15453 pkg[908]: libidn2-2.3.8 installed
+Dec 28 05:39:23 vs15453 pkg[908]: libpsl-0.23.3 installed
+Dec 28 05:39:23 vs15453 pkg[908]: zstd-1.5.7_3 installed
+Dec 28 05:39:26 vs15453 pkg[908]: curl-8.24.0 installed
+Dec 28 05:52:41 vs15453 login[1567]: 2 LOGIN FAILURES ON pts/0
+Dec 28 05:53:11 vs15453 syslogd: last message repeated 2 times
