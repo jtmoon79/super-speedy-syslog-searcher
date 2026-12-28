@@ -1,22 +1,4 @@
-./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log                                                                                                                                            ┋19990303T050000.000000000┋Mar 3 03:00:00 FNT 38
-⇳
-./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log                                                                                                                                            ┋19990404T060000.000000000┋Apr 4 04:00:00 FNT 39
-⇳
-./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log                                                                                                                                            ┋19990505T070000.000000000┋May 5 05:00:00 FNT 40
-⇳
-./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log                                                                                                                                            ┋19990606T080000.000000000┋Jun 6 06:00:00 FNT 41
-⇳
-./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log                                                                                                                                            ┋19990707T090000.000000000┋Jul 7 07:00:00 FNT 42
-⇳
-./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log                                                                                                                                            ┋19990808T100000.000000000┋Aug 8 08:00:00 FNT 43
-⇳
-./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log                                                                                                                                            ┋19990909T110000.000000000┋Sep 9 09:00:00 FNT 44
-⇳
-./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log                                                                                                                                            ┋19991010T120000.000000000┋Oct 10 10:00:00 FNT 45
-⇳
-./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log                                                                                                                                            ┋19991111T130000.000000000┋Nov 11 11:00:00 FNT 46
-⇳
-./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log                                                                                                                                            ┋19991231T030000.000000000┋Dec 31 01:00:00 FNT 47
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋19991212T210000.000000000┋Dec 12 12:00:00 HDT 0
 ⇳
 ./logs/other/tests/basic-dt1.log                                                                                                                                                                     ┋19991231T160000.000000000┋2000-01-01 00:00:00
 ⇳
@@ -231,6 +213,8 @@
 ⇳
 ./logs/other/tests/dtf5-6c.log                                                                                                                                                                       ┋19991231T160000.000000000┋2000-01-01 00:00:00 [dtf5-6c]6c1
 ./logs/other/tests/dtf5-6c.log                                                                                                                                                                       ┋19991231T160000.000000000┋6c2
+⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋19991231T160000.000000000┋2000-01-01 00:00:00 [dtf11-A]a
 ⇳
 ./logs/other/tests/gen-100-10.tar|gen-100-10-skullcrossbones.log                                                                                                                                     ┋19991231T160000.000000000┋20000101T000000 ☠
 ⇳
@@ -3434,16 +3418,6 @@
 ⇳
 ./logs/other/tests/gen-100-10.tar|gen-100-10-skullcrossbones.log                                                                                                                                     ┋19991231T160139.000000000┋20000101T000139 9abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWZYZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìí ☠⇳
 
-./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log                                                                                                                                            ┋20000101T010000.000000000┋Dec 31 23:00:00 FNT 48
-⇳
-./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log                                                                                                                                            ┋20000101T010000.000000000┋Dec 31 23:00:00 FNT 49
-⇳
-./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log                                                                                                                                            ┋20000101T015959.000000000┋Dec 31 23:59:59 FNT 50
-⇳
-./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log                                                                                                                                            ┋20000101T020000.000000000┋Jan 1 00:00:00 FNT 51
-⇳
-./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log                                                                                                                                            ┋20000101T030000.000000000┋Jan 1 01:00:00 FNT 52
-⇳
 ./logs/other/tests/dtf6z-1.log                                                                                                                                                                       ┋20000101T040001.000000000┋2000-01-01 00:00:01 -0400 [dtf6z-1] 1
 ⇳
 ./logs/other/tests/dtf7_(dtf7-20 dtf7-5, BZip2, 9).zip|dtf7-20-LEVELS.log                                                                                                                            ┋20000101T040001.000000000┋[ERROR] 2000-01-01 00:00:01 -0400 [dtf7-20-LEVELS] 1
@@ -4394,6 +4368,10 @@
 
 ./logs/other/tests/dtf7-20-LEVELS.log.xz                                                                                                                                                             ┋20000101T040020.000000000┋[VERBOSE] 2000-01-01 00:00:20 -0400 [dtf7-20-LEVELS] 20202020202020202020⇳
 
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20000101T080000.000000000┋Dec 31 23:00:00 HDT 0
+⇳
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20000101T100000.000000000┋Jan 1 01:00:00 HDT 1
+⇳
 ./logs/other/tests/dtf8-20-LEVELS.log                                                                                                                                                                ┋20000101T120001.000000000┋[ERROR] 2000-01-01 00:00:01 -1200 [dtf8-20-LEVELS] -1200 1
 ⇳
 ./logs/other/tests/dtf8-20-LEVELS.log                                                                                                                                                                ┋20000101T113002.000000000┋[WARNING] 2000-01-01 00:00:02 -1130 [dtf8-20-LEVELS] -1130 22
@@ -4434,78 +4412,125 @@
 ⇳
 ./logs/other/tests/dtf8-20-LEVELS.log                                                                                                                                                                ┋20000101T020020.000000000┋[VERBOSE] 2000-01-01 00:00:20 -0200 [dtf8-20-LEVELS] -0200 20202020202020202020⇳
 
-./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log                                                                                                                                            ┋20000101T180000.000000000┋Jan 1 16:00:00 FNT 53
-⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000131T160000.000000000┋2000-02-01 00:00:00 [dtf11-A]ab
 ⇳
 ./logs/other/tests/dtf11-A.log                                                                                                                                                                       ┋20000131T160000.000000000┋2000-02-01 00:00:00 [dtf11-A]ab
+⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000131T160000.000000000┋2000-02-01 00:00:00 [dtf11-A]ab
+⇳
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20000229T110000.000000000┋Feb 29 02:00:00 HDT 2
 ⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000229T160000.000000000┋2000-03-01 00:00:00 [dtf11-A]abc
 ⇳
 ./logs/other/tests/dtf11-A.log                                                                                                                                                                       ┋20000229T160000.000000000┋2000-03-01 00:00:00 [dtf11-A]abc
 ⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000229T160000.000000000┋2000-03-01 00:00:00 [dtf11-A]abc
+⇳
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20000303T120000.000000000┋Mar 3 03:00:00 HDT 3
+⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000331T160000.000000000┋2000-04-01 00:00:00 [dtf11-A]abcd
 ⇳
 ./logs/other/tests/dtf11-A.log                                                                                                                                                                       ┋20000331T160000.000000000┋2000-04-01 00:00:00 [dtf11-A]abcd
+⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000331T160000.000000000┋2000-04-01 00:00:00 [dtf11-A]abcd
+⇳
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20000404T130000.000000000┋Apr 4 04:00:00 HDT 4
 ⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000430T160000.000000000┋2000-05-01 00:00:00 [dtf11-A]abcde
 ⇳
 ./logs/other/tests/dtf11-A.log                                                                                                                                                                       ┋20000430T160000.000000000┋2000-05-01 00:00:00 [dtf11-A]abcde
 ⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000430T160000.000000000┋2000-05-01 00:00:00 [dtf11-A]abcde
+⇳
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20000505T140000.000000000┋May 5 05:00:00 HDT 5
+⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000531T160000.000000000┋2000-06-01 00:00:00 [dtf11-A]abcdef
 ⇳
 ./logs/other/tests/dtf11-A.log                                                                                                                                                                       ┋20000531T160000.000000000┋2000-06-01 00:00:00 [dtf11-A]abcdef
+⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000531T160000.000000000┋2000-06-01 00:00:00 [dtf11-A]abcdef
+⇳
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20000606T150000.000000000┋Jun 6 06:00:00 HDT 6
 ⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000630T160000.000000000┋2000-07-01 00:00:00 [dtf11-A]abcdefg
 ⇳
 ./logs/other/tests/dtf11-A.log                                                                                                                                                                       ┋20000630T160000.000000000┋2000-07-01 00:00:00 [dtf11-A]abcdefg
 ⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000630T160000.000000000┋2000-07-01 00:00:00 [dtf11-A]abcdefg
+⇳
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20000707T160000.000000000┋Jul 7 07:00:00 HDT 7
+⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000731T160000.000000000┋2000-08-01 00:00:00 [dtf11-A]abcdefgh
 ⇳
 ./logs/other/tests/dtf11-A.log                                                                                                                                                                       ┋20000731T160000.000000000┋2000-08-01 00:00:00 [dtf11-A]abcdefgh
+⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000731T160000.000000000┋2000-08-01 00:00:00 [dtf11-A]abcdefgh
+⇳
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20000808T170000.000000000┋Aug 8 08:00:00 HDT 8
 ⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000831T160000.000000000┋2000-09-01 00:00:00 [dtf11-A]abcdefghi
 ⇳
 ./logs/other/tests/dtf11-A.log                                                                                                                                                                       ┋20000831T160000.000000000┋2000-09-01 00:00:00 [dtf11-A]abcdefghi
 ⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000831T160000.000000000┋2000-09-01 00:00:00 [dtf11-A]abcdefghi
+⇳
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20000909T180000.000000000┋Sep 9 09:00:00 HDT 9
+⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000930T160000.000000000┋2000-10-01 00:00:00 [dtf11-A]abcdefghij
 ⇳
 ./logs/other/tests/dtf11-A.log                                                                                                                                                                       ┋20000930T160000.000000000┋2000-10-01 00:00:00 [dtf11-A]abcdefghij
+⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20000930T160000.000000000┋2000-10-01 00:00:00 [dtf11-A]abcdefghij
+⇳
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20001010T190000.000000000┋Oct 10 10:00:00 HDT 10
 ⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20001031T160000.000000000┋2000-11-01 00:00:00 [dtf11-A]abcdefghijk
 ⇳
 ./logs/other/tests/dtf11-A.log                                                                                                                                                                       ┋20001031T160000.000000000┋2000-11-01 00:00:00 [dtf11-A]abcdefghijk
 ⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20001031T160000.000000000┋2000-11-01 00:00:00 [dtf11-A]abcdefghijk
+⇳
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20001111T200000.000000000┋Nov 11 11:00:00 HDT 11
+⇳
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20001111T200000.000000000┋Nov 11 11:00:00 HDT 1
+⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20001130T160000.000000000┋2000-12-01 00:00:00 [dtf11-A]abcdefghijkl
 ⇳
 ./logs/other/tests/dtf11-A.log                                                                                                                                                                       ┋20001130T160000.000000000┋2000-12-01 00:00:00 [dtf11-A]abcdefghijkl
+⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20001130T160000.000000000┋2000-12-01 00:00:00 [dtf11-A]abcdefghijkl
 ⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20001230T160000.000000000┋2000-12-31 00:00:00 [dtf11-A]abcdefghijklm⇳
 
 ./logs/other/tests/dtf11-A.log                                                                                                                                                                       ┋20001230T160000.000000000┋2000-12-31 00:00:00 [dtf11-A]abcdefghijklm⇳
 
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010101T080000.000000000┋Dec 31 23:00:00 HDT 0
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log                                                                                                                        ┋20001230T160000.000000000┋2000-12-31 00:00:00 [dtf11-A]abcdefghijklm⇳
+
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010101T080000.000000000┋Dec 31 23:00:00 HDT 12
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010101T100000.000000000┋Jan 1 01:00:00 HDT 1
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010101T100000.000000000┋Feb 29 02:00:00 HDT 2
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010101T100000.000000000┋Jan 1 01:00:00 HDT 13
 ⇳
 ./logs/other/tests/simple-12.log                                                                                                                                                                     ┋20010102T170924.000000000┋200110310924⇳
 
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010303T120000.000000000┋Mar 3 03:00:00 HDT 3
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010228T110000.000000000┋Feb 28 02:00:00 HDT 14
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010404T130000.000000000┋Apr 4 04:00:00 HDT 4
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010303T120000.000000000┋Mar 3 03:00:00 HDT 15
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010505T140000.000000000┋May 5 05:00:00 HDT 5
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010404T130000.000000000┋Apr 4 04:00:00 HDT 16
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010606T150000.000000000┋Jun 6 06:00:00 HDT 6
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010505T140000.000000000┋May 5 05:00:00 HDT 17
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010707T160000.000000000┋Jul 7 07:00:00 HDT 7
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010606T150000.000000000┋Jun 6 06:00:00 HDT 18
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010808T170000.000000000┋Aug 8 08:00:00 HDT 8
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010707T160000.000000000┋Jul 7 07:00:00 HDT 19
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010909T180000.000000000┋Sep 9 09:00:00 HDT 9
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010808T170000.000000000┋Aug 8 08:00:00 HDT 20
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20011010T190000.000000000┋Oct 10 10:00:00 HDT 10
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20010909T180000.000000000┋Sep 9 09:00:00 HDT 21
+⇳
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20011010T190000.000000000┋Oct 10 10:00:00 HDT 22
+⇳
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20011010T190000.000000000┋Oct 10 10:00:00 HDT 2
 ⇳
 ./logs/other/tests/simple-14.log                                                                                                                                                                     ┋20011031T012457.000000000┋20011031092457⇳
 
@@ -4513,141 +4538,160 @@
 
 ./logs/other/tests/simple-16.log                                                                                                                                                                     ┋20011031T012457.000000000┋20011031092457 a⇳
 
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20011111T200000.000000000┋Nov 11 11:00:00 HDT 11
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20011111T200000.000000000┋Nov 11 11:00:00 HDT 23
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20011212T210000.000000000┋Dec 12 12:00:00 HDT 0
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020101T080000.000000000┋Dec 31 23:00:00 HDT 24
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020101T080000.000000000┋Dec 31 23:00:00 HDT 12
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020101T100000.000000000┋Jan 1 01:00:00 HDT 25
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020101T100000.000000000┋Jan 1 01:00:00 HDT 13
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020228T110000.000000000┋Feb 28 02:00:00 HDT 26
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020228T110000.000000000┋Feb 28 02:00:00 HDT 14
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020303T120000.000000000┋Mar 3 03:00:00 HDT 27
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020303T120000.000000000┋Mar 3 03:00:00 HDT 15
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020404T130000.000000000┋Apr 4 04:00:00 HDT 28
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020404T130000.000000000┋Apr 4 04:00:00 HDT 16
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020505T140000.000000000┋May 5 05:00:00 HDT 29
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020505T140000.000000000┋May 5 05:00:00 HDT 17
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020606T150000.000000000┋Jun 6 06:00:00 HDT 30
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020606T150000.000000000┋Jun 6 06:00:00 HDT 18
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020707T160000.000000000┋Jul 7 07:00:00 HDT 31
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020707T160000.000000000┋Jul 7 07:00:00 HDT 19
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020808T170000.000000000┋Aug 8 08:00:00 HDT 32
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020808T170000.000000000┋Aug 8 08:00:00 HDT 20
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020909T180000.000000000┋Sep 9 09:00:00 HDT 33
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20020909T180000.000000000┋Sep 9 09:00:00 HDT 21
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20020909T180000.000000000┋Sep 9 09:00:00 HDT 3
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20021010T190000.000000000┋Oct 10 10:00:00 HDT 22
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20021010T190000.000000000┋Oct 10 10:00:00 HDT 34
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20021111T200000.000000000┋Nov 11 11:00:00 HDT 23
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20021111T200000.000000000┋Nov 11 11:00:00 HDT 35
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20021111T200000.000000000┋Nov 11 11:00:00 HDT 1
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20030101T080000.000000000┋Dec 31 23:00:00 HDT 36
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20030101T080000.000000000┋Dec 31 23:00:00 HDT 24
+./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20030101T100000.000000000┋Jan 1 01:00:00 HDT 37
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20030101T100000.000000000┋Jan 1 01:00:00 HDT 25
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20030808T170000.000000000┋Aug 8 08:00:00 HDT 4
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20030228T110000.000000000┋Feb 28 02:00:00 HDT 26
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20040707T160000.000000000┋Jul 7 07:00:00 HDT 5
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20030303T120000.000000000┋Mar 3 03:00:00 HDT 27
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20050606T150000.000000000┋Jun 6 06:00:00 HDT 6
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20030404T130000.000000000┋Apr 4 04:00:00 HDT 28
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20060505T140000.000000000┋May 5 05:00:00 HDT 7
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20030505T140000.000000000┋May 5 05:00:00 HDT 29
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20070404T130000.000000000┋Apr 4 04:00:00 HDT 8
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20030606T150000.000000000┋Jun 6 06:00:00 HDT 30
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20071231T170000.000000000┋Jan 1 01:00:00 0
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20030707T160000.000000000┋Jul 7 07:00:00 HDT 31
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20080228T180000.000000000┋Feb 29 02:00:00 1
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20030808T170000.000000000┋Aug 8 08:00:00 HDT 32
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20080302T190000.000000000┋Mar 3 03:00:00 2
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20030909T180000.000000000┋Sep 9 09:00:00 HDT 33
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20080303T120000.000000000┋Mar 3 03:00:00 HDT 9
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20031010T190000.000000000┋Oct 10 10:00:00 HDT 34
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20080403T200000.000000000┋Apr 4 04:00:00 3
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20031010T190000.000000000┋Oct 10 10:00:00 HDT 2
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20080504T210000.000000000┋May 5 05:00:00 4
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20031111T200000.000000000┋Nov 11 11:00:00 HDT 35
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20080605T220000.000000000┋Jun 6 06:00:00 5
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20040101T080000.000000000┋Dec 31 23:00:00 HDT 36
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20080706T230000.000000000┋Jul 7 07:00:00 6
 ⇳
-./logs/other/tests/dtf9d-12x3-37.log                                                                                                                                                                 ┋20040101T100000.000000000┋Jan 1 01:00:00 HDT 37
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20080808T000000.000000000┋Aug 8 08:00:00 7
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20040909T180000.000000000┋Sep 9 09:00:00 HDT 3
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20080909T010000.000000000┋Sep 9 09:00:00 8
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20050808T170000.000000000┋Aug 8 08:00:00 HDT 4
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20081010T020000.000000000┋Oct 10 10:00:00 9
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20060707T160000.000000000┋Jul 7 07:00:00 HDT 5
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20081111T030000.000000000┋Nov 11 11:00:00 10
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20070606T150000.000000000┋Jun 6 06:00:00 HDT 6
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20081212T040000.000000000┋Dec 12 12:00:00 11
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20080505T140000.000000000┋May 5 05:00:00 HDT 7
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20081231T170000.000000000┋Jan 1 01:00:00 12
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20090404T130000.000000000┋Apr 4 04:00:00 HDT 8
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20090227T180000.000000000┋Feb 28 02:00:00 13
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20091231T170000.000000000┋Jan 1 01:00:00 0
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20091231T170000.000000000┋Feb 29 02:00:00 1
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20090228T110000.000000000┋Feb 28 02:00:00 HDT 10
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20100302T190000.000000000┋Mar 3 03:00:00 2
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20090302T190000.000000000┋Mar 3 03:00:00 14
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20100303T120000.000000000┋Mar 3 03:00:00 HDT 9
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20090403T200000.000000000┋Apr 4 04:00:00 15
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20100403T200000.000000000┋Apr 4 04:00:00 3
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20090504T210000.000000000┋May 5 05:00:00 16
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20100504T210000.000000000┋May 5 05:00:00 4
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20090605T220000.000000000┋Jun 6 06:00:00 17
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20100605T220000.000000000┋Jun 6 06:00:00 5
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20090706T230000.000000000┋Jul 7 07:00:00 18
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20100706T230000.000000000┋Jul 7 07:00:00 6
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20090808T000000.000000000┋Aug 8 08:00:00 19
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20100808T000000.000000000┋Aug 8 08:00:00 7
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20090909T010000.000000000┋Sep 9 09:00:00 20
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20100909T010000.000000000┋Sep 9 09:00:00 8
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20091010T020000.000000000┋Oct 10 10:00:00 21
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20101010T020000.000000000┋Oct 10 10:00:00 9
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20091111T030000.000000000┋Nov 11 11:00:00 22
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20101111T030000.000000000┋Nov 11 11:00:00 10
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20091212T040000.000000000┋Dec 12 12:00:00 23
+./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20091212T040000.000000000┋
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20101212T040000.000000000┋Dec 12 12:00:00 11
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20100101T100000.000000000┋Jan 1 01:00:00 HDT 11
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20101231T170000.000000000┋Jan 1 01:00:00 12
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20101212T210000.000000000┋Dec 12 12:00:00 HDT 12
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20110227T180000.000000000┋Feb 28 02:00:00 13
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20111111T200000.000000000┋Nov 11 11:00:00 HDT 13
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20110228T110000.000000000┋Feb 28 02:00:00 HDT 10
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20121010T190000.000000000┋Oct 10 10:00:00 HDT 14
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20110302T190000.000000000┋Mar 3 03:00:00 14
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20130909T180000.000000000┋Sep 9 09:00:00 HDT 15
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20110403T200000.000000000┋Apr 4 04:00:00 15
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20140808T170000.000000000┋Aug 8 08:00:00 HDT 16
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20110504T210000.000000000┋May 5 05:00:00 16
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20150707T160000.000000000┋Jul 7 07:00:00 HDT 17
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20110605T220000.000000000┋Jun 6 06:00:00 17
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20151231T170000.000000000┋Jan 1 01:00:00 0
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20110706T230000.000000000┋Jul 7 07:00:00 18
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20151231T170000.000000000┋Jan 1 01:00:00 0
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20110808T000000.000000000┋Aug 8 08:00:00 19
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20160228T180000.000000000┋Feb 29 02:00:00 1
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20110909T010000.000000000┋Sep 9 09:00:00 20
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20160228T180000.000000000┋Feb 29 02:00:00 1
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20111010T020000.000000000┋Oct 10 10:00:00 21
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20160302T190000.000000000┋Mar 3 03:00:00 2
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20111111T030000.000000000┋Nov 11 11:00:00 22
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20160302T190000.000000000┋Mar 3 03:00:00 2
 ⇳
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20111212T040000.000000000┋Dec 12 12:00:00 23
-./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log                                                                                                                                                 ┋20111212T040000.000000000┋
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20160403T200000.000000000┋Apr 4 04:00:00 3
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20120101T100000.000000000┋Jan 1 01:00:00 HDT 11
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20160403T200000.000000000┋Apr 4 04:00:00 3
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20121212T210000.000000000┋Dec 12 12:00:00 HDT 12
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20160504T210000.000000000┋May 5 05:00:00 4
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20131111T200000.000000000┋Nov 11 11:00:00 HDT 13
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20160504T210000.000000000┋May 5 05:00:00 4
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20141010T190000.000000000┋Oct 10 10:00:00 HDT 14
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20160605T220000.000000000┋Jun 6 06:00:00 5
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20150909T180000.000000000┋Sep 9 09:00:00 HDT 15
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20160605T220000.000000000┋Jun 6 06:00:00 5
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20160808T170000.000000000┋Aug 8 08:00:00 HDT 16
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20160606T150000.000000000┋Jun 6 06:00:00 HDT 18
+⇳
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20160706T230000.000000000┋Jul 7 07:00:00 6
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20160706T230000.000000000┋Jul 7 07:00:00 6
+⇳
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20160808T000000.000000000┋Aug 8 08:00:00 7
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20160808T000000.000000000┋Aug 8 08:00:00 7
+⇳
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20160909T010000.000000000┋Sep 9 09:00:00 8
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20160909T010000.000000000┋Sep 9 09:00:00 8
+⇳
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20161010T020000.000000000┋Oct 10 10:00:00 9
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20161010T020000.000000000┋Oct 10 10:00:00 9
+⇳
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20161111T030000.000000000┋Nov 11 11:00:00 10
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20161111T030000.000000000┋Nov 11 11:00:00 10
 ⇳
 ./logs/synology-DS6/samba/log.nmbd                                                                                                                                                                   ┋20161205T123145.000000000┋../source3/nmbd/nmbd.c:976: [2016/12/05 20:31:45, all 0] main
 ./logs/synology-DS6/samba/log.nmbd                                                                                                                                                                   ┋20161205T123145.000000000┋  nmbd version 4.1.20 started.
@@ -6514,6 +6558,10 @@
 ⇳
 ./logs/synology-DS6/synotifyd.log                                                                                                                                                                    ┋20161211T065942.000000000┋2016-12-10T22:59:42-08:00 dsnet synotifyd: daemon.cpp:317 Cannot get volume manager, share: homes
 ⇳
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20161212T040000.000000000┋Dec 12 12:00:00 11
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20161212T040000.000000000┋Dec 12 12:00:00 11
+⇳
 ./logs/synology-DS6/synorelayd.log                                                                                                                                                                   ┋20161213T165456.000000000┋Dec 14 00:54:56 2016 request.cpp:555 curl error: 56, Error
 ⇳
 ./logs/synology-DS6/synorelayd.log                                                                                                                                                                   ┋20161213T165528.000000000┋Dec 14 00:55:28 2016 request.cpp:539 curl error: 6, Error
@@ -6538,8 +6586,9 @@
 ⇳
 ./logs/synology-DS6/upstart/synolog-service-handler-atalk.log                                                                                                                                        ┋20161230T083657.000000000┋2016-12-30T00:36:57-0800 atalk is disabled.
 ⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20161231T170000.000000000┋Jan 1 01:00:00 0
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20161231T170000.000000000┋Feb 29 02:00:00 1
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20161231T170000.000000000┋Jan 1 01:00:00 12
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20161231T170000.000000000┋Jan 1 01:00:00 12
 ⇳
 ./logs/synology-DS6/synoupdate.log                                                                                                                                                                   ┋20170102T173552.000000000┋2017/01/03 01:35:52	start critical update to buildnumber: 8451 original smallfixnumber: 5 new_smallfixnumber: 7 build date: 2016/12/20
 ⇳
@@ -7512,11 +7561,17 @@
 ⇳
 ./logs/synology-DS6/upstart/pkgctl-StorageAnalyzer.log                                                                                                                                               ┋20170224T103014.000000000┋2017-02-24T02:30:14-0800 ======== start StorageAnalyzer ========
 ⇳
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20170227T180000.000000000┋Feb 28 02:00:00 13
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20170227T180000.000000000┋Feb 28 02:00:00 13
+⇳
 ./logs/synology-DS6/upstart/opentftp.log                                                                                                                                                             ┋20170227T211533.000000000┋2017-02-27T13:15:33-0800 Stopped TFTP
 ⇳
 ./logs/synology-DS6/upstart/opentftp.log                                                                                                                                                             ┋20170227T211533.000000000┋2017-02-27T13:15:33-0800 Starting TFTP
 ⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20170302T190000.000000000┋Mar 3 03:00:00 2
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20170302T190000.000000000┋Mar 3 03:00:00 14
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20170302T190000.000000000┋Mar 3 03:00:00 14
 ⇳
 ./logs/synology-DS6/upstart/opentftp.log                                                                                                                                                             ┋20170305T212710.000000000┋2017-03-05T13:27:10-0800 Stopped TFTP
 ⇳
@@ -7690,7 +7745,9 @@
 ⇳
 ./logs/synology-DS6/upstart/synopkgctl-wait-bootup.log                                                                                                                                               ┋20170310T041558.000000000┋2017-03-09T20:15:58-0800 Waiting for following services: pkgctl-SurveillanceStation pkgctl-DownloadStation 
 ⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20170403T200000.000000000┋Apr 4 04:00:00 3
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20170403T200000.000000000┋Apr 4 04:00:00 15
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20170403T200000.000000000┋Apr 4 04:00:00 15
 ⇳
 ./logs/synology-DS6/sfdisk.log                                                                                                                                                                       ┋20170406T080740.000000000┋2017-04-06T01:07:40-07:00 dsnet sfdisk: Device /dev/sdq change partition.
 ⇳
@@ -7700,7 +7757,11 @@
 ⇳
 ./logs/synology-DS6/sfdisk.log                                                                                                                                                                       ┋20170406T080741.000000000┋2017-04-06T01:07:41-07:00 dsnet sfdisk:    + [/dev/sdq part 1] from 256 to 0123456789, length 0123456789.
 ⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20170504T210000.000000000┋May 5 05:00:00 4
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20170504T210000.000000000┋May 5 05:00:00 16
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20170504T210000.000000000┋May 5 05:00:00 16
+⇳
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20170505T140000.000000000┋May 5 05:00:00 HDT 19
 ⇳
 ./logs/synology-DS6/synotifyd.log                                                                                                                                                                    ┋20170508T153228.000000000┋2017-05-08T08:32:28-07:00 dsnet synotifyd: daemon.cpp:663 In kill handler(15)
 ⇳
@@ -8031,7 +8092,9 @@
 ⇳
 ./logs/synology-DS6/upstart/pkgctl-CloudSync.log                                                                                                                                                     ┋20170525T021529.000000000┋2017-05-24T19:15:29-0700 ======== start CloudSync ========
 ⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20170605T220000.000000000┋Jun 6 06:00:00 5
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20170605T220000.000000000┋Jun 6 06:00:00 17
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20170605T220000.000000000┋Jun 6 06:00:00 17
 ⇳
 ./logs/synology-DS6/synotifyd.log                                                                                                                                                                    ┋20170619T081846.000000000┋2017-06-19T01:18:46-07:00 dsnet synotifyd: daemon.cpp:663 In kill handler(15)
 ⇳
@@ -8155,13 +8218,17 @@
 ⇳
 ./logs/synology-DS6/upstart/pkgctl-CloudSync.log                                                                                                                                                     ┋20170630T193047.000000000┋2017-06-30T12:30:47-0700 ======== stop CloudSync ========
 ⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20170706T230000.000000000┋Jul 7 07:00:00 6
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20170706T230000.000000000┋Jul 7 07:00:00 18
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20170707T160000.000000000┋Jul 7 07:00:00 HDT 17
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20170706T230000.000000000┋Jul 7 07:00:00 18
 ⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20170808T000000.000000000┋Aug 8 08:00:00 7
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20170808T000000.000000000┋Aug 8 08:00:00 19
 ⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20170909T010000.000000000┋Sep 9 09:00:00 8
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20170808T000000.000000000┋Aug 8 08:00:00 19
+⇳
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20170909T010000.000000000┋Sep 9 09:00:00 20
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20170909T010000.000000000┋Sep 9 09:00:00 20
 ⇳
 ./logs/OpenSUSE15/zypp/history                                                                                                                                                                       ┋20170915T054827.000000000┋2017-09-15 13:48:27|radd   |home:cbosdonnat:SLE-12-SP3:Images|dir:///usr/src/packages/SOURCES/repos/home%3Acbosdonnat%3ASLE-12-SP3%3AImages/SUSE_SLE-12-SP3_GA_standard|
 ⇳
@@ -8353,7 +8420,9 @@
 ⇳
 ./logs/synology-DS6/upstart/pkgctl-USBCopy.log                                                                                                                                                       ┋20171003T052152.000000000┋2017-10-02T22:21:52-0700 ======== start USBCopy ========
 ⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20171010T020000.000000000┋Oct 10 10:00:00 9
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20171010T020000.000000000┋Oct 10 10:00:00 21
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20171010T020000.000000000┋Oct 10 10:00:00 21
 ⇳
 ./logs/synology-DS6/upstart/ftpd.log                                                                                                                                                                 ┋20171010T045056.000000000┋2017-10-09T21:50:56-0700 AFP Time Machine Status: Disable
 ⇳
@@ -8393,7 +8462,9 @@
 ⇳
 ./logs/synology-DS6/upstart/synoindexcheckindexbit.log                                                                                                                                               ┋20171019T172122.000000000┋2017-10-19T10:21:22-0700 do set/clear sharefolder index bit
 ⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20171111T030000.000000000┋Nov 11 11:00:00 10
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20171111T030000.000000000┋Nov 11 11:00:00 22
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20171111T030000.000000000┋Nov 11 11:00:00 22
 ⇳
 ./logs/synology-DS6/space_operation_error.log                                                                                                                                                        ┋20171205T123140.000000000┋Dec 05 20:31:40 command="/sbin/mdadm -C /dev/md2 -e 1.2 -amd -R -l5 -f -n3 -x0 /dev/sdb5 /dev/sdc5 /dev/sdd5" Error="mdadm: array /dev/md2 started. "
 ⇳
@@ -8423,9 +8494,11 @@
 ⇳
 ./logs/synology-DS6/space_operation_error.log                                                                                                                                                        ┋20171205T133938.000000000┋Dec 05 21:39:38 command="/sbin/mdadm /dev/md2 -A -u 33dca6fe:aed8c6fe:7293b39f:afe0ed52 --run /dev/sda3 /dev/sdb3 /dev/sdc3 /dev/sdd3" Error="mdadm: /dev/md2 has been started with 4 drives. "
 ⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20171212T040000.000000000┋Dec 12 12:00:00 11
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20171212T040000.000000000┋Dec 12 12:00:00 23
+./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20171212T040000.000000000┋
 ⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20171231T170000.000000000┋Jan 1 01:00:00 12
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20171212T040000.000000000┋Dec 12 12:00:00 23
+./logs/other/tests/dtf9c-23-12x2.log.xz                                                                                                                                                              ┋20171212T040000.000000000┋
 ⇳
 ./logs/synology-DS6/space_operation_error.log                                                                                                                                                        ┋20180102T173836.000000000┋Jan 03 01:38:36 command="/sbin/mdadm -S /dev/md2" Error="mdadm: stopped /dev/md2 "
 ⇳
@@ -8451,8 +8524,6 @@
 ⇳
 ./logs/synology-DS6/cloudsync/daemon.log                                                                                                                                                             ┋20180209T132506.000000000┋Feb 09 21:25:06 [INFO] worker.cpp(745): Worker (13): HandleError: Successful.
 ⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20180227T180000.000000000┋Feb 28 02:00:00 13
-⇳
 ./logs/synology-DS6/upstart/apparmor.log                                                                                                                                                             ┋20180228T225755.000000000┋2018-02-28T14:57:55-0800 Unloading AppArmor profiles  
 ⇳
 ./logs/synology-DS6/upstart/synosnmp-service-handler.log                                                                                                                                             ┋20180228T225756.000000000┋2018-02-28T14:57:56-0800 System is shutting down
@@ -8472,11 +8543,7 @@
 ⇳
 ./logs/synology-DS6/upstart/synoindexcheckindexbit.log                                                                                                                                               ┋20180228T230050.000000000┋2018-02-28T15:00:50-0800 do set/clear sharefolder index bit
 ⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20180302T190000.000000000┋Mar 3 03:00:00 14
-⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20180403T200000.000000000┋Apr 4 04:00:00 15
-⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20180504T210000.000000000┋May 5 05:00:00 16
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20180404T130000.000000000┋Apr 4 04:00:00 HDT 20
 ⇳
 ./logs/MinGW64/pacman.log                                                                                                                                                                            ┋20180531T041900.000000000┋[2018-05-31 12:19] [PACMAN] Running 'pacman -Syu --root /tmp/newmsys/msys64'
 ⇳
@@ -8682,12 +8749,6 @@
 ⇳
 ./logs/MinGW64/pacman.log                                                                                                                                                                            ┋20180531T042100.000000000┋[2018-05-31 12:21] [ALPM] transaction completed
 ⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20180605T220000.000000000┋Jun 6 06:00:00 17
-⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20180606T150000.000000000┋Jun 6 06:00:00 HDT 18
-⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20180706T230000.000000000┋Jul 7 07:00:00 18
-⇳
 ./logs/synology-DS6/upstart/pkg-synoreport.log                                                                                                                                                       ┋20180801T210144.000000000┋2018-08-01T14:01:44-0700 Wed Aug  1 21:01:44 UTC 2018: Before cleanning temp files and generating global data.
 ⇳
 ./logs/synology-DS6/upstart/synoindexcheckindexbit.log                                                                                                                                               ┋20180801T210144.000000000┋2018-08-01T14:01:44-0700 do set/clear sharefolder index bit
@@ -8761,8 +8822,6 @@
 ./logs/synology-DS6/upstart/synoscheduler-vmtouch.log                                                                                                                                                ┋20180803T142500.000000000┋2018-08-03T07:25:00-0700 LOCKED 9 pages (36K)
 ⇳
 ./logs/synology-DS6/sysnotify.log                                                                                                                                                                    ┋20180805T093453.000000000┋2018-08-05T02:34:53-07:00 dsnet synoupgrade[25231]: sysnotify_send_notification.c:599 SYSNOTIFY: [DSMAutoUpdateNotifyNewVersion] was sent to desktop,mail
-⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20180808T000000.000000000┋Aug 8 08:00:00 19
 ⇳
 ./logs/synology-DS6/sysnotify.log                                                                                                                                                                    ┋20180810T110244.000000000┋2018-08-10T04:02:44-07:00 dsnet synonotifycustom: sysnotify_send_notification.c:599 SYSNOTIFY: [SecurityScanDSMPackageOutOfDate] was sent to desktop,mail
 ⇳
@@ -8909,11 +8968,7 @@
 ⇳
 ./logs/synology-DS6/upstart/synologand.log                                                                                                                                                           ┋20180904T222614.000000000┋2018-09-04T15:26:14-0700 connection closed.
 ⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20180909T010000.000000000┋Sep 9 09:00:00 20
-⇳
 ./logs/synology-DS6/sysnotify.log                                                                                                                                                                    ┋20180914T110252.000000000┋2018-09-14T04:02:52-07:00 dsnet synonotifycustom: sysnotify_send_notification.c:599 SYSNOTIFY: [SecurityScanPackageOutOfDate] was sent to desktop,mail
-⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20181010T020000.000000000┋Oct 10 10:00:00 21
 ⇳
 ./logs/synology-DS6/sysnotify.log                                                                                                                                                                    ┋20181010T093342.000000000┋2018-10-10T02:33:42-07:00 dsnet synoupgrade[25231]: sysnotify_send_notification.c:599 SYSNOTIFY: [DSMAutoUpdateNotifyNewVersion] was sent to desktop,mail
 ⇳
@@ -9045,8 +9100,6 @@
 ⇳
 ./logs/synology-DS6/sysnotify.log                                                                                                                                                                    ┋20181109T120253.000000000┋2018-11-09T04:02:53-08:00 dsnet synonotifycustom: sysnotify_send_notification.c:599 SYSNOTIFY: [SecurityScanPackageOutOfDate] was sent to desktop,mail
 ⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20181111T030000.000000000┋Nov 11 11:00:00 22
-⇳
 ./logs/synology-DS6/sysnotify.log                                                                                                                                                                    ┋20181116T120253.000000000┋2018-11-16T04:02:53-08:00 dsnet synonotifycustom: sysnotify_send_notification.c:599 SYSNOTIFY: [SecurityScanPackageOutOfDate] was sent to desktop,mail
 ⇳
 ./logs/synology-DS6/sysnotify.log                                                                                                                                                                    ┋20181123T120254.000000000┋2018-11-23T04:02:54-08:00 dsnet synonotifycustom: sysnotify_send_notification.c:599 SYSNOTIFY: [SecurityScanPackageOutOfDate] was sent to desktop,mail
@@ -9153,9 +9206,6 @@
 ./logs/synology-DS6/synophoto.log                                                                                                                                                                    ┋20181206T223624.000000000┋2018-12-06T14:36:24-08:00 dsnet synoscgi_SYNO.Photo.Setting.User_2_set[5603]: /source/synophoto/src/webapi/module/Photo/Setting/user_setting.cpp:227 User user1(1026) enable FaceExtraction
 ⇳
 ./logs/synology-DS6/synologydrive.log                                                                                                                                                                ┋20181210T021027.000000000┋2018-12-09T18:10:27-08:00 dsnet rsyncd[221]: connect from host1.net (192.168.0.180)
-⇳
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20181212T040000.000000000┋Dec 12 12:00:00 23
-./logs/other/tests/dtf9c-23-12x2.log                                                                                                                                                                 ┋20181212T040000.000000000┋
 ⇳
 ./logs/synology-DS6/sysnotify.log                                                                                                                                                                    ┋20181212T102533.000000000┋2018-12-12T02:25:33-08:00 dsnet synoupgrade[25231]: sysnotify_send_notification.c:599 SYSNOTIFY: [DSMAutoUpdateNotifyNewVersion] was sent to desktop,mail
 ⇳
@@ -10363,6 +10413,8 @@
 ⇳
 ./logs/programs/pacman/pacman.log                                                                                                                                                                    ┋20190301T085600.000000000┋[2019-03-01 16:56] [ALPM] running 'update-ca-trust.hook'...
 ⇳
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20190303T120000.000000000┋Mar 3 03:00:00 HDT 21
+⇳
 ./logs/synology-DS6/upstart/php_timezone_update.log                                                                                                                                                  ┋20190304T173323.000000000┋2019-03-04T09:33:23-0800 Update php timezone
 ⇳
 ./logs/synology-DS6/upstart/scrubbing-conf-sync.log                                                                                                                                                  ┋20190304T173323.000000000┋2019-03-04T09:33:23-0800 Mar 04 09:33:23 =============== start scrubbing-conf-sync ================
@@ -10691,8 +10743,6 @@
 ./logs/Windows10Pro/PFRO.log                                                                                                                                                                         ┋20190427T060647.000000000┋10/2/2019 20:37:24 - PFRO Error: \??\C:\Program Files\Mozilla Firefox\tobedeleted\rep79231769-cb3f-4e88-a64c-2951a6f5e7db, |delete operation|, 0xc0000034
 ./logs/Windows10Pro/PFRO.log                                                                                                                                                                         ┋20190427T060647.000000000┋10/2/2019 20:37:24 - 3 Successful PFRO operations
 ./logs/Windows10Pro/PFRO.log                                                                                                                                                                         ┋20190427T060647.000000000┋
-⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20190505T140000.000000000┋May 5 05:00:00 HDT 19
 ⇳
 ./logs/Ubuntu18/vmware-installer                                                                                                                                                                     ┋20190506T032434.032000000┋[2019-05-06 11:24:34,032] 
 ⇳
@@ -13933,6 +13983,12 @@
 ./logs/other/tests/basic-dt-u.log                                                                                                                                                                    ┋20191231T160026.000000000┋2020-01-01 00:00:26abcdefghijklmnopqrstuvwxyz
 ./logs/other/tests/basic-dt-u.log                                                                                                                                                                    ┋20191231T160026.000000000┋ABCDEFGHIJKLMNOPQRSTUVWXYZ⇳
 
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20191231T170000.000000000┋Jan 1 01:00:00 0
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20191231T170000.000000000┋Jan 1 01:00:00 0
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20200101T100000.000000000┋Jan 1 01:00:00 HDT 0
+⇳
 ./logs/Ubuntu18/xrdp.log                                                                                                                                                                             ┋20200113T030306.000000000┋[20200113-11:03:06] [DEBUG] Testing if xrdp can listen on 192.168.0.0 port 3389.
 ⇳
 ./logs/Ubuntu18/xrdp.log                                                                                                                                                                             ┋20200113T030306.000000000┋[20200113-11:03:06] [DEBUG] Closed socket 7 (AF_INET6 :: port 3389)
@@ -14276,6 +14332,14 @@
 ⇳
 ./logs/Debian9/dpkg.log.1                                                                                                                                                                            ┋20200225T004206.000000000┋2020-02-25 08:42:06 status unpacked iotop:armhf 0.6-2
 ⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20200228T180000.000000000┋Feb 29 02:00:00 1
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20200228T180000.000000000┋Feb 29 02:00:00 1
+⇳
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20200229T110000.000000000┋Feb 29 02:00:00 HDT 22
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20200229T110000.000000000┋Feb 29 02:00:00 HDT 1
+⇳
 ./logs/Debian9/samba/log.nmbd.1                                                                                                                                                                      ┋20200301T204805.426000000┋[2020/03/02 04:48:05.4260,  0] ../source3/nmbd/nmbd_namequery.c:109(query_name_response)
 ./logs/Debian9/samba/log.nmbd.1                                                                                                                                                                      ┋20200301T204805.426000000┋  query_name_response: Multiple (2) responses received for a query on subnet 192.168.0.178 for name NET<1d>.
 ./logs/Debian9/samba/log.nmbd.1                                                                                                                                                                      ┋20200301T204805.426000000┋  This response was from IP 192.168.0.161, reporting an IP address of 192.168.0.161.
@@ -14303,6 +14367,12 @@
 ./logs/Debian9/samba/log.nmbd                                                                                                                                                                        ┋20200301T222611.256350000┋[2020/03/02 06:26:11.25635,  0]
 ./logs/Debian9/samba/log.nmbd                                                                                                                                                                        ┋20200301T222611.256350000┋  query_name_response: Multiple (2) responses received for a query on subnet 192.168.0.178 for name NET<1d>.
 ./logs/Debian9/samba/log.nmbd                                                                                                                                                                        ┋20200301T222611.256350000┋  This response was from IP 192.168.0.161, reporting an IP address of 192.168.0.161.
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20200302T190000.000000000┋Mar 3 03:00:00 2
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20200302T190000.000000000┋Mar 3 03:00:00 2
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20200303T120000.000000000┋Mar 3 03:00:00 HDT 2
 ⇳
 ./logs/synology-DS6/smart_quick_log                                                                                                                                                                  ┋20200304T160003.000000000┋WDH0X47K_TIME="2020/03/05 00:00:03"
 ./logs/synology-DS6/smart_quick_log                                                                                                                                                                  ┋20200304T160003.000000000┋WDH0X47K_STATUS="1"
@@ -15380,7 +15450,11 @@
 ./logs/Windows10Pro/SysWOW64/Macromed/Flash/FlashInstall32.log                                                                                                                                       ┋20200317T100408.505000000┋=X====== M/32.0.0.344 2020-03-17+18-04-08.505 ========
 ./logs/Windows10Pro/SysWOW64/Macromed/Flash/FlashInstall32.log                                                                                                                                       ┋20200317T100408.505000000┋
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20200404T130000.000000000┋Apr 4 04:00:00 HDT 20
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20200403T200000.000000000┋Apr 4 04:00:00 3
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20200403T200000.000000000┋Apr 4 04:00:00 3
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20200404T130000.000000000┋Apr 4 04:00:00 HDT 3
 ⇳
 ./logs/CentOS7/yum.log                                                                                                                                                                               ┋20200412T060030.000000000┋Apr 12 14:00:30 Installed: 32:bind-libs-9.11.4-9.P2.el7.x86_64
 ⇳
@@ -15459,6 +15533,12 @@
 ./logs/Windows10Pro/SysWOW64/Macromed/Flash/FlashInstall32.log                                                                                                                                       ┋20200414T100412.534000000┋=X====== M/32.0.0.363 2020-04-14+18-04-12.534 ========
 ./logs/Windows10Pro/SysWOW64/Macromed/Flash/FlashInstall32.log                                                                                                                                       ┋20200414T100412.534000000┋
 ./logs/Windows10Pro/SysWOW64/Macromed/Flash/FlashInstall32.log                                                                                                                                       ┋20200414T100412.534000000┋2020-4-21+0-4-2.98 [error] 1223 1056
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20200504T210000.000000000┋May 5 05:00:00 4
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20200504T210000.000000000┋May 5 05:00:00 4
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20200505T140000.000000000┋May 5 05:00:00 HDT 4
 ⇳
 ./logs/Windows10Pro/SysWOW64/Macromed/Flash/FlashInstall32.log                                                                                                                                       ┋20200512T130423.307000000┋2020-5-12+21-4-23.307 [error] 1226 1062
 ⇳
@@ -15997,7 +16077,13 @@
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20200602T065829.000000000┋2020-06-02 14:58:29, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\$Windows.~BT\*]; GLE = 0x3[gle=0x00000003]
 ⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20200605T220000.000000000┋Jun 6 06:00:00 5
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20200605T220000.000000000┋Jun 6 06:00:00 5
+⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20200606T061854.000000000┋2020-06-06 14:18:54, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\Windows.old\ProgramData\Microsoft\Windows Defender Advanced Threat Protection\Temp\PSScriptOutputs\*]; GLE = 0x5[gle=0x00000005]
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20200606T150000.000000000┋Jun 6 06:00:00 HDT 5
 ⇳
 ./logs/Windows10Pro/SysWOW64/Macromed/Flash/FlashInstall32.log                                                                                                                                       ┋20200609T140417.537000000┋2020-6-9+22-4-17.537 [error] 1226 1062
 ⇳
@@ -16086,6 +16172,12 @@
 ⇳
 ./logs/Windows10Pro/SysWOW64/Macromed/Flash/FlashInstall32.log                                                                                                                                       ┋20200705T160401.985000000┋2020-7-6+0-4-1.985 [error] 1223 1056
 ⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20200706T230000.000000000┋Jul 7 07:00:00 6
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20200706T230000.000000000┋Jul 7 07:00:00 6
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20200707T160000.000000000┋Jul 7 07:00:00 HDT 6
+⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20200712T053028.000000000┋2020-07-12 13:30:28, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\$INPLACE.~TR\*]; GLE = 0x3[gle=0x00000003]
 ⇳
 ./logs/Windows10Pro/SysWOW64/Macromed/Flash/FlashInstall32.log                                                                                                                                       ┋20200715T010417.976000000┋2020-7-15+9-4-17.976 [error] 1226 1062
@@ -16173,6 +16265,12 @@
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20200730T043819.000000000┋2020-07-30 12:38:19, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\$Windows.~BT\*]; GLE = 0x3[gle=0x00000003]
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20200807T043122.000000000┋2020-08-07 12:31:22, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\$WINDOWS.~Q\*]; GLE = 0x3[gle=0x00000003]
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20200808T000000.000000000┋Aug 8 08:00:00 7
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20200808T000000.000000000┋Aug 8 08:00:00 7
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20200808T170000.000000000┋Aug 8 08:00:00 HDT 7
 ⇳
 ./logs/Windows10Pro/SysWOW64/Macromed/Flash/FlashInstall32.log                                                                                                                                       ┋20200811T160402.248000000┋2020-8-12+0-4-2.248 [error] 1223 1056
 ⇳
@@ -16342,6 +16440,12 @@
 ./logs/Windows10Pro/SysWOW64/Macromed/Flash/FlashInstall32.log                                                                                                                                       ┋20200908T180414.659000000┋=X====== M/32.0.0.433 2020-09-09+02-04-14.659 ========
 ./logs/Windows10Pro/SysWOW64/Macromed/Flash/FlashInstall32.log                                                                                                                                       ┋20200908T180414.659000000┋
 ⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20200909T010000.000000000┋Sep 9 09:00:00 8
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20200909T010000.000000000┋Sep 9 09:00:00 8
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20200909T180000.000000000┋Sep 9 09:00:00 HDT 8
+⇳
 ./logs/Windows10Pro/debug/mrt.log                                                                                                                                                                    ┋20200910T020835.000000000┋Started On Thu Sep 10 10:08:35 2020
 ./logs/Windows10Pro/debug/mrt.log                                                                                                                                                                    ┋20200910T020835.000000000┋
 ./logs/Windows10Pro/debug/mrt.log                                                                                                                                                                    ┋20200910T020835.000000000┋Engine: 1.1.13532.4
@@ -16506,6 +16610,12 @@
 ./logs/programs/proftpd/controls.log                                                                                                                                                                 ┋20201003T032612.137000000┋2020-10-03 11:26:12,137 host3 proftpd[11305] 192.168.0.1 (192.168.0.8[192.168.0.8]): Control access root OKAY
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20201003T063442.000000000┋2020-10-03 14:34:42, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\$Windows.~BT\*]; GLE = 0x3[gle=0x00000003]
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20201010T020000.000000000┋Oct 10 10:00:00 9
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20201010T020000.000000000┋Oct 10 10:00:00 9
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20201010T190000.000000000┋Oct 10 10:00:00 HDT 9
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20201011T044737.000000000┋2020-10-11 12:47:37, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\$WINDOWS.~Q\*]; GLE = 0x3[gle=0x00000003]
 ⇳
@@ -16693,6 +16803,12 @@
 ./logs/Windows10Pro/debug/mrt.log                                                                                                                                                                    ┋20201110T105447.000000000┋---------------------------------------------------------------------------------------
 ./logs/Windows10Pro/debug/mrt.log                                                                                                                                                                    ┋20201110T105447.000000000┋Microsoft Windows Malicious Software Removal Tool v5.85, (build 5.85.13532.1)
 ⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20201111T030000.000000000┋Nov 11 11:00:00 10
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20201111T030000.000000000┋Nov 11 11:00:00 10
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20201111T200000.000000000┋Nov 11 11:00:00 HDT 10
+⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20201114T043543.000000000┋2020-11-14 12:35:43, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\$Windows.~WS\*]; GLE = 0x3[gle=0x00000003]
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20201122T034553.000000000┋2020-11-22 11:45:53, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\ESD\Download\*]; GLE = 0x3[gle=0x00000003]
@@ -16826,6 +16942,12 @@
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20201211T034428.000000000┋2020-12-11 11:44:28, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\$WINDOWS.~Q\*]; GLE = 0x3[gle=0x00000003]
 ⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20201212T040000.000000000┋Dec 12 12:00:00 11
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20201212T040000.000000000┋Dec 12 12:00:00 11
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20201212T210000.000000000┋Dec 12 12:00:00 HDT 11
+⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20201214T052425.000000000┋2020-12-14 13:24:25, Info                         CSetupFilesCleanup::Deactivate - session deactivated for Plugin:Upgrade Discarded Files, Client Process:C:\WINDOWS\system32\cleanmgr.exe
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20201214T052425.000000000┋2020-12-14 13:24:25, Info                         SetupClnLogInitializationInfo - Getting plugin name
@@ -16895,10 +17017,15 @@
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20201224T052509.000000000┋2020-12-24 13:25:09, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\$Windows.~LS\*]; GLE = 0x3[gle=0x00000003]
 ⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20201231T170000.000000000┋Jan 1 01:00:00 12
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20201231T170000.000000000┋Jan 1 01:00:00 12
+⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20210101T052500.000000000┋2021-01-01 13:25:00, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\ESD\Windows\*]; GLE = 0x3[gle=0x00000003]
 ⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210101T100000.000000000┋Jan 1 01:00:00 HDT 0
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210101T100000.000000000┋Feb 29 02:00:00 HDT 1
+./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20210101T100000.000000000┋Jan 1 01:00:00 HDT 23
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210101T100000.000000000┋Jan 1 01:00:00 HDT 12
 ⇳
 ./logs/Windows10Pro/SysWOW64/Macromed/Flash/FlashInstall32.log                                                                                                                                       ┋20210102T160402.265000000┋2021-1-3+0-4-2.265 [error] 1223 1056
 ⇳
@@ -17031,10 +17158,17 @@
 ./logs/Windows10Pro/PFRO.log                                                                                                                                                                         ┋20210227T130236.000000000┋2/27/2021 21:2:36 - 0 Successful PFRO operations
 ./logs/Windows10Pro/PFRO.log                                                                                                                                                                         ┋20210227T130236.000000000┋
 ⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20210303T120000.000000000┋Mar 3 03:00:00 HDT 21
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20210303T120000.000000000┋Feb 29 02:00:00 HDT 22
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20210227T180000.000000000┋Feb 28 02:00:00 13
 ⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210303T120000.000000000┋Mar 3 03:00:00 HDT 2
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20210227T180000.000000000┋Feb 28 02:00:00 13
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210228T110000.000000000┋Feb 28 02:00:00 HDT 13
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20210302T190000.000000000┋Mar 3 03:00:00 14
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20210302T190000.000000000┋Mar 3 03:00:00 14
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210303T120000.000000000┋Mar 3 03:00:00 HDT 14
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20210305T041245.000000000┋2021-03-05 12:12:45, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\$WINDOWS.~Q\*]; GLE = 0x3[gle=0x00000003]
 ⇳
@@ -17049,7 +17183,11 @@
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20210329T102137.000000000┋2021-03-29 18:21:37, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\ESD\Windows\*]; GLE = 0x3[gle=0x00000003]
 ⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210404T130000.000000000┋Apr 4 04:00:00 HDT 3
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20210403T200000.000000000┋Apr 4 04:00:00 15
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20210403T200000.000000000┋Apr 4 04:00:00 15
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210404T130000.000000000┋Apr 4 04:00:00 HDT 15
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20210406T044345.000000000┋2021-04-06 12:43:45, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\$WINDOWS.~Q\*]; GLE = 0x3[gle=0x00000003]
 ⇳
@@ -17157,7 +17295,11 @@
 ./logs/Windows10Pro/SysWOW64/Macromed/Flash/FlashInstall32.log                                                                                                                                       ┋20210501T133934.643000000┋=X====== M/32.0.0.465 2021-05-01+21-39-34.643 ========
 ./logs/Windows10Pro/SysWOW64/Macromed/Flash/FlashInstall32.log                                                                                                                                       ┋20210501T133934.643000000┋
 ⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210505T140000.000000000┋May 5 05:00:00 HDT 4
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20210504T210000.000000000┋May 5 05:00:00 16
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20210504T210000.000000000┋May 5 05:00:00 16
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210505T140000.000000000┋May 5 05:00:00 HDT 16
 ⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13c.log                                                                                                                         ┋20210509T194318.616000000┋2021-05-09T19:43:18,616 ZULU [2021-05-09 02:43:18] [INFO] [foobar.py] hello
 ⇳
@@ -17167,9 +17309,15 @@
 ⇳
 ./logs/other/tests/dtf13d.log                                                                                                                                                                        ┋20210509T194318.616000000┋20210509T194318.616-00:00 [2021-05-09 02:43:18] [INFO] [foobar.py] hello
 ⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13c.log                                                                                                                         ┋20210509T194318.616000000┋2021-05-09T19:43:18,616 ZULU [2021-05-09 02:43:18] [INFO] [foobar.py] hello
+⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13d.log                                                                                                                         ┋20210509T194318.616000000┋20210509T194318.616-00:00 [2021-05-09 02:43:18] [INFO] [foobar.py] hello
+⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13b.log                                                                                                                         ┋20210509T194318.616300000┋2021-05-09T19:43:18,6163UTC [2021-05-09 02:43:18] [INFO] [foobar.py] hello
 ⇳
 ./logs/other/tests/dtf13b.log                                                                                                                                                                        ┋20210509T194318.616300000┋2021-05-09T19:43:18,6163UTC [2021-05-09 02:43:18] [INFO] [foobar.py] hello
+⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13b.log                                                                                                                         ┋20210509T194318.616300000┋2021-05-09T19:43:18,6163UTC [2021-05-09 02:43:18] [INFO] [foobar.py] hello
 ⇳
 ./logs/other/tests/unknown                                                                                                                                                                           ┋20210509T194318.626000000┋20210509T194318.626-00:00[VERBOSE] This file
 ⇳
@@ -17177,13 +17325,19 @@
 ⇳
 ./logs/other/tests/dtf13a.log                                                                                                                                                                        ┋20210509T194318.626322200┋2021-05-09T19:43:18.6263222Z [2021-05-09 02:43:18] [INFO] [foobar.py] hello
 ⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13a.log                                                                                                                         ┋20210509T194318.626322200┋2021-05-09T19:43:18.6263222Z [2021-05-09 02:43:18] [INFO] [foobar.py] hello
+⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13a.log                                                                                                                         ┋20210509T194318.627322200┋2021-05-09T19:43:18.6273222Z [2021-05-09 02:43:18] [DEBUG] [foobar.py] doodle
 ⇳
 ./logs/other/tests/dtf13a.log                                                                                                                                                                        ┋20210509T194318.627322200┋2021-05-09T19:43:18.6273222Z [2021-05-09 02:43:18] [DEBUG] [foobar.py] doodle
 ⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13a.log                                                                                                                         ┋20210509T194318.627322200┋2021-05-09T19:43:18.6273222Z [2021-05-09 02:43:18] [DEBUG] [foobar.py] doodle
+⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13a.log                                                                                                                         ┋20210509T194318.628322200┋2021-05-09T19:43:18.6283222Z [2021-05-09 02:43:18] [INFO] [foobar.py] goodbye⇳
 
 ./logs/other/tests/dtf13a.log                                                                                                                                                                        ┋20210509T194318.628322200┋2021-05-09T19:43:18.6283222Z [2021-05-09 02:43:18] [INFO] [foobar.py] goodbye⇳
+
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13a.log                                                                                                                         ┋20210509T194318.628322200┋2021-05-09T19:43:18.6283222Z [2021-05-09 02:43:18] [INFO] [foobar.py] goodbye⇳
 
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13c.log                                                                                                                         ┋20210509T194318.637000000┋2021-05-09T19:43:18,637 ZULU [2021-05-09 02:43:18] [DEBUG] [foobar.py] doodle
 ⇳
@@ -17193,9 +17347,15 @@
 ⇳
 ./logs/other/tests/dtf13d.log                                                                                                                                                                        ┋20210509T194318.637000000┋20210509T194318.637-00:00 [2021-05-09 02:43:18] [DEBUG] [foobar.py] doodle
 ⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13c.log                                                                                                                         ┋20210509T194318.637000000┋2021-05-09T19:43:18,637 ZULU [2021-05-09 02:43:18] [DEBUG] [foobar.py] doodle
+⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13d.log                                                                                                                         ┋20210509T194318.637000000┋20210509T194318.637-00:00 [2021-05-09 02:43:18] [DEBUG] [foobar.py] doodle
+⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13b.log                                                                                                                         ┋20210509T194318.637300000┋2021-05-09T19:43:18,6373UTC [2021-05-09 02:43:18] [DEBUG] [foobar.py] doodle
 ⇳
 ./logs/other/tests/dtf13b.log                                                                                                                                                                        ┋20210509T194318.637300000┋2021-05-09T19:43:18,6373UTC [2021-05-09 02:43:18] [DEBUG] [foobar.py] doodle
+⇳
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13b.log                                                                                                                         ┋20210509T194318.637300000┋2021-05-09T19:43:18,6373UTC [2021-05-09 02:43:18] [DEBUG] [foobar.py] doodle
 ⇳
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13c.log                                                                                                                         ┋20210509T194318.638000000┋2021-05-09T19:43:18,638 ZULU [2021-05-09 02:43:18] [INFO] [foobar.py] goodbye⇳
 
@@ -17205,9 +17365,15 @@
 
 ./logs/other/tests/dtf13d.log                                                                                                                                                                        ┋20210509T194318.638000000┋20210509T194318.638-00:00 [2021-05-09 02:43:18] [INFO] [foobar.py] goodbye⇳
 
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13c.log                                                                                                                         ┋20210509T194318.638000000┋2021-05-09T19:43:18,638 ZULU [2021-05-09 02:43:18] [INFO] [foobar.py] goodbye⇳
+
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13d.log                                                                                                                         ┋20210509T194318.638000000┋20210509T194318.638-00:00 [2021-05-09 02:43:18] [INFO] [foobar.py] goodbye⇳
+
 ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13b.log                                                                                                                         ┋20210509T194318.638300000┋2021-05-09T19:43:18,6383UTC [2021-05-09 02:43:18] [INFO] [foobar.py] goodbye⇳
 
 ./logs/other/tests/dtf13b.log                                                                                                                                                                        ┋20210509T194318.638300000┋2021-05-09T19:43:18,6383UTC [2021-05-09 02:43:18] [INFO] [foobar.py] goodbye⇳
+
+./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13b.log                                                                                                                         ┋20210509T194318.638300000┋2021-05-09T19:43:18,6383UTC [2021-05-09 02:43:18] [INFO] [foobar.py] goodbye⇳
 
 ./logs/other/tests/unknown                                                                                                                                                                           ┋20210509T194318.647000000┋20210509T194318.647-00:00[DEBUG] does not have
 ⇳
@@ -17357,6 +17523,10 @@
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20210530T193438.000000000┋2021-05-31 03:34:38, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\ESD\Download\*]; GLE = 0x3[gle=0x00000003]
 ⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20210605T220000.000000000┋Jun 6 06:00:00 17
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20210605T220000.000000000┋Jun 6 06:00:00 17
+⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20210606T075158.000000000┋2021-06-06 15:51:58, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\ESD\Windows\*]; GLE = 0x3[gle=0x00000003]
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20210606T075158.000000000┋2021-06-06 15:51:58, Info                         CSetupFilesCleanup::CleanVolume - Iterating on: C:\$Windows.~WS
@@ -17398,7 +17568,7 @@
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20210606T075158.000000000┋2021-06-06 15:51:58, Info                         bCleanupTemporaryInstallationFiles:0
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20210606T075158.000000000┋
 ⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210606T150000.000000000┋Jun 6 06:00:00 HDT 5
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210606T150000.000000000┋Jun 6 06:00:00 HDT 17
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20210609T050627.000000000┋2021-06-09 13:06:27, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\$INPLACE.~TR\*]; GLE = 0x3[gle=0x00000003]
 ⇳
@@ -17535,7 +17705,11 @@
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20210706T054902.000000000┋2021-07-06 13:49:02, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\ESD\Download\*]; GLE = 0x3[gle=0x00000003]
 ⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210707T160000.000000000┋Jul 7 07:00:00 HDT 6
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20210706T230000.000000000┋Jul 7 07:00:00 18
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20210706T230000.000000000┋Jul 7 07:00:00 18
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210707T160000.000000000┋Jul 7 07:00:00 HDT 18
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20210716T075946.000000000┋2021-07-16 15:59:46, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\$INPLACE.~TR\*]; GLE = 0x3[gle=0x00000003]
 ⇳
@@ -17694,7 +17868,11 @@
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20210803T045035.000000000┋2021-08-03 12:50:35, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\$INPLACE.~TR\*]; GLE = 0x3[gle=0x00000003]
 ⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210808T170000.000000000┋Aug 8 08:00:00 HDT 7
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20210808T000000.000000000┋Aug 8 08:00:00 19
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20210808T000000.000000000┋Aug 8 08:00:00 19
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210808T170000.000000000┋Aug 8 08:00:00 HDT 19
 ⇳
 ./logs/Windows10Pro/PFRO.log                                                                                                                                                                         ┋20210811T025938.000000000┋8/11/2021 10:59:38 - PFRO Error: \??\C:\Users\user1\AppData\Local\Temp\DELF074.tmp, |delete operation|, 0xc0000034
 ⇳
@@ -17850,7 +18028,11 @@
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20210908T050141.000000000┋2021-09-08 13:01:41, Info                         bCleanupTemporaryInstallationFiles:1
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20210908T050141.000000000┋
 ⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210909T180000.000000000┋Sep 9 09:00:00 HDT 8
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20210909T010000.000000000┋Sep 9 09:00:00 20
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20210909T010000.000000000┋Sep 9 09:00:00 20
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20210909T180000.000000000┋Sep 9 09:00:00 HDT 20
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20210913T060818.000000000┋2021-09-13 14:08:18, Info                         CSetupFilesCleanup::GetSpaceUsed - Calculating the space for session: Windows ESD Installation Files
 ⇳
@@ -18454,6 +18636,10 @@
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20211008T073234.000000000┋2021-10-08 15:32:34, Info                         Initialization status:0
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20211008T073234.000000000┋
 ⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20211010T020000.000000000┋Oct 10 10:00:00 21
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20211010T020000.000000000┋Oct 10 10:00:00 21
+⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20211010T054252.000000000┋2021-10-10 13:42:52, Info                         CSetupFilesCleanup::CleanVolume - Iterating on: C:\ESD\Windows
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20211010T054252.000000000┋2021-10-10 13:42:52, Info                         CSetupFilesCleanup::CleanVolume - Iterating on: C:\$Windows.~WS
@@ -18493,7 +18679,7 @@
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20211010T054252.000000000┋2021-10-10 13:42:52, Info                         bCleanupTemporaryInstallationFiles:0
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20211010T054252.000000000┋
 ⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20211010T190000.000000000┋Oct 10 10:00:00 HDT 9
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20211010T190000.000000000┋Oct 10 10:00:00 HDT 21
 ⇳
 ./logs/Windows10Pro/PFRO.log                                                                                                                                                                         ┋20211014T043427.000000000┋10/14/2021 12:34:27 - 12 Successful PFRO operations
 ./logs/Windows10Pro/PFRO.log                                                                                                                                                                         ┋20211014T043427.000000000┋
@@ -18667,7 +18853,11 @@
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20211109T034717.000000000┋2021-11-09 11:47:17, Info                         CSetupFilesCleanup::CleanVolume - Iterating on: C:\$Windows.~WS
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20211109T034717.000000000┋
 ⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20211111T200000.000000000┋Nov 11 11:00:00 HDT 10
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20211111T030000.000000000┋Nov 11 11:00:00 22
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20211111T030000.000000000┋Nov 11 11:00:00 22
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20211111T200000.000000000┋Nov 11 11:00:00 HDT 22
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20211112T034718.000000000┋2021-11-12 11:47:18, Info                         Client Process:C:\WINDOWS\system32\cleanmgr.exe
 ⇳
@@ -18763,7 +18953,14 @@
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20211204T040638.000000000┋2021-12-04 12:06:38, Info                         SetupClnLogInitializationInfo - session being initialized for Plugin: Previous Installations
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20211204T040638.000000000┋
 ⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20211212T210000.000000000┋Dec 12 12:00:00 HDT 11
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20211212T040000.000000000┋Dec 12 12:00:00 23
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20211212T040000.000000000┋
+⇳
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20211212T040000.000000000┋Dec 12 12:00:00 23
+./logs/other/tests/dtf9c-23-12x2.log.gz                                                                                                                                                              ┋20211212T040000.000000000┋
+⇳
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20211212T210000.000000000┋Dec 12 12:00:00 HDT 23
+./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20211212T210000.000000000┋
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20211213T044804.000000000┋2021-12-13 12:48:04, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\ESD\Windows\*]; GLE = 0x3[gle=0x00000003]
 ⇳
@@ -18796,10 +18993,6 @@
 ./logs/other/tests/dtf12c-x3_patts.log                                                                                                                                                               ┋20211231T160001.000000000┋2022-01-01 00:00:01 LINE ONE!
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20220101T040940.000000000┋2022-01-01 12:09:40, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\ESD\Windows\*]; GLE = 0x3[gle=0x00000003]
-⇳
-./logs/other/tests/dtf9d-24-12x2-backwards.log                                                                                                                                                       ┋20220101T100000.000000000┋Jan 1 01:00:00 HDT 23
-⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20220101T100000.000000000┋Jan 1 01:00:00 HDT 12
 ⇳
 ./logs/other/tests/dtf12c-x3_patts.log                                                                                                                                                               ┋20220101T160002.000000000┋2022-01-02 00:00:02 -08:00 LINE TWO!
 ./logs/other/tests/dtf12c-x3_patts.log                                                                                                                                                               ┋20220101T160002.000000000┋Tue, Jan 03 2022 00:00:03 +0030 LINE THREE!
@@ -19259,11 +19452,7 @@
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20220228T041803.000000000┋2022-02-28 12:18:03, Info                  DISM   DISM Manager: PID=4372 TID=4372 Closing session event handle 0x6c4 - CDISMManager::CleanupImageSessionEntry
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20220228T041803.000000000┋
 ⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20220228T110000.000000000┋Feb 28 02:00:00 HDT 13
-⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20220303T041726.000000000┋2022-03-03 12:17:26, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\ESD\Windows\*]; GLE = 0x3[gle=0x00000003]
-⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20220303T120000.000000000┋Mar 3 03:00:00 HDT 14
 ⇳
 ./logs/Windows10Pro/DISM/dism.log                                                                                                                                                                    ┋20220304T041733.000000000┋2022-03-04 12:17:33, Info                  DISM   DISM Provider Store: PID=5436 TID=8708 Attempting to initialize the logger from the Image Session. - CDISMProviderStore::Final_OnConnect
 ⇳
@@ -19734,8 +19923,6 @@
 ⇳
 ./logs/Orbi/tmp/soap_check_fw_log                                                                                                                                                                    ┋20220404T123539.000000000┋[2022-04-04 20:35:39] [soap_checkfw]curl_expect_time_hm=6:29
 ⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20220404T130000.000000000┋Apr 4 04:00:00 HDT 15
-⇳
 ./logs/Orbi/tmp/soap_check_fw_log                                                                                                                                                                    ┋20220404T130539.000000000┋[2022-04-04 21:05:39] [soap_checkfw]curl_expect_time_hm=6:29
 ⇳
 ./logs/Orbi/tmp/soap_check_fw_log                                                                                                                                                                    ┋20220404T133539.000000000┋[2022-04-04 21:35:39] [soap_checkfw]curl_expect_time_hm=6:29
@@ -20197,8 +20384,6 @@
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setuperr.log                                                                                                                                          ┋20220505T064418.000000000┋2022-05-05 14:44:18, Error                        EnumeratePathEx: FindFirstFile failed for [\\?\C:\$Windows.~LS\*]; GLE = 0x3[gle=0x00000003]
 ⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20220505T140000.000000000┋May 5 05:00:00 HDT 16
-⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20220507T055604.000000000┋2022-05-07 13:56:04, Info                         CSetupFilesCleanup::GetSpaceUsed - Space used : 25989
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20220507T055604.000000000┋2022-05-07 13:56:04, Info                         CSetupFilesCleanup::GetSpaceUsed - Block status: 0
@@ -20497,8 +20682,6 @@
 ./logs/Windows10Pro/DISM/dism.log                                                                                                                                                                    ┋20220605T164339.000000000┋2022-06-06 00:43:39, Info                  DISM   DISM Manager: PID=8708 TID=8708 Image session successfully loaded from the temporary location: C:\Users\user1\AppData\Local\Temp\00000000-1111-2222-B59B-012345678911 - CDISMManager::CreateImageSession
 ./logs/Windows10Pro/DISM/dism.log                                                                                                                                                                    ┋20220605T164339.000000000┋
 ⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20220606T150000.000000000┋Jun 6 06:00:00 HDT 17
-⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20220608T061150.000000000┋2022-06-08 14:11:50, Info                         Client Process:C:\WINDOWS\system32\cleanmgr.exe
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20220608T061150.000000000┋2022-06-08 14:11:50, Info                         pszWellKnownDirs:(null)
@@ -20676,8 +20859,6 @@
 ⇳
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20220707T061825.000000000┋2022-07-07 14:18:25, Info                         IsProcessElevated - bResult: 1
 ./logs/Windows10Pro/System32/LogFiles/setupcln/setupact.log                                                                                                                                          ┋20220707T061825.000000000┋
-⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20220707T160000.000000000┋Jul 7 07:00:00 HDT 18
 ⇳
 ./logs/Windows10Pro/DISM/dism.log                                                                                                                                                                    ┋20220708T064714.000000000┋2022-07-08 14:47:14, Info                  DISM   DISM Provider Store: PID=3144 TID=8708 Getting the collection of providers from a local provider store type. - CDISMProviderStore::GetProviderCollection
 ⇳
@@ -20869,8 +21050,6 @@
 ⇳
 ./logs/Windows10Pro/SoftwareDistribution/ReportingEvents.log                                                                                                                                         ┋20220806T064704.716000000┋{C4DE7720-1490-4647-B519-384EF75339CC}	2022-08-05 23:47:04:716-0700	1	147 [AGENT_DETECTION_FINISHED]	101	{8B24B027-1DEE-BABB-9A95-3517DFB9C552}	0	0	Windows Defender	Success	Software Synchronization	Windows Update Client successfully detected 0 updates.	P1AMlHapzkm94V7Y.1.1.0.3.0
 ./logs/Windows10Pro/SoftwareDistribution/ReportingEvents.log                                                                                                                                         ┋20220806T064704.716000000┋
-⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20220808T170000.000000000┋Aug 8 08:00:00 HDT 19
 ⇳
 ./logs/Windows10Pro/SoftwareDistribution/ReportingEvents.log                                                                                                                                         ┋20220810T060104.056000000┋{8670718B-9822-4EB8-B29E-1330CC9729A5}	2022-08-09 23:01:04:056-0700	1	162 [AGENT_DOWNLOAD_SUCCEEDED]	101	{8F56C3FA-2D4F-44E9-A392-76B839CDB970}	1	0	MoUpdateOrchestrator	Success	Content Download	Download succeeded.	g18r+j+qMUaZK/GT.1.1.30.0
 ⇳
@@ -21092,8 +21271,6 @@
 ⇳
 ./logs/Windows10Pro/DISM/dism.log                                                                                                                                                                    ┋20220909T043254.000000000┋2022-09-09 12:32:54, Info                         CSetupFilesCleanup::CleanVolume - Return status: 80070003
 ./logs/Windows10Pro/DISM/dism.log                                                                                                                                                                    ┋20220909T043254.000000000┋
-⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20220909T180000.000000000┋Sep 9 09:00:00 HDT 20
 ⇳
 ./logs/Windows10Pro/DISM/dism.log                                                                                                                                                                    ┋20220911T043304.000000000┋2022-09-11 12:33:04, Info                  DISM   PID=8708 TID=8708 Successfully loaded the ImageSession at "C:\WINDOWS\system32\Dism" - CDISMManager::LoadLocalImageSession
 ./logs/Windows10Pro/DISM/dism.log                                                                                                                                                                    ┋20220911T043304.000000000┋
@@ -31037,8 +31214,6 @@
 
 ./logs/Debian11/dpkg.log                                                                                                                                                                             ┋20221010T160945.000000000┋2022-10-11 00:09:45 startup archives unpack
 ⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20221010T190000.000000000┋Oct 10 10:00:00 HDT 21
-⇳
 ./logs/RancherOS-1.5.8/boot/shutdown.log                                                                                                                                                             ┋20221010T202314.000000000┋time="2022-10-10T20:23:14Z" level=info msg="Setting shutdown timeout to 60 (rancher.shutdown_timeout set to 60)"
 ⇳
 ./logs/RancherOS-1.5.8/boot/shutdown.log                                                                                                                                                             ┋20221010T202314.000000000┋time="2022-10-10T20:23:14Z" level=info msg="Stopping /docker : 012345678911"
@@ -31617,11 +31792,6 @@
 ⇳
 ./logs/Debian9/apport.log.1                                                                                                                                                                          ┋20221014T062224.000000000┋ERROR: apport (pid 708347) Fri Oct 14 14:22:24 2022: executable: /mnt/Projects/project/target/debug/s4 (command line "./target/debug/s4 ./logs/other/tests/dtf5-6a.log")⇳
 
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20221111T200000.000000000┋Nov 11 11:00:00 HDT 22
-⇳
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20221212T210000.000000000┋Dec 12 12:00:00 HDT 23
-./logs/other/tests/dtf9d-24-12x2-leapday.log                                                                                                                                                         ┋20221212T210000.000000000┋
-⇳
 ./logs/synology-DS6/surveillance/ssnotification.log                                                                                                                                                  ┋20221215T133029.000000000┋Dec 15 21:30:29 [9992][9992] ssnotify.cpp:487:Send(): Send notification by push serv: EvtType[5] SenderType[0] SenderName[camhost1]
 ⇳
 ./logs/synology-DS6/surveillance/ssnotification.log                                                                                                                                                  ┋20221215T133102.000000000┋Dec 15 21:31:02 [9992][9992] ssmail.cpp:395:MailSendEvent(): Send email via SDK

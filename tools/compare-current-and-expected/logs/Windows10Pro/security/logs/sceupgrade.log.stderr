@@ -33,9 +33,9 @@ File: ./logs/Windows10Pro/security/logs/sceupgrade.log
     storage: LineReader::find_line() lines                       : hit   0, miss 311,  0.0%
     caching: LineReader::find_line() LRU cache                   : hit   6, miss 156,  3.7%, put 155
     copying: SyslineReader::get_boxptrs()                        : sgl 565, dbl   50, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   3,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   3,  0.0%, put   2
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   4,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   4,  0.0%, put   2
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   2, miss 158,  1.2%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   0, miss   0,  0.0%, largest skipped 0

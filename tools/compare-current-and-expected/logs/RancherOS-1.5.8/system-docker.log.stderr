@@ -33,9 +33,9 @@ File: ./logs/RancherOS-1.5.8/system-docker.log
     storage: LineReader::find_line() lines                       : hit   1, miss  42,  2.3%
     caching: LineReader::find_line() LRU cache                   : hit   4, miss  22, 15.4%, put  21
     copying: SyslineReader::get_boxptrs()                        : sgl 319, dbl    9, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   2,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   2,  0.0%, put   1
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   3,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   3,  0.0%, put   1
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   1, miss  23,  4.2%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  21, miss  13, 61.8%, largest skipped 77

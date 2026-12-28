@@ -33,9 +33,9 @@ File: ./logs/Windows10Pro/INF/setupapi.dev.log
     storage: LineReader::find_line() lines                       : hit   15, miss   98, 13.3%
     caching: LineReader::find_line() LRU cache                   : hit    3, miss   63,  4.5%, put   62
     copying: SyslineReader::get_boxptrs()                        : sgl 1583, dbl    14, mult    0
-    storage: SyslineReader::find_sysline() syslines              : hit    0, miss    3,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss    2,  0.0%, put    1
-    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss    3,  0.0%, put    2
+    storage: SyslineReader::find_sysline() syslines              : hit    0, miss   12,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss   11,  0.0%, put    1
+    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss   12,  0.0%, put    2
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit    2, miss   62,  3.1%, put    0
     optimize:SyslineReader::ezcheck12                            : hit    0, miss    0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  110, miss   71, 60.8%, largest skipped 31

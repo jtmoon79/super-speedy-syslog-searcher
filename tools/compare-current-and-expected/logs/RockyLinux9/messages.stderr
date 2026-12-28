@@ -31,13 +31,13 @@ File: ./logs/RockyLinux9/messages
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 2431, miss 4866, 33.3%
-    caching: LineReader::find_line() LRU cache                   : hit    1, miss 4865,  0.0%, put 4864
+    storage: LineReader::find_line() lines                       : hit    0, miss 4866,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit    1, miss 2434,  0.0%, put 2433
     copying: SyslineReader::get_boxptrs()                        : sgl 2283, dbl   182, mult    0
     storage: SyslineReader::find_sysline() syslines              : hit 2431, miss 2433, 50.0%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit    1, miss 2433,  0.0%, put 2432
     caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss 4865,  0.0%, put 4864
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 2431, miss 2433, 50.0%, put    0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit    0, miss 2433,  0.0%, put    0
     optimize:SyslineReader::ezcheck12                            : hit    0, miss    0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit    0, miss 2436,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit    0, miss   29,  0.0%, largest skipped 0

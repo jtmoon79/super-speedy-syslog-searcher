@@ -31,13 +31,13 @@ File: ./logs/RockyLinux9/messages-DropletAgent
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 36, miss 76, 32.1%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss 75,  1.3%, put 74
+    storage: LineReader::find_line() lines                       : hit  0, miss 76,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss 39,  2.5%, put 38
     copying: SyslineReader::get_boxptrs()                        : sgl 68, dbl   2, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 36, miss 38, 48.6%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 38,  2.6%, put 37
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 75,  0.0%, put 74
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 36, miss 38, 48.6%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 38,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 41,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0

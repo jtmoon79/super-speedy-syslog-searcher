@@ -33,9 +33,9 @@ File: ./logs/Ubuntu22/apt/history.log
     storage: LineReader::find_line() lines                       : hit   3, miss  26, 10.3%
     caching: LineReader::find_line() LRU cache                   : hit   9, miss  15, 37.5%, put  14
     copying: SyslineReader::get_boxptrs()                        : sgl 233, dbl    0, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   6,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   6,  0.0%, put   5
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   7,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   7,  0.0%, put   5
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   5, miss  17, 22.7%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  21, miss   5, 80.8%, largest skipped 40

@@ -33,9 +33,9 @@ File: ./logs/Debian9/aptitude.4
     storage: LineReader::find_line() lines                       : hit   2, miss  37,  5.1%
     caching: LineReader::find_line() LRU cache                   : hit   9, miss  20, 31.0%, put  19
     copying: SyslineReader::get_boxptrs()                        : sgl 761, dbl    2, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   2,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   2,  0.0%, put   1
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   3,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   3,  0.0%, put   1
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   1, miss  26,  3.7%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  63, miss  25, 71.6%, largest skipped 69
