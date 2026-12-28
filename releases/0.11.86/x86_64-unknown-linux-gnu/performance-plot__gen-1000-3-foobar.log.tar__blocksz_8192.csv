@@ -1,0 +1,17 @@
+#File,Block Size,Profile,Mean (ms),Min (ms),Max (ms),Diff (ms),Max RSS (KB),Max RSS (KB) diff,CPU %
+gen-1000-3-foobar.log.tar,8192,release,268 ± 1,265,270,-,15952,-,0.832
+gen-1000-3-foobar.log.tar,16384,release,270 ± 4,263,274,2,16756,804,0.766
+gen-1000-3-foobar.log.tar,24576,release,262 ± 8,251,275,-8,17704,948,0.724
+gen-1000-3-foobar.log.tar,32768,release,259 ± 1,257,261,-3,18808,1104,0.708
+gen-1000-3-foobar.log.tar,40960,release,255 ± 3,253,262,-4,19116,308,0.693
+gen-1000-3-foobar.log.tar,49152,release,260 ± 4,255,266,5,20008,892,0.702
+gen-1000-3-foobar.log.tar,57344,release,262 ± 6,251,267,2,20736,728,0.699
+gen-1000-3-foobar.log.tar,65536,release,260 ± 5,254,268,-2,21336,600,0.695
+gen-1000-3-foobar.log.tar,73728,release,260 ± 6,254,271,0,21924,588,0.694
+gen-1000-3-foobar.log.tar,81920,release,260 ± 7,253,272,0,22744,820,0.689
+gen-1000-3-foobar.log.tar,90112,release,260 ± 3,256,264,0,23384,640,0.686
+gen-1000-3-foobar.log.tar,98304,release,264 ± 5,259,273,4,24260,876,0.702
+gen-1000-3-foobar.log.tar,106496,release,262 ± 4,256,269,-2,24680,420,0.692
+gen-1000-3-foobar.log.tar,114688,release,260 ± 6,254,271,-2,25384,704,0.690
+gen-1000-3-foobar.log.tar,122880,release,261 ± 7,256,273,1,25848,464,0.691
+gen-1000-3-foobar.log.tar,131072,release,259 ± 4,254,265,-2,26876,1028,0.690

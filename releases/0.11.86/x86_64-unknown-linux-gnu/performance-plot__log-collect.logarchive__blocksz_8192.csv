@@ -1,0 +1,17 @@
+#File,Block Size,Profile,Mean (ms),Min (ms),Max (ms),Diff (ms),Max RSS (KB),Max RSS (KB) diff,CPU %
+log-collect.logarchive,8192,release,5859 ± 89,5724,5963,-,3564240,-,14.824
+log-collect.logarchive,16384,release,6382 ± 31,6336,6426,523,3607160,42920,19.169
+log-collect.logarchive,24576,release,6383 ± 27,6343,6416,1,3642480,35320,19.924
+log-collect.logarchive,32768,release,6381 ± 45,6310,6421,-2,3169480,-473000,20.849
+log-collect.logarchive,40960,release,6431 ± 17,6410,6454,50,3181144,11664,21.738
+log-collect.logarchive,49152,release,6487 ± 17,6469,6511,56,3281468,100324,22.604
+log-collect.logarchive,57344,release,6509 ± 25,6467,6531,22,3369552,88084,23.556
+log-collect.logarchive,65536,release,6600 ± 23,6576,6629,91,3571568,202016,24.483
+log-collect.logarchive,73728,release,6694 ± 16,6670,6713,94,3653340,81772,25.159
+log-collect.logarchive,81920,release,6772 ± 63,6669,6828,78,3359272,-294068,25.835
+log-collect.logarchive,90112,release,6847 ± 54,6770,6920,75,3214136,-145136,26.402
+log-collect.logarchive,98304,release,6881 ± 44,6825,6945,34,3321364,107228,27.203
+log-collect.logarchive,106496,release,6953 ± 45,6917,7013,72,3541224,219860,27.857
+log-collect.logarchive,114688,release,7032 ± 61,6975,7127,79,3298064,-243160,28.619
+log-collect.logarchive,122880,release,7098 ± 33,7063,7143,66,3574572,276508,29.457
+log-collect.logarchive,131072,release,7150 ± 52,7072,7208,52,3374248,-200324,30.102

@@ -1,0 +1,17 @@
+#File,Block Size,Profile,Mean (ms),Min (ms),Max (ms),Diff (ms),Max RSS (KB),Max RSS (KB) diff,CPU %
+gen-1000-3-foobar.log,8192,release,248 ± 0,246,249,-,14892,-,0.641
+gen-1000-3-foobar.log,16384,release,245 ± 2,241,248,-3,15992,1100,0.635
+gen-1000-3-foobar.log,24576,release,248 ± 1,246,250,3,17016,1024,0.637
+gen-1000-3-foobar.log,32768,release,246 ± 1,244,248,-2,17156,140,0.632
+gen-1000-3-foobar.log,40960,release,245 ± 3,240,249,-1,18212,1056,0.633
+gen-1000-3-foobar.log,49152,release,248 ± 1,246,249,3,18456,244,0.637
+gen-1000-3-foobar.log,57344,release,245 ± 3,239,249,-3,18752,296,0.634
+gen-1000-3-foobar.log,65536,release,246 ± 2,244,249,1,19588,836,0.638
+gen-1000-3-foobar.log,73728,release,245 ± 2,243,247,-1,19800,212,0.636
+gen-1000-3-foobar.log,81920,release,247 ± 2,242,249,2,20728,928,0.635
+gen-1000-3-foobar.log,90112,release,247 ± 0,246,247,0,20956,228,0.637
+gen-1000-3-foobar.log,98304,release,247 ± 1,245,248,0,21344,388,0.638
+gen-1000-3-foobar.log,106496,release,246 ± 1,245,247,-1,21976,632,0.637
+gen-1000-3-foobar.log,114688,release,247 ± 1,246,249,1,22288,312,0.638
+gen-1000-3-foobar.log,122880,release,246 ± 2,243,248,-1,23032,744,0.639
+gen-1000-3-foobar.log,131072,release,249 ± 1,247,251,3,23248,216,0.643

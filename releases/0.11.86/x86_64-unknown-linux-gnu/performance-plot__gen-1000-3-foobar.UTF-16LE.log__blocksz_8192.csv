@@ -1,0 +1,17 @@
+#File,Block Size,Profile,Mean (ms),Min (ms),Max (ms),Diff (ms),Max RSS (KB),Max RSS (KB) diff,CPU %
+gen-1000-3-foobar.UTF-16LE.log,8192,release,293 ± 2,291,298,-,14700,-,0.719
+gen-1000-3-foobar.UTF-16LE.log,16384,release,290 ± 1,289,292,-3,15804,1104,0.704
+gen-1000-3-foobar.UTF-16LE.log,24576,release,291 ± 1,289,294,1,16248,444,0.706
+gen-1000-3-foobar.UTF-16LE.log,32768,release,291 ± 2,288,294,0,16820,572,0.703
+gen-1000-3-foobar.UTF-16LE.log,40960,release,291 ± 1,289,293,0,17160,340,0.703
+gen-1000-3-foobar.UTF-16LE.log,49152,release,290 ± 1,289,293,-1,17932,772,0.702
+gen-1000-3-foobar.UTF-16LE.log,57344,release,291 ± 1,289,294,1,18348,416,0.704
+gen-1000-3-foobar.UTF-16LE.log,65536,release,291 ± 1,290,293,0,18528,180,0.704
+gen-1000-3-foobar.UTF-16LE.log,73728,release,290 ± 1,289,292,-1,19528,1000,0.705
+gen-1000-3-foobar.UTF-16LE.log,81920,release,291 ± 1,290,293,1,19692,164,0.705
+gen-1000-3-foobar.UTF-16LE.log,90112,release,292 ± 1,290,294,1,20180,488,0.707
+gen-1000-3-foobar.UTF-16LE.log,98304,release,291 ± 1,290,293,-1,21152,972,0.707
+gen-1000-3-foobar.UTF-16LE.log,106496,release,290 ± 1,289,292,-1,20768,-384,0.707
+gen-1000-3-foobar.UTF-16LE.log,114688,release,291 ± 0,291,292,1,21752,984,0.708
+gen-1000-3-foobar.UTF-16LE.log,122880,release,292 ± 0,291,293,1,22236,484,0.708
+gen-1000-3-foobar.UTF-16LE.log,131072,release,294 ± 1,291,295,2,22232,-4,0.713
