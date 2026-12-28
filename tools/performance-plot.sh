@@ -118,7 +118,8 @@ readonly PYTHON
 # (not enabled in some kernels, e.g. some WSL2 kernels)
 DISKIO_AVAILABLE=true
 if [[ ! -r /proc/self/io ]]; then
-    echo "WARNING: /proc/self/io not available; kernel lacks CONFIG_TASK_IO_ACCOUNTING; skipping disk I/O measurements" >&2
+    echo -e "${CLR_WARN}WARNING: /proc/self/io not available; kernel lacks CONFIG_TASK_IO_ACCOUNTING; skipping disk I/O measurements${CLR_RESET}" >&2
+    sleep 2
     DISKIO_AVAILABLE=false
 fi
 readonly DISKIO_AVAILABLE
@@ -139,11 +140,14 @@ readonly FILE_NAME=$(basename -- "${FILE}")
 readonly FILE_NAME_NOC=$(echo -n "${FILE_NAME}" | tr -s ',' '_')
 
 # check if FILE exists
-if [[ ! -f "${FILE}" ]]; then
-    echo "FILE not found or not a file '${FILE}'" >&2
+if [[ ! -e "${FILE}" ]]; then
+    echo "FILE path does not exist: '${FILE}'" >&2
     exit 1
 fi
-
+if [[ ! -f "${FILE}" ]] && [[ ! -d "${FILE}" ]]; then
+    echo "FILE not a file or directory '${FILE}'" >&2
+    exit 1
+fi
 # check if file name has spaces
 if [[ "${FILE}" =~ [[:space:]] ]]; then
     echo "FILE name has spaces which is not supported: '${FILE}'" >&2
@@ -155,6 +159,7 @@ declare -ir HRUNS=${HRUNS-5}
 
 # echo color escapes
 readonly CLR_INFO="\033[1;32m"  # green
+readonly CLR_WARN="\033[1;33m"  # yellow
 readonly CLR_RESET="\033[0m"
 
 if [[ "${SKIP_SUDO_VALIDATE-}" != "1" ]]; then
@@ -296,6 +301,15 @@ function milliseconds_to_hms() {
     seconds_to_hms ${seconds}
 }
 
+function estimate_remaining_ms() {
+    declare -ir elapsed_ms=${1}
+    declare -ir current_files=${2}
+    declare -ir max_files=${3}
+    declare -ir remaining_files=$(((max_files - current_files) * (current_files + 1 + max_files) / 2))
+    declare -r remaining_ms=$((elapsed_ms * remaining_files / current_files))
+    echo -n "${remaining_ms}"
+}
+
 function gnuplot_svg_title_replace() {
     local file="${1}"
     shift
@@ -359,7 +373,8 @@ function drop_caches_try() {
         return 0
     fi
     if ! ${CACHES_DROP_WARNED}; then
-        echo "WARNING: cannot write ${drop_path}; disk I/O may be dominated by page cache hits" >&2
+        echo -e "${CLR_WARN}WARNING: cannot write ${drop_path}; disk I/O may be dominated by page cache hits${CLR_RESET}" >&2
+        sleep 2
         CACHES_DROP_WARNED=true
     fi
     CACHES_DROPPED=false
@@ -599,7 +614,11 @@ done
 declare -i count=0
 declare -ir COUNT_RUNS_FILE=$(seq 1 ${FILE_NUM} | wc -l)
 declare -ir RSS_TIME_START=${SECONDS}
+declare -i iteration_time_beg
+declare -i iteration_time_end
+declare -i time_remaining_ms
 for fnum in $(seq 1 ${FILE_NUM}); do
+    iteration_time_beg=$(print_time_now_ms)
     count+=1
     echo_line
 
@@ -735,17 +754,16 @@ for fnum in $(seq 1 ${FILE_NUM}); do
     fi
     proc_time_diff_hms=$(milliseconds_to_hms ${proc_time_diff})
     time_per_file_ms=$((proc_time_diff / fnum))
-    # estimate time remaining
-    declare -i fnum_i=${fnum}
-    declare -i time_remaining_ms=0
-    for ((fnum_i=FILE_NUM; fnum_i>fnum; fnum_i--)); do
-        time_remaining_ms+=$((time_per_file_ms * (FILE_NUM - fnum_i + 1) * HRUNS))
-    done
+    iteration_time_end=$(print_time_now_ms)
+    declare -i iteration_time_diff=$((iteration_time_end - iteration_time_beg))
+    time_remaining_ms=$(estimate_remaining_ms "${iteration_time_diff}" "${fnum}" "${FILE_NUM}")
     time_remaining_hms=$(milliseconds_to_hms ${time_remaining_ms})
     declare -i loop_remaining=$((FILE_NUM - fnum))
 
     # print informative in-progress message
-    echo -e "${CLR_INFO}For ${HRUNS} runs of ${fnum} files: time ${proc_time_diff} ms (${proc_time_diff_hms}), ${time_per_file_ms}ms per file, Max RSS ${mss_KB} KB${diskio_mesg}. Script has been running for ${time_since_start_hms}. Estimated time remaining ${time_remaining_hms} for ${loop_remaining} more iterations of file ${FILE_NAME}${CLR_RESET}" >&2
+    echo -e "${CLR_INFO}For ${HRUNS} runs of ${fnum} files: time ${proc_time_diff} ms (${proc_time_diff_hms}), ${time_per_file_ms}ms per file, Max RSS ${mss_KB} KB${diskio_mesg}.
+Script has been running for ${time_since_start_hms}.
+Estimated time remaining ${time_remaining_hms} for ${loop_remaining} more file-count iterations of ${FILE_NAME}${CLR_RESET}" >&2
 
     first=false
 done
@@ -1377,7 +1395,8 @@ for blocksz in $(seq ${BLOCKSZ_MIN} ${BLOCKSZ_ALIGN} ${BLOCKSZ_MAX}); do
     time_since_start_hms=$(seconds_to_hms "${time_since_start}")
 
     echo >&2
-    echo -e "${CLR_INFO}For ${HRUNS} runs with block size ${blocksz}: time ${proc_time_diff} ms, Max RSS ${mss_KB} KB (script running for ${time_since_start_hms})${CLR_RESET}" >&2
+    echo -e "${CLR_INFO}For ${HRUNS} runs with block size ${blocksz}: time ${proc_time_diff} ms, Max RSS ${mss_KB} KB
+Script running for ${time_since_start_hms}${CLR_RESET}" >&2
 
     first=false
 
