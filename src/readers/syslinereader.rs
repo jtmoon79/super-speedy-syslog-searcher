@@ -92,7 +92,7 @@ use crate::data::datetime::{
     Result_Filter_DateTime1,
     Result_Filter_DateTime2,
     SystemTime,
-    Year,
+    YearHint,
     DATETIME_PARSE_DATAS,
     DATETIME_PARSE_DATAS_LEN,
 };
@@ -514,7 +514,7 @@ fn process_bytes_to_regex_to_datetime(
     fileoffset: FileOffset,
     transcode_buffer: &mut Bytes,
     index: &DateTimeParseInstrsIndex,
-    year_opt: &Option<Year>,
+    year_hint: Option<YearHint>,
     systemtime_at_uptime_zero: &Option<SystemTime>,
     tz_offset: &FixedOffset,
     tz_offset_string: &String,
@@ -547,7 +547,7 @@ fn process_bytes_to_regex_to_datetime(
     let result = match bytes_to_regex_to_datetime(
         utf8_bytes,
         index,
-        year_opt,
+        year_hint,
         systemtime_at_uptime_zero,
         tz_offset,
         tz_offset_string,
@@ -639,26 +639,11 @@ pub struct SyslineReader {
     /// Summary statistic.
     /// `Count` of `self.syslines_by_range.insert`.
     pub(super) syslines_by_range_put: Count,
-    /// Summary statistic.
-    /// First (soonest) processed [`DateTimeL`] (not necessarily printed,
-    /// not representative of the entire file).
-    // TODO: [2023/03/22] change behavior to be "first printed" instead of "first processed"
-    pub(super) dt_first: DateTimeLOpt,
-    /// Summary statistic.
-    /// Helper for `dt_first`.
-    pub(super) dt_first_prev: DateTimeLOpt,
-    /// Summary statistic.
-    /// Last (latest) processed [`DateTimeL`] (not necessarily printed,
-    /// not representative of the entire file).
-    ///
-    /// [`DateTimeL`]: crate::data::datetime::DateTimeL
-    // TODO: [2023/03/22] change behavior to be "last printed" instead of "last processed"
-    pub(super) dt_last: DateTimeLOpt,
-    pub(super) dt_last_offset: FileOffset,
-    /// Summary statistic.
-    /// Helper for `dt_last`.
-    pub(super) dt_last_prev: DateTimeLOpt,
-    pub(super) dt_last_prev_offset: FileOffset,
+    /// Earliest and latest processed datetimes (not necessarily printed).
+    dt_first: DateTimeLOpt,
+    dt_last: DateTimeLOpt,
+    /// For yearless logs, only the reverse scan knows the final timestamps.
+    dt_update_on_insert: bool,
     /// Summary statistic.
     /// Count of backward jumps between consecutive accepted syslines at increasing offsets.
     pub(super) out_of_order: Count,
@@ -1008,11 +993,8 @@ impl SyslineReader {
             syslines_by_range_miss: 0,
             syslines_by_range_put: 0,
             dt_first: None,
-            dt_first_prev: None,
             dt_last: None,
-            dt_last_offset: 0,
-            dt_last_prev: None,
-            dt_last_prev_offset: 0,
+            dt_update_on_insert: true,
             out_of_order: 0,
             out_of_order_max: None,
             dt_previous_accepted: None,
@@ -1405,11 +1387,7 @@ impl SyslineReader {
         self.syslines.clear();
         self.syslines_by_range = SyslinesRangeMap::new();
         summary_stat!(self.dt_first = None);
-        summary_stat!(self.dt_first_prev = None);
         summary_stat!(self.dt_last = None);
-        summary_stat!(self.dt_last_offset = 0);
-        summary_stat!(self.dt_last_prev = None);
-        summary_stat!(self.dt_last_prev_offset = 0);
         summary_stat!(self.out_of_order = 0);
         summary_stat!(self.out_of_order_max = None);
         summary_stat!(self.dt_previous_accepted = None);
@@ -1418,7 +1396,13 @@ impl SyslineReader {
         }
     }
 
-    /// Remove the `Syline` at `FileOffset`.
+    /// Discard filler years and let the reverse scan record only resolved datetimes.
+    pub(crate) fn begin_missing_year(&mut self) {
+        self.clear_syslines();
+        self.dt_update_on_insert = false;
+    }
+
+    /// Remove the `Sysline` at `FileOffset`.
     /// Only intended to aid post-processing year updates.
     ///
     /// Users must know what they are doing with this.
@@ -1450,9 +1434,6 @@ impl SyslineReader {
                 defo!("syslines_by_range remove {:?}", range);
                 self.syslines_by_range
                     .remove(range);
-                summary_stat!(self.dt_first = self.dt_first_prev);
-                summary_stat!(self.dt_last = self.dt_last_prev);
-                summary_stat!(self.dt_last_offset = self.dt_last_prev_offset);
             }
             None => {
                 defo!("syslines failed to remove {}", fileoffset);
@@ -1485,6 +1466,9 @@ impl SyslineReader {
             (*syslinep).dt()
         );
         self.syslines.insert(fo_beg, SyslineP::clone(&syslinep));
+        if self.dt_update_on_insert {
+            self.dt_first_last_update(syslinep.dt());
+        }
         summary_stat!(self.syslines_count += 1);
         summary_stat!(self.sysline_longest = max(self.sysline_longest, sysline_len));
         summary_stat!(self.syslines_stored_highest = max(self.syslines.len(), self.syslines_stored_highest));
@@ -1760,7 +1744,7 @@ impl SyslineReader {
         transcode_buffer: &mut Bytes,
         dt_patterns: &DateTimeParseDatasIndexes,
         charsz: CharSz,
-        year_opt: &Option<Year>,
+        year_hint: Option<YearHint>,
         systemtime_at_uptime_zero: &Option<SystemTime>,
         tz_offset: &FixedOffset,
         tz_offset_string: &String,
@@ -1781,8 +1765,8 @@ impl SyslineReader {
         path: &FPath,
     ) -> ResultFindDateTime {
         defn!(
-            "(…, …, encoding {}, charsz {:?}, year_opt {:?}, tz_offset {:?}, {:?} line.len() {:?}, dt_patterns.len() {})",
-            encoding, charsz, year_opt, tz_offset, tz_offset, line.len(), dt_patterns.len());
+            "(…, …, encoding {}, charsz {:?}, year_hint {:?}, tz_offset {:?}, {:?} line.len() {:?}, dt_patterns.len() {})",
+            encoding, charsz, year_hint, tz_offset, tz_offset, line.len(), dt_patterns.len());
 
         // skip an easy case; no possible datetime
         if line.len() < SyslineReader::DATETIME_STR_MIN {
@@ -1942,7 +1926,7 @@ impl SyslineReader {
                 line.fileoffset_begin(),
                 transcode_buffer,
                 index,
-                year_opt,
+                year_hint,
                 systemtime_at_uptime_zero,
                 tz_offset,
                 tz_offset_string,
@@ -1981,42 +1965,19 @@ impl SyslineReader {
         )
     }
 
-    /// Update the two statistic `DateTimeL` of
-    /// `self.dt_first` and `self.dt_last`.
+    /// Update the first and last processed datetimes for the summary.
     pub(crate) fn dt_first_last_update(
         &mut self,
         datetime: &DateTimeL,
-        offset: FileOffset,
     ) {
-        if ! summary_stats_enabled() {
+        if !summary_stats_enabled() {
             return;
         }
         defñ!("({:?})", datetime);
-        match self.dt_first {
-            Some(dt_first_) => {
-                if &dt_first_ > datetime {
-                    self.dt_first_prev = self.dt_first;
-                    self.dt_first = Some(*datetime);
-                }
-            }
-            None => {
-                self.dt_first = Some(*datetime);
-            }
+        if self.dt_first.is_none_or(|first| first > *datetime) {
+            self.dt_first = Some(*datetime);
         }
-        match self.dt_last {
-            Some(dt_last_) => {
-                if &dt_last_ <= datetime {
-                    self.dt_last_prev = self.dt_last;
-                    self.dt_last = Some(*datetime);
-                    self.dt_last_prev_offset = self.dt_last_offset;
-                    self.dt_last_offset = offset;
-                }
-            }
-            None => {
-                self.dt_last = Some(*datetime);
-                self.dt_last_offset = offset;
-            }
-        }
+        self.dt_last = self.dt_last.max(Some(*datetime));
     }
 
     pub(crate) fn dt_accepted_out_of_order_update(
@@ -2280,9 +2241,9 @@ impl SyslineReader {
         &mut self,
         line: &Line,
         charsz: CharSz,
-        year_opt: &Option<Year>,
+        year_hint: Option<YearHint>,
     ) -> ResultParseDateTime {
-        defn!("(…, {}, year_opt {:?}) line: {:?}", charsz, year_opt, line.to_string_noraw());
+        defn!("(…, {}, year_hint {:?}) line: {:?}", charsz, year_hint, line.to_string_noraw());
 
         let result: ResultFindDateTime = SyslineReader::find_datetime_in_line(
             line,
@@ -2290,7 +2251,7 @@ impl SyslineReader {
             &mut self.transcode_buffer,
             &self.dt_patterns_buffer,
             charsz,
-            year_opt,
+            year_hint,
             &self.systemtime_at_uptime_zero,
             &self.tz_offset,
             &self.tz_offset_string,
@@ -2318,7 +2279,6 @@ impl SyslineReader {
             }
         };
         self.dt_patterns_update(data.5);
-        self.dt_first_last_update(&data.4, line.fileoffset_begin());
         defx!("return {:?}", data);
 
         ResultParseDateTime::Ok(data)
@@ -2332,9 +2292,9 @@ impl SyslineReader {
         &mut self,
         linep: &LineP,
         charsz: CharSz,
-        year_opt: &Option<Year>,
+        year_hint: Option<YearHint>,
     ) -> ResultParseDateTime {
-        defn!("(…, {:?}, {:?})", charsz, year_opt);
+        defn!("(…, {:?}, {:?})", charsz, year_hint);
         if self.parse_datetime_in_line_lru_cache_enabled {
             match self
                 .parse_datetime_in_line_lru_cache
@@ -2351,7 +2311,7 @@ impl SyslineReader {
                 }
             }
         }
-        let result: ResultParseDateTime = self.parse_datetime_in_line(&*linep, charsz, year_opt);
+        let result: ResultParseDateTime = self.parse_datetime_in_line(&*linep, charsz, year_hint);
         if self.parse_datetime_in_line_lru_cache_enabled {
             match result {
                 Ok(val) => {
@@ -2565,7 +2525,7 @@ impl SyslineReader {
         &mut self,
         fileoffset: FileOffset,
     ) -> (ResultFindSysline, bool) {
-        self.find_sysline_in_block_year(fileoffset, &None)
+        self.find_sysline_in_block_year(fileoffset, None)
     }
 
     /// Implementation of find [`Sysline`] at fileoffset within the same `Block`
@@ -2573,8 +2533,9 @@ impl SyslineReader {
     ///
     /// This does a linear search over the `Block`, _O(n)_.
     ///
-    /// Optional `Year` is the filler year for datetime patterns that do not include a year.
-    /// e.g. `"Jan 1 12:00:00 this is a syslog message"`
+    /// An optional [`YearHint`] determines how to fill in a missing year when
+    /// parsing timestamps such as `"Jan 1 12:00:00"`. Cached syslines keep
+    /// their previously parsed timestamps.
     ///
     /// [`Sysline`]: crate::data::sysline::Sysline
     // XXX: similar to `find_sysline`:
@@ -2587,9 +2548,9 @@ impl SyslineReader {
     pub fn find_sysline_in_block_year(
         &mut self,
         fileoffset: FileOffset,
-        year_opt: &Option<Year>,
+        year_hint: Option<YearHint>,
     ) -> (ResultFindSysline, bool) {
-        defn!("({}, {:?})", fileoffset, year_opt);
+        defn!("({}, {:?})", fileoffset, year_hint);
 
         let charsz_fo: FileOffset = self.charsz() as FileOffset;
         let fileoffset_orig: FileOffset = fileoffset;
@@ -2644,7 +2605,7 @@ impl SyslineReader {
                         // received Done but also a partial Line (the terminating Newline was
                         // not found in the current Block). Try to match a datetime on this
                         // partial Line. Do not store this Line, do not create a new Sysline.
-                        let result = self.parse_datetime_in_line_cached(&LineP::new(line), self.charsz(), year_opt);
+                        let result = self.parse_datetime_in_line_cached(&LineP::new(line), self.charsz(), year_hint);
                         defo!("({}): partial parse_datetime_in_line_cached returned {:?}", fileoffset, result);
                         match result {
                             Err(_) => {
@@ -2676,13 +2637,13 @@ impl SyslineReader {
                     return (ResultFindSysline::Err(err), false);
                 }
             };
-            let result: ResultParseDateTime = self.parse_datetime_in_line_cached(&linep, self.charsz(), year_opt);
+            let result: ResultParseDateTime = self.parse_datetime_in_line_cached(&linep, self.charsz(), year_hint);
             defo!("({}): A parse_datetime_in_line_cached returned {:?}", fileoffset, result);
             match result {
                 Err(_) => {}
                 // FindDateTimeData:
                 // (LineIndex, LineIndex, LineIndex, LineIndex, DateTimeL, DateTimeParseInstrsIndex);
-                Ok((dt_beg_actual, dt_end_actual, dt_beg_utf8, dt_end_utf8, dt, _index)) => {
+                Ok((dt_beg_actual, dt_end_actual, dt_beg_utf8, dt_end_utf8, dt, _)) => {
                     // a datetime was found! beginning of a sysline
                     _fo_a = fo1;
                     sysline = Sysline::new_no_lines_with_offsets(
@@ -2800,7 +2761,7 @@ impl SyslineReader {
                 }
             };
 
-            let result: ResultParseDateTime = self.parse_datetime_in_line_cached(&linep, self.charsz(), year_opt);
+            let result: ResultParseDateTime = self.parse_datetime_in_line_cached(&linep, self.charsz(), year_hint);
             defo!("({}): B parse_datetime_in_line_cached returned {:?}", fileoffset, result);
             match result {
                 Err(_) => {
@@ -2871,15 +2832,16 @@ impl SyslineReader {
         &mut self,
         fileoffset: FileOffset,
     ) -> ResultFindSysline {
-        self.find_sysline_year(fileoffset, &None)
+        self.find_sysline_year(fileoffset, None)
     }
 
     /// Find first [`Sysline`] starting at or after `FileOffset`.
     /// Returns
     /// (fileoffset of start of _next_ sysline, found Sysline at or after `fileoffset`).
     ///
-    /// Optional `Year` is the filler year for datetime patterns that do not include a year.
-    /// e.g. `"Jan 1 12:00:00 this is a syslog message"`
+    /// An optional [`YearHint`] determines how to fill in a missing year when
+    /// parsing timestamps such as `"Jan 1 12:00:00"`. Cached syslines keep
+    /// their previously parsed timestamps.
     ///
     /// Similar to `LineReader.find_line`.
     ///
@@ -2896,9 +2858,27 @@ impl SyslineReader {
     pub fn find_sysline_year(
         &mut self,
         fileoffset: FileOffset,
-        year_opt: &Option<Year>,
+        year_hint: Option<YearHint>,
     ) -> ResultFindSysline {
-        defn!("({}, {:?})", fileoffset, year_opt);
+        self.find_sysline_year_impl(fileoffset, year_hint, false)
+    }
+
+    /// During year resolution, everything after `fileoffset` is already resolved.
+    pub(crate) fn find_sysline_year_rev(
+        &mut self,
+        fileoffset: FileOffset,
+        year_hint: YearHint,
+    ) -> ResultFindSysline {
+        self.find_sysline_year_impl(fileoffset, Some(year_hint), true)
+    }
+
+    fn find_sysline_year_impl(
+        &mut self,
+        fileoffset: FileOffset,
+        year_hint: Option<YearHint>,
+        reverse: bool,
+    ) -> ResultFindSysline {
+        defn!("({}, {:?})", fileoffset, year_hint);
 
         if self.fileoffset_last > fileoffset && self.is_streamed_file() {
             // TODO: [2024/05] after Issue #283 is resolved then this should
@@ -2950,6 +2930,16 @@ impl SyslineReader {
         let mut sysline: Sysline;
 
         loop {
+            if fo1 > fileoffset {
+                if reverse {
+                    defx!("no earlier sysline at or before {}", fileoffset);
+                    return ResultFindSysline::Done;
+                }
+                // A forward search past a header can reach a sysline with a resolved year.
+                if let Some(result) = self.check_store(fo1) {
+                    return result;
+                }
+            }
             let fo1_aligned: FileOffset = if charsz_fo > 1 { fo1 - (fo1 % charsz_fo) } else { fo1 };
             defo!("({}): self.linereader.find_line({})", fileoffset, fo1_aligned);
             let result: ResultFindLine = self.linereader.find_line(fo1_aligned);
@@ -2986,13 +2976,13 @@ impl SyslineReader {
                 }
             };
             fo_a_max = max(fo_a_max, fo2);
-            let result: ResultParseDateTime = self.parse_datetime_in_line_cached(&linep, self.charsz(), year_opt);
+            let result: ResultParseDateTime = self.parse_datetime_in_line_cached(&linep, self.charsz(), year_hint);
             defo!("({}): A parse_datetime_in_line_cached returned {:?}", fileoffset, result);
             match result {
                 Err(_) => {
                     // a datetime was not found in the Line! (this is normal behavior)
                 }
-                Ok((dt_beg_actual, dt_end_actual, dt_beg_utf8, dt_end_utf8, dt, _index)) => {
+                Ok((dt_beg_actual, dt_end_actual, dt_beg_utf8, dt_end_utf8, dt, _)) => {
                     // a datetime was found! beginning of a sysline
                     _fo_a = fo1;
                     sysline = Sysline::new_no_lines_with_offsets(
@@ -3076,7 +3066,7 @@ impl SyslineReader {
 
         let mut fo_b: FileOffset = fo1;
         defo!("({}): fo_b {:?}", fileoffset, fo_b);
-        loop {
+        while !reverse || fo1 <= fileoffset {
             let fo1_aligned: FileOffset = if charsz_fo > 1 { fo1 - (fo1 % charsz_fo) } else { fo1 };
             defo!("({}): self.linereader.find_line({})", fileoffset, fo1_aligned);
             let result: ResultFindLine = self.linereader.find_line(fo1_aligned);
@@ -3108,7 +3098,7 @@ impl SyslineReader {
                     return ResultFindSysline::Err(err);
                 }
             };
-            let result: ResultParseDateTime = self.parse_datetime_in_line_cached(&linep, self.charsz(), year_opt);
+            let result: ResultParseDateTime = self.parse_datetime_in_line_cached(&linep, self.charsz(), year_hint);
             defo!("({}): B parse_datetime_in_line_cached returned {:?}", fileoffset, result);
             match result {
                 Err(_) => {

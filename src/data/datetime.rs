@@ -57,6 +57,7 @@ pub use ::chrono::{
     TimeZone,
     Utc,
 };
+use ::chrono::NaiveDate;
 use ::more_asserts::{
     debug_assert_ge,
     debug_assert_le,
@@ -129,6 +130,41 @@ use zeroize::Zeroize;
 
 /// A _Year_ in a date
 pub type Year = i32;
+
+/// How to fill in a year when the timestamp omits it.
+#[derive(Clone, Copy, Debug)]
+pub enum YearHint {
+    /// Use this year without falling back to a previous leap year.
+    Exact(Year),
+    /// Use this year, falling back to the previous leap year for February 29.
+    InferFrom(Year),
+    /// Only allow February 29 in `year - 1` and strictly after the rollover cutoff.
+    InferRolloverFrom { year: Year, after: DateTimeL },
+}
+
+impl YearHint {
+    /// The year carried by this hint.
+    pub const fn year(self) -> Year {
+        match self {
+            Self::Exact(year) | Self::InferFrom(year) | Self::InferRolloverFrom { year, .. } => year,
+        }
+    }
+
+    /// Whether February 29 may fall back to the previous leap year.
+    pub const fn infers_leap_year(self) -> bool {
+        !matches!(self, Self::Exact(_))
+    }
+
+    fn fallback_leap_year(self) -> Option<Year> {
+        if !self.infers_leap_year() || is_leap_year(self.year()) {
+            return None;
+        }
+        if let Self::InferRolloverFrom { year, .. } = self {
+            return year.checked_sub(1).filter(|&y| is_leap_year(y));
+        }
+        previous_leap_year(self.year())
+    }
+}
 
 #[cfg(any(debug_assertions, test))]
 use crate::common::FPath;
@@ -1368,7 +1404,7 @@ pub(crate) fn captures_to_buffer_bytes(
     buffer: &mut [u8],
     data: &[u8],
     captures: &MatchesType,
-    year_opt: &Option<Year>,
+    year_opt: Option<Year>,
     systemtime_at_uptime_zero: &Option<SystemTime>,
     tz_offset_string: &String,
     dtfs: &DTFSSet,
@@ -1520,9 +1556,13 @@ pub(crate) fn captures_to_buffer_bytes(
             if !found_year{
                 match year_opt {
                     Some(year) => {
-                        debug_panic_if!(year >= &3000, "year {year} is too big");
+                        debug_panic_if!(year >= 3000, "year {year} is too big");
                         buf_num.zeroize();
                         let year_buf_at: &[u8] = year.numtoa(10, &mut buf_num);
+                        // Keep %Y distinct from the adjacent numeric month in %Y%m%d.
+                        for _ in year_buf_at.len()..4 {
+                            copy_u8_to_buffer!(b'0', buffer, at);
+                        }
                         copy_slice_to_buffer!(year_buf_at, buffer, at);
                         defo!("buffer {:?}", buffer_to_string_noraw(buffer));
                     }
@@ -1899,15 +1939,15 @@ pub(crate) fn captures_to_buffer_bytes(
 pub fn bytes_to_regex_to_datetime(
     data: &[u8],
     index: &DateTimeParseInstrsIndex,
-    year_opt: &Option<Year>,
+    year_hint: Option<YearHint>,
     systemtime_at_uptime_zero: &Option<SystemTime>,
     tz_offset: &FixedOffset,
     tz_offset_string: &String,
     #[cfg(any(debug_assertions, test))]
     _path: &FPath,
 ) -> Option<CapturedDtData> {
-    defn!("(data {} bytes, index={:?}, year_opt={:?}, tz_offset={:?}, tz_offset_string={:?})",
-        data.len(), index, year_opt, tz_offset, tz_offset_string);
+    defn!("(data {} bytes, index={:?}, year_hint={:?}, tz_offset={:?}, tz_offset_string={:?})",
+        data.len(), index, year_hint, tz_offset, tz_offset_string);
 
     let dtpd: &DateTimeParseInstr = &DATETIME_PARSE_DATAS[*index];
     // here is the regular expression function call!
@@ -1934,45 +1974,52 @@ pub fn bytes_to_regex_to_datetime(
         }
     }
 
-    // copy regex matches into a buffer with predictable ordering
-    // this ordering relates to datetime format strings in `test_DATETIME_PARSE_DATAS_test_cases`
-    const BUFLEN: usize = 35;
-    let mut buffer: [u8; BUFLEN] = [0; BUFLEN];
-    let copiedn = match captures_to_buffer_bytes(
-        &mut buffer,
-        data,
-        &captures,
-        year_opt,
-        systemtime_at_uptime_zero,
-        tz_offset_string,
-        &dtpd.dtfs
-    ) {
-        Some(n) => n,
-        None => {
-            defx!("captures_to_buffer_bytes returned None");
+    let parse_with_year = |year_opt: Option<Year>| -> DateTimeLOpt {
+        // Copy the captures in the order expected by the datetime format string.
+        const BUFLEN: usize = 35;
+        let mut buffer: [u8; BUFLEN] = [0; BUFLEN];
+        let Some(copiedn) = captures_to_buffer_bytes(
+            &mut buffer,
+            data,
+            &captures,
+            year_opt,
+            systemtime_at_uptime_zero,
+            tz_offset_string,
+            &dtpd.dtfs,
+        ) else {
+            defo!("captures_to_buffer_bytes returned None");
             return None;
-        }
+        };
+        let Some(buffer_s) = u8_to_str(&buffer[..copiedn]) else {
+            defo!("u8_to_str failed to convert slice of {} bytes", copiedn);
+            return None;
+        };
+        datetime_parse_from_str(
+            buffer_s,
+            dtpd.dtfs.pattern,
+            dtpd.dtfs.has_tz(),
+            tz_offset,
+        )
     };
 
-    // use the `dt_format` to parse the buffer of regex matches
-    let buffer_s: &str = match u8_to_str(&buffer[0..copiedn]) {
-        Some(s) => s,
-        None => {
-            defx!("u8_to_str failed to convert slice of {} bytes", copiedn);
-            return None;
-        }
-    };
-    let dt = match datetime_parse_from_str(
-        buffer_s,
-        dtpd.dtfs.pattern,
-        dtpd.dtfs.has_tz(),
-        tz_offset,
-    ) {
-        Some(dt_) => dt_,
-        None => {
-            defx!("return None; datetime_parse_from_str returned None");
-            return None;
-        }
+    let year_opt = year_hint.map(YearHint::year);
+    let mut dt = parse_with_year(year_opt);
+    if dt.is_none()
+        && dtpd.dtfs.year == DTFS_Year::_fill
+        && let Some(hint) = year_hint
+        && let Some(year_leap) = hint.fallback_leap_year()
+    {
+        defo!("retrying datetime with previous leap year {}", year_leap);
+        dt = parse_with_year(Some(year_leap))
+            .filter(is_leap_day)
+            .filter(|dt| match hint {
+                YearHint::InferRolloverFrom { after, .. } => *dt > after,
+                _ => true,
+            });
+    }
+    let Some(dt) = dt else {
+        defx!("return None; failed to parse datetime from captures");
+        return None;
     };
 
     // derive the `LineIndex` bounds of the datetime substring within `data`
@@ -2156,6 +2203,22 @@ pub fn dt_pass_filters(
 
 // ---------------------------------------------
 // other miscellaneous DateTime function helpers
+
+pub(crate) fn is_leap_day(dt: &DateTimeL) -> bool {
+    dt.month() == 2 && dt.day() == 29
+}
+
+pub(crate) fn is_leap_year(year: Year) -> bool {
+    NaiveDate::from_ymd_opt(year, 2, 29).is_some()
+}
+
+/// Most recent leap year strictly before `year`.
+pub(crate) fn previous_leap_year(year: Year) -> Option<Year> {
+    // the gap between leap years is at most 8 years (e.g. 1896 to 1904)
+    (year.saturating_sub(8)..year)
+        .rev()
+        .find(|&y| is_leap_year(y))
+}
 
 /// Create a new [`DateTimeL`] instance that uses the passed `DateTimeL`
 /// month, day, and time, combined with the passed `Year`.

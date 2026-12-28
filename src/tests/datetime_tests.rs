@@ -81,7 +81,7 @@ use crate::data::datetime::{
     Result_Filter_DateTime2,
     SystemTime,
     YEAR_FALLBACKDUMMY_VAL,
-    Year,
+    YearHint,
     bytes_to_regex_to_datetime,
     datetime_from_str_workaround_Issue660,
     datetime_parse_from_str,
@@ -357,6 +357,49 @@ fn test_DATETIME_PARSE_DATAS_regex_id_sequential() {
             regex_id_j,
         );
     }
+}
+
+#[test_case(b"Feb 29 02:00:00", YearHint::Exact(2023), None; "reject leap day in exact non-leap year")]
+#[test_case(b"Feb 29 02:00:00", YearHint::Exact(2024), Some(ymdhms(&FO_L, 2024, 2, 29, 2, 0, 0)); "retain exact leap year")]
+#[test_case(b"Feb 29 02:00:00", YearHint::InferFrom(2023), Some(ymdhms(&FO_L, 2020, 2, 29, 2, 0, 0)); "infer previous leap year")]
+#[test_case(b"Feb 29 02:00:00", YearHint::InferFrom(1000), Some(ymdhms(&FO_L, 996, 2, 29, 2, 0, 0)); "infer three-digit leap year")]
+#[test_case(
+    b"Feb 29 02:00:00",
+    YearHint::InferRolloverFrom { year: 2025, after: ymdhms(&FO_L, 2024, 2, 29, 2, 0, 0) },
+    None;
+    "reject leap day exactly at rollover cutoff"
+)]
+#[test_case(
+    b"Feb 29 02:00:00",
+    YearHint::InferRolloverFrom { year: 2026, after: ymdhms(&FO_L, 2024, 1, 1, 0, 0, 0) },
+    None;
+    "rollover cannot infer a leap year two years earlier"
+)]
+#[test_case(b"Jun 31 02:00:00", YearHint::InferFrom(2023), None; "reject invalid date after leap year retry")]
+fn test_missing_year_leap_day_hint(
+    data: &[u8],
+    hint: YearHint,
+    expected: DateTimeLOpt,
+) {
+    const REGEX_ID: RegexId = 33;
+    if !crate::data::datetime::regex_id_compiled(REGEX_ID) {
+        eprintln!("Regex #{REGEX_ID} not compiled; skip test");
+        return;
+    }
+    let index = DATETIME_PARSE_DATAS
+        .iter()
+        .position(|dtpd| dtpd.regex_id == REGEX_ID)
+        .expect("compiled regex must have parse instructions");
+    let actual = bytes_to_regex_to_datetime(
+        data,
+        &index,
+        Some(hint),
+        &None,
+        &FO_L,
+        &FO_L_STR,
+        &FPath::from("test_missing_year_leap_day_hint"),
+    );
+    assert_eq!(actual.map(|capture| capture.dt), expected);
 }
 
 /// match the regexp built-in test cases for all entries in
@@ -814,16 +857,13 @@ fn test_DATETIME_PARSE_DATAS_test_cases(regex_id: RegexId) {
         let dtb: LineIndex = test_case_.1;
         assert_lt!(dta, dtb, "bad indexes");
         eprintln!("  Test Data expect[{:2},{:2}]  : {:?}", dta, dtb, &data[dta..dtb].as_bstr());
-        let mut year_opt: Option<Year> = None;
-        if !dtpd.dtfs.has_year() {
-            year_opt = Some(YEAR_FALLBACKDUMMY_VAL);
-        }
+        let year_hint = (!dtpd.dtfs.has_year()).then_some(YearHint::Exact(YEAR_FALLBACKDUMMY_VAL));
         let uptime_zero_opt: Option<SystemTime> = if dtpd.dtfs.has_uptime() { Some(UNIX_EPOCH) } else { None };
         let s = buffer_to_string_noraw(data);
         match bytes_to_regex_to_datetime(
             slice_,
             &index,
-            &year_opt,
+            year_hint,
             &uptime_zero_opt,
             &FO_L,
             &FO_L_STR,

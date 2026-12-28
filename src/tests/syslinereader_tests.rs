@@ -59,6 +59,7 @@ use crate::data::datetime::{
     SystemTime,
     TimeZone,
     Year,
+    YearHint,
     datetime_parse_from_str,
     regex_id_compiled,
     ymdhms,
@@ -225,7 +226,7 @@ fn test_syslinereader_out_of_order_max(
     assert_eq!(reader.summary().syslinereader_out_of_order_max, None);
     for &(offset, millis) in parses {
         let dt = ymdhmsn(&FO_0, 2020, 1, 1, 0, millis / 60_000, millis / 1000 % 60, i64::from(millis % 1000) * 1_000_000);
-        reader.dt_first_last_update(&dt, offset);
+        reader.dt_first_last_update(&dt);
         reader.dt_accepted_out_of_order_update(&dt, offset);
     }
     assert_eq!(reader.summary().syslinereader_datetime_out_of_order, expected_count);
@@ -477,7 +478,7 @@ fn test_find_datetime_in_line(regex_id: RegexId) {
             &mut transcode_buffer,
             &indexes,
             1 as CharSz,
-            &Some(year),
+            Some(YearHint::Exact(year)),
             &Some(mtime),
             &fo,
             &fo_string,
@@ -598,7 +599,7 @@ fn test_parse_datetime_in_line_cached(
         );
         // assert `SyslineReader::parse_datetime_in_line_cached`
         defo!("slr.parse_datetime_in_line_cached(...)");
-        match slr.parse_datetime_in_line_cached(&linep, 1 as CharSz, &Some(year)) {
+        match slr.parse_datetime_in_line_cached(&linep, 1 as CharSz, Some(YearHint::Exact(year))) {
             ResultFindDateTime::Ok((a_actual, b_actual, _a_utf8, _b_utf8, dt_actual, index_actual)) => {
                 eprintln!("data {:?}", &(*blockp).as_bstr());
                 let slice_ = &(*blockp)[a_actual..b_actual];

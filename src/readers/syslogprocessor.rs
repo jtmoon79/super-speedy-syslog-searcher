@@ -61,7 +61,11 @@ use crate::common::{
 };
 use crate::data::datetime::{
     datetime_minus_systemtime,
+    datetime_with_year,
     dt_after_or_before,
+    is_leap_day,
+    is_leap_year,
+    previous_leap_year,
     systemtime_to_datetime,
     DateTimeL,
     DateTimeLOpt,
@@ -70,6 +74,7 @@ use crate::data::datetime::{
     Result_Filter_DateTime1,
     SystemTime,
     Year,
+    YearHint,
     UPTIME_DEFAULT_OFFSET,
 };
 use crate::data::sysline::SyslineP;
@@ -212,6 +217,57 @@ pub static BLOCKZERO_ANALYSIS_SYSLINE_COUNT_MIN_MAP: LazyLock<MapBszRangeToCount
 /// Of course, this apparent "jump backwards" means the year changed.
 // XXX: cannot make `const` because `secs` is a private field
 const BACKWARDS_TIME_JUMP_MEANS_NEW_YEAR: Duration = Duration::try_seconds(60 * 60 * 25).unwrap();
+
+enum YearResolution {
+    Accept(Year),
+    Retry(Year),
+    Restart(Year),
+}
+
+fn leap_day_rollover_cutoff(
+    next: &DateTimeL,
+    leap_year: Year,
+) -> DateTimeL {
+    datetime_with_year(next, &leap_year) + BACKWARDS_TIME_JUMP_MEANS_NEW_YEAR
+}
+
+fn resolve_year(
+    year_start: Year,
+    hint: YearHint,
+    dt: &DateTimeL,
+    next_in_file: Option<&DateTimeL>,
+) -> YearResolution {
+    defn!("year_start={}, hint={:?}, dt={}, next_in_file={:?}", year_start, hint, dt, next_in_file);
+    let year = hint.year();
+    let year_found = dt.year();
+    if year_found < year && is_leap_day(dt) {
+        if let YearHint::InferFrom(_) = hint {
+            let rollover = next_in_file.is_some_and(|next| *dt > leap_day_rollover_cutoff(next, year_found));
+            let expected_year = year_found + Year::from(rollover);
+            if expected_year < year {
+                defx!("return Restart({})", year_start - (year - expected_year));
+                return YearResolution::Restart(year_start - (year - expected_year));
+            }
+        }
+        return YearResolution::Accept(year_found);
+    }
+
+    if year_found == year && next_in_file.is_some_and(|next| *dt - *next > BACKWARDS_TIME_JUMP_MEANS_NEW_YEAR) {
+        if !is_leap_day(dt) {
+            defx!("return Retry({})", year - 1);
+            return YearResolution::Retry(year - 1);
+        }
+        // A second leap day across a rollover can have unobserved intervening years.
+        // Never remove a valid February 29 to retry it in a non-leap year.
+        if !matches!(hint, YearHint::InferFrom(_)) && let Some(earlier) = previous_leap_year(year) {
+            defx!("return Retry({})", earlier);
+            return YearResolution::Retry(earlier);
+        }
+    }
+
+    defx!("return Accept({})", year);
+    YearResolution::Accept(year)
+}
 
 /// The `SyslogProcessor` uses [`SyslineReader`] to find [`Sysline`s] in a file.
 ///
@@ -610,6 +666,19 @@ impl SyslogProcessor {
     /// An apparent backwards jump is seen _Jan 1_ to _Dec 1_.
     /// From this, it can be concluded the _Dec 1_ refers to a prior year, 2014.
     ///
+    /// A _Feb 29_ that cannot exist in the presumed year is initially parsed
+    /// in the previous leap year. Compare the following timestamp in that
+    /// leap year: a backwards jump of more than 25 hours means the following
+    /// sysline belongs to the next year. Only a remaining discrepancy with
+    /// the presumed year requires a restart from the end.
+    ///
+    /// After a restart or an accepted leap day, the starting year is fixed.
+    /// [`YearHint::InferRolloverFrom`] then permits February 29 in a non-leap
+    /// year's predecessor only across a rollover. If two valid leap days in
+    /// the same presumed year are separated by a rollover, assume the older
+    /// one belongs to the preceding leap year; sparse logs need not record
+    /// every intervening year change.
+    ///
     /// Typically, when a datetime filter is passed, a special binary search is
     /// done to find the desired syslog line, reducing resource usage. Whereas,
     /// files processed here must be read linearly and in their entirety
@@ -621,8 +690,6 @@ impl SyslogProcessor {
     /// [`Sysline`]: crate::data::sysline::Sysline
     /// [`BlockReader`]: crate::readers::blockreader::BlockReader
     /// [`DateTimeL`]: crate::data::datetime::DateTimeL
-    // BUG: does not revise year guesstimation based on encountering leap date February 29
-    //      See Issue #245
     pub fn process_missing_year(
         &mut self,
         mtime: SystemTime,
@@ -632,12 +699,12 @@ impl SyslogProcessor {
         debug_assert!(!self.did_process_missing_year(), "process_missing_year() must only be called once");
         let dt_mtime: DateTimeL = systemtime_to_datetime(&self.tz_offset, &mtime);
         defo!("converted dt_mtime {:?}", dt_mtime);
-        let year: Year = dt_mtime.date_naive().year() as Year;
+        let mut year_start: Year = dt_mtime.date_naive().year() as Year;
+        let mut year: Year = year_start;
         self.missing_year = Some(year);
         defo!("converted missing_year {:?}", self.missing_year);
-        let mut year_opt: Option<Year> = Some(year);
-        defo!("year_opt {:?}", year_opt);
         let charsz_fo: FileOffset = self.charsz() as FileOffset;
+        let mut year_start_fixed = false;
 
         // The previously stored `Sysline`s have a filler year that is most likely
         // incorrect. The underlying `Sysline` instance cannot be updated behind
@@ -645,16 +712,33 @@ impl SyslogProcessor {
         // processed again. However, underlying `Line` and `Block` are still
         // valid; do not reprocess those.
         self.syslinereader
-            .clear_syslines();
+            .begin_missing_year();
 
         // read all syslines in reverse
         let mut fo_prev: FileOffset = self.fileoffset_last();
-        let mut syslinep_prev_opt: Option<SyslineP> = None;
+        let mut next_in_file: DateTimeLOpt = None;
         loop {
+            let year_hint = if !year_start_fixed {
+                YearHint::InferFrom(year)
+            } else if let Some(next) = next_in_file
+                && next.year() == year
+                && is_leap_year(year - 1)
+            {
+                YearHint::InferRolloverFrom {
+                    year,
+                    after: leap_day_rollover_cutoff(&next, year - 1),
+                }
+            } else {
+                YearHint::Exact(year)
+            };
             let syslinep: SyslineP = match self
                 .syslinereader
-                .find_sysline_year(fo_prev, &year_opt)
+                .find_sysline_year_rev(fo_prev, year_hint)
             {
+                ResultFindSysline::Found((_, syslinep)) if syslinep.fileoffset_begin() > fo_prev => {
+                    de_err!("reverse lookup at {} returned a later sysline at {}", fo_prev, syslinep.fileoffset_begin());
+                    break;
+                }
                 ResultFindSysline::Found((_fo, syslinep)) => {
                     defo!(
                         "Found {} Sysline @[{}, {}] datetime: {:?})",
@@ -675,29 +759,32 @@ impl SyslogProcessor {
                     return FileProcessingResultBlockZero::FileErrIoPath(err);
                 }
             };
-            // TODO: [2022/07/27] add fn `syslinereader.find_sysline_year_rev` to hide these char offset
-            //       details (put them into a struct that is meant to understand these details)
-            let fo_prev_prev: FileOffset = fo_prev;
-            fo_prev = (*syslinep).fileoffset_begin();
-            // check if datetime has suddenly jumped backwards.
-            // if date has jumped backwards, then remove sysline, update the year, and
-            // process the file from that fileoffset again
-            if let Some(syslinep_prev) = syslinep_prev_opt {
-                // normally `dt_cur` should have a datetime *before or equal* to `dt_prev`
-                // but if not, then there was probably a year rollover
-                if (*syslinep).dt() > (*syslinep_prev).dt() {
-                    let diff: Duration = *(*syslinep).dt() - *(*syslinep_prev).dt();
-                    if diff > BACKWARDS_TIME_JUMP_MEANS_NEW_YEAR {
-                        year_opt = Some(year_opt.unwrap() - 1);
-                        defo!("year_opt updated {:?}", year_opt);
-                        self.syslinereader
-                            .remove_sysline(fo_prev);
-                        fo_prev = fo_prev_prev;
-                        syslinep_prev_opt = Some(SyslineP::clone(&syslinep_prev));
-                        continue;
-                    }
+            let dt = syslinep.dt();
+            match resolve_year(year_start, year_hint, dt, next_in_file.as_ref()) {
+                YearResolution::Accept(resolved) => {
+                    year = resolved;
+                    year_start_fixed |= is_leap_day(dt);
+                }
+                YearResolution::Retry(earlier) => {
+                    year = earlier;
+                    defo!("year updated {:?}", year);
+                    self.syslinereader.remove_sysline(syslinep.fileoffset_begin());
+                    continue;
+                }
+                YearResolution::Restart(revised) => {
+                    year_start = revised;
+                    year = revised;
+                    self.missing_year = Some(revised);
+                    year_start_fixed = true;
+                    defo!("leap day revised year; restart with year {:?}", year);
+                    self.syslinereader.clear_syslines();
+                    fo_prev = self.fileoffset_last();
+                    next_in_file = None;
+                    continue;
                 }
             }
+            self.syslinereader.dt_first_last_update(dt);
+            fo_prev = syslinep.fileoffset_begin();
             if fo_prev < charsz_fo {
                 defo!("fo_prev {} break;", fo_prev);
                 // fileoffset is at the beginning of the file (or, cannot be moved back any more)
@@ -705,7 +792,7 @@ impl SyslogProcessor {
             }
             // if user-passed `--after` and the sysline is prior to that filter then
             // stop processing
-            match dt_after_or_before(syslinep.dt(), filter_dt_after_opt) {
+            match dt_after_or_before(dt, filter_dt_after_opt) {
                 Result_Filter_DateTime1::OccursBefore => {
                     defo!("dt_after_or_before({:?},  {:?}) returned OccursBefore; break", syslinep.dt(), filter_dt_after_opt);
                     break;
@@ -714,17 +801,7 @@ impl SyslogProcessor {
             }
             // search for preceding sysline
             fo_prev -= charsz_fo;
-            if fo_prev >= fo_prev_prev {
-                // This will happen in case where the very first line of the file
-                // holds a sysline with datetime pattern without a year, and that
-                // sysline datetime pattern is different than all
-                // proceeding syslines that have a year. (and it should only happen then)
-                // Elicited by example in Issue #74
-                de_err!("fo_prev {} ≥ {} fo_prev_prev, expected <; something is wrong", fo_prev, fo_prev_prev);
-                // must break otherwise end up in an infinite loop
-                break;
-            }
-            syslinep_prev_opt = Some(SyslineP::clone(&syslinep));
+            next_in_file = Some(*dt);
         } // end loop
         defx!("return FileOk");
 
