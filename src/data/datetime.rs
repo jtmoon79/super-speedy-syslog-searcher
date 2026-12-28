@@ -132,7 +132,7 @@ use zeroize::Zeroize;
 pub type Year = i32;
 
 /// How to fill in a year when the timestamp omits it.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
 pub enum YearHint {
     /// Use this year without falling back to a previous leap year.
     Exact(Year),
