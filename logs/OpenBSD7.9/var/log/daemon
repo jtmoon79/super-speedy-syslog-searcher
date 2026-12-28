@@ -1,0 +1,40 @@
+Dec 28 04:41:05 vs15454 ntpd[17288]: /var/db/ntpd.drift is empty
+Dec 28 04:41:05 vs15454 ntpd[99391]: ntp engine ready
+Dec 28 04:41:06 vs15454 ntpd[99391]: constraint reply from 142.251.153.119: offset 0.820102
+Dec 28 04:41:07 vs15454 ntpd[17288]: set local clock to Mon Dec 28 04:41:07 UTC 2026 (offset 1.123957s)
+Dec 28 04:41:07 vs15454 ntpd[99391]: constraint reply from 142.251.151.119: offset -0.307557
+Dec 28 04:41:07 vs15454 ntpd[99391]: constraint reply from 142.251.156.119: offset -0.307245
+Dec 28 04:41:07 vs15454 ntpd[99391]: constraint reply from 142.251.154.119: offset -0.330498
+Dec 28 04:41:07 vs15454 ntpd[99391]: constraint reply from 142.251.155.119: offset -0.330944
+Dec 28 04:41:07 vs15454 ntpd[99391]: constraint reply from 9.9.9.9: offset -0.340818
+Dec 28 04:41:07 vs15454 ntpd[99391]: constraint reply from 142.251.150.119: offset -0.332648
+Dec 28 04:41:07 vs15454 ntpd[99391]: constraint reply from 142.251.152.119: offset -0.370132
+Dec 28 04:41:07 vs15454 savecore: /dev/sd0b: Device not configured
+Dec 28 04:41:07 vs15454 ntpd[99391]: constraint reply from 142.251.157.119: offset -0.405127
+Dec 28 04:41:23 vs15454 ntpd[99391]: peer 162.159.200.123 now valid
+Dec 28 04:41:26 vs15454 ntpd[99391]: peer 82.66.203.162 now valid
+Dec 28 04:41:26 vs15454 ntpd[99391]: peer 62.171.177.26 now valid
+Dec 28 04:41:28 vs15454 ntpd[99391]: peer 51.255.162.212 now valid
+Dec 28 04:41:31 vs15454 ntpd[99391]: peer 45.138.55.62 now valid
+Dec 28 04:46:08 vs15454 ntpd[99391]: clock is now synced
+Dec 28 04:46:08 vs15454 ntpd[99391]: constraint reply from 142.251.156.119: offset -0.790194
+Dec 28 04:46:08 vs15454 ntpd[99391]: constraint reply from 142.251.150.119: offset -0.791943
+Dec 28 04:46:08 vs15454 ntpd[99391]: constraint reply from 142.251.157.119: offset -0.832006
+Dec 28 04:46:08 vs15454 ntpd[99391]: constraint reply from 142.251.155.119: offset -0.837770
+Dec 28 04:46:08 vs15454 ntpd[99391]: constraint reply from 142.251.151.119: offset -0.846462
+Dec 28 04:46:08 vs15454 ntpd[99391]: constraint reply from 142.251.154.119: offset -0.852484
+Dec 28 04:46:08 vs15454 ntpd[99391]: constraint reply from 142.251.153.119: offset -0.858543
+Dec 28 04:46:08 vs15454 ntpd[99391]: constraint reply from 9.9.9.9: offset -0.862337
+Dec 28 04:46:08 vs15454 ntpd[1959]: constraint 9.9.9.9; terminated with signal 13 (Broken pipe)
+Dec 28 04:46:08 vs15454 ntpd[99391]: constraint reply from 142.251.152.119: offset -0.890839
+Dec 28 05:01:14 vs15454 ntpd[99391]: constraint reply from 9.9.9.9: offset -0.933222
+Dec 28 05:01:14 vs15454 ntpd[1959]: constraint 9.9.9.9; terminated with signal 13 (Broken pipe)
+Dec 28 05:07:12 vs15454 ntpd[1959]: adjusting clock frequency by -10.824970 to -10.824970ppm
+Dec 28 05:16:15 vs15454 ntpd[99391]: constraint reply from 9.9.9.9: offset -0.659360
+Dec 28 05:16:15 vs15454 ntpd[1959]: constraint 9.9.9.9; terminated with signal 13 (Broken pipe)
+Dec 28 05:29:02 vs15454 ntpd[1959]: adjusting clock frequency by 0.773719 to -10.051252ppm
+Dec 28 05:31:15 vs15454 ntpd[99391]: constraint reply from 9.9.9.9: offset -0.281636
+Dec 28 05:31:15 vs15454 ntpd[1959]: constraint 9.9.9.9; terminated with signal 13 (Broken pipe)
+Dec 28 05:46:16 vs15454 ntpd[99391]: constraint reply from 9.9.9.9: offset -0.521508
+Dec 28 05:46:16 vs15454 ntpd[1959]: constraint 9.9.9.9; terminated with signal 13 (Broken pipe)
+Dec 28 05:49:57 vs15454 ntpd[1959]: adjusting clock frequency by -0.118215 to -10.169467ppm

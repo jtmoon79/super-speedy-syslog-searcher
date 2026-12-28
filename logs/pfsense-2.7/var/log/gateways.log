@@ -1,0 +1,4 @@
+Dec 28 06:12:26 pfSense dpinger[1021]: exiting on signal 15
+Dec 28 06:12:26 pfSense dpinger[51873]: send_interval 500ms  loss_interval 2000ms  time_period 60000ms  report_interval 0ms  data_len 1  alert_interval 1000ms  latency_alarm 500ms  loss_alarm 20%  alarm_hold 10000ms  dest_addr 206.206.103.254  bind_addr 206.206.103.65  identifier "WAN_DHCP "
+Dec 28 06:12:33 pfSense dpinger[51873]: exiting on signal 15
+Dec 28 06:12:33 pfSense dpinger[25461]: send_interval 500ms  loss_interval 2000ms  time_period 60000ms  report_interval 0ms  data_len 1  alert_interval 1000ms  latency_alarm 500ms  loss_alarm 20%  alarm_hold 10000ms  dest_addr 206.206.103.254  bind_addr 206.206.103.65  identifier "WAN_DHCP "

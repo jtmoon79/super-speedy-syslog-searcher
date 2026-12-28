@@ -1,0 +1,29 @@
+Dec 28 06:12:22 pfSense dhclient[938]: connection closed
+Dec 28 06:12:22 pfSense dhclient[938]: exiting.
+Dec 28 06:12:24 pfSense dhclient[20191]: PREINIT
+Dec 28 06:12:24 pfSense dhclient[18939]: DHCPREQUEST on em0 to 255.255.255.255 port 67
+Dec 28 06:12:24 pfSense dhclient[18939]: DHCPACK from 206.206.103.251
+Dec 28 06:12:24 pfSense dhclient[22922]: REBOOT
+Dec 28 06:12:24 pfSense dhclient[25341]: Starting add_new_address()
+Dec 28 06:12:24 pfSense dhclient[26044]: ifconfig em0 inet 206.206.103.65 netmask 255.255.255.0 broadcast 206.206.103.255 
+Dec 28 06:12:24 pfSense dhclient[28278]: New IP Address (em0): 206.206.103.65
+Dec 28 06:12:24 pfSense dhclient[29798]: New Subnet Mask (em0): 255.255.255.0
+Dec 28 06:12:24 pfSense dhclient[30994]: New Broadcast Address (em0): 206.206.103.255
+Dec 28 06:12:24 pfSense dhcp6c[1003]: Sending Solicit
+Dec 28 06:12:24 pfSense dhclient[32546]: New Routers (em0): 206.206.103.254
+Dec 28 06:12:24 pfSense dhclient[33324]: Adding new routes to interface: em0
+Dec 28 06:12:24 pfSense dhclient[35164]: Creating resolv.conf
+Dec 28 06:12:24 pfSense dhclient[18939]: bound to 206.206.103.65 -- renewal in 30000 seconds.
+Dec 28 06:12:27 pfSense dhcp6c[1003]: exiting
+Dec 28 06:12:28 pfSense dhcp6c[75444]: failed to open /usr/local/etc/dhcp6cctlkey: No such file or directory
+Dec 28 06:12:28 pfSense dhcp6c[75444]: failed initialize control message authentication
+Dec 28 06:12:28 pfSense dhcp6c[75444]: skip opening control port
+Dec 28 06:12:29 pfSense dhcp6c[75930]: Sending Solicit
+Dec 28 06:12:30 pfSense dhcp6c[75930]: Sending Solicit
+Dec 28 06:12:32 pfSense dhcp6c[75930]: Sending Solicit
+Dec 28 06:12:36 pfSense dhcp6c[75930]: Sending Solicit
+Dec 28 06:12:44 pfSense dhcp6c[75930]: Sending Solicit
+Dec 28 06:13:00 pfSense dhcp6c[75930]: Sending Solicit
+Dec 28 06:13:32 pfSense dhcp6c[75930]: Sending Solicit
+Dec 28 06:14:37 pfSense dhcp6c[75930]: Sending Solicit
+Dec 28 06:16:36 pfSense dhcp6c[75930]: Sending Solicit

@@ -1,0 +1,3 @@
+Dec 28 05:49:38 vs15454 login: 1 LOGIN FAILURE ON ttyp0, foo
+Dec 28 05:50:28 vs15454 login: 3 LOGIN FAILURES ON ttyp0, foo
+Dec 28 05:50:36 vs15454 login: 1 LOGIN FAILURE ON ttyp0, qw

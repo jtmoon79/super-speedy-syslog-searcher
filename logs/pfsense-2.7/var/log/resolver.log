@@ -1,0 +1,4 @@
+Dec 28 06:13:04 pfSense unbound[82108]: [82108:0] notice: init module 0: validator
+Dec 28 06:13:04 pfSense unbound[82108]: [82108:0] notice: init module 1: iterator
+Dec 28 06:13:04 pfSense unbound[82108]: [82108:0] info: start of service (unbound 1.18.0).
+Dec 28 06:13:04 pfSense unbound[82108]: [82108:0] info: generate keytag query _ta-4f66-9728. NULL IN

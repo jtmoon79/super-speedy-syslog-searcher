@@ -1,0 +1,639 @@
+DEBUG: Running installation step: auto 
+DEBUG: dialog.subr: DEBUG_SELF_INITIALIZE=[]
+DEBUG: UNAME_S=[FreeBSD] UNAME_P=[amd64] UNAME_R=[14.0-CURRENT]
+DEBUG: common.subr: Successfully loaded.
+DEBUG: f_include: file=[/usr/share/bsdconfig/dialog.subr]
+DEBUG: dialog.subr: loading includes...
+DEBUG: f_include: file=[/usr/share/bsdconfig/strings.subr]
+DEBUG: strings.subr: Successfully loaded.
+DEBUG: f_include: file=[/usr/share/bsdconfig/variable.subr]
+DEBUG: variable.subr: loading includes...
+DEBUG: f_include: file=[/usr/share/bsdconfig/dialog.subr]
+DEBUG: f_include: file=[/usr/share/bsdconfig/strings.subr]
+DEBUG: variable.subr: New variable VAR_CONFIG_FILE -> configFile
+DEBUG: variable.subr: New variable VAR_DEBUG -> debug
+DEBUG: variable.subr: New variable VAR_DEBUG_FILE -> debugFile
+DEBUG: variable.subr: New variable VAR_DIRECTORY_PATH -> _directoryPath
+DEBUG: variable.subr: New variable VAR_DOMAINNAME -> domainname
+DEBUG: variable.subr: New variable VAR_EDITOR -> editor
+DEBUG: variable.subr: New variable VAR_EXTRAS -> ifconfig_
+DEBUG: variable.subr: New variable VAR_FTP_DIR -> ftpDirectory
+DEBUG: variable.subr: New variable VAR_FTP_HOST -> ftpHost
+DEBUG: variable.subr: New variable VAR_FTP_PASS -> ftpPass
+DEBUG: variable.subr: New variable VAR_FTP_PATH -> _ftpPath
+DEBUG: variable.subr: New variable VAR_FTP_PORT -> ftpPort
+DEBUG: variable.subr: New variable VAR_FTP_STATE -> ftpState
+DEBUG: variable.subr: New variable VAR_FTP_USER -> ftpUser
+DEBUG: variable.subr: New variable VAR_GATEWAY -> defaultrouter
+DEBUG: variable.subr: New variable VAR_GROUP -> group
+DEBUG: variable.subr: New variable VAR_GROUP_GID -> groupGid
+DEBUG: variable.subr: New variable VAR_GROUP_MEMBERS -> groupMembers
+DEBUG: variable.subr: New variable VAR_GROUP_PASSWORD -> groupPassword
+DEBUG: variable.subr: New variable VAR_HOSTNAME -> hostname
+DEBUG: variable.subr: New variable VAR_HTTP_DIR -> httpDirectory
+DEBUG: variable.subr: New variable VAR_HTTP_FTP_MODE -> httpFtpMode
+DEBUG: variable.subr: New variable VAR_HTTP_HOST -> httpHost
+DEBUG: variable.subr: New variable VAR_HTTP_PATH -> _httpPath
+DEBUG: variable.subr: New variable VAR_HTTP_PORT -> httpPort
+DEBUG: variable.subr: New variable VAR_HTTP_PROXY -> httpProxy
+DEBUG: variable.subr: New variable VAR_HTTP_PROXY_HOST -> httpProxyHost
+DEBUG: variable.subr: New variable VAR_HTTP_PROXY_PATH -> _httpProxyPath
+DEBUG: variable.subr: New variable VAR_HTTP_PROXY_PORT -> httpProxyPort
+DEBUG: variable.subr: New variable VAR_IFCONFIG -> ifconfig_
+DEBUG: variable.subr: New variable VAR_IPADDR -> ipaddr
+DEBUG: variable.subr: New variable VAR_IPV6ADDR -> ipv6addr
+DEBUG: variable.subr: New variable VAR_IPV6_ENABLE -> ipv6_activate_all_interfaces
+DEBUG: variable.subr: New variable VAR_KEYMAP -> keymap
+DEBUG: variable.subr: New variable VAR_MEDIA_TIMEOUT -> MEDIA_TIMEOUT
+DEBUG: variable.subr: New variable VAR_MEDIA_TYPE -> mediaType
+DEBUG: variable.subr: New variable VAR_NAMESERVER -> nameserver
+DEBUG: variable.subr: New variable VAR_NETINTERACTIVE -> netInteractive
+DEBUG: variable.subr: New variable VAR_NETMASK -> netmask
+DEBUG: variable.subr: New variable VAR_NETWORK_DEVICE -> netDev
+DEBUG: variable.subr: New variable VAR_NFS_HOST -> nfsHost
+DEBUG: variable.subr: New variable VAR_NFS_PATH -> nfsPath
+DEBUG: variable.subr: New variable VAR_NFS_SECURE -> nfs_reserved_port_only
+DEBUG: variable.subr: New variable VAR_NFS_TCP -> nfs_use_tcp
+DEBUG: variable.subr: New variable VAR_NFS_V3 -> nfs_use_v3
+DEBUG: variable.subr: New variable VAR_NONINTERACTIVE -> nonInteractive
+DEBUG: variable.subr: New variable VAR_NO_CONFIRM -> noConfirm
+DEBUG: variable.subr: New variable VAR_NO_ERROR -> noError
+DEBUG: variable.subr: New variable VAR_NO_INET6 -> noInet6
+DEBUG: variable.subr: New variable VAR_PACKAGE -> package
+DEBUG: variable.subr: New variable VAR_PKG_TMPDIR -> PKG_TMPDIR
+DEBUG: variable.subr: New variable VAR_PORTS_PATH -> ports
+DEBUG: variable.subr: New variable VAR_RELNAME -> releaseName
+DEBUG: variable.subr: New variable VAR_SLOW_ETHER -> slowEthernetCard
+DEBUG: variable.subr: New variable VAR_TRY_DHCP -> tryDHCP
+DEBUG: variable.subr: New variable VAR_TRY_RTSOL -> tryRTSOL
+DEBUG: variable.subr: New variable VAR_UFS_PATH -> ufs
+DEBUG: variable.subr: New variable VAR_USER -> user
+DEBUG: variable.subr: New variable VAR_USER_ACCOUNT_EXPIRE -> userAccountExpire
+DEBUG: variable.subr: New variable VAR_USER_DOTFILES_CREATE -> userDotfilesCreate
+DEBUG: variable.subr: New variable VAR_USER_GECOS -> userGecos
+DEBUG: variable.subr: New variable VAR_USER_GID -> userGid
+DEBUG: variable.subr: New variable VAR_USER_GROUPS -> userGroups
+DEBUG: variable.subr: New variable VAR_USER_GROUP_DELETE -> userGroupDelete
+DEBUG: variable.subr: New variable VAR_USER_HOME -> userHome
+DEBUG: variable.subr: New variable VAR_USER_HOME_CREATE -> userHomeCreate
+DEBUG: variable.subr: New variable VAR_USER_HOME_DELETE -> userHomeDelete
+DEBUG: variable.subr: New variable VAR_USER_LOGIN_CLASS -> userLoginClass
+DEBUG: variable.subr: New variable VAR_USER_PASSWORD -> userPassword
+DEBUG: variable.subr: New variable VAR_USER_PASSWORD_EXPIRE -> userPasswordExpire
+DEBUG: variable.subr: New variable VAR_USER_SHELL -> userShell
+DEBUG: variable.subr: New variable VAR_USER_UID -> userUid
+DEBUG: variable.subr: New variable VAR_ZFSINTERACTIVE -> zfsInteractive
+DEBUG: variable.subr: VARIABLE_SELF_INITIALIZE=[1]
+DEBUG: f_variable_set_defaults: Initializing defaults...
+DEBUG: f_getvar: var=[debug] value=[1] r=0
+DEBUG: f_getvar: var=[editor] value=[/usr/bin/ee] r=0
+DEBUG: f_getvar: var=[ftpState] value=[auto] r=0
+DEBUG: f_getvar: var=[ftpUser] value=[ftp] r=0
+DEBUG: f_getvar: var=[hostname] value=[] r=0
+DEBUG: f_getvar: var=[MEDIA_TIMEOUT] value=[300] r=0
+DEBUG: f_getvar: var=[nfs_reserved_port_only] value=[NO] r=0
+DEBUG: f_getvar: var=[nfs_use_tcp] value=[NO] r=0
+DEBUG: f_getvar: var=[nfs_use_v3] value=[YES] r=0
+DEBUG: f_getvar: var=[PKG_TMPDIR] value=[/var/tmp] r=0
+DEBUG: f_getvar: var=[releaseName] value=[14.0-CURRENT] r=0
+DEBUG: f_variable_set_defaults: Defaults initialized.
+DEBUG: variable.subr: Successfully loaded.
+DEBUG: f_include_lang: file=[/usr/libexec/bsdconfig/include/messages.subr] lang=[C.UTF-8]
+DEBUG: dialog.subr: DIALOG_SELF_INITIALIZE=[1]
+DEBUG: f_dialog_init: ARGV=[] GETOPTS_STDARGS=[dD:SX]
+DEBUG: f_dialog_init: SECURE=[] USE_XDIALOG=[]
+DEBUG: f_dialog_init: dialog(1) API initialized.
+DEBUG: dialog.subr: Successfully loaded.
+DEBUG: Began Installation at Mon Dec 28 06:05:22 UTC 2026
+DEBUG: f_getvar: var=[nonInteractive] value=[] r=1
+DEBUG: smbios.system.maker=[QEMU]
+DEBUG: smbios.system.product=[Standard PC (i440FX + PIIX, 1996)]
+DEBUG: smbios.system.version=[pc-i440fx-11.1]
+DEBUG: smbios.planar.maker=[]
+DEBUG: smbios.planar.product=[]
+DEBUG: dialog.subr: DEBUG_SELF_INITIALIZE=[]
+DEBUG: UNAME_S=[FreeBSD] UNAME_P=[amd64] UNAME_R=[14.0-CURRENT]
+DEBUG: common.subr: Successfully loaded.
+DEBUG: f_debug_init: ARGV=[zfsboot] GETOPTS_STDARGS=[dD:]
+DEBUG: f_debug_init: debug=[1] debugFile=[/tmp/bsdinstall_log]
+DEBUG: Running installation step: zfsboot 
+DEBUG: dialog.subr: DEBUG_SELF_INITIALIZE=[]
+DEBUG: UNAME_S=[FreeBSD] UNAME_P=[amd64] UNAME_R=[14.0-CURRENT]
+DEBUG: common.subr: Successfully loaded.
+DEBUG: /usr/libexec/bsdinstall/zfsboot: loading includes...
+DEBUG: f_include: file=[/usr/share/bsdconfig/device.subr]
+DEBUG: device.subr: loading includes...
+DEBUG: f_include: file=[/usr/share/bsdconfig/dialog.subr]
+DEBUG: dialog.subr: loading includes...
+DEBUG: f_include: file=[/usr/share/bsdconfig/strings.subr]
+DEBUG: strings.subr: Successfully loaded.
+DEBUG: f_include: file=[/usr/share/bsdconfig/variable.subr]
+DEBUG: variable.subr: loading includes...
+DEBUG: f_include: file=[/usr/share/bsdconfig/dialog.subr]
+DEBUG: f_include: file=[/usr/share/bsdconfig/strings.subr]
+DEBUG: variable.subr: New variable VAR_CONFIG_FILE -> configFile
+DEBUG: variable.subr: New variable VAR_DEBUG -> debug
+DEBUG: variable.subr: New variable VAR_DEBUG_FILE -> debugFile
+DEBUG: variable.subr: New variable VAR_DIRECTORY_PATH -> _directoryPath
+DEBUG: variable.subr: New variable VAR_DOMAINNAME -> domainname
+DEBUG: variable.subr: New variable VAR_EDITOR -> editor
+DEBUG: variable.subr: New variable VAR_EXTRAS -> ifconfig_
+DEBUG: variable.subr: New variable VAR_FTP_DIR -> ftpDirectory
+DEBUG: variable.subr: New variable VAR_FTP_HOST -> ftpHost
+DEBUG: variable.subr: New variable VAR_FTP_PASS -> ftpPass
+DEBUG: variable.subr: New variable VAR_FTP_PATH -> _ftpPath
+DEBUG: variable.subr: New variable VAR_FTP_PORT -> ftpPort
+DEBUG: variable.subr: New variable VAR_FTP_STATE -> ftpState
+DEBUG: variable.subr: New variable VAR_FTP_USER -> ftpUser
+DEBUG: variable.subr: New variable VAR_GATEWAY -> defaultrouter
+DEBUG: variable.subr: New variable VAR_GROUP -> group
+DEBUG: variable.subr: New variable VAR_GROUP_GID -> groupGid
+DEBUG: variable.subr: New variable VAR_GROUP_MEMBERS -> groupMembers
+DEBUG: variable.subr: New variable VAR_GROUP_PASSWORD -> groupPassword
+DEBUG: variable.subr: New variable VAR_HOSTNAME -> hostname
+DEBUG: variable.subr: New variable VAR_HTTP_DIR -> httpDirectory
+DEBUG: variable.subr: New variable VAR_HTTP_FTP_MODE -> httpFtpMode
+DEBUG: variable.subr: New variable VAR_HTTP_HOST -> httpHost
+DEBUG: variable.subr: New variable VAR_HTTP_PATH -> _httpPath
+DEBUG: variable.subr: New variable VAR_HTTP_PORT -> httpPort
+DEBUG: variable.subr: New variable VAR_HTTP_PROXY -> httpProxy
+DEBUG: variable.subr: New variable VAR_HTTP_PROXY_HOST -> httpProxyHost
+DEBUG: variable.subr: New variable VAR_HTTP_PROXY_PATH -> _httpProxyPath
+DEBUG: variable.subr: New variable VAR_HTTP_PROXY_PORT -> httpProxyPort
+DEBUG: variable.subr: New variable VAR_IFCONFIG -> ifconfig_
+DEBUG: variable.subr: New variable VAR_IPADDR -> ipaddr
+DEBUG: variable.subr: New variable VAR_IPV6ADDR -> ipv6addr
+DEBUG: variable.subr: New variable VAR_IPV6_ENABLE -> ipv6_activate_all_interfaces
+DEBUG: variable.subr: New variable VAR_KEYMAP -> keymap
+DEBUG: variable.subr: New variable VAR_MEDIA_TIMEOUT -> MEDIA_TIMEOUT
+DEBUG: variable.subr: New variable VAR_MEDIA_TYPE -> mediaType
+DEBUG: variable.subr: New variable VAR_NAMESERVER -> nameserver
+DEBUG: variable.subr: New variable VAR_NETINTERACTIVE -> netInteractive
+DEBUG: variable.subr: New variable VAR_NETMASK -> netmask
+DEBUG: variable.subr: New variable VAR_NETWORK_DEVICE -> netDev
+DEBUG: variable.subr: New variable VAR_NFS_HOST -> nfsHost
+DEBUG: variable.subr: New variable VAR_NFS_PATH -> nfsPath
+DEBUG: variable.subr: New variable VAR_NFS_SECURE -> nfs_reserved_port_only
+DEBUG: variable.subr: New variable VAR_NFS_TCP -> nfs_use_tcp
+DEBUG: variable.subr: New variable VAR_NFS_V3 -> nfs_use_v3
+DEBUG: variable.subr: New variable VAR_NONINTERACTIVE -> nonInteractive
+DEBUG: variable.subr: New variable VAR_NO_CONFIRM -> noConfirm
+DEBUG: variable.subr: New variable VAR_NO_ERROR -> noError
+DEBUG: variable.subr: New variable VAR_NO_INET6 -> noInet6
+DEBUG: variable.subr: New variable VAR_PACKAGE -> package
+DEBUG: variable.subr: New variable VAR_PKG_TMPDIR -> PKG_TMPDIR
+DEBUG: variable.subr: New variable VAR_PORTS_PATH -> ports
+DEBUG: variable.subr: New variable VAR_RELNAME -> releaseName
+DEBUG: variable.subr: New variable VAR_SLOW_ETHER -> slowEthernetCard
+DEBUG: variable.subr: New variable VAR_TRY_DHCP -> tryDHCP
+DEBUG: variable.subr: New variable VAR_TRY_RTSOL -> tryRTSOL
+DEBUG: variable.subr: New variable VAR_UFS_PATH -> ufs
+DEBUG: variable.subr: New variable VAR_USER -> user
+DEBUG: variable.subr: New variable VAR_USER_ACCOUNT_EXPIRE -> userAccountExpire
+DEBUG: variable.subr: New variable VAR_USER_DOTFILES_CREATE -> userDotfilesCreate
+DEBUG: variable.subr: New variable VAR_USER_GECOS -> userGecos
+DEBUG: variable.subr: New variable VAR_USER_GID -> userGid
+DEBUG: variable.subr: New variable VAR_USER_GROUPS -> userGroups
+DEBUG: variable.subr: New variable VAR_USER_GROUP_DELETE -> userGroupDelete
+DEBUG: variable.subr: New variable VAR_USER_HOME -> userHome
+DEBUG: variable.subr: New variable VAR_USER_HOME_CREATE -> userHomeCreate
+DEBUG: variable.subr: New variable VAR_USER_HOME_DELETE -> userHomeDelete
+DEBUG: variable.subr: New variable VAR_USER_LOGIN_CLASS -> userLoginClass
+DEBUG: variable.subr: New variable VAR_USER_PASSWORD -> userPassword
+DEBUG: variable.subr: New variable VAR_USER_PASSWORD_EXPIRE -> userPasswordExpire
+DEBUG: variable.subr: New variable VAR_USER_SHELL -> userShell
+DEBUG: variable.subr: New variable VAR_USER_UID -> userUid
+DEBUG: variable.subr: New variable VAR_ZFSINTERACTIVE -> zfsInteractive
+DEBUG: variable.subr: VARIABLE_SELF_INITIALIZE=[1]
+DEBUG: f_variable_set_defaults: Initializing defaults...
+DEBUG: f_getvar: var=[debug] value=[1] r=0
+DEBUG: f_getvar: var=[editor] value=[/usr/bin/ee] r=0
+DEBUG: f_getvar: var=[ftpState] value=[auto] r=0
+DEBUG: f_getvar: var=[ftpUser] value=[ftp] r=0
+DEBUG: f_getvar: var=[hostname] value=[] r=0
+DEBUG: f_getvar: var=[MEDIA_TIMEOUT] value=[300] r=0
+DEBUG: f_getvar: var=[nfs_reserved_port_only] value=[NO] r=0
+DEBUG: f_getvar: var=[nfs_use_tcp] value=[NO] r=0
+DEBUG: f_getvar: var=[nfs_use_v3] value=[YES] r=0
+DEBUG: f_getvar: var=[PKG_TMPDIR] value=[/var/tmp] r=0
+DEBUG: f_getvar: var=[releaseName] value=[14.0-CURRENT] r=0
+DEBUG: f_variable_set_defaults: Defaults initialized.
+DEBUG: variable.subr: Successfully loaded.
+DEBUG: f_include_lang: file=[/usr/libexec/bsdconfig/include/messages.subr] lang=[C.UTF-8]
+DEBUG: dialog.subr: DIALOG_SELF_INITIALIZE=[1]
+DEBUG: f_dialog_init: ARGV=[] GETOPTS_STDARGS=[dD:SX]
+DEBUG: f_dialog_init: SECURE=[] USE_XDIALOG=[]
+DEBUG: f_dialog_init: dialog(1) API initialized.
+DEBUG: dialog.subr: Successfully loaded.
+DEBUG: f_include: file=[/usr/share/bsdconfig/geom.subr]
+DEBUG: geom.subr: loading includes...
+DEBUG: f_include: file=[/usr/share/bsdconfig/strings.subr]
+DEBUG: f_include: file=[/usr/share/bsdconfig/struct.subr]
+DEBUG: struct.subr: Successfully loaded.
+DEBUG: geom.subr: GEOM_SELF_SCAN_ALL=[1]
+DEBUG: geom.subr: Initialized 12 geom devices in 16 classes.
+DEBUG: geom.subr: Successfully loaded.
+DEBUG: f_include: file=[/usr/share/bsdconfig/strings.subr]
+DEBUG: f_include: file=[/usr/share/bsdconfig/struct.subr]
+DEBUG: f_include_lang: file=[/usr/libexec/bsdconfig/include/messages.subr] lang=[C.UTF-8]
+DEBUG: device.subr: Initialized device catalog with 106 names/descriptions.
+DEBUG: device.subr: DEVICE_SELF_SCAN_ALL=[1]
+DEBUG: f_device_get_all: Probing devices...
+DEBUG: f_dialog_max_size: dialog --print-maxsize = [MaxSize: 25, 80]
+DEBUG: f_getvar: var=[height] value=[3] r=0
+DEBUG: f_getvar: var=[width] value=[59] r=0
+DEBUG: Found network device named em0
+DEBUG: Found network device named enc0
+DEBUG: Found network device named pflog0
+DEBUG: Found network device named pfsync0
+DEBUG: Found disk device named md3
+DEBUG: Found CDROM device labeled iso9660/PFSENSE
+DEBUG: Found disk device named ada0
+DEBUG: Found CDROM device for disk cd0
+DEBUG: device.subr: Successfully loaded.
+DEBUG: f_include: file=[/usr/share/bsdconfig/dialog.subr]
+DEBUG: f_include: file=[/usr/share/bsdconfig/password/password.subr]
+DEBUG: password/password.subr: loading includes...
+DEBUG: f_include: file=[/usr/share/bsdconfig/dialog.subr]
+DEBUG: f_include_lang: file=[/usr/libexec/bsdconfig/040.password/include/messages.subr] lang=[C.UTF-8]
+DEBUG: password/password.subr: Successfully loaded.
+DEBUG: f_include: file=[/usr/share/bsdconfig/variable.subr]
+DEBUG: f_getvar: var=[nonInteractive] value=[] r=1
+DEBUG: BSDINSTALL_CHROOT=[/mnt]
+DEBUG: BSDINSTALL_TMPETC=[/tmp/bsdinstall_etc]
+DEBUG: FSTAB_FMT=[%s\t\t%s\t%s\t%s\t\t%s\t%s\n]
+no pools available to import
+DEBUG: machdep.bootmethod=[BIOS]
+DEBUG: f_getvar: var=[nonInteractive] value=[] r=1
+DEBUG: f_dialog_max_size: dialog --print-maxsize = [MaxSize: 25, 80]
+DEBUG: f_getvar: var=[height] value=[18] r=0
+DEBUG: f_getvar: var=[width] value=[56] r=0
+DEBUG: f_getvar: var=[rows] value=[11] r=0
+DEBUG: f_getvar: var=[menu_choice] value=[>>> Install] r=0
+DEBUG: retval=0 mtag=[>>> Install]
+DEBUG: f_dialog_max_size: dialog --print-maxsize = [MaxSize: 25, 80]
+DEBUG: f_getvar: var=[vheight] value=[13] r=0
+DEBUG: f_getvar: var=[vwidth] value=[47] r=0
+DEBUG: f_getvar: var=[vrows] value=[6] r=0
+DEBUG: dialog_menu_layout: disks=[ada0]
+DEBUG: f_getvar: var=[disks] value=[device_7] r=0
+DEBUG: f_getvar: var=[disks] value=[device_7] r=0
+DEBUG: f_getvar: var=[nonInteractive] value=[] r=1
+DEBUG: f_getvar: var=[nonInteractive] value=[] r=1
+DEBUG: f_dialog_max_size: dialog --print-maxsize = [MaxSize: 25, 80]
+DEBUG: f_getvar: var=[height] value=[18] r=0
+DEBUG: f_getvar: var=[width] value=[56] r=0
+DEBUG: f_getvar: var=[rows] value=[11] r=0
+DEBUG: f_getvar: var=[menu_choice] value=[>>> Install] r=0
+DEBUG: retval=0 mtag=[>>> Install]
+DEBUG: f_dialog_max_size: dialog --print-maxsize = [MaxSize: 25, 80]
+DEBUG: f_getvar: var=[vheight] value=[13] r=0
+DEBUG: f_getvar: var=[vwidth] value=[47] r=0
+DEBUG: f_getvar: var=[vrows] value=[6] r=0
+DEBUG: dialog_menu_layout: disks=[ada0]
+DEBUG: f_getvar: var=[disks] value=[device_7] r=0
+DEBUG: f_getvar: var=[disks] value=[device_7] r=0
+DEBUG: f_getvar: var=[nonInteractive] value=[] r=1
+DEBUG: f_getvar: var=[nonInteractive] value=[] r=1
+DEBUG: f_dialog_max_size: dialog --print-maxsize = [MaxSize: 25, 80]
+DEBUG: f_getvar: var=[height] value=[18] r=0
+DEBUG: f_getvar: var=[width] value=[56] r=0
+DEBUG: f_getvar: var=[rows] value=[11] r=0
+DEBUG: f_getvar: var=[menu_choice] value=[T Pool Type/Disks:] r=0
+DEBUG: retval=0 mtag=[T Pool Type/Disks:]
+DEBUG: f_dialog_max_size: dialog --print-maxsize = [MaxSize: 25, 80]
+DEBUG: f_getvar: var=[vheight] value=[13] r=0
+DEBUG: f_getvar: var=[vwidth] value=[47] r=0
+DEBUG: f_getvar: var=[vrows] value=[6] r=0
+DEBUG: dialog_menu_layout: disks=[ada0]
+DEBUG: f_getvar: var=[disks] value=[device_7] r=0
+DEBUG: f_getvar: var=[disks] value=[device_7] r=0
+DEBUG: f_getvar: var=[nonInteractive] value=[] r=1
+DEBUG: f_getvar: var=[vdev_choice] value=[stripe] r=0
+DEBUG: dialog_menu_layout: ZFSBOOT_VDEV_TYPE=[stripe]
+DEBUG: No disks selected.
+DEBUG: f_getvar: var=[nonInteractive] value=[] r=1
+DEBUG: f_getvar: var=[nonInteractive] value=[] r=1
+DEBUG: f_getvar: var=[nonInteractive] value=[] r=1
+DEBUG: f_getvar: var=[_struct_value_device_7_name] value=[ada0] r=0
+DEBUG: f_getvar: var=[_struct_value_device_7_desc] value=[QEMU HARDDISK] r=0
+DEBUG: f_getvar: var=[_device_7_status:-off] value=[off] r=0
+DEBUG: f_dialog_max_size: dialog --print-maxsize = [MaxSize: 25, 80]
+DEBUG: f_getvar: var=[height] value=[7] r=0
+DEBUG: f_getvar: var=[width] value=[30] r=0
+DEBUG: f_getvar: var=[rows] value=[1] r=0
+DEBUG: f_getvar: var=[selections] value=[ada0] r=0
+DEBUG: dialog_menu_layout: ZFSBOOT_DISKS=[ada0]
+DEBUG: f_getvar: var=[nonInteractive] value=[] r=1
+DEBUG: f_dialog_max_size: dialog --print-maxsize = [MaxSize: 25, 80]
+DEBUG: f_getvar: var=[height] value=[18] r=0
+DEBUG: f_getvar: var=[width] value=[56] r=0
+DEBUG: f_getvar: var=[rows] value=[11] r=0
+DEBUG: f_getvar: var=[menu_choice] value=[W Encrypt Swap?] r=0
+DEBUG: retval=0 mtag=[W Encrypt Swap?]
+DEBUG: f_getvar: var=[nonInteractive] value=[] r=1
+DEBUG: f_dialog_max_size: dialog --print-maxsize = [MaxSize: 25, 80]
+DEBUG: f_getvar: var=[height] value=[18] r=0
+DEBUG: f_getvar: var=[width] value=[56] r=0
+DEBUG: f_getvar: var=[rows] value=[11] r=0
+DEBUG: f_getvar: var=[menu_choice] value=[W Encrypt Swap?] r=0
+DEBUG: retval=0 mtag=[W Encrypt Swap?]
+DEBUG: f_getvar: var=[nonInteractive] value=[] r=1
+DEBUG: f_dialog_max_size: dialog --print-maxsize = [MaxSize: 25, 80]
+DEBUG: f_getvar: var=[height] value=[18] r=0
+DEBUG: f_getvar: var=[width] value=[56] r=0
+DEBUG: f_getvar: var=[rows] value=[11] r=0
+DEBUG: f_getvar: var=[menu_choice] value=[>>> Install] r=0
+DEBUG: retval=0 mtag=[>>> Install]
+DEBUG: f_dialog_max_size: dialog --print-maxsize = [MaxSize: 25, 80]
+DEBUG: f_getvar: var=[vheight] value=[13] r=0
+DEBUG: f_getvar: var=[vwidth] value=[47] r=0
+DEBUG: f_getvar: var=[vrows] value=[6] r=0
+DEBUG: dialog_menu_layout: disks=[ada0]
+DEBUG: f_getvar: var=[disks] value=[device_7] r=0
+DEBUG: f_getvar: var=[disks] value=[device_7] r=0
+DEBUG: f_getvar: var=[nonInteractive] value=[] r=1
+DEBUG: f_getvar: var=[nonInteractive] value=[] r=1
+DEBUG: f_getvar: var=[_struct_value_device_7_capacity] value=[21474836480] r=0
+DEBUG: f_getvar: var=[nonInteractive] value=[] r=1
+DEBUG: /usr/libexec/bsdinstall/zfsboot: Last Chance!
+DEBUG: zfs_create_boot: poolname=[pfSense] vdev_type=[]
+DEBUG: zfs_create_boot: Initializing temporary fstab(5) file...
+DEBUG: zfs_create_boot: :> "/tmp/bsdinstall_etc/fstab"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: printf "$FSTAB_FMT" "# Device" "Mountpoint" "FStype" "Options" "Dump" "Pass#" >> "/tmp/bsdinstall_etc/fstab"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: Expanding supplied size values...
+DEBUG: zfs_create_boot: ZFSBOOT_SWAP_SIZE=[1g] swapsize=[1073741824]
+DEBUG: zfs_create_boot: ZFSBOOT_BOOT_POOL_SIZE=[2g] bootsize=[2147483648]
+DEBUG: zfs_create_boot: zpool destroy "pfSense"
+DEBUG: zfs_create_boot: retval=1 <output below>
+cannot open 'pfSense': no such pool
+DEBUG: zfs_create_boot: Preparing disk partitions for ZFS pool...
+DEBUG: zfs_create_boot: With 4K sectors...
+DEBUG: zfs_create_boot: sysctl vfs.zfs.min_auto_ashift=12
+DEBUG: zfs_create_boot: retval=0 <output below>
+vfs.zfs.min_auto_ashift: 9 -> 12
+DEBUG: zfs_create_diskpart: disk=[ada0] index=[0]
+DEBUG: zfs_create_diskpart: Exporting ZFS pools...
+DEBUG: zfs_create_diskpart: Detaching all GELI providers...
+DEBUG: zfs_create_diskpart: Destroying all data/layouts on `ada0'...
+DEBUG: zfs_create_diskpart: gpart destroy -F "ada0"
+DEBUG: zfs_create_diskpart: retval=1 <output below>
+gpart: arg0 'ada0': Invalid argument
+DEBUG: zfs_create_diskpart: graid delete "ada0"
+DEBUG: zfs_create_diskpart: retval=1 <output below>
+graid: Array 'ada0' not found.
+DEBUG: zfs_create_diskpart: zpool labelclear -f "/dev/ada0"
+DEBUG: zfs_create_diskpart: retval=255 <output below>
+failed to clear label for /dev/ada0
+DEBUG: zfs_create_diskpart: gpart create -s gpt "ada0"
+DEBUG: zfs_create_diskpart: retval=0 <output below>
+ada0 created
+DEBUG: zfs_create_diskpart: gpart destroy -F "ada0"
+DEBUG: zfs_create_diskpart: retval=0 <output below>
+ada0 destroyed
+DEBUG: zfs_create_diskpart: Creating GPT layout...
+DEBUG: zfs_create_diskpart: gpart create -s gpt "ada0"
+DEBUG: zfs_create_diskpart: retval=0 <output below>
+ada0 created
+DEBUG: zfs_create_diskpart: gpart add -a 4k -l gptboot0 -t freebsd-boot -s 512k "ada0"
+DEBUG: zfs_create_diskpart: retval=0 <output below>
+ada0p1 added
+DEBUG: zfs_create_diskpart: gpart bootcode -b "/boot/pmbr" -p "/boot/gptzfsboot" -i 1 "ada0"
+DEBUG: zfs_create_diskpart: retval=0 <output below>
+partcode written to ada0p1
+bootcode written to ada0
+DEBUG: zfs_create_diskpart: gpart add -a 1m -l swap0 -t freebsd-swap -s 1073741824b "ada0"
+DEBUG: zfs_create_diskpart: retval=0 <output below>
+ada0p2 added
+DEBUG: zfs_create_diskpart: zpool labelclear -f "/dev/ada0p2"
+DEBUG: zfs_create_diskpart: retval=255 <output below>
+failed to clear label for /dev/ada0p2
+DEBUG: zfs_create_diskpart: gpart add -a 1m -l zfs0 -t freebsd-zfs "ada0"
+DEBUG: zfs_create_diskpart: retval=0 <output below>
+ada0p3 added
+DEBUG: zfs_create_diskpart: zpool labelclear -f "/dev/ada0p3"
+DEBUG: zfs_create_diskpart: retval=255 <output below>
+failed to clear label for /dev/ada0p3
+DEBUG: zfs_create_diskpart: printf "$FSTAB_FMT" "/dev/ada0p2" "none" "swap" "sw" "0" "0" >> "/tmp/bsdinstall_etc/fstab"
+DEBUG: zfs_create_diskpart: retval=0 <no output>
+DEBUG: zfs_create_boot: Creating root pool...
+DEBUG: zfs_create_boot: zpool create -o altroot=/mnt -O compress=lz4 -O atime=off -m none -f "pfSense"   ada0p3
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: Creating ZFS datasets...
+DEBUG: zfs_create_boot: zfs create -o mountpoint=none "pfSense/ROOT"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: zfs create -o mountpoint=/ "pfSense/ROOT/default"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: zfs create -o mountpoint=/cf -o setuid=off -o exec=off "pfSense/ROOT/default/cf"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: zfs create -o mountpoint=/tmp -o exec=on -o setuid=off "pfSense/tmp"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: zfs create -o mountpoint=/home "pfSense/home"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: zfs create -o mountpoint=/var "pfSense/var"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: zfs create -o mountpoint=/var/cache -o setuid=off -o exec=off -o compression=off "pfSense/var/cache"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: zfs create -o mountpoint=/var/db -o setuid=off -o exec=off "pfSense/var/db"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: zfs create -o mountpoint=/var/empty "pfSense/var/empty"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: zfs create -o mountpoint=/var/log -o setuid=off -o exec=off "pfSense/var/log"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: zfs create -o mountpoint=/var/tmp -o setuid=off "pfSense/var/tmp"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: zfs create -o mountpoint=/var/cache/pkg -o setuid=off -o exec=off "pfSense/ROOT/default/var_cache_pkg"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: zfs create -o mountpoint=/var/db/pkg -o setuid=off -o exec=off "pfSense/ROOT/default/var_db_pkg"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: Setting mountpoint for root of the pool...
+DEBUG: zfs_create_boot: zfs set "mountpoint=/pfSense" "pfSense"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: Modifying directory permissions...
+DEBUG: zfs_create_boot: mkdir -p "/mnt/tmp"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: chmod 1777 "/mnt/tmp"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: mkdir -p "/mnt/var/tmp"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: chmod 1777 "/mnt/var/tmp"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: Setting bootfs property...
+DEBUG: zfs_create_boot: zpool set bootfs="pfSense/ROOT/default" "pfSense"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: Configuring zpool.cache for zroot...
+DEBUG: zfs_create_boot: mkdir -p "/mnt/boot/zfs"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: zpool set cachefile="/mnt/boot/zfs/zpool.cache" "pfSense"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: Set canmount=noauto for any datasets under the BE...
+DEBUG: zfs_create_boot: zfs set "canmount=noauto" "pfSense/ROOT/default"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: zfs set "canmount=noauto" "pfSense/ROOT/default/cf"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: zfs set "canmount=noauto" "pfSense/ROOT/default/var_cache_pkg"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: zfs set "canmount=noauto" "pfSense/ROOT/default/var_db_pkg"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: Configuring rc.conf(5)/loader.conf(5) additions...
+DEBUG: zfs_create_boot: echo "zfs_enable=\"YES\"" >> "/tmp/bsdinstall_etc/rc.conf.zfs"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: echo "kern.geom.label.disk_ident.enable=\"0\"" >> "/tmp/bsdinstall_boot/loader.conf.zfs"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: echo "kern.geom.label.gptid.enable=\"0\"" >> "/tmp/bsdinstall_boot/loader.conf.zfs"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: zfs_create_boot: echo "vfs.zfs.min_auto_ashift=12" >> "/tmp/bsdinstall_etc/sysctl.conf.zfs"
+DEBUG: zfs_create_boot: retval=0 <no output>
+DEBUG: dialog.subr: DEBUG_SELF_INITIALIZE=[]
+DEBUG: UNAME_S=[FreeBSD] UNAME_P=[amd64] UNAME_R=[14.0-CURRENT]
+DEBUG: common.subr: Successfully loaded.
+DEBUG: f_debug_init: ARGV=[mount] GETOPTS_STDARGS=[dD:]
+DEBUG: f_debug_init: debug=[1] debugFile=[/tmp/bsdinstall_log]
+DEBUG: Running installation step: mount 
+DEBUG: dialog.subr: DEBUG_SELF_INITIALIZE=[]
+DEBUG: UNAME_S=[FreeBSD] UNAME_P=[amd64] UNAME_R=[14.0-CURRENT]
+DEBUG: common.subr: Successfully loaded.
+DEBUG: dialog.subr: DEBUG_SELF_INITIALIZE=[]
+DEBUG: UNAME_S=[FreeBSD] UNAME_P=[amd64] UNAME_R=[14.0-CURRENT]
+DEBUG: common.subr: Successfully loaded.
+DEBUG: f_debug_init: ARGV=[checksum] GETOPTS_STDARGS=[dD:]
+DEBUG: f_debug_init: debug=[1] debugFile=[/tmp/bsdinstall_log]
+DEBUG: Running installation step: checksum 
+DEBUG: dialog.subr: DEBUG_SELF_INITIALIZE=[]
+DEBUG: UNAME_S=[FreeBSD] UNAME_P=[amd64] UNAME_R=[14.0-CURRENT]
+DEBUG: common.subr: Successfully loaded.
+DEBUG: dialog.subr: DEBUG_SELF_INITIALIZE=[]
+DEBUG: UNAME_S=[FreeBSD] UNAME_P=[amd64] UNAME_R=[14.0-CURRENT]
+DEBUG: common.subr: Successfully loaded.
+DEBUG: f_debug_init: ARGV=[distextract] GETOPTS_STDARGS=[dD:]
+DEBUG: f_debug_init: debug=[1] debugFile=[/tmp/bsdinstall_log]
+DEBUG: Running installation step: distextract 
+DEBUG: dialog.subr: DEBUG_SELF_INITIALIZE=[]
+DEBUG: UNAME_S=[FreeBSD] UNAME_P=[amd64] UNAME_R=[14.0-CURRENT]
+DEBUG: common.subr: Successfully loaded.
+DEBUG: f_debug_init: ARGV=[bootconfig] GETOPTS_STDARGS=[dD:]
+DEBUG: f_debug_init: debug=[1] debugFile=[/tmp/bsdinstall_log]
+DEBUG: Running installation step: bootconfig 
+DEBUG: dialog.subr: DEBUG_SELF_INITIALIZE=[]
+DEBUG: UNAME_S=[FreeBSD] UNAME_P=[amd64] UNAME_R=[14.0-CURRENT]
+DEBUG: common.subr: Successfully loaded.
+DEBUG: /usr/libexec/bsdinstall/bootconfig: loading_includes...
+DEBUG: f_include: file=[/usr/share/bsdconfig/dialog.subr]
+DEBUG: dialog.subr: loading includes...
+DEBUG: f_include: file=[/usr/share/bsdconfig/strings.subr]
+DEBUG: strings.subr: Successfully loaded.
+DEBUG: f_include: file=[/usr/share/bsdconfig/variable.subr]
+DEBUG: variable.subr: loading includes...
+DEBUG: f_include: file=[/usr/share/bsdconfig/dialog.subr]
+DEBUG: f_include: file=[/usr/share/bsdconfig/strings.subr]
+DEBUG: variable.subr: New variable VAR_CONFIG_FILE -> configFile
+DEBUG: variable.subr: New variable VAR_DEBUG -> debug
+DEBUG: variable.subr: New variable VAR_DEBUG_FILE -> debugFile
+DEBUG: variable.subr: New variable VAR_DIRECTORY_PATH -> _directoryPath
+DEBUG: variable.subr: New variable VAR_DOMAINNAME -> domainname
+DEBUG: variable.subr: New variable VAR_EDITOR -> editor
+DEBUG: variable.subr: New variable VAR_EXTRAS -> ifconfig_
+DEBUG: variable.subr: New variable VAR_FTP_DIR -> ftpDirectory
+DEBUG: variable.subr: New variable VAR_FTP_HOST -> ftpHost
+DEBUG: variable.subr: New variable VAR_FTP_PASS -> ftpPass
+DEBUG: variable.subr: New variable VAR_FTP_PATH -> _ftpPath
+DEBUG: variable.subr: New variable VAR_FTP_PORT -> ftpPort
+DEBUG: variable.subr: New variable VAR_FTP_STATE -> ftpState
+DEBUG: variable.subr: New variable VAR_FTP_USER -> ftpUser
+DEBUG: variable.subr: New variable VAR_GATEWAY -> defaultrouter
+DEBUG: variable.subr: New variable VAR_GROUP -> group
+DEBUG: variable.subr: New variable VAR_GROUP_GID -> groupGid
+DEBUG: variable.subr: New variable VAR_GROUP_MEMBERS -> groupMembers
+DEBUG: variable.subr: New variable VAR_GROUP_PASSWORD -> groupPassword
+DEBUG: variable.subr: New variable VAR_HOSTNAME -> hostname
+DEBUG: variable.subr: New variable VAR_HTTP_DIR -> httpDirectory
+DEBUG: variable.subr: New variable VAR_HTTP_FTP_MODE -> httpFtpMode
+DEBUG: variable.subr: New variable VAR_HTTP_HOST -> httpHost
+DEBUG: variable.subr: New variable VAR_HTTP_PATH -> _httpPath
+DEBUG: variable.subr: New variable VAR_HTTP_PORT -> httpPort
+DEBUG: variable.subr: New variable VAR_HTTP_PROXY -> httpProxy
+DEBUG: variable.subr: New variable VAR_HTTP_PROXY_HOST -> httpProxyHost
+DEBUG: variable.subr: New variable VAR_HTTP_PROXY_PATH -> _httpProxyPath
+DEBUG: variable.subr: New variable VAR_HTTP_PROXY_PORT -> httpProxyPort
+DEBUG: variable.subr: New variable VAR_IFCONFIG -> ifconfig_
+DEBUG: variable.subr: New variable VAR_IPADDR -> ipaddr
+DEBUG: variable.subr: New variable VAR_IPV6ADDR -> ipv6addr
+DEBUG: variable.subr: New variable VAR_IPV6_ENABLE -> ipv6_activate_all_interfaces
+DEBUG: variable.subr: New variable VAR_KEYMAP -> keymap
+DEBUG: variable.subr: New variable VAR_MEDIA_TIMEOUT -> MEDIA_TIMEOUT
+DEBUG: variable.subr: New variable VAR_MEDIA_TYPE -> mediaType
+DEBUG: variable.subr: New variable VAR_NAMESERVER -> nameserver
+DEBUG: variable.subr: New variable VAR_NETINTERACTIVE -> netInteractive
+DEBUG: variable.subr: New variable VAR_NETMASK -> netmask
+DEBUG: variable.subr: New variable VAR_NETWORK_DEVICE -> netDev
+DEBUG: variable.subr: New variable VAR_NFS_HOST -> nfsHost
+DEBUG: variable.subr: New variable VAR_NFS_PATH -> nfsPath
+DEBUG: variable.subr: New variable VAR_NFS_SECURE -> nfs_reserved_port_only
+DEBUG: variable.subr: New variable VAR_NFS_TCP -> nfs_use_tcp
+DEBUG: variable.subr: New variable VAR_NFS_V3 -> nfs_use_v3
+DEBUG: variable.subr: New variable VAR_NONINTERACTIVE -> nonInteractive
+DEBUG: variable.subr: New variable VAR_NO_CONFIRM -> noConfirm
+DEBUG: variable.subr: New variable VAR_NO_ERROR -> noError
+DEBUG: variable.subr: New variable VAR_NO_INET6 -> noInet6
+DEBUG: variable.subr: New variable VAR_PACKAGE -> package
+DEBUG: variable.subr: New variable VAR_PKG_TMPDIR -> PKG_TMPDIR
+DEBUG: variable.subr: New variable VAR_PORTS_PATH -> ports
+DEBUG: variable.subr: New variable VAR_RELNAME -> releaseName
+DEBUG: variable.subr: New variable VAR_SLOW_ETHER -> slowEthernetCard
+DEBUG: variable.subr: New variable VAR_TRY_DHCP -> tryDHCP
+DEBUG: variable.subr: New variable VAR_TRY_RTSOL -> tryRTSOL
+DEBUG: variable.subr: New variable VAR_UFS_PATH -> ufs
+DEBUG: variable.subr: New variable VAR_USER -> user
+DEBUG: variable.subr: New variable VAR_USER_ACCOUNT_EXPIRE -> userAccountExpire
+DEBUG: variable.subr: New variable VAR_USER_DOTFILES_CREATE -> userDotfilesCreate
+DEBUG: variable.subr: New variable VAR_USER_GECOS -> userGecos
+DEBUG: variable.subr: New variable VAR_USER_GID -> userGid
+DEBUG: variable.subr: New variable VAR_USER_GROUPS -> userGroups
+DEBUG: variable.subr: New variable VAR_USER_GROUP_DELETE -> userGroupDelete
+DEBUG: variable.subr: New variable VAR_USER_HOME -> userHome
+DEBUG: variable.subr: New variable VAR_USER_HOME_CREATE -> userHomeCreate
+DEBUG: variable.subr: New variable VAR_USER_HOME_DELETE -> userHomeDelete
+DEBUG: variable.subr: New variable VAR_USER_LOGIN_CLASS -> userLoginClass
+DEBUG: variable.subr: New variable VAR_USER_PASSWORD -> userPassword
+DEBUG: variable.subr: New variable VAR_USER_PASSWORD_EXPIRE -> userPasswordExpire
+DEBUG: variable.subr: New variable VAR_USER_SHELL -> userShell
+DEBUG: variable.subr: New variable VAR_USER_UID -> userUid
+DEBUG: variable.subr: New variable VAR_ZFSINTERACTIVE -> zfsInteractive
+DEBUG: variable.subr: VARIABLE_SELF_INITIALIZE=[1]
+DEBUG: f_variable_set_defaults: Initializing defaults...
+DEBUG: f_getvar: var=[debug] value=[1] r=0
+DEBUG: f_getvar: var=[editor] value=[/usr/bin/ee] r=0
+DEBUG: f_getvar: var=[ftpState] value=[auto] r=0
+DEBUG: f_getvar: var=[ftpUser] value=[ftp] r=0
+DEBUG: f_getvar: var=[hostname] value=[] r=0
+DEBUG: f_getvar: var=[MEDIA_TIMEOUT] value=[300] r=0
+DEBUG: f_getvar: var=[nfs_reserved_port_only] value=[NO] r=0
+DEBUG: f_getvar: var=[nfs_use_tcp] value=[NO] r=0
+DEBUG: f_getvar: var=[nfs_use_v3] value=[YES] r=0
+DEBUG: f_getvar: var=[PKG_TMPDIR] value=[/var/tmp] r=0
+DEBUG: f_getvar: var=[releaseName] value=[14.0-CURRENT] r=0
+DEBUG: f_variable_set_defaults: Defaults initialized.
+DEBUG: variable.subr: Successfully loaded.
+DEBUG: f_include_lang: file=[/usr/libexec/bsdconfig/include/messages.subr] lang=[C.UTF-8]
+DEBUG: dialog.subr: DIALOG_SELF_INITIALIZE=[1]
+DEBUG: f_dialog_init: ARGV=[] GETOPTS_STDARGS=[dD:SX]
+DEBUG: f_dialog_init: SECURE=[] USE_XDIALOG=[]
+DEBUG: f_dialog_init: dialog(1) API initialized.
+DEBUG: dialog.subr: Successfully loaded.
+DEBUG: dialog.subr: DEBUG_SELF_INITIALIZE=[]
+DEBUG: UNAME_S=[FreeBSD] UNAME_P=[amd64] UNAME_R=[14.0-CURRENT]
+DEBUG: common.subr: Successfully loaded.
+DEBUG: f_debug_init: ARGV=[rootpass] GETOPTS_STDARGS=[dD:]
+DEBUG: f_debug_init: debug=[1] debugFile=[/tmp/bsdinstall_log]
+DEBUG: Running installation step: rootpass 
+DEBUG: dialog.subr: DEBUG_SELF_INITIALIZE=[]
+DEBUG: UNAME_S=[FreeBSD] UNAME_P=[amd64] UNAME_R=[14.0-CURRENT]
+DEBUG: common.subr: Successfully loaded.
+DEBUG: dialog.subr: DEBUG_SELF_INITIALIZE=[]
+DEBUG: UNAME_S=[FreeBSD] UNAME_P=[amd64] UNAME_R=[14.0-CURRENT]
+DEBUG: common.subr: Successfully loaded.
+DEBUG: f_debug_init: ARGV=[config] GETOPTS_STDARGS=[dD:]
+DEBUG: f_debug_init: debug=[1] debugFile=[/tmp/bsdinstall_log]
+DEBUG: Running installation step: config 
