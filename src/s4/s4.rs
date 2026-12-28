@@ -4469,8 +4469,7 @@ fn exec_syslogprocessor(
 
     deo!("{:?}({}): processing stage 2", _tid, _tname);
 
-    // find first sysline acceptable to the passed filters
-    match syslogproc.process_stage2_find_dt(&filter_dt_after_opt) {
+    match syslogproc.process_stage2_find_dt() {
         FileProcessingResultBlockZero::FileOk => {}
         result => {
             chan_send(
@@ -4481,7 +4480,7 @@ fn exec_syslogprocessor(
                 ),
                 &path
             );
-            defx!("({:?}) return during stage 2, no datetime within filters", path);
+            defx!("({:?}) return during stage 2, failed to resolve timestamps", path);
             return;
         }
     }
@@ -4490,6 +4489,7 @@ fn exec_syslogprocessor(
     let mut sent_is_last: bool = false; // sanity check sending of `is_last`
     let mut fo1: FileOffset = 0;
     let search_more: bool;
+    // find first sysline acceptable to the passed filters
     let result: ResultFindSysline = syslogproc.find_sysline_between_datetime_filters(0);
     match result {
         ResultFindSysline::Found((fo, syslinep)) => {
