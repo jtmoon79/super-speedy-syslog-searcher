@@ -664,7 +664,7 @@ fn test_new_SyslogProcessor_no_file_permissions() {
 #[test]
 fn test_process_missing_year_1972() {
     let mut slp = new_SyslogProcessor(&NTF5_PATH, SZ);
-    slp.process_missing_year(*SYSTEMTIME_1972_06_01, &None);
+    slp.process_missing_year(*SYSTEMTIME_1972_06_01);
 }
 
 #[test_case(
@@ -807,7 +807,7 @@ fn test_process_missing_year_out_of_order_max_uses_final_syslines(
     let mut slp = new_SyslogProcessor(&fpath, SZ);
 
     assert_eq!(
-        slp.process_missing_year(seconds_to_systemtime(&mtime_seconds), &None),
+        slp.process_missing_year(seconds_to_systemtime(&mtime_seconds)),
         FileProcessingResultBlockZero::FileOk,
     );
     assert_eq!(slp.count_syslines_stored(), expected_syslines);
@@ -863,7 +863,7 @@ fn test_process_missing_year_two_leap_days(data: &str) {
     let ntf = create_temp_file(data);
     let mut slp = new_SyslogProcessor(&ntf_fpath(&ntf), SZ);
     let mtime = ymdhms0(2025, 12, 31, 23, 59, 59).into();
-    assert_eq!(slp.process_missing_year(mtime, &None), FileProcessingResultBlockZero::FileOk);
+    assert_eq!(slp.process_missing_year(mtime), FileProcessingResultBlockZero::FileOk);
     assert_eq!(slp.count_syslines_stored(), data.lines().count() as Count);
     assert_eq!(slp.summary().syslogprocessor_missing_year, Some(2024));
     let mut offset = 0;
@@ -888,7 +888,7 @@ fn test_process_missing_year_leading_text_does_not_overwrite() {
     let ntf = create_temp_file("header\nJan 5 12:00:00 only sysline\n");
     let mut slp = new_SyslogProcessor(&ntf_fpath(&ntf), SZ);
     let mtime = ymdhms0(2025, 12, 31, 23, 59, 59).into();
-    assert_eq!(slp.process_missing_year(mtime, &None), FileProcessingResultBlockZero::FileOk);
+    assert_eq!(slp.process_missing_year(mtime), FileProcessingResultBlockZero::FileOk);
     let ResultFindSysline::Found((_, syslinep)) = slp.find_sysline(0) else {
         panic!("expected sysline after header");
     };
@@ -934,7 +934,7 @@ fn test_process_missing_year_out_of_order_multi_year(
     let fpath = FPath::from(path);
     let mut slp = new_SyslogProcessor(&fpath, blocksz);
     assert_eq!(
-        slp.process_missing_year(seconds_to_systemtime(&mtime_seconds), &None),
+        slp.process_missing_year(seconds_to_systemtime(&mtime_seconds)),
         FileProcessingResultBlockZero::FileOk,
     );
     let mut offset = 0;
@@ -1236,7 +1236,7 @@ fn test_process_stages_0to5(
         }
     }
 
-    match slp.process_stage2_find_dt(&None) {
+    match slp.process_stage2_find_dt() {
         FileProcessingResultBlockZero::FileOk => {}
         result => {
             assert_eq!(
@@ -1285,19 +1285,33 @@ fn test_process_stages_0to5(
     let _summary = slp.process_stage4_summary();
 }
 
-// test files without a year and a `dt_filter_after_opt` do not process
-// the entire file, only back to `dt_filter_after_opt`
+#[test]
+fn test_process_stage2_after_does_not_hide_leap_day() {
+    let ntf = create_temp_file(NTF5_DATA);
+    let mtime = filetime::FileTime::from_system_time(ymdhms0(2025, 5, 6, 0, 0, 0).into());
+    filetime::set_file_mtime(ntf.path(), mtime).unwrap();
+    let after = Some(ymdhms0(2025, 4, 1, 0, 0, 0));
+    let mut slp = new_SyslogProcessor_with_filters(&ntf_fpath(&ntf), 0xFFFF, after, None);
+    assert_eq!(slp.process_stage0_valid_file_check(), FILEOK);
+    assert_eq!(slp.process_stage1_blockzero_analysis(), FILEOK);
+    assert_eq!(slp.process_stage2_find_dt(), FILEOK);
+
+    assert_eq!(slp.summary().syslogprocessor_missing_year, Some(2024));
+    assert!(matches!(slp.find_sysline_between_datetime_filters(0), ResultFindSysline::Done));
+}
+
+// Year inference processes the whole file before applying the datetime filters.
 #[test_case(&*NTF5_PATH, REGEX_ID_NTF5, &None, 5, None, None)]
-#[test_case(&*NTF5_PATH, REGEX_ID_NTF5, &NTF5_DATA_LINE2_BEFORE, 4, None, None)]
-#[test_case(&*NTF5_PATH, REGEX_ID_NTF5, &NTF5_DATA_LINE4_AFTER, 1, None, None)]
+#[test_case(&*NTF5_PATH, REGEX_ID_NTF5, &NTF5_DATA_LINE2_BEFORE, 5, None, None)]
+#[test_case(&*NTF5_PATH, REGEX_ID_NTF5, &NTF5_DATA_LINE4_AFTER, 5, None, None)]
 #[test_case(&*NTF1S_A_PATH, REGEX_ID_NTF1S_A, &NTF1S_A_DATA_LINE0_AFTER, 1, None, None)]
 #[test_case(
     &*DTF9D_CLOSEYEAREND_LEAPDAY_PATH,
     REGEX_ID_NTF5,
     &*DTF9D_CLOSEYEAREND_LEAPDAY_AFTER,
-    51,
+    54,
     Some((ymdhms(&FO_M2, 1996, 2, 29, 2, 0, 0), "Feb 29 02:00:00 FNT 4")),
-    Some(ymdhms(&FO_M2, 1996, 1, 1, 3, 0, 0));
+    Some(ymdhms(&FO_M2, 1995, 12, 31, 23, 0, 0));
     "correct leap-day timestamp is first accepted sysline"
 )]
 fn test_process_stage2_find_dt_and_missing_year(
@@ -1331,7 +1345,7 @@ fn test_process_stage2_find_dt_and_missing_year(
         }
     }
 
-    match slp.process_stage2_find_dt(filter_dt_after_opt) {
+    match slp.process_stage2_find_dt() {
         FileProcessingResultBlockZero::FileOk => {}
         result => {
             panic!("Unexpected result stage2 {:?}", result);
@@ -1394,7 +1408,7 @@ fn test_process_stage0to3_drop_data(
         }
     }
 
-    match slp.process_stage2_find_dt(&None) {
+    match slp.process_stage2_find_dt() {
         FileProcessingResultBlockZero::FileOk => {}
         result => {
             assert_eq!(result, fprbz_expect, "Unexpected result stage2");

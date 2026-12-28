@@ -62,7 +62,6 @@ use crate::common::{
 use crate::data::datetime::{
     datetime_minus_systemtime,
     datetime_with_year,
-    dt_after_or_before,
     is_leap_day,
     is_leap_year,
     previous_leap_year,
@@ -71,7 +70,6 @@ use crate::data::datetime::{
     DateTimeLOpt,
     Duration,
     FixedOffset,
-    Result_Filter_DateTime1,
     SystemTime,
     Year,
     YearHint,
@@ -645,9 +643,9 @@ impl SyslogProcessor {
     ///
     /// The last [`Sysline`] in the file is presumed to share the same year as
     /// the `mtime` (stored by the underlying [`BlockReader`] instance).
-    /// The entire file is read from end to beginning (in reverse) (unless
-    /// a `filter_dt_after_opt` is passed that coincides with the found
-    /// syslines). The year is tracked and updated for each sysline.
+    /// Read the entire file in reverse before applying datetime filters.
+    /// An earlier leap day can change the year of later syslines, even if
+    /// the leap day itself is outside the requested range.
     /// If there is jump backwards in time, that is presumed to be a
     /// year changeover.
     ///
@@ -679,23 +677,14 @@ impl SyslogProcessor {
     /// one belongs to the preceding leap year; sparse logs need not record
     /// every intervening year change.
     ///
-    /// Typically, when a datetime filter is passed, a special binary search is
-    /// done to find the desired syslog line, reducing resource usage. Whereas,
-    /// files processed here must be read linearly and in their entirety
-    /// Or, if `filter_dt_after_opt` is passed then the file is read to the
-    /// first `sysline.dt()` (datetime) that is
-    /// `Result_Filter_DateTime1::OccursBefore` the
-    /// `filter_dt_after_opt`.
-    ///
     /// [`Sysline`]: crate::data::sysline::Sysline
     /// [`BlockReader`]: crate::readers::blockreader::BlockReader
     /// [`DateTimeL`]: crate::data::datetime::DateTimeL
     pub fn process_missing_year(
         &mut self,
         mtime: SystemTime,
-        filter_dt_after_opt: &DateTimeLOpt,
     ) -> FileProcessingResultBlockZero {
-        defn!("({:?}, {:?})", mtime, filter_dt_after_opt);
+        defn!("({:?})", mtime);
         debug_assert!(!self.did_process_missing_year(), "process_missing_year() must only be called once");
         let dt_mtime: DateTimeL = systemtime_to_datetime(&self.tz_offset, &mtime);
         defo!("converted dt_mtime {:?}", dt_mtime);
@@ -789,15 +778,6 @@ impl SyslogProcessor {
                 defo!("fo_prev {} break;", fo_prev);
                 // fileoffset is at the beginning of the file (or, cannot be moved back any more)
                 break;
-            }
-            // if user-passed `--after` and the sysline is prior to that filter then
-            // stop processing
-            match dt_after_or_before(dt, filter_dt_after_opt) {
-                Result_Filter_DateTime1::OccursBefore => {
-                    defo!("dt_after_or_before({:?},  {:?}) returned OccursBefore; break", syslinep.dt(), filter_dt_after_opt);
-                    break;
-                }
-                Result_Filter_DateTime1::OccursAtOrAfter | Result_Filter_DateTime1::Pass => {},
             }
             // search for preceding sysline
             fo_prev -= charsz_fo;
@@ -1121,13 +1101,8 @@ impl SyslogProcessor {
         result
     }
 
-    /// Stage 2: Given the an optional datetime filter (user-passed
-    /// `--after`), can a log message with a datetime after that filter be
-    /// found?
-    pub fn process_stage2_find_dt(
-        &mut self,
-        filter_dt_after_opt: &DateTimeLOpt,
-    ) -> FileProcessingResultBlockZero {
+    /// Stage 2: Resolve missing years and uptime timestamps before filtering.
+    pub fn process_stage2_find_dt(&mut self) -> FileProcessingResultBlockZero {
         defn!();
         self.assert_stage(ProcessingStage::Stage1BlockzeroAnalysis);
         self.processingstage = ProcessingStage::Stage2FindDt;
@@ -1138,7 +1113,7 @@ impl SyslogProcessor {
         {
             defo!("!dt_pattern_has_year() && !dt_pattern_uptime()");
             let mtime: SystemTime = self.mtime();
-            match self.process_missing_year(mtime, filter_dt_after_opt) {
+            match self.process_missing_year(mtime) {
                 FileProcessingResultBlockZero::FileOk => {}
                 result => {
                     defx!("Bad result {:?}", result);

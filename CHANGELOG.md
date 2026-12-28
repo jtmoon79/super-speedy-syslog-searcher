@@ -277,6 +277,7 @@ Helpful `git log` command for generating changelog entries:
 [unreleased diff]
 
 - Preserve February 29 entries and the following year's timestamps across year rollovers in logs without explicit years.
+- Infer missing years before applying datetime filters so `--after` cannot change a message's year.
 
 [unreleased diff]: https://github.com/jtmoon79/super-speedy-syslog-searcher/compare/latest...main
 
