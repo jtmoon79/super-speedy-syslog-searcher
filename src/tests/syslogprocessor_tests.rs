@@ -8,6 +8,7 @@
 
 use std::sync::LazyLock;
 
+use ::chrono::Datelike;
 use ::const_format::concatcp;
 use ::filetime;
 use ::more_asserts::assert_gt;
@@ -36,9 +37,11 @@ use crate::data::datetime::{
     FixedOffset,
     REGEX_ALL_COMPILED,
     SystemTime,
+    Year,
     datetime_parse_from_str,
     regex_id_compiled,
     seconds_to_systemtime,
+    ymdhms,
     ymdhms0,
 };
 use crate::data::sysline::SyslineP;
@@ -77,6 +80,8 @@ use crate::readers::syslogprocessor::{
 #[cfg(target_family = "unix")]
 use crate::tests::common::FILETYPE_UTF8;
 use crate::tests::common::{
+    FO_M2,
+    FO_M9,
     FO_0,
     NTF_GZ_8BYTE_FPATH,
     NTF_GZ_EMPTY_FPATH,
@@ -472,6 +477,16 @@ static NTF5_DATA_LINE4_AFTER: LazyLock<DateTimeLOpt> = LazyLock::new(|| {
     }
 });
 
+static DTF9D_CLOSEYEAREND_LEAPDAY_PATH: LazyLock<FPath> =
+    LazyLock::new(|| FPath::from("./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log"));
+
+static DTF9D_CLOSEYEAREND_LEAPDAY_AFTER: LazyLock<DateTimeLOpt> = LazyLock::new(|| {
+    match DateTimeL::parse_from_rfc3339("1996-02-29T00:00:00+00:00") {
+        Ok(dt) => Some(dt),
+        Err(err) => panic!("Error parse_from_rfc3339 failed {:?}", err),
+    }
+});
+
 #[allow(dead_code)]
 static NTF5_LINE2_DATETIME: LazyLock<DateTimeL> = LazyLock::new(|| {
     match datetime_parse_from_str(
@@ -578,6 +593,15 @@ fn new_SyslogProcessor(
     path: &FPath,
     blocksz: BlockSz,
 ) -> SyslogProcessor {
+    new_SyslogProcessor_with_filters(path, blocksz, None, None)
+}
+
+fn new_SyslogProcessor_with_filters(
+    path: &FPath,
+    blocksz: BlockSz,
+    filter_dt_after_opt: DateTimeLOpt,
+    filter_dt_before_opt: DateTimeLOpt,
+) -> SyslogProcessor {
     let tzo: FixedOffset = FO_0;
     defñ!("SyslogProcessor::new({:?}, {:?}, {:?})", path, blocksz, tzo);
     let result = fpath_to_filetype(path, true, true);
@@ -588,7 +612,15 @@ fn new_SyslogProcessor(
             panic!("ERROR: fpath_to_filetype({:?}) returned an PathToFiletypeResult::Archive|AppleUnifiedLogs", path);
         }
     };
-    match SyslogProcessor::new(path_id_generator(), path.clone(), filetype, blocksz, tzo, None, None) {
+    match SyslogProcessor::new(
+        path_id_generator(),
+        path.clone(),
+        filetype,
+        blocksz,
+        tzo,
+        filter_dt_after_opt,
+        filter_dt_before_opt,
+    ) {
         Ok(val) => val,
         Err(err) => {
             panic!("ERROR: SyslogProcessor::new({:?}, {:?}, {:?}) failed {}", path, blocksz, tzo, err);
@@ -635,36 +667,180 @@ fn test_process_missing_year_1972() {
     slp.process_missing_year(*SYSTEMTIME_1972_06_01, &None);
 }
 
-#[test_case("Dec 31 23:59:59 before\nJan 1 00:00:01 after\n", 0, None; "ordered rollover")]
-#[test_case("Dec 31 23:59:59 before\nJan 1 00:00:02 after\nJan 1 00:00:01 backwards\n", 1, Some(DurOutOfOrderMax::from_secs(1)); "real backward jump after rollover")]
+#[test_case(
+    "Dec 31 23:59:59 before\nJan 1 00:00:01 after\n",
+    2021, 2, 0, None,
+    ymdhms0(2020, 12, 31, 23, 59, 59),
+    ymdhms0(2021, 1, 1, 0, 0, 1),
+    None;
+    "ordered rollover"
+)]
+#[test_case(
+    "Dec 31 23:59:59 before\nJan 1 00:00:02 after\nJan 1 00:00:01 backwards\n",
+    2021, 3, 1, Some(DurOutOfOrderMax::from_secs(1)),
+    ymdhms0(2020, 12, 31, 23, 59, 59),
+    ymdhms0(2021, 1, 1, 0, 0, 2),
+    None;
+    "real backward jump after rollover"
+)]
+#[test_case(
+    "Jan 1 01:00:00 leap start\nFeb 29 02:00:00 leap day\nMar 3 03:00:00 after\n",
+    2021, 3, 0, None,
+    ymdhms0(2020, 1, 1, 1, 0, 0),
+    ymdhms0(2020, 3, 3, 3, 0, 0),
+    Some(ymdhms0(2020, 2, 29, 2, 0, 0));
+    "leap day revises non-leap year"
+)]
+#[test_case(
+    "Jan 1 01:00:00 leap start\nFeb 29 02:00:00 leap day\nMar 3 03:00:00 after\n",
+    2020, 3, 0, None,
+    ymdhms0(2020, 1, 1, 1, 0, 0),
+    ymdhms0(2020, 3, 3, 3, 0, 0),
+    Some(ymdhms0(2020, 2, 29, 2, 0, 0));
+    "leap day retains leap year"
+)]
+#[test_case(
+    "Jan 1 01:00:00 century start\nFeb 29 02:00:00 leap day\nMar 3 03:00:00 after\n",
+    2100, 3, 0, None,
+    ymdhms0(2096, 1, 1, 1, 0, 0),
+    ymdhms0(2096, 3, 3, 3, 0, 0),
+    Some(ymdhms0(2096, 2, 29, 2, 0, 0));
+    "century non-leap year selects prior leap year"
+)]
+#[test_case(
+    "Feb 29 02:00:00 leap day\nDec 31 23:00:00 before\nJan 1 01:00:00 after\n",
+    2022, 3, 0, None,
+    ymdhms0(2020, 2, 29, 2, 0, 0),
+    ymdhms0(2021, 1, 1, 1, 0, 0),
+    Some(ymdhms0(2020, 2, 29, 2, 0, 0));
+    "leap day in earlier year shifts all years"
+)]
+#[test_case(
+    "Feb 29 12:00:00 leap day\nJan 5 12:00:00 next year\n",
+    2025, 2, 0, None,
+    ymdhms0(2024, 2, 29, 12, 0, 0),
+    ymdhms0(2025, 1, 5, 12, 0, 0),
+    Some(ymdhms0(2024, 2, 29, 12, 0, 0));
+    "leap day at offset zero rolls over without restart"
+)]
+#[test_case(
+    "Jan 10 12:00:00 before\nFeb 29 12:00:00 leap day\nJan 5 12:00:00 next year\n",
+    2025, 3, 0, None,
+    ymdhms0(2024, 1, 10, 12, 0, 0),
+    ymdhms0(2025, 1, 5, 12, 0, 0),
+    Some(ymdhms0(2024, 2, 29, 12, 0, 0));
+    "leap day rollover is not a continuation"
+)]
+#[test_case(
+    "Feb 29 12:00:00 leap day\nJan 5 12:00:00 next year\n",
+    2026, 2, 0, None,
+    ymdhms0(2024, 2, 29, 12, 0, 0),
+    ymdhms0(2025, 1, 5, 12, 0, 0),
+    Some(ymdhms0(2024, 2, 29, 12, 0, 0));
+    "leap day rolls over after correcting mtime"
+)]
+#[test_case(
+    "Feb 29 12:00:00 leap day\nFeb 28 11:00:00 backwards\n",
+    2025, 2, 1, Some(DurOutOfOrderMax::from_secs(25 * 3600)),
+    ymdhms0(2024, 2, 28, 11, 0, 0),
+    ymdhms0(2024, 2, 29, 12, 0, 0),
+    Some(ymdhms0(2024, 2, 29, 12, 0, 0));
+    "exactly 25 hours is not a rollover"
+)]
+#[test_case(
+    "Feb 29 12:00:00 leap day\nFeb 28 12:00:00 backwards\n",
+    2024, 2, 1, Some(DurOutOfOrderMax::from_secs(24 * 3600)),
+    ymdhms0(2024, 2, 28, 12, 0, 0),
+    ymdhms0(2024, 2, 29, 12, 0, 0),
+    Some(ymdhms0(2024, 2, 29, 12, 0, 0));
+    "24 hours is not a rollover"
+)]
+#[test_case(
+    "Feb 29 12:00:00 leap day\nJan 5 12:00:00 backwards\n",
+    2024, 2, 1, Some(DurOutOfOrderMax::from_secs(55 * 24 * 3600)),
+    ymdhms0(2024, 1, 5, 12, 0, 0),
+    ymdhms0(2024, 2, 29, 12, 0, 0),
+    Some(ymdhms0(2024, 2, 29, 12, 0, 0));
+    "do not retry a valid leap day in a non-leap year"
+)]
+#[test_case(
+    "Feb 29 12:00:00 leap day\nFeb 28 10:59:59 next year\n",
+    2026, 2, 0, None,
+    ymdhms0(2024, 2, 29, 12, 0, 0),
+    ymdhms0(2025, 2, 28, 10, 59, 59),
+    Some(ymdhms0(2024, 2, 29, 12, 0, 0));
+    "25 hours and one second is a rollover even after restart"
+)]
+#[test_case(
+    "Jan 1 00:00:00 start\nFeb 29 02:00:00 leap day\nDec 31 23:00:00 before\nJan 1 01:00:00 after\nFeb 29 04:00:00 leap day\nDec 31 23:00:00 before\nJan 1 01:00:00 after\n",
+    2023, 6, 0, None,
+    ymdhms0(2019, 1, 1, 0, 0, 0),
+    ymdhms0(2021, 1, 1, 1, 0, 0),
+    Some(ymdhms0(2020, 2, 29, 4, 0, 0));
+    "contradictory second leap day becomes continuation"
+)]
+#[test_case(
+    "May 5 05:00:00 before\nJun 31 06:00:00 invalid\nJul 7 07:00:00 after\n",
+    2020, 2, 0, None,
+    ymdhms0(2020, 5, 5, 5, 0, 0),
+    ymdhms0(2020, 7, 7, 7, 0, 0),
+    None;
+    "other invalid date remains continuation"
+)]
 fn test_process_missing_year_out_of_order_max_uses_final_syslines(
     data: &str,
+    mtime_year: Year,
+    expected_syslines: Count,
     expected_count: Count,
     expected_max: DurOutOfOrderMaxOpt,
+    expected_first: DateTimeL,
+    expected_last: DateTimeL,
+    expected_leap: Option<DateTimeL>,
 ) {
     summary_stats_enable();
     let suffix = String::from(".log");
     let ntf = create_temp_file_with_suffix(data, &suffix);
-    let mtime = filetime::FileTime::from_unix_time(1_609_459_200, 0);
+    let mtime_seconds: u64 = ymdhms0(mtime_year, 12, 31, 23, 59, 59).timestamp() as u64;
+    let mtime: filetime::FileTime = filetime::FileTime::from_unix_time(mtime_seconds as i64, 0);
     filetime::set_file_mtime(ntf.path(), mtime).unwrap();
     let fpath = ntf_fpath(&ntf);
     let mut slp = new_SyslogProcessor(&fpath, SZ);
 
     assert_eq!(
-        slp.process_missing_year(seconds_to_systemtime(&1_609_459_200), &None),
+        slp.process_missing_year(seconds_to_systemtime(&mtime_seconds), &None),
         FileProcessingResultBlockZero::FileOk,
     );
+    assert_eq!(slp.count_syslines_stored(), expected_syslines);
+    let mut actual_first: Option<DateTimeL> = None;
+    let mut actual_last: Option<DateTimeL> = None;
+    let mut leap_found = false;
     let mut offset = 0;
     loop {
         match slp.find_sysline_between_datetime_filters(offset) {
-            ResultFindSysline::Found((next_offset, _)) => offset = next_offset,
+            ResultFindSysline::Found((next_offset, syslinep)) => {
+                let datetime = *syslinep.dt();
+                actual_first = Some(actual_first.map_or(datetime, |first| first.min(datetime)));
+                actual_last = Some(actual_last.map_or(datetime, |last| last.max(datetime)));
+                // only match a sysline whose own datetime line is Feb 29,
+                // not a sysline with a Feb 29 continuation line
+                if syslinep.to_string_noraw().starts_with("Feb 29") {
+                    assert_eq!(Some(datetime), expected_leap);
+                    leap_found = true;
+                }
+                offset = next_offset;
+            }
             ResultFindSysline::Done => break,
             ResultFindSysline::Err(err) => panic!("Error {err}"),
         }
     }
+    assert_eq!(actual_first, Some(expected_first));
+    assert_eq!(actual_last, Some(expected_last));
+    assert_eq!(leap_found, expected_leap.is_some());
     let summary = slp.summary_complete();
     match summary.readerdata {
         SummaryReaderData::Syslog((_, _, summarysyslinereader, _)) => {
+            assert_eq!(summarysyslinereader.syslinereader_datetime_first, actual_first);
+            assert_eq!(summarysyslinereader.syslinereader_datetime_last, actual_last);
             assert_eq!(summarysyslinereader.syslinereader_datetime_out_of_order, expected_count);
             assert_eq!(summarysyslinereader.syslinereader_out_of_order_max, expected_max);
         }
@@ -672,26 +848,115 @@ fn test_process_missing_year_out_of_order_max_uses_final_syslines(
     }
 }
 
-#[test_case(0x100)]
-#[test_case(65532)]
-fn test_process_missing_year_out_of_order_multi_year(blocksz: BlockSz) {
+#[test_case(
+    "Feb 29 12:00:00 first\nJan 5 12:00:00 next\nDec 31 12:00:00 end\nJan 1 12:00:00 start\n\
+     Dec 31 12:00:00 end\nJan 1 12:00:00 start\nDec 31 12:00:00 end\n\
+     Feb 29 12:00:00 second\nMar 1 12:00:00 last\n";
+    "explicit intervening rollovers"
+)]
+#[test_case(
+    "Feb 29 12:00:00 first\nJan 5 12:00:00 next\nMar 1 12:00:00 middle\n\
+     Feb 29 12:00:00 second\nMar 1 12:00:00 last\n";
+    "sparse intervening years"
+)]
+fn test_process_missing_year_two_leap_days(data: &str) {
+    let ntf = create_temp_file(data);
+    let mut slp = new_SyslogProcessor(&ntf_fpath(&ntf), SZ);
+    let mtime = ymdhms0(2025, 12, 31, 23, 59, 59).into();
+    assert_eq!(slp.process_missing_year(mtime, &None), FileProcessingResultBlockZero::FileOk);
+    assert_eq!(slp.count_syslines_stored(), data.lines().count() as Count);
+    assert_eq!(slp.summary().syslogprocessor_missing_year, Some(2024));
+    let mut offset = 0;
+    let mut leap_years = Vec::new();
+    for line in data.lines() {
+        let ResultFindSysline::Found((next_offset, syslinep)) = slp.find_sysline(offset) else {
+            panic!("expected sysline at {offset}");
+        };
+        assert_eq!(syslinep.to_String().trim_end(), line);
+        assert!(syslinep.dt().year() >= 2020);
+        if line.starts_with("Feb 29") {
+            leap_years.push(syslinep.dt().year());
+        }
+        offset = next_offset;
+    }
+    assert_eq!(leap_years, [2020, 2024]);
+}
+
+#[test]
+fn test_process_missing_year_leading_text_does_not_overwrite() {
     summary_stats_enable();
-    let fpath = FPath::from("./logs/other/tests/dtf9d-12x3-37.log");
+    let ntf = create_temp_file("header\nJan 5 12:00:00 only sysline\n");
+    let mut slp = new_SyslogProcessor(&ntf_fpath(&ntf), SZ);
+    let mtime = ymdhms0(2025, 12, 31, 23, 59, 59).into();
+    assert_eq!(slp.process_missing_year(mtime, &None), FileProcessingResultBlockZero::FileOk);
+    let ResultFindSysline::Found((_, syslinep)) = slp.find_sysline(0) else {
+        panic!("expected sysline after header");
+    };
+    assert_eq!(*syslinep.dt(), ymdhms0(2025, 1, 5, 12, 0, 0));
+    let SummaryReaderData::Syslog((_, _, reader, _)) = slp.summary_complete().readerdata else {
+        panic!("expected syslog summary");
+    };
+    assert_eq!(reader.syslinereader_syslines, 1);
+}
+
+#[test_case(
+    "./logs/other/tests/dtf9d-12x3-37.log", 0x100, 1_041_379_200, 38,
+    Some(ymdhms(&FO_M9, 2000, 2, 29, 2, 0, 0)), 1999, 2003;
+    "valid leap year small block"
+)]
+#[test_case(
+    "./logs/other/tests/dtf9d-12x3-37.log", 65532, 1_041_379_200, 38,
+    Some(ymdhms(&FO_M9, 2000, 2, 29, 2, 0, 0)), 1999, 2003;
+    "valid leap year large block"
+)]
+#[test_case(
+    "./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log",
+    0x100, 946_771_200, 54,
+    Some(ymdhms(&FO_M2, 1996, 2, 29, 2, 0, 0)), 1995, 1999;
+    "revised leap year small block"
+)]
+#[test_case(
+    "./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log",
+    65532, 946_771_200, 54,
+    Some(ymdhms(&FO_M2, 1996, 2, 29, 2, 0, 0)), 1995, 1999;
+    "revised leap year large block"
+)]
+fn test_process_missing_year_out_of_order_multi_year(
+    path: &str,
+    blocksz: BlockSz,
+    mtime_seconds: u64,
+    expected_count: Count,
+    expected_leap: Option<DateTimeL>,
+    expected_first_year: Year,
+    expected_last_year: Year,
+) {
+    summary_stats_enable();
+    let fpath = FPath::from(path);
     let mut slp = new_SyslogProcessor(&fpath, blocksz);
     assert_eq!(
-        slp.process_missing_year(seconds_to_systemtime(&1_041_379_200), &None),
+        slp.process_missing_year(seconds_to_systemtime(&mtime_seconds), &None),
         FileProcessingResultBlockZero::FileOk,
     );
     let mut offset = 0;
     let mut previous = None;
+    let mut first = None;
+    let mut last = None;
+    let mut leap_found = false;
     let mut count = 0;
     loop {
         match slp.find_sysline_between_datetime_filters(offset) {
             ResultFindSysline::Found((next_offset, syslinep)) => {
+                let datetime = *syslinep.dt();
                 if let Some(previous) = previous {
-                    assert!(previous <= *syslinep.dt(), "retained timestamps must be ordered");
+                    assert!(previous <= datetime, "retained timestamps must be ordered");
                 }
-                previous = Some(*syslinep.dt());
+                first.get_or_insert(datetime);
+                previous = Some(datetime);
+                last = Some(datetime);
+                if syslinep.to_string_noraw().contains("Feb 29") {
+                    assert_eq!(Some(datetime), expected_leap);
+                    leap_found = true;
+                }
                 count += 1;
                 offset = next_offset;
             }
@@ -699,9 +964,14 @@ fn test_process_missing_year_out_of_order_multi_year(blocksz: BlockSz) {
             ResultFindSysline::Err(err) => panic!("Error {err}"),
         }
     }
-    assert_eq!(count, 38);
+    assert_eq!(count, expected_count);
+    assert_eq!(leap_found, expected_leap.is_some());
+    assert_eq!(first.map(|dt| dt.year()), Some(expected_first_year));
+    assert_eq!(last.map(|dt| dt.year()), Some(expected_last_year));
     match slp.summary_complete().readerdata {
         SummaryReaderData::Syslog((_, _, summarysyslinereader, _)) => {
+            assert_eq!(summarysyslinereader.syslinereader_datetime_first, first);
+            assert_eq!(summarysyslinereader.syslinereader_datetime_last, last);
             assert_eq!(summarysyslinereader.syslinereader_datetime_out_of_order, 0);
             assert_eq!(summarysyslinereader.syslinereader_out_of_order_max, None);
         }
@@ -1017,23 +1287,35 @@ fn test_process_stages_0to5(
 
 // test files without a year and a `dt_filter_after_opt` do not process
 // the entire file, only back to `dt_filter_after_opt`
-#[test_case(&*NTF5_PATH, REGEX_ID_NTF5, &None, 5)]
-#[test_case(&*NTF5_PATH, REGEX_ID_NTF5, &NTF5_DATA_LINE2_BEFORE, 4)]
-#[test_case(&*NTF5_PATH, REGEX_ID_NTF5, &NTF5_DATA_LINE4_AFTER, 1)]
-#[test_case(&*NTF1S_A_PATH, REGEX_ID_NTF1S_A, &NTF1S_A_DATA_LINE0_AFTER, 1)]
+#[test_case(&*NTF5_PATH, REGEX_ID_NTF5, &None, 5, None, None)]
+#[test_case(&*NTF5_PATH, REGEX_ID_NTF5, &NTF5_DATA_LINE2_BEFORE, 4, None, None)]
+#[test_case(&*NTF5_PATH, REGEX_ID_NTF5, &NTF5_DATA_LINE4_AFTER, 1, None, None)]
+#[test_case(&*NTF1S_A_PATH, REGEX_ID_NTF1S_A, &NTF1S_A_DATA_LINE0_AFTER, 1, None, None)]
+#[test_case(
+    &*DTF9D_CLOSEYEAREND_LEAPDAY_PATH,
+    REGEX_ID_NTF5,
+    &*DTF9D_CLOSEYEAREND_LEAPDAY_AFTER,
+    51,
+    Some((ymdhms(&FO_M2, 1996, 2, 29, 2, 0, 0), "Feb 29 02:00:00 FNT 4")),
+    Some(ymdhms(&FO_M2, 1996, 1, 1, 3, 0, 0));
+    "correct leap-day timestamp is first accepted sysline"
+)]
 fn test_process_stage2_find_dt_and_missing_year(
     path: &FPath,
     regex_id: RegexId,
     filter_dt_after_opt: &DateTimeLOpt,
     count_syslines_expect: Count,
+    expect_first: Option<(DateTimeL, &str)>,
+    expect_processed_first: Option<DateTimeL>,
 ) {
     if !regex_id_compiled(regex_id) {
         eprintln!("Regex #{} not compiled; skip test", regex_id);
         return;
     }
 
+    summary_stats_enable();
     eprint_file(path);
-    let mut slp = new_SyslogProcessor(path, 0xFFFF);
+    let mut slp = new_SyslogProcessor_with_filters(path, 0xFFFF, *filter_dt_after_opt, None);
 
     match slp.process_stage0_valid_file_check() {
         FileProcessingResultBlockZero::FileOk => {}
@@ -1057,6 +1339,24 @@ fn test_process_stage2_find_dt_and_missing_year(
     }
 
     assert_eq!(slp.count_syslines_stored(), count_syslines_expect);
+    if let Some((expected_datetime, expected_text)) = expect_first {
+        match slp.find_sysline_between_datetime_filters(0) {
+            ResultFindSysline::Found((_offset, syslinep)) => {
+                assert_eq!(*syslinep.dt(), expected_datetime);
+                assert!(syslinep.to_string_noraw().contains(expected_text));
+            }
+            ResultFindSysline::Done => panic!("expected accepted leap-day sysline"),
+            ResultFindSysline::Err(err) => panic!("Error {err}"),
+        }
+    }
+    if let Some(expected_datetime) = expect_processed_first {
+        match slp.summary_complete().readerdata {
+            SummaryReaderData::Syslog((_, _, summarysyslinereader, _)) => {
+                assert_eq!(summarysyslinereader.syslinereader_datetime_first, Some(expected_datetime));
+            }
+            _ => panic!("expected syslog summary"),
+        }
+    }
 }
 
 // -------------------------------------------------------------------------------------------------

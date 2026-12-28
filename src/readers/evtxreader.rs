@@ -498,7 +498,7 @@ impl EvtxReader {
                     }
 
                     summary_stat!({
-                        if let Some(ts_last_) = timestamp_last_accepted.as_ref() && ts_last_ > &timestamp {
+                        if let Some(ts_last_) = timestamp_last_accepted && ts_last_ > timestamp {
                             self.out_of_order += 1;
                             let duration = ts_last_.duration_since(timestamp).unsigned_abs();
                             self.out_of_order_max = self.out_of_order_max.max(Some(duration));

@@ -276,10 +276,7 @@ Helpful `git log` command for generating changelog entries:
 
 [unreleased diff]
 
-- Read captured Apple Unified Logs from unpacked `.logarchive` bundles or sibling `diagnostics` and `uuidtext` directories, with JSONL output and per-capture summaries.
-- Fix growing memory usage when streaming text logs by removing reverse line-offset index entries when their lines are dropped.
-- Fix missing archive path separators in `--summary` out-of-order statistics.
-- Use `memchr` and `memrchr` for UTF-8 newline searches in `LineReader::find_line`.
+- Preserve February 29 entries and the following year's timestamps across year rollovers in logs without explicit years.
 
 [unreleased diff]: https://github.com/jtmoon79/super-speedy-syslog-searcher/compare/latest...main
 
