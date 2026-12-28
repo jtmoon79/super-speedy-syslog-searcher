@@ -147,23 +147,23 @@ File: ./logs/CentOS7/yum.log
     Syslines      : 146
     Sysline longest: 75 (bytes)
     Syslines high : 142
-    Datetime first: 2019-04-12 14:00:30 +08:00 (2019-04-12 06:00:30.000000 +00:00)
+    Datetime first: 2019-10-06 01:14:54 +08:00 (2019-10-05 17:14:54.000000 +00:00)
     Datetime last : 2022-01-21 13:29:39 +08:00 (2022-01-21 05:29:39.000000 +00:00)
     out of order  : 0
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 141, miss 291, 32.6%
-    caching: LineReader::find_line() LRU cache                   : hit  12, miss 288,  4.0%, put 288
-    copying: SyslineReader::get_boxptrs()                        : sgl 173, dbl    9, mult   0
+    storage: LineReader::find_line() lines                       : hit   0, miss 291,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit   9, miss 147,  5.8%, put 147
+    copying: SyslineReader::get_boxptrs()                        : sgl 171, dbl    8, mult   0
     storage: SyslineReader::find_sysline() syslines              : hit 141, miss 146, 49.1%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit   1, miss 146,  0.7%, put 146
     caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss 288,  0.0%, put 288
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 141, miss 158, 47.2%, put   0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   0, miss 155,  0.0%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
-    optimize:SyslineReader::ezcheckd2                            : hit   0, miss 153,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit   0, miss 150,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit   0, miss  29,  0.0%, largest skipped 0
-    process: regex captures                                      : hit 150, miss  32
+    process: regex captures                                      : hit 147, miss  32
   Processing Drops:
 
 File: ./logs/CentOS9/x86_64/btmp
@@ -902,13 +902,13 @@ File: ./logs/Debian11/kern.log
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 19, miss 44, 30.2%
-    caching: LineReader::find_line() LRU cache                   : hit  2, miss 42,  4.5%, put 41
+    storage: LineReader::find_line() lines                       : hit  0, miss 44,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  2, miss 23,  8.0%, put 22
     copying: SyslineReader::get_boxptrs()                        : sgl 48, dbl   5, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 19, miss 21, 47.5%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 21,  4.5%, put 20
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 41,  0.0%, put 40
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 19, miss 23, 45.2%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 23,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 24,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -945,13 +945,13 @@ File: ./logs/Debian11/messages
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 19, miss 44, 30.2%
-    caching: LineReader::find_line() LRU cache                   : hit  2, miss 42,  4.5%, put 41
+    storage: LineReader::find_line() lines                       : hit  0, miss 44,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  2, miss 23,  8.0%, put 22
     copying: SyslineReader::get_boxptrs()                        : sgl 49, dbl   4, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 19, miss 21, 47.5%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 21,  4.5%, put 20
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 41,  0.0%, put 40
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 19, miss 23, 45.2%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 23,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 24,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -1030,13 +1030,13 @@ File: ./logs/Debian11/user.log
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 24, miss 51, 32.0%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss 51,  1.9%, put 51
+    storage: LineReader::find_line() lines                       : hit  0, miss 51,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss 27,  3.6%, put 27
     copying: SyslineReader::get_boxptrs()                        : sgl 56, dbl   3, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 24, miss 26, 48.0%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 26,  3.7%, put 26
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 51,  0.0%, put 51
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 24, miss 27, 47.1%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 27,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 30,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -1343,9 +1343,9 @@ File: ./logs/Debian9/aptitude.4
     storage: LineReader::find_line() lines                       : hit   2, miss  37,  5.1%
     caching: LineReader::find_line() LRU cache                   : hit   9, miss  20, 31.0%, put  19
     copying: SyslineReader::get_boxptrs()                        : sgl 761, dbl    2, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   2,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   2,  0.0%, put   1
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   3,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   3,  0.0%, put   1
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   1, miss  26,  3.7%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  63, miss  25, 71.6%, largest skipped 69
@@ -1383,13 +1383,13 @@ File: ./logs/Debian9/auth.log
   Parsers:
       datetime format missing year; estimated year of last sysline 2020
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 18, miss 39, 31.6%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss 39,  2.5%, put 39
+    storage: LineReader::find_line() lines                       : hit  0, miss 39,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss 21,  4.5%, put 21
     copying: SyslineReader::get_boxptrs()                        : sgl 52, dbl   1, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 18, miss 20, 47.4%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 20,  4.8%, put 20
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 39,  0.0%, put 39
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 18, miss 21, 46.2%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 21,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 24,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -1548,13 +1548,13 @@ File: ./logs/Debian9/kern.log
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 18, miss 39, 31.6%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss 39,  2.5%, put 39
+    storage: LineReader::find_line() lines                       : hit  0, miss 39,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss 21,  4.5%, put 21
     copying: SyslineReader::get_boxptrs()                        : sgl 52, dbl   1, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 18, miss 20, 47.4%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 20,  4.8%, put 20
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 39,  0.0%, put 39
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 18, miss 21, 46.2%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 21,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 24,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -2014,9 +2014,9 @@ File: ./logs/Debian9/samba/log.nmbd.1
     storage: LineReader::find_line() lines                       : hit   0, miss  39,  0.0%
     caching: LineReader::find_line() LRU cache                   : hit   9, miss  20, 31.0%, put  19
     copying: SyslineReader::get_boxptrs()                        : sgl 199, dbl    3, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   7,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   7,  0.0%, put   6
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   8,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   8,  0.0%, put   6
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   6, miss  21, 22.2%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   7, miss  14, 33.3%, largest skipped 28
@@ -2056,9 +2056,9 @@ File: ./logs/Debian9/samba/log.nmbd.old
     storage: LineReader::find_line() lines                       : hit   0, miss  39,  0.0%
     caching: LineReader::find_line() LRU cache                   : hit   9, miss  20, 31.0%, put  19
     copying: SyslineReader::get_boxptrs()                        : sgl 199, dbl    3, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   7,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   7,  0.0%, put   6
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   8,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   8,  0.0%, put   6
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   6, miss  21, 22.2%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   7, miss  14, 33.3%, largest skipped 28
@@ -2138,13 +2138,13 @@ File: ./logs/Debian9/syslog
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 18, miss 40, 31.0%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss 39,  2.5%, put 38
+    storage: LineReader::find_line() lines                       : hit  0, miss 40,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss 21,  4.5%, put 20
     copying: SyslineReader::get_boxptrs()                        : sgl 51, dbl   1, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 18, miss 20, 47.4%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 20,  4.8%, put 19
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 39,  0.0%, put 38
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 18, miss 20, 47.4%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 20,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 23,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -2181,13 +2181,13 @@ File: ./logs/Debian9/user.log.1
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit  1, miss  7, 12.5%
-    caching: LineReader::find_line() LRU cache                   : hit  2, miss  6, 25.0%, put  6
+    storage: LineReader::find_line() lines                       : hit  0, miss  7,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss  5, 16.7%, put  5
     copying: SyslineReader::get_boxptrs()                        : sgl 37, dbl   0, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit  2, miss  4, 33.3%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss  4, 20.0%, put  4
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss  7,  0.0%, put  7
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  2, miss  5, 28.6%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss  5,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss  8,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -2225,13 +2225,13 @@ File: ./logs/Debian9/user.log.1.bz2
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit  1, miss  7, 12.5%
-    caching: LineReader::find_line() LRU cache                   : hit  2, miss  6, 25.0%, put  6
+    storage: LineReader::find_line() lines                       : hit  0, miss  7,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss  5, 16.7%, put  5
     copying: SyslineReader::get_boxptrs()                        : sgl 37, dbl   0, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit  2, miss  4, 33.3%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss  4, 20.0%, put  4
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss  7,  0.0%, put  7
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  2, miss  5, 28.6%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss  5,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss  8,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -2269,13 +2269,13 @@ File: ./logs/Debian9/user.log.1.gz
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit  1, miss  7, 12.5%
-    caching: LineReader::find_line() LRU cache                   : hit  2, miss  6, 25.0%, put  6
+    storage: LineReader::find_line() lines                       : hit  0, miss  7,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss  5, 16.7%, put  5
     copying: SyslineReader::get_boxptrs()                        : sgl 37, dbl   0, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit  2, miss  4, 33.3%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss  4, 20.0%, put  4
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss  7,  0.0%, put  7
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  2, miss  5, 28.6%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss  5,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss  8,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -2351,13 +2351,13 @@ File: ./logs/Debian9/user.log.1.lz4
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit  1, miss  7, 12.5%
-    caching: LineReader::find_line() LRU cache                   : hit  2, miss  6, 25.0%, put  6
+    storage: LineReader::find_line() lines                       : hit  0, miss  7,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss  5, 16.7%, put  5
     copying: SyslineReader::get_boxptrs()                        : sgl 37, dbl   0, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit  2, miss  4, 33.3%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss  4, 20.0%, put  4
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss  7,  0.0%, put  7
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  2, miss  5, 28.6%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss  5,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss  8,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -2433,13 +2433,13 @@ File: ./logs/Debian9/user.log.1.xz
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit  1, miss  7, 12.5%
-    caching: LineReader::find_line() LRU cache                   : hit  2, miss  6, 25.0%, put  6
+    storage: LineReader::find_line() lines                       : hit  0, miss  7,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss  5, 16.7%, put  5
     copying: SyslineReader::get_boxptrs()                        : sgl 37, dbl   0, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit  2, miss  4, 33.3%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss  4, 20.0%, put  4
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss  7,  0.0%, put  7
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  2, miss  5, 28.6%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss  5,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss  8,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -2516,13 +2516,13 @@ File: ./logs/Debian9/user.log.tar|./logs/Debian9/user.log.1
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit  1, miss  7, 12.5%
-    caching: LineReader::find_line() LRU cache                   : hit  2, miss  6, 25.0%, put  6
+    storage: LineReader::find_line() lines                       : hit  0, miss  7,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss  5, 16.7%, put  5
     copying: SyslineReader::get_boxptrs()                        : sgl 37, dbl   0, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit  2, miss  4, 33.3%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss  4, 20.0%, put  4
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss  7,  0.0%, put  7
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  2, miss  5, 28.6%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss  5,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss  8,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -2561,13 +2561,13 @@ File: ./logs/Debian9/user.log.zip|logs/Debian9/user.log.1
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit  1, miss  7, 12.5%
-    caching: LineReader::find_line() LRU cache                   : hit  2, miss  6, 25.0%, put  6
+    storage: LineReader::find_line() lines                       : hit  0, miss  7,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss  5, 16.7%, put  5
     copying: SyslineReader::get_boxptrs()                        : sgl 37, dbl   0, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit  2, miss  4, 33.3%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss  4, 20.0%, put  4
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss  7,  0.0%, put  7
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  2, miss  5, 28.6%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss  5,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss  8,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -2770,13 +2770,13 @@ File: ./logs/FedoraRemix29/hawkeye.log
   Parsers:
       datetime format missing year; estimated year of last sysline 2021
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit  35, miss  75, 31.8%
-    caching: LineReader::find_line() LRU cache                   : hit   2, miss  74,  2.6%, put  74
+    storage: LineReader::find_line() lines                       : hit   0, miss  75,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit   2, miss  39,  4.9%, put  39
     copying: SyslineReader::get_boxptrs()                        : sgl 180, dbl    6, mult   0
     storage: SyslineReader::find_sysline() syslines              : hit  35, miss  37, 48.6%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit   1, miss  37,  2.6%, put  37
     caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss  73,  0.0%, put  73
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  35, miss  40, 46.7%, put   0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   0, miss  40,  0.0%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   0, miss  51,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit   0, miss 135,  0.0%, largest skipped 0
@@ -2813,13 +2813,13 @@ File: ./logs/FreeBSD13.1/devd.log
   Parsers:
       datetime format missing year; estimated year of last sysline 2023
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit  17, miss  40, 29.8%
-    caching: LineReader::find_line() LRU cache                   : hit   2, miss  39,  4.9%, put  39
+    storage: LineReader::find_line() lines                       : hit   9, miss  40, 18.4%
+    caching: LineReader::find_line() LRU cache                   : hit   2, miss  31,  6.1%, put  31
     copying: SyslineReader::get_boxptrs()                        : sgl 239, dbl    0, mult   0
     storage: SyslineReader::find_sysline() syslines              : hit   8, miss  10, 44.4%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit   1, miss  10,  9.1%, put  10
     caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss  19,  0.0%, put  19
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   8, miss  32, 20.0%, put   0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   0, miss  32,  0.0%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  39, miss  14, 73.6%, largest skipped 8
     optimize:SyslineReader::ezcheck12d2                          : hit 157, miss  29, 84.4%, largest skipped 8
@@ -10587,13 +10587,13 @@ File: ./logs/other/tests/dtf9a-2.log
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit  1, miss  6, 14.3%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss  5, 16.7%, put  4
+    storage: LineReader::find_line() lines                       : hit  0, miss  6,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss  4, 20.0%, put  3
     copying: SyslineReader::get_boxptrs()                        : sgl 34, dbl   1, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit  1, miss  3, 25.0%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss  3, 25.0%, put  2
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss  5,  0.0%, put  4
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  1, miss  3, 25.0%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss  3,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss  6,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -10683,11 +10683,11 @@ File: ./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log
     LogMessageType: text log lines
   Printed:
     Bytes         : 6131
-    Flushes       : 23
+    Flushes       : 24
     Lines         : 25
-    Syslines      : 23
-    Datetime First: 2010-01-01 01:00:00 +08:00 (2009-12-31 17:00:00.000000 +00:00)
-    Datetime Last : 2011-12-12 12:00:00 +08:00 (2011-12-12 04:00:00.000000 +00:00)
+    Syslines      : 24
+    Datetime First: 2008-01-01 01:00:00 +08:00 (2007-12-31 17:00:00.000000 +00:00)
+    Datetime Last : 2009-12-12 12:00:00 +08:00 (2009-12-12 04:00:00.000000 +00:00)
   Processed:
     file size archive   : 10240 (0x2800) (bytes)
     file size unarchived: 431 (0x1AF) (bytes)
@@ -10699,26 +10699,26 @@ File: ./logs/other/tests/dtf9c-12x2.log.tar|dtf9c-12x2.log
     Lines         : 25
     Line longest  : 19 (bytes)
     Line parts    : 26
-    Syslines      : 25
-    Sysline longest: 35 (bytes)
-    Syslines high : 23
-    Datetime first: 2010-01-01 01:00:00 +08:00 (2009-12-31 17:00:00.000000 +00:00)
-    Datetime last : 2011-12-12 12:00:00 +08:00 (2011-12-12 04:00:00.000000 +00:00)
+    Syslines      : 50
+    Sysline longest: 20 (bytes)
+    Syslines high : 24
+    Datetime first: 2008-01-01 01:00:00 +08:00 (2007-12-31 17:00:00.000000 +00:00)
+    Datetime last : 2009-12-12 12:00:00 +08:00 (2009-12-12 04:00:00.000000 +00:00)
     out of order  : 0
   Parsers:
-      datetime format missing year; estimated year of last sysline 2011
+      datetime format missing year; estimated year of last sysline 2009
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 23, miss 51, 31.1%
-    caching: LineReader::find_line() LRU cache                   : hit  4, miss 50,  7.4%, put 50
-    copying: SyslineReader::get_boxptrs()                        : sgl 60, dbl   1, mult  0
-    storage: SyslineReader::find_sysline() syslines              : hit 22, miss 25, 46.8%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 25,  3.8%, put 25
-    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 48,  0.0%, put 48
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 22, miss 31, 41.5%, put  0
+    storage: LineReader::find_line() lines                       : hit  1, miss 74,  1.3%
+    caching: LineReader::find_line() LRU cache                   : hit  5, miss 51,  8.9%, put 51
+    copying: SyslineReader::get_boxptrs()                        : sgl 81, dbl   2, mult  0
+    storage: SyslineReader::find_sysline() syslines              : hit 23, miss 50, 31.5%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 50,  2.0%, put 50
+    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 74,  0.0%, put 74
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 55,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
-    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 32,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 54,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
-    process: regex captures                                      : hit 27, miss 34
+    process: regex captures                                      : hit 51, miss 32
   Processing Drops:
 
 File: ./logs/other/tests/dtf9c-23-12x2.log
@@ -10727,11 +10727,11 @@ File: ./logs/other/tests/dtf9c-23-12x2.log
     LogMessageType: text log lines
   Printed:
     Bytes         : 6131
-    Flushes       : 23
+    Flushes       : 24
     Lines         : 25
-    Syslines      : 23
-    Datetime First: 2017-01-01 01:00:00 +08:00 (2016-12-31 17:00:00.000000 +00:00)
-    Datetime Last : 2018-12-12 12:00:00 +08:00 (2018-12-12 04:00:00.000000 +00:00)
+    Syslines      : 24
+    Datetime First: 2016-01-01 01:00:00 +08:00 (2015-12-31 17:00:00.000000 +00:00)
+    Datetime Last : 2017-12-12 12:00:00 +08:00 (2017-12-12 04:00:00.000000 +00:00)
   Processed:
     File size     : 431 (0x1AF) (bytes)
     bytes         : 431 (0x1AF)
@@ -10742,26 +10742,70 @@ File: ./logs/other/tests/dtf9c-23-12x2.log
     Lines         : 25
     Line longest  : 19 (bytes)
     Line parts    : 26
-    Syslines      : 25
-    Sysline longest: 35 (bytes)
-    Syslines high : 23
-    Datetime first: 2017-01-01 01:00:00 +08:00 (2016-12-31 17:00:00.000000 +00:00)
-    Datetime last : 2018-12-12 12:00:00 +08:00 (2018-12-12 04:00:00.000000 +00:00)
+    Syslines      : 50
+    Sysline longest: 20 (bytes)
+    Syslines high : 24
+    Datetime first: 2016-01-01 01:00:00 +08:00 (2015-12-31 17:00:00.000000 +00:00)
+    Datetime last : 2017-12-12 12:00:00 +08:00 (2017-12-12 04:00:00.000000 +00:00)
     out of order  : 0
   Parsers:
-      datetime format missing year; estimated year of last sysline 2018
+      datetime format missing year; estimated year of last sysline 2017
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 23, miss 51, 31.1%
-    caching: LineReader::find_line() LRU cache                   : hit  4, miss 50,  7.4%, put 50
-    copying: SyslineReader::get_boxptrs()                        : sgl 60, dbl   1, mult  0
-    storage: SyslineReader::find_sysline() syslines              : hit 22, miss 25, 46.8%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 25,  3.8%, put 25
-    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 48,  0.0%, put 48
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 22, miss 31, 41.5%, put  0
+    storage: LineReader::find_line() lines                       : hit  1, miss 74,  1.3%
+    caching: LineReader::find_line() LRU cache                   : hit  5, miss 51,  8.9%, put 51
+    copying: SyslineReader::get_boxptrs()                        : sgl 81, dbl   2, mult  0
+    storage: SyslineReader::find_sysline() syslines              : hit 23, miss 50, 31.5%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 50,  2.0%, put 50
+    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 74,  0.0%, put 74
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 55,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
-    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 32,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 54,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
-    process: regex captures                                      : hit 27, miss 34
+    process: regex captures                                      : hit 51, miss 32
+  Processing Drops:
+
+File: ./logs/other/tests/dtf9c-23-12x2.log.gz
+  About:
+    FileType      : TEXT UTF8/ASCII (GZIP) (text log)
+    LogMessageType: text log lines
+  Printed:
+    Bytes         : 6131
+    Flushes       : 24
+    Lines         : 25
+    Syslines      : 24
+    Datetime First: 2020-01-01 01:00:00 +08:00 (2019-12-31 17:00:00.000000 +00:00)
+    Datetime Last : 2021-12-12 12:00:00 +08:00 (2021-12-12 04:00:00.000000 +00:00)
+  Processed:
+    file size compressed  : 207 (0xCF) (bytes)
+    file size uncompressed: 431 (0x1AF) (bytes)
+    bytes         : 431 (0x1AF)
+    bytes total   : 431 (0x1AF)
+    Block size    : 256 (0x100)
+    Blocks        : 2
+    Blocks total  : 2 (512 bytes)
+    Lines         : 25
+    Line longest  : 19 (bytes)
+    Line parts    : 26
+    Syslines      : 50
+    Sysline longest: 20 (bytes)
+    Syslines high : 24
+    Datetime first: 2020-01-01 01:00:00 +08:00 (2019-12-31 17:00:00.000000 +00:00)
+    Datetime last : 2021-12-12 12:00:00 +08:00 (2021-12-12 04:00:00.000000 +00:00)
+    out of order  : 0
+  Parsers:
+      datetime format missing year; estimated year of last sysline 2021
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit  1, miss 74,  1.3%
+    caching: LineReader::find_line() LRU cache                   : hit  5, miss 51,  8.9%, put 51
+    copying: SyslineReader::get_boxptrs()                        : sgl 81, dbl   2, mult  0
+    storage: SyslineReader::find_sysline() syslines              : hit 23, miss 50, 31.5%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 50,  2.0%, put 50
+    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 74,  0.0%, put 74
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 55,  0.0%, put  0
+    optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 54,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
+    process: regex captures                                      : hit 51, miss 32
   Processing Drops:
 
 File: ./logs/other/tests/dtf9d-12x3-37.log
@@ -10770,11 +10814,11 @@ File: ./logs/other/tests/dtf9d-12x3-37.log
     LogMessageType: text log lines
   Printed:
     Bytes         : 9503
-    Flushes       : 37
+    Flushes       : 38
     Lines         : 38
-    Syslines      : 37
-    Datetime First: 2000-12-31 23:00:00 -09:00 (2001-01-01 08:00:00.000000 +00:00)
-    Datetime Last : 2004-01-01 01:00:00 -09:00 (2004-01-01 10:00:00.000000 +00:00)
+    Syslines      : 38
+    Datetime First: 1999-12-31 23:00:00 -09:00 (2000-01-01 08:00:00.000000 +00:00)
+    Datetime Last : 2003-01-01 01:00:00 -09:00 (2003-01-01 10:00:00.000000 +00:00)
   Processed:
     File size     : 839 (0x347) (bytes)
     bytes         : 839 (0x347)
@@ -10785,26 +10829,26 @@ File: ./logs/other/tests/dtf9d-12x3-37.log
     Lines         : 38
     Line longest  : 23 (bytes)
     Line parts    : 41
-    Syslines      : 42
-    Sysline longest: 43 (bytes)
-    Syslines high : 37
-    Datetime first: 2000-01-01 01:00:00 -09:00 (2000-01-01 10:00:00.000000 +00:00)
-    Datetime last : 2004-01-01 01:00:00 -09:00 (2004-01-01 10:00:00.000000 +00:00)
+    Syslines      : 82
+    Sysline longest: 23 (bytes)
+    Syslines high : 38
+    Datetime first: 1999-12-31 23:00:00 -09:00 (2000-01-01 08:00:00.000000 +00:00)
+    Datetime last : 2003-01-01 01:00:00 -09:00 (2003-01-01 10:00:00.000000 +00:00)
     out of order  : 0
   Parsers:
-      datetime format missing year; estimated year of last sysline 2004
+      datetime format missing year; estimated year of last sysline 2003
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 37, miss 77, 32.5%
-    caching: LineReader::find_line() LRU cache                   : hit  9, miss 77, 10.5%, put 77
-    copying: SyslineReader::get_boxptrs()                        : sgl 77, dbl   3, mult  0
-    storage: SyslineReader::find_sysline() syslines              : hit 36, miss 42, 46.2%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 42,  2.3%, put 42
-    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 79,  0.0%, put 79
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 36, miss 49, 42.4%, put  0
-    optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
-    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 51,  0.0%, largest skipped 0
-    optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
-    process: regex captures                                      : hit 47, miss 33
+    storage: LineReader::find_line() lines                       : hit   0, miss 113,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit   8, miss  76,  9.5%, put  76
+    copying: SyslineReader::get_boxptrs()                        : sgl 108, dbl    6, mult   0
+    storage: SyslineReader::find_sysline() syslines              : hit  37, miss  82, 31.1%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   1, miss  82,  1.2%, put  82
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss 120,  0.0%, put 120
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   0, miss  83,  0.0%, put   0
+    optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit   0, miss  85,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit   0, miss  29,  0.0%, largest skipped 0
+    process: regex captures                                      : hit  83, miss  31
   Processing Drops:
 
 File: ./logs/other/tests/dtf9d-24-12x2-backwards.log
@@ -10813,11 +10857,11 @@ File: ./logs/other/tests/dtf9d-24-12x2-backwards.log
     LogMessageType: text log lines
   Printed:
     Bytes         : 5998
-    Flushes       : 23
+    Flushes       : 24
     Lines         : 24
-    Syslines      : 23
-    Datetime First: 2001-12-12 12:00:00 -09:00 (2001-12-12 21:00:00.000000 +00:00)
-    Datetime Last : 2022-01-01 01:00:00 -09:00 (2022-01-01 10:00:00.000000 +00:00)
+    Syslines      : 24
+    Datetime First: 1999-12-12 12:00:00 -09:00 (1999-12-12 21:00:00.000000 +00:00)
+    Datetime Last : 2021-01-01 01:00:00 -09:00 (2021-01-01 10:00:00.000000 +00:00)
   Processed:
     File size     : 526 (0x20E) (bytes)
     bytes         : 526 (0x20E)
@@ -10828,26 +10872,26 @@ File: ./logs/other/tests/dtf9d-24-12x2-backwards.log
     Lines         : 24
     Line longest  : 23 (bytes)
     Line parts    : 26
-    Syslines      : 45
-    Sysline longest: 45 (bytes)
-    Syslines high : 23
-    Datetime first: 2001-11-11 11:00:00 -09:00 (2001-11-11 20:00:00.000000 +00:00)
-    Datetime last : 2022-01-01 01:00:00 -09:00 (2022-01-01 10:00:00.000000 +00:00)
+    Syslines      : 48
+    Sysline longest: 23 (bytes)
+    Syslines high : 24
+    Datetime first: 1999-12-12 12:00:00 -09:00 (1999-12-12 21:00:00.000000 +00:00)
+    Datetime last : 2021-01-01 01:00:00 -09:00 (2021-01-01 10:00:00.000000 +00:00)
     out of order  : 0
   Parsers:
-      datetime format missing year; estimated year of last sysline 2022
+      datetime format missing year; estimated year of last sysline 2021
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 23, miss 49, 31.9%
-    caching: LineReader::find_line() LRU cache                   : hit 45, miss 49, 47.9%, put 49
-    copying: SyslineReader::get_boxptrs()                        : sgl 98, dbl   4, mult  0
-    storage: SyslineReader::find_sysline() syslines              : hit 22, miss 45, 32.8%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 45,  2.2%, put 45
-    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 68,  0.0%, put 68
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 22, miss 71, 23.7%, put  0
+    storage: LineReader::find_line() lines                       : hit  0, miss 49,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit 24, miss 26, 48.0%, put 26
+    copying: SyslineReader::get_boxptrs()                        : sgl 77, dbl   3, mult  0
+    storage: SyslineReader::find_sysline() syslines              : hit 23, miss 48, 32.4%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 48,  2.0%, put 48
+    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 72,  0.0%, put 72
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 49,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
-    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 73,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 51,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
-    process: regex captures                                      : hit 67, miss 35
+    process: regex captures                                      : hit 49, miss 31
   Processing Drops:
 
 File: ./logs/other/tests/dtf9d-24-12x2-leapday.log
@@ -10856,11 +10900,11 @@ File: ./logs/other/tests/dtf9d-24-12x2-leapday.log
     LogMessageType: text log lines
   Printed:
     Bytes         : 6227
-    Flushes       : 23
+    Flushes       : 24
     Lines         : 25
-    Syslines      : 23
-    Datetime First: 2021-01-01 01:00:00 -09:00 (2021-01-01 10:00:00.000000 +00:00)
-    Datetime Last : 2022-12-12 12:00:00 -09:00 (2022-12-12 21:00:00.000000 +00:00)
+    Syslines      : 24
+    Datetime First: 2020-01-01 01:00:00 -09:00 (2020-01-01 10:00:00.000000 +00:00)
+    Datetime Last : 2021-12-12 12:00:00 -09:00 (2021-12-12 21:00:00.000000 +00:00)
   Processed:
     File size     : 527 (0x20F) (bytes)
     bytes         : 527 (0x20F)
@@ -10871,26 +10915,26 @@ File: ./logs/other/tests/dtf9d-24-12x2-leapday.log
     Lines         : 25
     Line longest  : 23 (bytes)
     Line parts    : 27
-    Syslines      : 25
-    Sysline longest: 43 (bytes)
-    Syslines high : 23
-    Datetime first: 2021-01-01 01:00:00 -09:00 (2021-01-01 10:00:00.000000 +00:00)
-    Datetime last : 2022-12-12 12:00:00 -09:00 (2022-12-12 21:00:00.000000 +00:00)
+    Syslines      : 50
+    Sysline longest: 24 (bytes)
+    Syslines high : 24
+    Datetime first: 2020-01-01 01:00:00 -09:00 (2020-01-01 10:00:00.000000 +00:00)
+    Datetime last : 2021-12-12 12:00:00 -09:00 (2021-12-12 21:00:00.000000 +00:00)
     out of order  : 0
   Parsers:
-      datetime format missing year; estimated year of last sysline 2022
+      datetime format missing year; estimated year of last sysline 2021
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 23, miss 51, 31.1%
-    caching: LineReader::find_line() LRU cache                   : hit  4, miss 50,  7.4%, put 50
-    copying: SyslineReader::get_boxptrs()                        : sgl 57, dbl   3, mult  0
-    storage: SyslineReader::find_sysline() syslines              : hit 22, miss 25, 46.8%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 25,  3.8%, put 25
-    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 48,  0.0%, put 48
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 22, miss 31, 41.5%, put  0
+    storage: LineReader::find_line() lines                       : hit  1, miss 74,  1.3%
+    caching: LineReader::find_line() LRU cache                   : hit  5, miss 51,  8.9%, put 51
+    copying: SyslineReader::get_boxptrs()                        : sgl 76, dbl   6, mult  0
+    storage: SyslineReader::find_sysline() syslines              : hit 23, miss 50, 31.5%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 50,  2.0%, put 50
+    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 74,  0.0%, put 74
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 55,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
-    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 31,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 53,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
-    process: regex captures                                      : hit 27, miss 33
+    process: regex captures                                      : hit 51, miss 31
   Processing Drops:
 
 File: ./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log
@@ -10898,42 +10942,348 @@ File: ./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log
     FileType      : TEXT UTF8/ASCII (text log)
     LogMessageType: text log lines
   Printed:
-    Bytes         : 4006
-    Flushes       : 16
-    Lines         : 16
-    Syslines      : 16
-    Datetime First: 1999-03-03 03:00:00 -02:00 (1999-03-03 05:00:00.000000 +00:00)
-    Datetime Last : 2000-01-01 16:00:00 -02:00 (2000-01-01 18:00:00.000000 +00:00)
+    Bytes         : 0
+    Flushes       : 0
+    Lines         : 0
+    Syslines      : 0
   Processed:
     File size     : 1197 (0x4AD) (bytes)
-    bytes         : 941 (0x3AD)
+    bytes         : 1197 (0x4AD)
     bytes total   : 1197 (0x4AD)
     Block size    : 256 (0x100)
-    Blocks        : 4
+    Blocks        : 5
     Blocks total  : 5 (1280 bytes)
-    Lines         : 23
+    Lines         : 54
     Line longest  : 23 (bytes)
-    Line parts    : 25
-    Syslines      : 22
+    Line parts    : 57
+    Syslines      : 112
     Sysline longest: 23 (bytes)
-    Syslines high : 20
-    Datetime first: 1972-01-01 00:00:00 -02:00 (1972-01-01 02:00:00.000000 +00:00)
-    Datetime last : 2000-01-01 16:00:00 -02:00 (2000-01-01 18:00:00.000000 +00:00)
+    Syslines high : 54
+    Datetime first: 1995-12-31 23:00:00 -02:00 (1996-01-01 01:00:00.000000 +00:00)
+    Datetime last : 1999-01-01 16:00:00 -02:00 (1999-01-01 18:00:00.000000 +00:00)
     out of order  : 0
   Parsers:
-      datetime format missing year; estimated year of last sysline 2000
+      datetime format missing year; estimated year of last sysline 1999
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 18, miss 45, 28.6%
-    caching: LineReader::find_line() LRU cache                   : hit  3, miss 41,  6.8%, put 41
-    copying: SyslineReader::get_boxptrs()                        : sgl 56, dbl   2, mult  0
-    storage: SyslineReader::find_sysline() syslines              : hit 15, miss 22, 40.5%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  5, miss 22, 18.5%, put 22
-    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 42,  0.0%, put 42
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 16, miss 27, 37.2%, put  0
+    storage: LineReader::find_line() lines                       : hit   0, miss 159,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit   8, miss 106,  7.0%, put 106
+    copying: SyslineReader::get_boxptrs()                        : sgl 138, dbl    6, mult   0
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss 112,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   8, miss 112,  6.7%, put 112
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss 120,  0.0%, put 120
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   0, miss 113,  0.0%, put   0
+    optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit   0, miss 115,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit   0, miss  29,  0.0%, largest skipped 0
+    process: regex captures                                      : hit 113, miss  31
+  Processing Drops:
+
+File: ./logs/other/tests/dtf9c-23-12x2.log.gz
+  About:
+    FileType      : TEXT UTF8/ASCII (GZIP) (text log)
+    LogMessageType: text log lines
+  Printed:
+    Bytes         : 6131
+    Flushes       : 24
+    Lines         : 25
+    Syslines      : 24
+    Datetime First: 2020-01-01 01:00:00 +08:00 (2019-12-31 17:00:00.000000 +00:00)
+    Datetime Last : 2021-12-12 12:00:00 +08:00 (2021-12-12 04:00:00.000000 +00:00)
+  Processed:
+    file size compressed  : 207 (0xCF) (bytes)
+    file size uncompressed: 431 (0x1AF) (bytes)
+    bytes         : 431 (0x1AF)
+    bytes total   : 431 (0x1AF)
+    Block size    : 256 (0x100)
+    Blocks        : 2
+    Blocks total  : 2 (512 bytes)
+    Lines         : 25
+    Line longest  : 19 (bytes)
+    Line parts    : 26
+    Syslines      : 50
+    Sysline longest: 20 (bytes)
+    Syslines high : 24
+    Datetime first: 2020-01-01 01:00:00 +08:00 (2019-12-31 17:00:00.000000 +00:00)
+    Datetime last : 2021-12-12 12:00:00 +08:00 (2021-12-12 04:00:00.000000 +00:00)
+    out of order  : 0
+  Parsers:
+      datetime format missing year; estimated year of last sysline 2021
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit  1, miss 74,  1.3%
+    caching: LineReader::find_line() LRU cache                   : hit  5, miss 51,  8.9%, put 51
+    copying: SyslineReader::get_boxptrs()                        : sgl 81, dbl   2, mult  0
+    storage: SyslineReader::find_sysline() syslines              : hit 23, miss 50, 31.5%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 50,  2.0%, put 50
+    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 74,  0.0%, put 74
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 55,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
-    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 29,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 54,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
-    process: regex captures                                      : hit 27, miss 31
+    process: regex captures                                      : hit 51, miss 32
+  Processing Drops:
+
+File: ./logs/other/tests/dtf9c-23-12x2.log.xz
+  About:
+    FileType      : TEXT UTF8/ASCII (XZ) (text log)
+    LogMessageType: text log lines
+  Printed:
+    Bytes         : 6131
+    Flushes       : 24
+    Lines         : 25
+    Syslines      : 24
+    Datetime First: 2016-01-01 01:00:00 +08:00 (2015-12-31 17:00:00.000000 +00:00)
+    Datetime Last : 2017-12-12 12:00:00 +08:00 (2017-12-12 04:00:00.000000 +00:00)
+  Processed:
+    file size compressed  : 228 (0xE4) (bytes)
+    file size uncompressed: 431 (0x1AF) (bytes)
+    bytes         : 431 (0x1AF)
+    bytes total   : 431 (0x1AF)
+    Block size    : 256 (0x100)
+    Blocks        : 2
+    Blocks total  : 2 (512 bytes)
+    Lines         : 25
+    Line longest  : 19 (bytes)
+    Line parts    : 26
+    Syslines      : 50
+    Sysline longest: 20 (bytes)
+    Syslines high : 24
+    Datetime first: 2016-01-01 01:00:00 +08:00 (2015-12-31 17:00:00.000000 +00:00)
+    Datetime last : 2017-12-12 12:00:00 +08:00 (2017-12-12 04:00:00.000000 +00:00)
+    out of order  : 0
+  Parsers:
+      datetime format missing year; estimated year of last sysline 2017
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit  1, miss 74,  1.3%
+    caching: LineReader::find_line() LRU cache                   : hit  5, miss 51,  8.9%, put 51
+    copying: SyslineReader::get_boxptrs()                        : sgl 81, dbl   2, mult  0
+    storage: SyslineReader::find_sysline() syslines              : hit 23, miss 50, 31.5%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 50,  2.0%, put 50
+    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 74,  0.0%, put 74
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 55,  0.0%, put  0
+    optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 54,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
+    process: regex captures                                      : hit 51, miss 32
+  Processing Drops:
+
+File: ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf11-A.log
+  About:
+    Subpath       : ./logs/other/tests/dtf11-A.log
+    FileType      : TEXT UTF8/ASCII (TAR) (text log)
+    LogMessageType: text log lines
+  Printed:
+    Bytes         : 3444
+    Flushes       : 13
+    Lines         : 13
+    Syslines      : 13
+    Datetime First: 2000-01-01 00:00:00 +08:00 (1999-12-31 16:00:00.000000 +00:00)
+    Datetime Last : 2000-12-31 00:00:00 +08:00 (2000-12-30 16:00:00.000000 +00:00)
+  Processed:
+    file size archive   : 6144 (0x1800) (bytes)
+    file size unarchived: 480 (0x1E0) (bytes)
+    bytes         : 480 (0x1E0)
+    bytes total   : 480 (0x1E0)
+    Block size    : 256 (0x100)
+    Blocks        : 2
+    Blocks total  : 2 (512 bytes)
+    Lines         : 13
+    Line longest  : 42 (bytes)
+    Line parts    : 14
+    Syslines      : 13
+    Sysline longest: 42 (bytes)
+    Syslines high : 13
+    Datetime first: 2000-01-01 00:00:00 +08:00 (1999-12-31 16:00:00.000000 +00:00)
+    Datetime last : 2000-12-31 00:00:00 +08:00 (2000-12-30 16:00:00.000000 +00:00)
+    out of order  : 0
+  Parsers:
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit  0, miss 25,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit 13, miss 13, 50.0%, put 13
+    copying: SyslineReader::get_boxptrs()                        : sgl 90, dbl   1, mult  0
+    storage: SyslineReader::find_sysline() syslines              : hit  0, miss 13,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  0, miss  1,  0.0%, put  1
+    caching: SyslineReader::find_sysline() LRU cache             : hit  1, miss 13,  7.1%, put 13
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 12, miss 13, 48.0%, put  0
+    optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss  5,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 86,  0.0%, largest skipped 0
+    process: regex captures                                      : hit 13, miss 78
+  Processing Drops:
+
+File: ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13a.log
+  About:
+    Subpath       : ./logs/other/tests/dtf13a.log
+    FileType      : TEXT UTF8/ASCII (TAR) (text log)
+    LogMessageType: text log lines
+  Printed:
+    Bytes         : 915
+    Flushes       : 3
+    Lines         : 3
+    Syslines      : 3
+    Datetime First: 2021-05-09 19:43:18 +00:00 (2021-05-09 19:43:18.626322 +00:00)
+    Datetime Last : 2021-05-09 19:43:18 +00:00 (2021-05-09 19:43:18.628322 +00:00)
+  Processed:
+    file size archive   : 6144 (0x1800) (bytes)
+    file size unarchived: 231 (0xE7) (bytes)
+    bytes         : 231 (0xE7)
+    bytes total   : 231 (0xE7)
+    Block size    : 256 (0x100)
+    Blocks        : 1
+    Blocks total  : 1 (256 bytes)
+    Lines         : 3
+    Line longest  : 78 (bytes)
+    Line parts    : 3
+    Syslines      : 3
+    Sysline longest: 78 (bytes)
+    Syslines high : 3
+    Datetime first: 2021-05-09 19:43:18 +00:00 (2021-05-09 19:43:18.626322 +00:00)
+    Datetime last : 2021-05-09 19:43:18 +00:00 (2021-05-09 19:43:18.628322 +00:00)
+    out of order  : 0
+  Parsers:
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit  0, miss  5,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  3, miss  3, 50.0%, put  3
+    copying: SyslineReader::get_boxptrs()                        : sgl 75, dbl   0, mult  0
+    storage: SyslineReader::find_sysline() syslines              : hit  0, miss  3,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  0, miss  1,  0.0%, put  1
+    caching: SyslineReader::find_sysline() LRU cache             : hit  1, miss  3, 25.0%, put  3
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  2, miss  3, 40.0%, put  0
+    optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss  5,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 70,  0.0%, largest skipped 0
+    process: regex captures                                      : hit  3, miss 72
+  Processing Drops:
+
+File: ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13b.log
+  About:
+    Subpath       : ./logs/other/tests/dtf13b.log
+    FileType      : TEXT UTF8/ASCII (TAR) (text log)
+    LogMessageType: text log lines
+  Printed:
+    Bytes         : 912
+    Flushes       : 3
+    Lines         : 3
+    Syslines      : 3
+    Datetime First: 2021-05-09 19:43:18 +00:00 (2021-05-09 19:43:18.616300 +00:00)
+    Datetime Last : 2021-05-09 19:43:18 +00:00 (2021-05-09 19:43:18.638300 +00:00)
+  Processed:
+    file size archive   : 6144 (0x1800) (bytes)
+    file size unarchived: 228 (0xE4) (bytes)
+    bytes         : 228 (0xE4)
+    bytes total   : 228 (0xE4)
+    Block size    : 256 (0x100)
+    Blocks        : 1
+    Blocks total  : 1 (256 bytes)
+    Lines         : 3
+    Line longest  : 77 (bytes)
+    Line parts    : 3
+    Syslines      : 3
+    Sysline longest: 77 (bytes)
+    Syslines high : 3
+    Datetime first: 2021-05-09 19:43:18 +00:00 (2021-05-09 19:43:18.616300 +00:00)
+    Datetime last : 2021-05-09 19:43:18 +00:00 (2021-05-09 19:43:18.638300 +00:00)
+    out of order  : 0
+  Parsers:
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit  0, miss  5,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  3, miss  3, 50.0%, put  3
+    copying: SyslineReader::get_boxptrs()                        : sgl 75, dbl   0, mult  0
+    storage: SyslineReader::find_sysline() syslines              : hit  0, miss  3,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  0, miss  1,  0.0%, put  1
+    caching: SyslineReader::find_sysline() LRU cache             : hit  1, miss  3, 25.0%, put  3
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  2, miss  3, 40.0%, put  0
+    optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss  5,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 70,  0.0%, largest skipped 0
+    process: regex captures                                      : hit  3, miss 72
+  Processing Drops:
+
+File: ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13c.log
+  About:
+    Subpath       : ./logs/other/tests/dtf13c.log
+    FileType      : TEXT UTF8/ASCII (TAR) (text log)
+    LogMessageType: text log lines
+  Printed:
+    Bytes         : 915
+    Flushes       : 3
+    Lines         : 3
+    Syslines      : 3
+    Datetime First: 2021-05-09 19:43:18 +00:00 (2021-05-09 19:43:18.616000 +00:00)
+    Datetime Last : 2021-05-09 19:43:18 +00:00 (2021-05-09 19:43:18.638000 +00:00)
+  Processed:
+    file size archive   : 6144 (0x1800) (bytes)
+    file size unarchived: 231 (0xE7) (bytes)
+    bytes         : 231 (0xE7)
+    bytes total   : 231 (0xE7)
+    Block size    : 256 (0x100)
+    Blocks        : 1
+    Blocks total  : 1 (256 bytes)
+    Lines         : 3
+    Line longest  : 78 (bytes)
+    Line parts    : 3
+    Syslines      : 3
+    Sysline longest: 78 (bytes)
+    Syslines high : 3
+    Datetime first: 2021-05-09 19:43:18 +00:00 (2021-05-09 19:43:18.616000 +00:00)
+    Datetime last : 2021-05-09 19:43:18 +00:00 (2021-05-09 19:43:18.638000 +00:00)
+    out of order  : 0
+  Parsers:
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit  0, miss  5,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  3, miss  3, 50.0%, put  3
+    copying: SyslineReader::get_boxptrs()                        : sgl 75, dbl   0, mult  0
+    storage: SyslineReader::find_sysline() syslines              : hit  0, miss  3,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  0, miss  1,  0.0%, put  1
+    caching: SyslineReader::find_sysline() LRU cache             : hit  1, miss  3, 25.0%, put  3
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  2, miss  3, 40.0%, put  0
+    optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss  5,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 70,  0.0%, largest skipped 0
+    process: regex captures                                      : hit  3, miss 72
+  Processing Drops:
+
+File: ./logs/other/tests/dtf-(dtf-11A_dtf13abcd).tar|./logs/other/tests/dtf13d.log
+  About:
+    Subpath       : ./logs/other/tests/dtf13d.log
+    FileType      : TEXT UTF8/ASCII (TAR) (text log)
+    LogMessageType: text log lines
+  Printed:
+    Bytes         : 906
+    Flushes       : 3
+    Lines         : 3
+    Syslines      : 3
+    Datetime First: 2021-05-09 19:43:18 +00:00 (2021-05-09 19:43:18.616000 +00:00)
+    Datetime Last : 2021-05-09 19:43:18 +00:00 (2021-05-09 19:43:18.638000 +00:00)
+  Processed:
+    file size archive   : 6144 (0x1800) (bytes)
+    file size unarchived: 222 (0xDE) (bytes)
+    bytes         : 222 (0xDE)
+    bytes total   : 222 (0xDE)
+    Block size    : 256 (0x100)
+    Blocks        : 1
+    Blocks total  : 1 (256 bytes)
+    Lines         : 3
+    Line longest  : 75 (bytes)
+    Line parts    : 3
+    Syslines      : 3
+    Sysline longest: 75 (bytes)
+    Syslines high : 3
+    Datetime first: 2021-05-09 19:43:18 +00:00 (2021-05-09 19:43:18.616000 +00:00)
+    Datetime last : 2021-05-09 19:43:18 +00:00 (2021-05-09 19:43:18.638000 +00:00)
+    out of order  : 0
+  Parsers:
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit  0, miss  5,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  3, miss  3, 50.0%, put  3
+    copying: SyslineReader::get_boxptrs()                        : sgl 73, dbl   0, mult  0
+    storage: SyslineReader::find_sysline() syslines              : hit  0, miss  3,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  0, miss  1,  0.0%, put  1
+    caching: SyslineReader::find_sysline() LRU cache             : hit  1, miss  3, 25.0%, put  3
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  2, miss  3, 40.0%, put  0
+    optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss  5,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 68,  0.0%, largest skipped 0
+    process: regex captures                                      : hit  3, miss 70
   Processing Drops:
 
 File: ./logs/other/tests/empty.7z
@@ -12450,16 +12800,16 @@ File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logdata.stat
     Sysline longest: 2058 (bytes)
     Syslines high : 1
     Datetime first: 2026-12-03 08:15:27 -08:00 (2026-12-03 16:15:27.000000 +00:00)
-    Datetime last : 2026-12-03 08:15:48 -08:00 (2026-12-03 16:15:48.000000 +00:00)
+    Datetime last : 2026-12-03 08:15:27 -08:00 (2026-12-03 16:15:27.000000 +00:00)
     out of order  : 0
   Parsers:
   Processing stores:
     storage: LineReader::find_line() lines                       : hit    1, miss   60,  1.6%
     caching: LineReader::find_line() LRU cache                   : hit    8, miss   31, 20.5%, put   30
     copying: SyslineReader::get_boxptrs()                        : sgl 1038, dbl     8, mult    0
-    storage: SyslineReader::find_sysline() syslines              : hit    0, miss    2,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss    2,  0.0%, put    1
-    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss    2,  0.0%, put    1
+    storage: SyslineReader::find_sysline() syslines              : hit    0, miss    4,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss    4,  0.0%, put    1
+    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss    4,  0.0%, put    1
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit    1, miss   36,  2.7%, put    0
     optimize:SyslineReader::ezcheck12                            : hit    0, miss    0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   63, miss   55, 53.4%, largest skipped 27
@@ -12528,16 +12878,16 @@ File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logdata.stat
     Sysline longest: 455 (bytes)
     Syslines high : 1
     Datetime first: 2026-12-01 05:05:38 -08:00 (2026-12-01 13:05:38.000000 +00:00)
-    Datetime last : 2026-12-01 05:07:13 -08:00 (2026-12-01 13:07:13.000000 +00:00)
+    Datetime last : 2026-12-01 05:05:38 -08:00 (2026-12-01 13:05:38.000000 +00:00)
     out of order  : 0
   Parsers:
   Processing stores:
     storage: LineReader::find_line() lines                       : hit   15, miss   30, 33.3%
     caching: LineReader::find_line() LRU cache                   : hit    2, miss   30,  6.2%, put   29
     copying: SyslineReader::get_boxptrs()                        : sgl 2276, dbl     1, mult    0
-    storage: SyslineReader::find_sysline() syslines              : hit    0, miss    2,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss    2,  0.0%, put    1
-    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss    2,  0.0%, put    1
+    storage: SyslineReader::find_sysline() syslines              : hit    0, miss    3,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss    3,  0.0%, put    1
+    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss    3,  0.0%, put    1
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit    1, miss   29,  3.3%, put    0
     optimize:SyslineReader::ezcheck12                            : hit    0, miss    0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   94, miss  171, 35.5%, largest skipped 37
@@ -12611,13 +12961,13 @@ File: ./logs/programs/claude/history.jsonl
   Parsers:
       datetime format missing year; estimated year of last sysline 2026
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit   1, miss   7, 12.5%
-    caching: LineReader::find_line() LRU cache                   : hit   2, miss   6, 25.0%, put   6
+    storage: LineReader::find_line() lines                       : hit   0, miss   7,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit   1, miss   5, 16.7%, put   5
     copying: SyslineReader::get_boxptrs()                        : sgl 118, dbl    0, mult   0
     storage: SyslineReader::find_sysline() syslines              : hit   0, miss   4,  0.0%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit   1, miss   4, 20.0%, put   4
     caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   5,  0.0%, put   5
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   2, miss   5, 28.6%, put   0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   0, miss   5,  0.0%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   9, miss   6, 60.0%, largest skipped 39
     optimize:SyslineReader::ezcheck12d2                          : hit  68, miss  35, 66.0%, largest skipped 49
@@ -14593,9 +14943,9 @@ File: ./logs/RancherOS-1.5.8/docker.log
     storage: LineReader::find_line() lines                       : hit   0, miss 135,  0.0%
     caching: LineReader::find_line() LRU cache                   : hit  69, miss  68, 50.4%, put  67
     copying: SyslineReader::get_boxptrs()                        : sgl 335, dbl   35, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss  67,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss  67,  0.0%, put  66
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss  68,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss  68,  0.0%, put  66
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  66, miss  69, 48.9%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   6, miss  28, 17.6%, largest skipped 25
@@ -14675,13 +15025,13 @@ File: ./logs/RancherOS-1.5.8/messages
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 230, miss 470, 32.9%
-    caching: LineReader::find_line() LRU cache                   : hit   4, miss 466,  0.9%, put 465
+    storage: LineReader::find_line() lines                       : hit   0, miss 470,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit   4, miss 236,  1.7%, put 235
     copying: SyslineReader::get_boxptrs()                        : sgl 242, dbl   22, mult   0
     storage: SyslineReader::find_sysline() syslines              : hit 230, miss 232, 49.8%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit   1, miss 232,  0.4%, put 231
     caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss 463,  0.0%, put 462
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 230, miss 238, 49.1%, put   0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   0, miss 238,  0.0%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   0, miss 235,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit   0, miss  29,  0.0%, largest skipped 0
@@ -14718,13 +15068,13 @@ File: ./logs/RancherOS-1.5.8/syslog
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit  9, miss 21, 30.0%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss 21,  4.5%, put 21
+    storage: LineReader::find_line() lines                       : hit  0, miss 21,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss 12,  7.7%, put 12
     copying: SyslineReader::get_boxptrs()                        : sgl 41, dbl   3, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit  9, miss 11, 45.0%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 11,  8.3%, put 11
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 21,  0.0%, put 21
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  9, miss 12, 42.9%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 12,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 15,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -14763,9 +15113,9 @@ File: ./logs/RancherOS-1.5.8/system-docker.log
     storage: LineReader::find_line() lines                       : hit   1, miss  42,  2.3%
     caching: LineReader::find_line() LRU cache                   : hit   4, miss  22, 15.4%, put  21
     copying: SyslineReader::get_boxptrs()                        : sgl 319, dbl    9, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   2,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   2,  0.0%, put   1
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   3,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   3,  0.0%, put   1
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   1, miss  23,  4.2%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  21, miss  13, 61.8%, largest skipped 77
@@ -14804,13 +15154,13 @@ File: ./logs/RedHatEnterprise9/audit/audit.log
   Parsers:
       datetime format missing year; estimated year of last sysline 2023
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit  18, miss  40, 31.0%
-    caching: LineReader::find_line() LRU cache                   : hit   1, miss  39,  2.5%, put  38
+    storage: LineReader::find_line() lines                       : hit   0, miss  40,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit   1, miss  21,  4.5%, put  20
     copying: SyslineReader::get_boxptrs()                        : sgl 108, dbl    9, mult   0
     storage: SyslineReader::find_sysline() syslines              : hit  18, miss  20, 47.4%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit   1, miss  20,  4.8%, put  19
     caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss  39,  0.0%, put  38
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  18, miss  20, 47.4%, put   0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   0, miss  20,  0.0%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   1, miss  24,  4.0%, largest skipped 21
     optimize:SyslineReader::ezcheck12d2                          : hit   2, miss  90,  2.2%, largest skipped 24
@@ -14847,13 +15197,13 @@ File: ./logs/RockyLinux9/cron
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 115, miss 233, 33.0%
-    caching: LineReader::find_line() LRU cache                   : hit   1, miss 233,  0.4%, put 233
+    storage: LineReader::find_line() lines                       : hit   0, miss 233,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit   1, miss 118,  0.8%, put 118
     copying: SyslineReader::get_boxptrs()                        : sgl 138, dbl   12, mult   0
     storage: SyslineReader::find_sysline() syslines              : hit 115, miss 117, 49.6%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit   1, miss 117,  0.8%, put 117
     caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss 233,  0.0%, put 233
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 115, miss 118, 49.4%, put   0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   0, miss 118,  0.0%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   0, miss 121,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit   0, miss  29,  0.0%, largest skipped 0
@@ -15058,13 +15408,13 @@ File: ./logs/RockyLinux9/messages
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 2431, miss 4866, 33.3%
-    caching: LineReader::find_line() LRU cache                   : hit    1, miss 4865,  0.0%, put 4864
+    storage: LineReader::find_line() lines                       : hit    0, miss 4866,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit    1, miss 2434,  0.0%, put 2433
     copying: SyslineReader::get_boxptrs()                        : sgl 2283, dbl   182, mult    0
     storage: SyslineReader::find_sysline() syslines              : hit 2431, miss 2433, 50.0%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit    1, miss 2433,  0.0%, put 2432
     caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss 4865,  0.0%, put 4864
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 2431, miss 2433, 50.0%, put    0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit    0, miss 2433,  0.0%, put    0
     optimize:SyslineReader::ezcheck12                            : hit    0, miss    0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit    0, miss 2436,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit    0, miss   29,  0.0%, largest skipped 0
@@ -15101,13 +15451,13 @@ File: ./logs/RockyLinux9/messages-DropletAgent
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 36, miss 76, 32.1%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss 75,  1.3%, put 74
+    storage: LineReader::find_line() lines                       : hit  0, miss 76,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss 39,  2.5%, put 38
     copying: SyslineReader::get_boxptrs()                        : sgl 68, dbl   2, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 36, miss 38, 48.6%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 38,  2.6%, put 37
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 75,  0.0%, put 74
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 36, miss 38, 48.6%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 38,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 41,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -15228,13 +15578,13 @@ File: ./logs/RockyLinux9/secure
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit  544, miss 1093, 33.2%
-    caching: LineReader::find_line() LRU cache                   : hit    2, miss 1092,  0.2%, put 1092
+    storage: LineReader::find_line() lines                       : hit    0, miss 1093,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit    2, miss  548,  0.4%, put  548
     copying: SyslineReader::get_boxptrs()                        : sgl  547, dbl    32, mult    0
     storage: SyslineReader::find_sysline() syslines              : hit  544, miss  546, 49.9%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit    1, miss  546,  0.2%, put  546
     caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss 1091,  0.0%, put 1091
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  544, miss  549, 49.8%, put    0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit    0, miss  549,  0.0%, put    0
     optimize:SyslineReader::ezcheck12                            : hit    0, miss    0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit    0, miss  550,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit    0, miss   29,  0.0%, largest skipped 0
@@ -15439,13 +15789,13 @@ File: ./logs/synology-DS6/cloudsync/daemon.log
   Parsers:
       datetime format missing year; estimated year of last sysline 2018
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit  6, miss 16, 27.3%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss 15,  6.2%, put 14
+    storage: LineReader::find_line() lines                       : hit  0, miss 16,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss  9, 10.0%, put  8
     copying: SyslineReader::get_boxptrs()                        : sgl 40, dbl   0, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit  6, miss  8, 42.9%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss  8, 11.1%, put  7
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 15,  0.0%, put 14
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  6, miss  8, 42.9%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss  8,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 11,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -17031,23 +17381,23 @@ File: ./logs/synology-DS6/space_operation_error.log
     Syslines      : 21
     Sysline longest: 192 (bytes)
     Syslines high : 19
-    Datetime first: 2017-01-03 01:38:36 +08:00 (2017-01-02 17:38:36.000000 +00:00)
+    Datetime first: 2017-12-05 20:31:40 +08:00 (2017-12-05 12:31:40.000000 +00:00)
     Datetime last : 2018-01-24 23:24:08 +08:00 (2018-01-24 15:24:08.000000 +00:00)
     out of order  : 0
   Parsers:
       datetime format missing year; estimated year of last sysline 2018
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 18, miss 39, 31.6%
-    caching: LineReader::find_line() LRU cache                   : hit  3, miss 39,  7.1%, put 39
-    copying: SyslineReader::get_boxptrs()                        : sgl 54, dbl   1, mult  0
+    storage: LineReader::find_line() lines                       : hit  0, miss 39,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  2, miss 21,  8.7%, put 21
+    copying: SyslineReader::get_boxptrs()                        : sgl 53, dbl   1, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 18, miss 21, 46.2%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 21,  4.5%, put 21
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 40,  0.0%, put 40
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 18, miss 23, 43.9%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 22,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
-    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 26,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 25,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
-    process: regex captures                                      : hit 23, miss 32
+    process: regex captures                                      : hit 22, miss 32
   Processing Drops:
 
 File: ./logs/synology-DS6/surveillance/ssnotification.log
@@ -17080,13 +17430,13 @@ File: ./logs/synology-DS6/surveillance/ssnotification.log
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 18, miss 39, 31.6%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss 39,  2.5%, put 39
+    storage: LineReader::find_line() lines                       : hit  0, miss 39,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss 21,  4.5%, put 21
     copying: SyslineReader::get_boxptrs()                        : sgl 53, dbl   0, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 18, miss 20, 47.4%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 20,  4.8%, put 20
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 39,  0.0%, put 39
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 18, miss 21, 46.2%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 21,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 24,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -17123,13 +17473,13 @@ File: ./logs/synology-DS6/surveillance/ssrotate.log
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 18, miss 39, 31.6%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss 39,  2.5%, put 39
+    storage: LineReader::find_line() lines                       : hit  0, miss 39,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss 21,  4.5%, put 21
     copying: SyslineReader::get_boxptrs()                        : sgl 52, dbl   1, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 18, miss 20, 47.4%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 20,  4.8%, put 20
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 39,  0.0%, put 39
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 18, miss 21, 46.2%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 21,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 24,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -17166,13 +17516,13 @@ File: ./logs/synology-DS6/surveillance/surveillance.log
   Parsers:
       datetime format missing year; estimated year of last sysline 2020
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 18, miss 39, 31.6%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss 39,  2.5%, put 39
+    storage: LineReader::find_line() lines                       : hit  0, miss 39,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss 21,  4.5%, put 21
     copying: SyslineReader::get_boxptrs()                        : sgl 51, dbl   2, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 18, miss 20, 47.4%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 20,  4.8%, put 20
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 39,  0.0%, put 39
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 18, miss 21, 46.2%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 21,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 24,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -17335,13 +17685,13 @@ File: ./logs/synology-DS6/synocrond-execute.log
   Parsers:
       datetime format missing year; estimated year of last sysline 2020
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit  18, miss  40, 31.0%
-    caching: LineReader::find_line() LRU cache                   : hit   1, miss  39,  2.5%, put  38
+    storage: LineReader::find_line() lines                       : hit   0, miss  40,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit   1, miss  21,  4.5%, put  20
     copying: SyslineReader::get_boxptrs()                        : sgl 197, dbl    0, mult   0
     storage: SyslineReader::find_sysline() syslines              : hit  18, miss  20, 47.4%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit   1, miss  20,  4.8%, put  19
     caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss  39,  0.0%, put  38
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  18, miss  20, 47.4%, put   0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   0, miss  20,  0.0%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   0, miss  40,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit   0, miss 157,  0.0%, largest skipped 0
@@ -23603,9 +23953,9 @@ File: ./logs/Ubuntu18/apt/history.log
     storage: LineReader::find_line() lines                       : hit   1, miss  12,  7.7%
     caching: LineReader::find_line() LRU cache                   : hit   7, miss   7, 50.0%, put   6
     copying: SyslineReader::get_boxptrs()                        : sgl 405, dbl    0, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   3,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   3,  0.0%, put   2
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   4,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   4,  0.0%, put   2
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   2, miss  10, 16.7%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  22, miss  25, 46.8%, largest skipped 30
@@ -23645,9 +23995,9 @@ File: ./logs/Ubuntu18/apt/term.log
     storage: LineReader::find_line() lines                       : hit   1, miss  38,  2.6%
     caching: LineReader::find_line() LRU cache                   : hit   5, miss  20, 20.0%, put  19
     copying: SyslineReader::get_boxptrs()                        : sgl 217, dbl    2, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   2,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   2,  0.0%, put   1
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   3,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   3,  0.0%, put   1
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   1, miss  22,  4.3%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  21, miss   2, 91.3%, largest skipped 58
@@ -24039,13 +24389,13 @@ File: ./logs/Ubuntu18/kern.log.1
   Parsers:
       datetime format missing year; estimated year of last sysline 2019
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 18, miss 39, 31.6%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss 39,  2.5%, put 39
+    storage: LineReader::find_line() lines                       : hit  0, miss 39,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss 21,  4.5%, put 21
     copying: SyslineReader::get_boxptrs()                        : sgl 53, dbl   0, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 18, miss 20, 47.4%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 20,  4.8%, put 20
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 39,  0.0%, put 39
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 18, miss 21, 46.2%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 21,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 24,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -24084,9 +24434,9 @@ File: ./logs/Ubuntu18/nvidia-installer.log
     storage: LineReader::find_line() lines                       : hit   4, miss  35, 10.3%
     caching: LineReader::find_line() LRU cache                   : hit   9, miss  20, 31.0%, put  19
     copying: SyslineReader::get_boxptrs()                        : sgl 867, dbl    3, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   2,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   2,  0.0%, put   1
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   3,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   3,  0.0%, put   1
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   1, miss  26,  3.7%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  68, miss  29, 70.1%, largest skipped 76
@@ -25070,9 +25420,9 @@ File: ./logs/Ubuntu22/apt/history.log
     storage: LineReader::find_line() lines                       : hit   3, miss  26, 10.3%
     caching: LineReader::find_line() LRU cache                   : hit   9, miss  15, 37.5%, put  14
     copying: SyslineReader::get_boxptrs()                        : sgl 233, dbl    0, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   6,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   6,  0.0%, put   5
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   7,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   7,  0.0%, put   5
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   5, miss  17, 22.7%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  21, miss   5, 80.8%, largest skipped 40
@@ -25112,9 +25462,9 @@ File: ./logs/Ubuntu22/apt/term.log
     storage: LineReader::find_line() lines                       : hit  1, miss 28,  3.4%
     caching: LineReader::find_line() LRU cache                   : hit  4, miss 15, 21.1%, put 14
     copying: SyslineReader::get_boxptrs()                        : sgl 34, dbl   2, mult  0
-    storage: SyslineReader::find_sysline() syslines              : hit  0, miss  2,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  0, miss  2,  0.0%, put  1
-    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss  2,  0.0%, put  1
+    storage: SyslineReader::find_sysline() syslines              : hit  0, miss  3,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  0, miss  3,  0.0%, put  1
+    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss  3,  0.0%, put  1
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  1, miss 16,  5.9%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss  2,  0.0%, largest skipped 0
@@ -25152,13 +25502,13 @@ File: ./logs/Ubuntu22/auth.log
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 13, miss 29, 31.0%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss 29,  3.3%, put 29
+    storage: LineReader::find_line() lines                       : hit  0, miss 29,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss 16,  5.9%, put 16
     copying: SyslineReader::get_boxptrs()                        : sgl 48, dbl   0, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 13, miss 15, 46.4%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 15,  6.2%, put 15
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 29,  0.0%, put 29
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 13, miss 16, 44.8%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 16,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 19,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -25195,13 +25545,13 @@ File: ./logs/Ubuntu22/auth.log.1
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 13, miss 29, 31.0%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss 29,  3.3%, put 29
+    storage: LineReader::find_line() lines                       : hit  0, miss 29,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss 16,  5.9%, put 16
     copying: SyslineReader::get_boxptrs()                        : sgl 47, dbl   1, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 13, miss 15, 46.4%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 15,  6.2%, put 15
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 29,  0.0%, put 29
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 13, miss 16, 44.8%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 16,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 19,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -25240,9 +25590,9 @@ File: ./logs/Ubuntu22/cloud-init-output.log
     storage: LineReader::find_line() lines                       : hit   0, miss  29,  0.0%
     caching: LineReader::find_line() LRU cache                   : hit   4, miss  15, 21.1%, put  14
     copying: SyslineReader::get_boxptrs()                        : sgl 264, dbl    2, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   2,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   2,  0.0%, put   1
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   3,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   3,  0.0%, put   1
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   1, miss  16,  5.9%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   0, miss  26,  0.0%, largest skipped 0
@@ -25315,7 +25665,7 @@ File: ./logs/Ubuntu22/dmesg
     Syslines      : 1
     Sysline longest: 52 (bytes)
     Syslines high : 1
-    Datetime first: 1970-01-01 00:00:00 +08:00 (1969-12-31 16:00:00.000000 +00:00)
+    Datetime first: 1970-01-01 00:00:06 +08:00 (1969-12-31 16:00:06.407400 +00:00)
     Datetime last : 1970-01-01 00:00:06 +08:00 (1969-12-31 16:00:06.407400 +00:00)
     out of order  : 0
   Parsers:
@@ -25356,7 +25706,7 @@ File: ./logs/Ubuntu22/dmesg-+0400
     Syslines      : 1
     Sysline longest: 52 (bytes)
     Syslines high : 1
-    Datetime first: 1970-01-01 00:00:00 +08:00 (1969-12-31 16:00:00.000000 +00:00)
+    Datetime first: 1970-01-01 00:00:06 +08:00 (1969-12-31 16:00:06.407400 +00:00)
     Datetime last : 1970-01-01 00:00:06 +08:00 (1969-12-31 16:00:06.407400 +00:00)
     out of order  : 0
   Parsers:
@@ -25609,13 +25959,13 @@ File: ./logs/Ubuntu22/kern.log
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 13, miss 29, 31.0%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss 29,  3.3%, put 29
+    storage: LineReader::find_line() lines                       : hit  0, miss 29,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss 16,  5.9%, put 16
     copying: SyslineReader::get_boxptrs()                        : sgl 39, dbl   9, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 13, miss 15, 46.4%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 15,  6.2%, put 15
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 29,  0.0%, put 29
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 13, miss 16, 44.8%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 16,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 19,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -25690,13 +26040,13 @@ File: ./logs/Ubuntu22/syslog
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 13, miss 29, 31.0%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss 29,  3.3%, put 29
+    storage: LineReader::find_line() lines                       : hit  0, miss 29,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss 16,  5.9%, put 16
     copying: SyslineReader::get_boxptrs()                        : sgl 46, dbl   2, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 13, miss 15, 46.4%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 15,  6.2%, put 15
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 29,  0.0%, put 29
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 13, miss 16, 44.8%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 16,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 19,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -25733,13 +26083,13 @@ File: ./logs/Ubuntu22/syslog.1
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 13, miss 29, 31.0%
-    caching: LineReader::find_line() LRU cache                   : hit  1, miss 29,  3.3%, put 29
+    storage: LineReader::find_line() lines                       : hit  0, miss 29,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit  1, miss 16,  5.9%, put 16
     copying: SyslineReader::get_boxptrs()                        : sgl 47, dbl   1, mult  0
     storage: SyslineReader::find_sysline() syslines              : hit 13, miss 15, 46.4%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 15,  6.2%, put 15
     caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 29,  0.0%, put 29
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 13, miss 16, 44.8%, put  0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 16,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  0, miss 19,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
@@ -26088,9 +26438,9 @@ File: ./logs/Windows10Pro/debug/mrt.log
     storage: LineReader::find_line() lines                       : hit  12, miss  87, 12.1%
     caching: LineReader::find_line() LRU cache                   : hit  12, miss  50, 19.4%, put  49
     copying: SyslineReader::get_boxptrs()                        : sgl 770, dbl    4, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   6,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   6,  0.0%, put   5
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   8,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   4,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   8,  0.0%, put   5
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   5, miss  55,  8.3%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  33, miss  53, 38.4%, largest skipped 87
@@ -26122,23 +26472,23 @@ File: ./logs/Windows10Pro/DirectX.log
     Syslines      : 17
     Sysline longest: 1321 (bytes)
     Syslines high : 15
-    Datetime first: 2020-01-19 20:03:29 +08:00 (2020-01-19 12:03:29.000000 +00:00)
+    Datetime first: 2020-12-19 19:17:32 +08:00 (2020-12-19 11:17:32.000000 +00:00)
     Datetime last : 2021-08-20 00:36:51 +08:00 (2021-08-19 16:36:51.000000 +00:00)
     out of order  : 0
   Parsers:
       datetime format missing year; estimated year of last sysline 2021
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit  39, miss  87, 31.0%
-    caching: LineReader::find_line() LRU cache                   : hit   6, miss  84,  6.7%, put  84
-    copying: SyslineReader::get_boxptrs()                        : sgl 222, dbl   14, mult   0
+    storage: LineReader::find_line() lines                       : hit  25, miss  87, 22.3%
+    caching: LineReader::find_line() LRU cache                   : hit   5, miss  70,  6.7%, put  70
+    copying: SyslineReader::get_boxptrs()                        : sgl 221, dbl   14, mult   0
     storage: SyslineReader::find_sysline() syslines              : hit  14, miss  17, 45.2%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit   1, miss  17,  5.6%, put  17
     caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss  32,  0.0%, put  32
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  14, miss  75, 15.7%, put   0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   0, miss  74,  0.0%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
-    optimize:SyslineReader::ezcheckd2                            : hit   0, miss  79,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit   0, miss  78,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit   0, miss 157,  0.0%, largest skipped 0
-    process: regex captures                                      : hit  19, miss 217
+    process: regex captures                                      : hit  18, miss 217
   Processing Drops:
 
 File: ./logs/Windows10Pro/DISM/dism.log
@@ -26253,9 +26603,9 @@ File: ./logs/Windows10Pro/INF/setupapi.dev.20201016_232313.log
     storage: LineReader::find_line() lines                       : hit   17, miss   96, 15.0%
     caching: LineReader::find_line() LRU cache                   : hit    5, miss   63,  7.4%, put   62
     copying: SyslineReader::get_boxptrs()                        : sgl 1587, dbl     8, mult    0
-    storage: SyslineReader::find_sysline() syslines              : hit    0, miss    5,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss    2,  0.0%, put    1
-    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss    5,  0.0%, put    4
+    storage: SyslineReader::find_sysline() syslines              : hit    0, miss   14,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss   11,  0.0%, put    1
+    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss   14,  0.0%, put    4
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit    4, miss   62,  6.1%, put    0
     optimize:SyslineReader::ezcheck12                            : hit    0, miss    0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  110, miss   71, 60.8%, largest skipped 52
@@ -26295,9 +26645,9 @@ File: ./logs/Windows10Pro/INF/setupapi.dev.log
     storage: LineReader::find_line() lines                       : hit   15, miss   98, 13.3%
     caching: LineReader::find_line() LRU cache                   : hit    3, miss   63,  4.5%, put   62
     copying: SyslineReader::get_boxptrs()                        : sgl 1583, dbl    14, mult    0
-    storage: SyslineReader::find_sysline() syslines              : hit    0, miss    3,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss    2,  0.0%, put    1
-    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss    3,  0.0%, put    2
+    storage: SyslineReader::find_sysline() syslines              : hit    0, miss   12,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss   11,  0.0%, put    1
+    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss   12,  0.0%, put    2
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit    2, miss   62,  3.1%, put    0
     optimize:SyslineReader::ezcheck12                            : hit    0, miss    0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  110, miss   71, 60.8%, largest skipped 31
@@ -26337,9 +26687,9 @@ File: ./logs/Windows10Pro/INF/setupapi.offline.20191207_091437.log
     storage: LineReader::find_line() lines                       : hit   23, miss  312,  6.9%
     caching: LineReader::find_line() LRU cache                   : hit   10, miss  174,  5.4%, put  173
     copying: SyslineReader::get_boxptrs()                        : sgl 1651, dbl    49, mult    0
-    storage: SyslineReader::find_sysline() syslines              : hit    0, miss   10,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss    2,  0.0%, put    1
-    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss   10,  0.0%, put    9
+    storage: SyslineReader::find_sysline() syslines              : hit    0, miss   19,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss   11,  0.0%, put    1
+    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss   19,  0.0%, put    9
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit    9, miss  173,  4.9%, put    0
     optimize:SyslineReader::ezcheck12                            : hit    0, miss    0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  109, miss   72, 60.2%, largest skipped 42
@@ -26379,9 +26729,9 @@ File: ./logs/Windows10Pro/INF/setupapi.offline.log
     storage: LineReader::find_line() lines                       : hit   3, miss  52,  5.5%
     caching: LineReader::find_line() LRU cache                   : hit  10, miss  28, 26.3%, put  27
     copying: SyslineReader::get_boxptrs()                        : sgl 499, dbl    7, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   7,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   7,  0.0%, put   6
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   8,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   8,  0.0%, put   6
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   6, miss  30, 16.7%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  25, miss  30, 45.5%, largest skipped 42
@@ -26421,9 +26771,9 @@ File: ./logs/Windows10Pro/INF/setupapi.upgrade.log
     storage: LineReader::find_line() lines                       : hit   3, miss 256,  1.2%
     caching: LineReader::find_line() LRU cache                   : hit   9, miss 130,  6.5%, put 129
     copying: SyslineReader::get_boxptrs()                        : sgl 580, dbl   28, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   6,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   6,  0.0%, put   5
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   7,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   7,  0.0%, put   5
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   5, miss 132,  3.6%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  30, miss  25, 54.5%, largest skipped 29
@@ -26749,9 +27099,9 @@ File: ./logs/Windows10Pro/security/logs/sceupgrade.log
     storage: LineReader::find_line() lines                       : hit   0, miss 311,  0.0%
     caching: LineReader::find_line() LRU cache                   : hit   6, miss 156,  3.7%, put 155
     copying: SyslineReader::get_boxptrs()                        : sgl 565, dbl   50, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   3,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   3,  0.0%, put   2
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   4,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   4,  0.0%, put   2
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   2, miss 158,  1.2%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   0, miss   0,  0.0%, largest skipped 0
@@ -27076,13 +27426,13 @@ File: ./logs/Windows11Pro/Temp/cv_debug.log
   Parsers:
       datetime format missing year; estimated year of last sysline 2024
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit  95, miss 193, 33.0%
-    caching: LineReader::find_line() LRU cache                   : hit   1, miss 193,  0.5%, put 193
+    storage: LineReader::find_line() lines                       : hit   0, miss 193,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit   1, miss  98,  1.0%, put  98
     copying: SyslineReader::get_boxptrs()                        : sgl 168, dbl   45, mult   0
     storage: SyslineReader::find_sysline() syslines              : hit  95, miss  97, 49.5%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit   1, miss  97,  1.0%, put  97
     caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss 193,  0.0%, put 193
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  95, miss  98, 49.2%, put   0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   0, miss  98,  0.0%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   0, miss 110,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit   0, miss 103,  0.0%, largest skipped 0
@@ -27103,7 +27453,6 @@ File: ./logs/other/tests/dtf2-2.tar.xz (other error: failed to read entire block
 File: ./logs/other/tests/dtf5-6a.log.gz.tar|dtf5-6a.log.gz (cannot extract GZIP type from a tar archived file)
 File: ./logs/other/tests/dtf5-6b.UTF-16BE_BOM.log.tar (does not exist)
 File: ./logs/other/tests/dtf5-6b.UTF-32LE.log.tar (does not exist)
-File: #./logs/other/tests/dtf9c-23-12x2.log.gz  # Issue #189 (does not exist)
 File: ./logs/other/tests/empty.log (empty file) TEXT
 File: ./logs/other/tests/empty.log (empty file) TEXT
 File: ./logs/other/tests/empty.log.gz (empty file) TEXT
@@ -27131,14 +27480,14 @@ File: ./logs/programs/utmp/host-entry6_1_(b1_xz).wtmp.xz.tar (does not exist)
 
 Program summary:
 
-Paths considered       : 722
-Paths not processed    : 39
-Files processed        : 683
-Files printed          : 584
-Printed bytes          : 19721110
-Printed flushes        : 52541
-Printed Lines          : 29640
-Printed Syslines       : 20698
+Paths considered       : 729
+Paths not processed    : 38
+Files processed        : 691
+Files printed          : 591
+Printed bytes          : 19742938
+Printed flushes        : 52718
+Printed Lines          : 29724
+Printed Syslines       : 20784
 Printed ASL events     : 10
 Printed ETL events     : 105
 Printed EVTX events    : 681
@@ -27167,22 +27516,22 @@ Journal events out of order    : 0
 ODL events out of order        : 0
 Managed files max deflt: 980
 Managed files max adjus: 200
-Managed request open   : 975
+Managed request open   : 991
 Managed request read   : 0
 Managed write calls    : 2063
-Managed seek calls     : 19808
-Managed metadata calls : 695
+Managed seek calls     : 19858
+Managed metadata calls : 703
 Managed open errors    : 14
 Managed evict fails    : 0
 Regex patterns known   : 178
 Regex patterns compiled: 178
 Datetime filter -a     : 1999-03-03 00:00:00 +00:00 (1999-03-03 00:00:00.000000 +00:00)
-Datetime printed first : 1999-03-03 03:00:00 -02:00 (1999-03-03 05:00:00.000000 +00:00)
+Datetime printed first : 1999-12-12 12:00:00 -09:00 (1999-12-12 21:00:00.000000 +00:00)
 Datetime printed last  : 2025-12-31 12:57:38 -08:00 (2025-12-31 20:57:38.000000 +00:00)
 Datetime filter -b     : 2026-01-02 00:00:00 +00:00 (2026-01-02 00:00:00.000000 +00:00)
-Channel receive ok     : 25243
+Channel receive ok     : 25345
 Channel receive err    : 0
-Threads spawned        : 683
+Threads spawned        : 691
 Thread spawn errors    : 0
 Temporary files created: 29
 Temporary directory    : /tmp

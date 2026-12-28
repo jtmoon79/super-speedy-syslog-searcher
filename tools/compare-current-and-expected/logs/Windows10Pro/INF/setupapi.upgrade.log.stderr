@@ -33,9 +33,9 @@ File: ./logs/Windows10Pro/INF/setupapi.upgrade.log
     storage: LineReader::find_line() lines                       : hit   3, miss 256,  1.2%
     caching: LineReader::find_line() LRU cache                   : hit   9, miss 130,  6.5%, put 129
     copying: SyslineReader::get_boxptrs()                        : sgl 580, dbl   28, mult   0
-    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   6,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   2,  0.0%, put   1
-    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   6,  0.0%, put   5
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss   7,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   0, miss   3,  0.0%, put   1
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss   7,  0.0%, put   5
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   5, miss 132,  3.6%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit  30, miss  25, 54.5%, largest skipped 29

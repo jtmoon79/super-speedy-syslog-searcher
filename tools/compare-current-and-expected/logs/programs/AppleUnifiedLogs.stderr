@@ -371,16 +371,16 @@ File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logdata.stat
     Sysline longest: 2058 (bytes)
     Syslines high : 1
     Datetime first: 2026-12-03 08:15:27 -08:00 (2026-12-03 16:15:27.000000 +00:00)
-    Datetime last : 2026-12-03 08:15:48 -08:00 (2026-12-03 16:15:48.000000 +00:00)
+    Datetime last : 2026-12-03 08:15:27 -08:00 (2026-12-03 16:15:27.000000 +00:00)
     out of order  : 0
   Parsers:
   Processing stores:
     storage: LineReader::find_line() lines                       : hit    1, miss   60,  1.6%
     caching: LineReader::find_line() LRU cache                   : hit    8, miss   31, 20.5%, put   30
     copying: SyslineReader::get_boxptrs()                        : sgl 1038, dbl     8, mult    0
-    storage: SyslineReader::find_sysline() syslines              : hit    0, miss    2,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss    2,  0.0%, put    1
-    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss    2,  0.0%, put    1
+    storage: SyslineReader::find_sysline() syslines              : hit    0, miss    4,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss    4,  0.0%, put    1
+    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss    4,  0.0%, put    1
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit    1, miss   36,  2.7%, put    0
     optimize:SyslineReader::ezcheck12                            : hit    0, miss    0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   63, miss   55, 53.4%, largest skipped 27
@@ -449,16 +449,16 @@ File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logdata.stat
     Sysline longest: 455 (bytes)
     Syslines high : 1
     Datetime first: 2026-12-01 05:05:38 -08:00 (2026-12-01 13:05:38.000000 +00:00)
-    Datetime last : 2026-12-01 05:07:13 -08:00 (2026-12-01 13:07:13.000000 +00:00)
+    Datetime last : 2026-12-01 05:05:38 -08:00 (2026-12-01 13:05:38.000000 +00:00)
     out of order  : 0
   Parsers:
   Processing stores:
     storage: LineReader::find_line() lines                       : hit   15, miss   30, 33.3%
     caching: LineReader::find_line() LRU cache                   : hit    2, miss   30,  6.2%, put   29
     copying: SyslineReader::get_boxptrs()                        : sgl 2276, dbl     1, mult    0
-    storage: SyslineReader::find_sysline() syslines              : hit    0, miss    2,  0.0%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss    2,  0.0%, put    1
-    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss    2,  0.0%, put    1
+    storage: SyslineReader::find_sysline() syslines              : hit    0, miss    3,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit    0, miss    3,  0.0%, put    1
+    caching: SyslineReader::find_sysline() LRU cache             : hit    0, miss    3,  0.0%, put    1
     caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit    1, miss   29,  3.3%, put    0
     optimize:SyslineReader::ezcheck12                            : hit    0, miss    0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   94, miss  171, 35.5%, largest skipped 37

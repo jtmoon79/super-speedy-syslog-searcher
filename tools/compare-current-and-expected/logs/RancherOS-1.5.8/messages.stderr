@@ -31,13 +31,13 @@ File: ./logs/RancherOS-1.5.8/messages
   Parsers:
       datetime format missing year; estimated year of last sysline 2022
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 230, miss 470, 32.9%
-    caching: LineReader::find_line() LRU cache                   : hit   4, miss 466,  0.9%, put 465
+    storage: LineReader::find_line() lines                       : hit   0, miss 470,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit   4, miss 236,  1.7%, put 235
     copying: SyslineReader::get_boxptrs()                        : sgl 242, dbl   22, mult   0
     storage: SyslineReader::find_sysline() syslines              : hit 230, miss 232, 49.8%
     caching: SyslineReader::find_sysline() syslines_by_range_map : hit   1, miss 232,  0.4%, put 231
     caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss 463,  0.0%, put 462
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 230, miss 238, 49.1%, put   0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   0, miss 238,  0.0%, put   0
     optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheckd2                            : hit   0, miss 235,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit   0, miss  29,  0.0%, largest skipped 0

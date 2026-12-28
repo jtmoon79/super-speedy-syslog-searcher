@@ -6,42 +6,40 @@ File: ./logs/other/tests/dtf9d-54-12x3-closeyearend-leapday.log
     FileType      : TEXT UTF8/ASCII (text log)
     LogMessageType: text log lines
   Printed:
-    Bytes         : 1766
-    Flushes       : 16
-    Lines         : 16
-    Syslines      : 16
-    Datetime First: 1999-03-03 03:00:00 -02:00 (1999-03-03 05:00:00.000000 +00:00)
-    Datetime Last : 2000-01-01 16:00:00 -02:00 (2000-01-01 18:00:00.000000 +00:00)
+    Bytes         : 0
+    Flushes       : 0
+    Lines         : 0
+    Syslines      : 0
   Processed:
     File size     : 1197 (0x4AD) (bytes)
-    bytes         : 941 (0x3AD)
+    bytes         : 1197 (0x4AD)
     bytes total   : 1197 (0x4AD)
     Block size    : 256 (0x100)
-    Blocks        : 4
+    Blocks        : 5
     Blocks total  : 5 (1280 bytes)
-    Lines         : 23
+    Lines         : 54
     Line longest  : 23 (bytes)
-    Line parts    : 25
-    Syslines      : 22
+    Line parts    : 57
+    Syslines      : 112
     Sysline longest: 23 (bytes)
-    Syslines high : 20
-    Datetime first: 1972-01-01 00:00:00 -02:00 (1972-01-01 02:00:00.000000 +00:00)
-    Datetime last : 2000-01-01 16:00:00 -02:00 (2000-01-01 18:00:00.000000 +00:00)
+    Syslines high : 54
+    Datetime first: 1995-12-31 23:00:00 -02:00 (1996-01-01 01:00:00.000000 +00:00)
+    Datetime last : 1999-01-01 16:00:00 -02:00 (1999-01-01 18:00:00.000000 +00:00)
     out of order  : 0
   Parsers:
-      datetime format missing year; estimated year of last sysline 2000
+      datetime format missing year; estimated year of last sysline 1999
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 18, miss 45, 28.6%
-    caching: LineReader::find_line() LRU cache                   : hit  3, miss 41,  6.8%, put 41
-    copying: SyslineReader::get_boxptrs()                        : sgl 56, dbl   2, mult  0
-    storage: SyslineReader::find_sysline() syslines              : hit 15, miss 22, 40.5%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  5, miss 22, 18.5%, put 22
-    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 42,  0.0%, put 42
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 16, miss 27, 37.2%, put  0
-    optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
-    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 29,  0.0%, largest skipped 0
-    optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
-    process: regex captures                                      : hit 27, miss 31
+    storage: LineReader::find_line() lines                       : hit   0, miss 159,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit   8, miss 106,  7.0%, put 106
+    copying: SyslineReader::get_boxptrs()                        : sgl 138, dbl    6, mult   0
+    storage: SyslineReader::find_sysline() syslines              : hit   0, miss 112,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit   8, miss 112,  6.7%, put 112
+    caching: SyslineReader::find_sysline() LRU cache             : hit   0, miss 120,  0.0%, put 120
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit   0, miss 113,  0.0%, put   0
+    optimize:SyslineReader::ezcheck12                            : hit   0, miss   0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit   0, miss 115,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit   0, miss  29,  0.0%, largest skipped 0
+    process: regex captures                                      : hit 113, miss  31
   Processing Drops:
 
 Program summary:
@@ -49,11 +47,11 @@ Program summary:
 Paths considered       : 1
 Paths not processed    : 0
 Files processed        : 1
-Files printed          : 1
-Printed bytes          : 1830
-Printed flushes        : 32
-Printed Lines          : 16
-Printed Syslines       : 16
+Files printed          : 0
+Printed bytes          : 0
+Printed flushes        : 0
+Printed Lines          : 0
+Printed Syslines       : 0
 Printed ASL events     : 0
 Printed ETL events     : 0
 Printed EVTX events    : 0
@@ -83,17 +81,17 @@ Managed files max adjus: 200
 Managed request open   : 1
 Managed request read   : 0
 Managed write calls    : 0
-Managed seek calls     : 4
+Managed seek calls     : 5
 Managed metadata calls : 1
 Managed open errors    : 0
 Managed evict fails    : 0
 Regex patterns known   : 178
 Regex patterns compiled: 178
 Datetime filter -a     : 1999-03-03 00:00:00 +00:00 (1999-03-03 00:00:00.000000 +00:00)
-Datetime printed first : 1999-03-03 03:00:00 -02:00 (1999-03-03 05:00:00.000000 +00:00)
-Datetime printed last  : 2000-01-01 16:00:00 -02:00 (2000-01-01 18:00:00.000000 +00:00)
+Datetime printed first :
+Datetime printed last  :
 Datetime filter -b     : 2026-01-02 00:00:00 +00:00 (2026-01-02 00:00:00.000000 +00:00)
-Channel receive ok     : 18
+Channel receive ok     : 2
 Channel receive err    : 0
 Threads spawned        : 1
 Thread spawn errors    : 0

@@ -7,11 +7,11 @@ File: ./logs/other/tests/dtf9d-24-12x2-backwards.log
     LogMessageType: text log lines
   Printed:
     Bytes         : 2374
-    Flushes       : 23
+    Flushes       : 24
     Lines         : 24
-    Syslines      : 23
-    Datetime First: 2001-12-12 12:00:00 -09:00 (2001-12-12 21:00:00.000000 +00:00)
-    Datetime Last : 2022-01-01 01:00:00 -09:00 (2022-01-01 10:00:00.000000 +00:00)
+    Syslines      : 24
+    Datetime First: 1999-12-12 12:00:00 -09:00 (1999-12-12 21:00:00.000000 +00:00)
+    Datetime Last : 2021-01-01 01:00:00 -09:00 (2021-01-01 10:00:00.000000 +00:00)
   Processed:
     File size     : 526 (0x20E) (bytes)
     bytes         : 526 (0x20E)
@@ -22,26 +22,26 @@ File: ./logs/other/tests/dtf9d-24-12x2-backwards.log
     Lines         : 24
     Line longest  : 23 (bytes)
     Line parts    : 26
-    Syslines      : 45
-    Sysline longest: 45 (bytes)
-    Syslines high : 23
-    Datetime first: 2001-11-11 11:00:00 -09:00 (2001-11-11 20:00:00.000000 +00:00)
-    Datetime last : 2022-01-01 01:00:00 -09:00 (2022-01-01 10:00:00.000000 +00:00)
+    Syslines      : 48
+    Sysline longest: 23 (bytes)
+    Syslines high : 24
+    Datetime first: 1999-12-12 12:00:00 -09:00 (1999-12-12 21:00:00.000000 +00:00)
+    Datetime last : 2021-01-01 01:00:00 -09:00 (2021-01-01 10:00:00.000000 +00:00)
     out of order  : 0
   Parsers:
-      datetime format missing year; estimated year of last sysline 2022
+      datetime format missing year; estimated year of last sysline 2021
   Processing stores:
-    storage: LineReader::find_line() lines                       : hit 23, miss 49, 31.9%
-    caching: LineReader::find_line() LRU cache                   : hit 45, miss 49, 47.9%, put 49
-    copying: SyslineReader::get_boxptrs()                        : sgl 98, dbl   4, mult  0
-    storage: SyslineReader::find_sysline() syslines              : hit 22, miss 45, 32.8%
-    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 45,  2.2%, put 45
-    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 68,  0.0%, put 68
-    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 22, miss 71, 23.7%, put  0
+    storage: LineReader::find_line() lines                       : hit  0, miss 49,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit 24, miss 26, 48.0%, put 26
+    copying: SyslineReader::get_boxptrs()                        : sgl 77, dbl   3, mult  0
+    storage: SyslineReader::find_sysline() syslines              : hit 23, miss 48, 32.4%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit  1, miss 48,  2.0%, put 48
+    caching: SyslineReader::find_sysline() LRU cache             : hit  0, miss 72,  0.0%, put 72
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit  0, miss 49,  0.0%, put  0
     optimize:SyslineReader::ezcheck12                            : hit  0, miss  0,  0.0%, largest skipped 0
-    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 73,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit  0, miss 51,  0.0%, largest skipped 0
     optimize:SyslineReader::ezcheck12d2                          : hit  0, miss 29,  0.0%, largest skipped 0
-    process: regex captures                                      : hit 67, miss 35
+    process: regex captures                                      : hit 49, miss 31
   Processing Drops:
 
 Program summary:
@@ -50,10 +50,10 @@ Paths considered       : 1
 Paths not processed    : 0
 Files processed        : 1
 Files printed          : 1
-Printed bytes          : 2466
-Printed flushes        : 46
+Printed bytes          : 2470
+Printed flushes        : 48
 Printed Lines          : 24
-Printed Syslines       : 23
+Printed Syslines       : 24
 Printed ASL events     : 0
 Printed ETL events     : 0
 Printed EVTX events    : 0
@@ -62,7 +62,7 @@ Printed Journal events : 0
 Printed ODL events     : 0
 Line Maximum                   : 393209
 Line longest                   : 23
-Sysline longest                : 45
+Sysline longest                : 23
 ETL event largest processed    : 0
 ETL event largest accepted     : 0
 EVTX event largest processed   : 0
@@ -90,10 +90,10 @@ Managed evict fails    : 0
 Regex patterns known   : 178
 Regex patterns compiled: 178
 Datetime filter -a     : 1999-03-03 00:00:00 +00:00 (1999-03-03 00:00:00.000000 +00:00)
-Datetime printed first : 2001-12-12 12:00:00 -09:00 (2001-12-12 21:00:00.000000 +00:00)
-Datetime printed last  : 2022-01-01 01:00:00 -09:00 (2022-01-01 10:00:00.000000 +00:00)
+Datetime printed first : 1999-12-12 12:00:00 -09:00 (1999-12-12 21:00:00.000000 +00:00)
+Datetime printed last  : 2021-01-01 01:00:00 -09:00 (2021-01-01 10:00:00.000000 +00:00)
 Datetime filter -b     : 2026-01-02 00:00:00 +00:00 (2026-01-02 00:00:00.000000 +00:00)
-Channel receive ok     : 25
+Channel receive ok     : 26
 Channel receive err    : 0
 Threads spawned        : 1
 Thread spawn errors    : 0
