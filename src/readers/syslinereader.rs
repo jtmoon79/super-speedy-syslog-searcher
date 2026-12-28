@@ -195,15 +195,11 @@ type SyslineRange = std::ops::Range<FileOffset>;
 /// Use the value to lookup associated [`Syslines`] map.
 type SyslinesRangeMap = RangeMap<FileOffset, FileOffset>;
 
-/// [LRU cache] internally by `SyslineReader`.
-///
-/// [LRU cache]: https://docs.rs/lru/0.7.8/lru/index.html
+/// Stored syslines already have resolved timestamps, independent of later hints.
 type SyslinesLRUCache = LruCache<FileOffset, ResultFindSysline>;
 
-/// [LRU cache] internally by `SyslineReader`.
-///
-/// [LRU cache]: https://docs.rs/lru/0.7.8/lru/index.html
-type LineParsedCache = LruCache<FileOffset, FindDateTimeData>;
+/// Lookahead can parse the next line with a different year hint than its eventual lookup.
+type LineParsedCache = LruCache<(FileOffset, Option<YearHint>), FindDateTimeData>;
 
 /// Append one UTF-8 character to a reusable output buffer.
 #[inline(always)]
@@ -2295,18 +2291,16 @@ impl SyslineReader {
         year_hint: Option<YearHint>,
     ) -> ResultParseDateTime {
         defn!("(…, {:?}, {:?})", charsz, year_hint);
+        let key = (linep.fileoffset_begin(), year_hint);
         if self.parse_datetime_in_line_lru_cache_enabled {
-            match self
-                .parse_datetime_in_line_lru_cache
-                .get(&linep.fileoffset_begin())
-            {
+            match self.parse_datetime_in_line_lru_cache.get(&key) {
                 Some(val) => {
                     summary_stat!(self.parse_datetime_in_line_lru_cache_hit += 1);
                     defx!("return from LRU cache: Ok {val:?}");
                     return ResultParseDateTime::Ok(*val);
                 }
                 _ => {
-                    defo!("line offset {} not found in LRU cache", linep.fileoffset_begin());
+                    defo!("key {:?} not found in LRU cache", key);
                     summary_stat!(self.parse_datetime_in_line_lru_cache_miss += 1);
                 }
             }
@@ -2315,14 +2309,11 @@ impl SyslineReader {
         if self.parse_datetime_in_line_lru_cache_enabled {
             match result {
                 Ok(val) => {
-                    match self
-                        .parse_datetime_in_line_lru_cache
-                        .put(linep.fileoffset_begin(), val)
-                    {
+                    match self.parse_datetime_in_line_lru_cache.put(key, val) {
                         Some(val_prev) => {
                             panic!(
                                 "self.parse_datetime_in_line_lru_cache already had key {:?}, value {:?}; path {:?}",
-                                linep.fileoffset_begin(),
+                                key,
                                 val_prev,
                                 self.path(),
                             );

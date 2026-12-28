@@ -543,6 +543,42 @@ fn assert_parse_datetime_indexes_reused(
     assert_eq!(indexes, &expected);
 }
 
+#[test_case(true; "cached")]
+#[test_case(false; "uncached")]
+fn test_find_sysline_year_lookahead(cache: bool) {
+    let file = create_temp_file("Feb 28 12:00:00 before\nFeb 29 12:00:00 leap day\n");
+    let mut reader = new_SyslineReader(&ntf_fpath(&file), 1024, FO_0);
+    if !cache {
+        reader.LRU_cache_disable();
+    }
+    let ResultFindSysline::Found((offset, _)) = reader.find_sysline_year(0, Some(YearHint::InferFrom(2025))) else {
+        panic!("expected February 28");
+    };
+    let ResultFindSysline::Found((_, leap)) = reader.find_sysline_year(offset, Some(YearHint::Exact(2020))) else {
+        panic!("expected February 29");
+    };
+    assert_eq!(*leap.dt(), ymdhms(&FO_0, 2020, 2, 29, 12, 0, 0));
+
+    let ResultFindSysline::Found((_, stored)) = reader.find_sysline(offset) else {
+        panic!("expected stored February 29");
+    };
+    assert_eq!(stored.dt(), leap.dt());
+}
+
+#[test]
+fn test_parse_datetime_in_line_cached_rollover_cutoff() {
+    let file = create_temp_file("Feb 29 12:00:00 leap day\n");
+    let mut reader = new_SyslineReader(&ntf_fpath(&file), 1024, FO_0);
+    let hint = |hour| Some(YearHint::InferRolloverFrom {
+        year: 2025,
+        after: ymdhms(&FO_0, 2024, 2, 29, hour, 0, 0),
+    });
+    let ResultFindSysline::Found((_, leap)) = reader.find_sysline_year(0, hint(11)) else {
+        panic!("expected February 29 after the cutoff");
+    };
+    assert!(reader.parse_datetime_in_line_cached(&leap.lines[0], reader.charsz(), hint(12)).is_err());
+}
+
 #[test_matrix(0..179, (true, false))] // XXX: keep in sync with DATETIME_PARSE_DATAS_LEN_MAX + 1
 /// test `SyslineReader.parse_datetime_in_line_cached`
 fn test_parse_datetime_in_line_cached(
