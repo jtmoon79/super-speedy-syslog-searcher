@@ -3090,7 +3090,7 @@ pub const DATETIME_PARSE_DATAS: [DateTimeParseInstr; DATETIME_PARSE_DATAS_LEN] =
         ],
         line!(),
     ),
-    #[cfg(any(regex = "32", regex = "ALL"))]
+    #[cfg(any(regex = "32", regex = "ALL", regex = "TEST"))]
     ERE_REGEX_DATETIME!(
         32,
         counter!(DP_KEY),
