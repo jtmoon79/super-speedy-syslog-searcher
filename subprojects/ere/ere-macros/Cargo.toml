@@ -17,8 +17,6 @@ proc-macro = true
 
 [dependencies]
 ere-core = { version = "=0.10.6", path = "../ere-core", package = "super-speedy-syslog-searcher_ere-core" }
-quote.workspace = true
-syn = { workspace = true, features = ["parsing"] }
 
 [features]
 unstable-attr-regex = ["ere-core/unstable-attr-regex"]

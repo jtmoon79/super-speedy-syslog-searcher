@@ -20,12 +20,10 @@ exclude = [
 ]
 
 [dependencies]
-bitvec.workspace = true
 const-str.workspace = true
 # PROJECT VERSION LAST PUBLISHED
 ere = { version = "=0.10.6", path = "../ere", package = "super-speedy-syslog-searcher_ere" }
 ere_automator_procmacro = { version = "=0.10.6", path = "../ere_automator_procmacro", package = "super-speedy-syslog-searcher_ere_automator_procmacro" }
-more-asserts.workspace = true
 si_trace_print.workspace = true
 
 [lib]
