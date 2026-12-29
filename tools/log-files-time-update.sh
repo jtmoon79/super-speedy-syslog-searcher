@@ -25,13 +25,31 @@ declare -a files_nodate=()
 declare -a files_noexist=()
 declare -A files_touchfailed=()
 
-if echo "$(uname -o)" | grep --quiet -Fe 'Darwin'; then
-    echo "Running on MacOS" >&2
-    is_macos=true
+PYTHON=${PYTHON-python3}
+
+tmpt=$(mktemp -p /tmp tmp_XXXXXX)
+
+# does `touch` support typical datetime format from `log-files-time-update.txt`?
+# `touch` on MacOS does not support timezone as numeric offset, see https://ss64.com/mac/touch.html
+touch_support=false
+if touch -c -d '2023-12-15T14:34:48-0800' "${tmpt}" &>/dev/null; then
+    touch_support=true
 else
-    echo "Not running on MacOS" >&2
-    is_macos=false
+    if ! which "${PYTHON}" &>/dev/null; then
+        echo "touch does not support the required datetime format and fallback ${PYTHON} not found" >&2
+        rm "${tmpt}"
+        exit 1
+    fi
 fi
+
+# does `stat` support format `%y` for modification time?
+# `stat` on MacOS does not, see https://ss64.com/mac/stat.html
+stat_support_y=false
+if stat --format='%y' -- "${tmpt}" &>/dev/null; then
+    stat_support_y=true
+fi
+
+rm "${tmpt}"
 
 chmod +x ./tools/setup-repo.sh || true
 ./tools/setup-repo.sh
@@ -63,21 +81,22 @@ while read -r file_date; do
         continue
     fi
     (
-        if ${is_macos}; then
-            # touch on MacOS https://ss64.com/mac/touch.html
-            set -x
-            touch -c -d "${date}" "${file}"
-        else
+        if ${touch_support}; then
             set -x
             touch --no-create --date="${date}" "${file}"
+        else
+            set -x
+            "${PYTHON}" -c "\
+import os, sys, datetime; \
+arg1 = sys.argv[1]; \
+arg2 = sys.argv[2]; \
+ts = datetime.datetime.fromisoformat(arg2).timestamp(); \
+os.utime(arg1, (ts, ts))" "${file}" "${date}"
         fi
     ) || {
         files_touchfailed[${file}]=${date}
         continue
     }
-    # print --full-time so developer can visually verify
-    # XXX: fails on MacOS
-    ls --full-time "${file}"
 done <<< $(cat "${times_listing}")
 
 #
@@ -118,6 +137,7 @@ for file in "${files_nodate[@]}"; do
 done
 
 # are actual files found on the filesystem also listed in the listing?
+# XXX: O(n^2)
 banner=false
 declare -a files_not_listed=()
 while read -r file_actual; do
@@ -136,11 +156,10 @@ while read -r file_actual; do
         echo -e "Files found on filesystem but not found in listing '${times_listing}'\n" >&2
         banner=true
     fi
-    if ${is_macos}; then
-        # stat on MacOS https://ss64.com/mac/stat.html
-        file_time=$(stat -f '%m' "${file_actual}")
-    else
+    if ${stat_support_y}; then
         file_time=$(stat --format='%y' -- "${file_actual}")
+    else
+        file_time=$(stat -f '%m' "${file_actual}")
     fi
     echo -e "\e[1m\e[93m${file_actual}|${file_time}\e[0m" >&2
 done <<< $(find ./logs/ -type f | sort)
