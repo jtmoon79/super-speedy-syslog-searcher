@@ -78,6 +78,12 @@ or archived logs (`.tar`, `.zip`).
   - [Limitations](#limitations)
   - [Antifeatures](#antifeatures)
   - [Feature Comparisons](#feature-comparisons)
+    - [General Features](#general-features)
+    - [Text Log Format; Formal DateTime Supported](#text-log-format-formal-datetime-supported)
+    - [Binary Log Formats Supported](#binary-log-formats-supported)
+    - [Text Logs; Ad-hoc formats](#text-logs-ad-hoc-formats)
+    - [Text Logs; encodings](#text-logs-encodings)
+    - [Archive Formats Supported](#archive-formats-supported)
   - [Performance Comparisons](#performance-comparisons)
   - [Building locally](#building-locally)
   - [Parsing `.journal` files](#parsing-journal-files)
@@ -862,35 +868,36 @@ See the real-world example rationale in the section below,
 ### Features
 
 - Parses:
-  - Ad-hoc log messages using <span id="formal-datetimes">formal datetime formats</span>:
+  - Ad-hoc text log messages using <span id="formal-datetimes">formal datetime formats</span>:
     - [Internet Message Format (RFC 2822)]<br/>e.g. _Wed, 1 Jan 2020 22:00:00 PST message…_
     - [The BSD syslog Protocol (RFC 3164)]<br/>e.g. _\<8\>Jan 1 22:00:00 message…_
     - [Date and Time on the Internet: Timestamps (RFC 3339)]<br/>e.g. _2020-01-01T22:00:00-08:00 message…_
     - [The Syslog Protocol (RFC 5424)]<br/>e.g. _2020-01-01T22:00:00-08:00 message…_
     - [ISO 8601]<br/>e.g. _2020-01-01T22:00:00-08:00 message…_, _20200101T220000-0800 message…_, etc. <sup><a href="#f1">\[1\]</a></sup>
-  - [Red Hat Audit Log] files
-  - [strace] output files with options `-ttt` or `--timestamps`,
-    i.e. Unix epoch plus optional milliseconds, microseconds, or nanoseconds
-  - [dmesg] style logs
-  - [_X.org_] and _lightdm_ style logs
+  - varying text log messages with ad-hoc datetime formats
+    - [Red Hat Audit Log] files
+    - [strace] output files with options `-ttt` or `--timestamps`,
+      i.e. Unix epoch plus optional milliseconds, microseconds, or nanoseconds
+    - [dmesg] style logs
+    - [_X.org_] and _lightdm_ style logs
+    - multi-line log messages
+    - many others...
   - binary user accounting records files
     ([`acct`, `pacct`], [`lastlog`], [`utmp`, `utmpx`])
     from multiple Operating Systems and CPU architectures
-  - binary [Apple System Log] files (`.asl`)
+  - [Apple System Log] files (`.asl`)
   - [Apple Unified Logs] directories or `.logarchive` (AUL)
-  - binary [Windows Event Log] files (`.evtx`)
-  - binary [Windows Event Trace Log] files (`.etl`)
-  - binary [systemd journal] files with printing options matching [`journalctl`]
-  - binary [OneDrive Log] files (`.odl`, `.aodl`, `.odlgz`, `.odlsent`)
-  - many varying text log messages with ad-hoc datetime formats
-  - multi-line log messages
+  - [Windows Event Log] files (`.evtx`)
+  - [Windows Event Trace Log] files (`.etl`)
+  - [systemd journal] files with printing options matching [`journalctl`]
+  - [OneDrive Log] files (`.odl`, `.aodl`, `.odlgz`, `.odlsent`)
 - Inspects `.tar` and `.zip` archive files for parseable log files <sup><a href="#f2">\[2\]</a></sup>
 - Can process `.bz2`, `.gz`, `.lz4`, or `.xz` containing log files.
 - Tested against "in the wild" log files from varying sources
   (see project path [`./logs/`])
 - Prepends datetime and file paths, for easy programmatic parsing or
   visual traversal of varying log messages
-- [Comparable speed as GNU `grep` and `sort`](#performance-comparison)
+- [Comparable speed as GNU `grep` and `sort`](#performance-comparisons)
 
 [`acct`, `pacct`]: https://www.man7.org/linux/man-pages/man5/acct.5.html
 [`lastlog`]: https://man.netbsd.org/lastlog.5
@@ -1021,52 +1028,66 @@ See the latest [release] for pre-compiled binaries.
 
 ### Feature Comparisons
 
-An overview of features of varying log mergers including GNU tools.
-
-- GNU `grep` piped to GNU `sort`
-- _Super Speedy Syslog Searcher_; `s4`
-- [_lnav_](https://github.com/tstack/lnav); `lnav`
-- [_logmerger_](https://github.com/ptmcg/logmerger); `logmerger`
-- [_Toolong_](https://github.com/Textualize/toolong); `tl`
-- [_logdissect_](https://github.com/dogoncouch/logdissect); `logdissect`
-
 |Symbol| |
 |-     |-|
-|✔    |_Yes_  |
-|⬤    |_Most_  |
-|◒    |_Some_ |
-|✗    |_No_   |
-|☐    |_with an accompanying GNU program_ |
+|✔     |_Yes_  |
+|⬤     |_Most_  |
+|◒     |_Some_ |
+|✗     |_No_   |
+|+     |_with an accompanying program_ |
 |!     |_with user input_                 |
 |‼     |_with complex user input_         |
 
----
-
-#### General Features<!-- omit in toc -->
+#### General Features
 
 <div style="font-size: %80">
 
-|Program        |Source|CLI|TUI|Interactive|live tail|merge varying log formats|datetime search range|
-|-              |-     |-  |-  |-          |-        |-                        |-                    |
-|`grep \| sort` |C     |✔  |✗ |✗          |☐ `tail`|✗                        |‼                    |
-|`s4`           |Rust  |✔  |✗ |✗          |✗       |✔                        |✔                    |
-|`lnav`         |C++   |✔  |✔ |✔          |✔       |✔                        |‼                    |
-|`logmerger`    |Python|✔  |✔ |✔          |✗       |‼                        |✔                    |
-|`tl`           |Python|✔  |✔ |✔          |✔       |✗                        |✗                    |
-|`logdissect`   |Python|✔  |✗ |✗          |✗       |✗                        |✗                    |
+|Project                         |Program(s)           |Source              |CLI|TUI|Interactive|live tail|merge varying log formats|datetime search range|
+|-                               |-                    |-                   |-  |-  |-          |-        |-                        |-                    |
+|[_Super Speedy Syslog Searcher_]|`s4`                 |Rust                |✔  |✗ |✗          |✗       |✔                        |✔                    |
+|[GNU coreutils]                 |`grep \| sort`       |C                   |✔  |✗ |✗          |+<br/>`tail`|✗                    |‼                    |
+|[systemd]                       |`journalctl`         |C                   |✔  |✗ |✗          |✔       |✗                        |✔                    |
+|[_tstack/lnav_]                 |`lnav`               |C++                 |✔  |✔ |✔          |✔       |✔                        |‼                    |
+|[_ptmcg/logmerger_]             |`logmerger`          |Python              |✔  |✔ |✔          |✗       |‼                        |✔                    |
+|[_Textualize/toolong_]          |`tl`                 |Python              |✔  |✔ |✔          |✔       |✗                        |✗                    |
+|[_dogoncouch/logdissect_]       |`logdissect`         |Python              |✔  |✗ |✗          |✗       |✗                        |✗                    |
+|[_williballenthin/python-evtx_] |`evtx_dump.py`       |Python              |✔  |✗ |✗          |✗       |✗                        |✗                    |
+|[crate _evtx_]                  |`evtx_dump`          |Rust                |✔  |✗ |✗          |✗       |✗                        |✗                    |
+|[_EvtxECmd_]                    |`EvtxECmd`           |C#/<br/>.NET        |✔  |✗ |✗          |✗       |✗                        |✗                    |
+|[_Windows Commands_]            |`tracerpt.exe`       |C                   |✔  |✗ |✗          |✗       |✗                        |✗                    |
+|[`Get-WinEvent`]                |`Get-WinEvent`       |Powershell/<br/>.NET|✔  |✗ |✗          |✗       |✗                        |!                    |
+|[_ydkhatri/OneDrive_]           |`odl.py`             |Python              |✔  |✗ |✗          |✗       |✗                        |✗                    |
+|[_Beercow/OneDriveExplorer_]    |`OneDriveExplorer`   |Python              |✔  |✗ |✗          |✗       |✗                        |✗                    |
+|[_mandiant/macos-UnifiedLogs_]  |`unifiedlog_iterator`|Rust                |✔  |✗ |✗          |✗       |✗                        |✗                    |
+
+[_Super Speedy Syslog Searcher_]: https://github.com/jtmoon79/super-speedy-syslog-searcher/
+[GNU coreutils]: https://www.gnu.org/software/coreutils/
+[systemd]: https://github.com/systemd/systemd
+[_tstack/lnav_]: https://github.com/tstack/lnav
+[_ptmcg/logmerger_]: https://github.com/ptmcg/logmerger
+[_Textualize/toolong_]: https://github.com/Textualize/toolong
+[_dogoncouch/logdissect_]: https://github.com/dogoncouch/logdissect
+[_williballenthin/python-evtx_]: https://github.com/williballenthin/python-evtx
+[crate _evtx_]: https://crates.io/crates/evtx
+[_EvtxECmd_]: https://github.com/EricZimmerman/evtx
+[_Windows Commands_]: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracerpt
+[`Get-WinEvent`]: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent
+[_ydkhatri/OneDrive_]: https://github.com/ydkhatri/OneDrive/blob/main/odl.py
+[_Beercow/OneDriveExplorer_]: https://github.com/Beercow/OneDriveExplorer
+[_mandiant/macos-UnifiedLogs_]: https://github.com/mandiant/macos-UnifiedLogs
 
 </div>
 
 ---
 
-#### Formal Log DateTime Supported<!-- omit in toc -->
+#### Text Log Format; Formal DateTime Supported
 
 <div style="font-size: %80">
 
 |Program                   |RFC 2822|RFC 3164|RFC 3339|RFC 5424|ISO 8601|
 |-                         |-       |-       |-       |-       |-       |
-|`grep \| sort`            |✗      |‼        |!       |!       |!       |
 |`s4`                      |✔      |✔       |✔       |✔      |✔       |
+|`grep \| sort`            |✗      |‼        |!       |!       |!       |
 |`lnav`                    |‼       |✔       |✔       |✔       |✔      |
 |`logmerger`               |✗      |✗       |!       |!       |◒       |
 |`tl`                      |✗      |✗       |✔       |✔      |✔       |
@@ -1106,32 +1127,39 @@ XXX: I could not get `logdissect.py` to work for any "parser" for any standard R
 
 ---
 
-#### Other Log or File Formats Supported<!-- omit in toc -->
-
-Binary formats supported:
+#### Binary Log Formats Supported
 
 <div style="font-size: %80">
 
 |Program        |journal|`acct`/<br/>`lastlog`/<br/>`utmp`|`.evtx`|`.pcap`/`.pcapng`|`.jsonl`|`.asl`|`.etl`|`.odl`|AUL|
 |-              |-      |-                                |-      |-                |-       |-     |-     |-     |-  |
-|`grep \| sort` |✗      |✗                               |✗      |✗               |✗       |✗    |✗     |✗     |✗   |
-|`s4`           |✔      |✔                               |✔      |[✗](https://github.com/jtmoon79/super-speedy-syslog-searcher/issues/255)|✔ |✔ |✔ |✔ |✔|
-|`lnav`         |✗      |✗                               |✗      |✔               |✗       |✗    |✗     |✗     |✗   |
-|`logmerger`    |✗      |✗                               |✗      |✔               |✗       |✗    |✗     |✗     |✗   |
-|`tl`           |✗      |✗                               |✗      |✗               |✔       |✗    |✗     |✗     |✗   |
+|`s4`           |✔      |✔                                |✔      |[✗](https://github.com/jtmoon79/super-speedy-syslog-searcher/issues/255)|✔|✔|✔|✔|✔|
+|`grep \| sort` |✗      |✗                                |✗      |✗                |✗       |✗     |✗     |✗     |✗   |
+|`journalctl`   |✔      |✗                                |✗      |✗                |✗       |✗     |✗     |✗     |✗   |
+|`lnav`         |✗      |✗                                |✗      |✔                |✗       |✗     |✗     |✗     |✗   |
+|`logmerger`    |✗      |✗                                |✗      |✔                |✗       |✗     |✗     |✗     |✗   |
+|`tl`           |✗      |✗                                |✗      |✗                |✔       |✗     |✗     |✗     |✗   |
+|`evtx_dump.py` |✗      |✗                                |✔      |✗                |✗       |✗     |✗     |✗     |✗   |
+|`evtx_dump`    |✗      |✗                                |✔      |✗                |✗       |✗     |✗     |✗     |✗   |
+|`ExtxECmd`     |✗      |✗                                |✔      |✗                |✗       |✗     |✗     |✗     |✗   |
+|`tracerpt.exe` |✗      |✗                                |✗      |✗                |✗       |✗     |✔     |✗     |✗   |
+|`Get-WinEvent` |✗      |✗                                |✗      |✗                |✗       |✗     |✔     |✗     |✗   |
+|`odl.py`       |✗      |✗                                |✗      |✗                |✗       |✗     |✗     |✔     |✗   |
+|`OneDriveExplorer`|✗   |✗                                |✗      |✗                |✗       |✗     |✗     |✔     |✗   |
+|`unifiedlog_iterator`|✗|✗                                |✗      |✗                |✗       |✗     |✗     |✗     |✔   |
 
 </div>
 
 <br/>
 
-Ad-hoc text formats:
+#### Text Logs; Ad-hoc formats
 
 <div style="font-size: %80">
 
 |Program        |Ad-hoc text formats|Red Hat<br/>Audit Log|strace|Apache<br/>Common<br/>Log Format|dmesg|
 |-              |-                  |-                    |-     |-                               |-    |
-|`grep \| sort` |‼                  |!                    |✔     |‼                               |!    |
 |`s4`           |✔                  |✔                   |✔     |✔                              |✔    |
+|`grep \| sort` |‼                  |!                    |✔     |‼                               |!    |
 |`lnav`         |‼                  |‼                    |‼     |✔                               |✗    |
 |`logmerger`    |‼                  |‼                    |✔     |‼                               |✗    |
 |`tl`           |✗                  |✗                   |✗     |✔                               |✗    |
@@ -1142,14 +1170,14 @@ All programs besides `s4` fail to merge different text log formats.
 
 <br/>
 
-Text encodings:
+#### Text Logs; encodings
 
 <div style="font-size: %80">
 
 |Program        |UTF-8|UTF-16LE|UTF-16LE BOM|UTF-16BE|UTF-16BE BOM|UTF-32LE|UTF-32LE BOM|UTF-32BE|UTF-32BE BOM|
 |-              |-    |-       |-           |-       |-           |-       |-           |-       |-           |
-|`grep \| sort` |✔    |✗       |✗           |✗       |✗           |✗       |✗           |✗       |✗           |
 |`s4`           |✔    |✔       |✔           |✔       |✔           |✔       |✔           |✔       |✔           |
+|`grep \| sort` |✔    |✗       |✗           |✗       |✗           |✗       |✗           |✗       |✗           |
 |`lnav`         |✔    |✗       |✗           |✗       |✗           |✗       |✗           |✗       |✗           |
 |`logmerger`    |✔    |✗       |✗           |✗       |✗           |✗       |✗           |✗       |✗           |
 |`tl`           |✔    |✔       |✔           |✔       |✔           |✔       |✔           |✔       |✔           |
@@ -1158,20 +1186,36 @@ Text encodings:
 
 ---
 
-#### Archive Formats Supported<!-- omit in toc -->
+#### Archive Formats Supported
+
+Archive formats automatically inspected for parseable logs:
 
 <div style="font-size: %80">
 
 |Program        |`.gz`     |`.lz`  |`.lz4`   |`.bz`    |`.bz2`       |`.xz`   |`.tar`|`.zip`|
 |-              |-         |-      |-        |-        |-            |-       |-     |-     |
-|`grep \| sort` |☐ `zgrep`|☐ `lz`|☐ `lz4`  |☐ `bzip`|☐ `bzip2`    |☐ `xz` |✗     |✗     |
-|`s4`           |✔        |[✗](https://github.com/jtmoon79/super-speedy-syslog-searcher/issues/128)|✔|✗|✔|✔|✔|✔|
-|`lnav`         |✔        |✔      |✔        |?        |✔            |✔      |✔     |✔     |
-|`logmerger`    |✔        |✗      |✗        |✗        |✗            |✗      |✗     |✗     |
-|`tl`           |✔        |✗      |✗        |✔        |✔            |✗      |✗     |✗     |
-|`logdissect`   |✔        |✗      |✗        |✗        |✗            |✗      |✗     |✗     |
+|`s4`           |✔         |[✗](https://github.com/jtmoon79/super-speedy-syslog-searcher/issues/128)|✔|✗|✔|✔|✔|✔|
+|`grep \| sort` |+`zgrep`  |+`lz`  |+`lz4`   |+`bzip`  |+`bzip2`     |+`xz`   |✗     |✗     |
+|`journalctl`   |✗         |✗      |✗        |✗        |✗            |✗       |✗     |✗     |
+|`lnav`†        |✔         |✔      |✔        |?        |✔            |✔       |✔     |✔     |
+|`logmerger`    |✔         |✗      |✗        |✗        |✗            |✗       |✗     |✗     |
+|`tl`           |✔         |✗      |✗        |✔        |✔            |✗       |✗     |✗     |
+|`logdissect`   |✔         |✗      |✗        |✗        |✗            |✗       |✗     |✗     |
+|`evtx_dump.py` |✗         |✗      |✗        |✗        |✗            |✗       |✗     |✗     |
+|`evtx_dump`    |✗         |✗      |✗        |✗        |✗            |✗       |✗     |✗     |
+|`ExtxECmd`     |✗         |✗      |✗        |✗        |✗            |✗       |✗     |✗     |
+|`tracerpt.exe` |✗         |✗      |✗        |✗        |✗            |✗       |✗     |✗     |
+|`Get-WinEvent` |✗         |✗      |✗        |✗        |✗            |✗       |✗     |✗     |
+|`odl.py`       |✗         |✗      |✗        |✗        |✗            |✗       |✗     |✗     |
+|`OneDriveExplorer`|✗      |✗      |✗        |✗        |✗            |✗       |✗     |✗     |
 
 </div>
+
+The `.gz`, `.lz`, `.lz4`, `.bz`, `.bz2`, and `.xz` columns refer to individual compressed files.
+The `.tar` and `.zip` columns refer to archives whose members are inspected.
+
+† `lnav` requires a build with [libarchive support](https://docs.lnav.org/en/stable/usage.html)
+to extract archives and load their files.
 
 ---
 
@@ -1337,7 +1381,7 @@ Input: `logs/programs/OneDrive/Local/Microsoft/OneDrive/logs/Personal/SyncEngine
 | s4                     | 0.11.86    | x86_64-msvc-v3       | system    | x86_64-pc-windows-msvc | avx,avx2,<br/>bmi1,bmi2,<br/>cmpxchg16b,f16c,fma,fxsr,<br/>lzcnt,movbe,popcnt,<br/>sse,sse2,sse3,sse4.1,sse4.2,ssse3,<br/>xsave                                             | 3         |      20.50 ± 0.44 |
 | s4                     | 0.11.86    | x86_64-msvc-v4       | system    | x86_64-pc-windows-msvc | avx,avx2,<br/>avx512bw,avx512cd,avx512dq,avx512f,avx512vl,<br/>bmi1,bmi2,<br/>cmpxchg16b,f16c,fma,fxsr,<br/>lzcnt,movbe,popcnt,<br/>sse,sse2,sse3,sse4.1,sse4.2,ssse3,<br/>xsave | 3         |      20.67 ± 0.69 |
 | odl.py                 | 2.0        |                      |           | Python 3.13.14         |                                                                                                                                                    | 2         |     239.34 ± 6.64 |
-| OneDriveExplorer (CLI) | 2026.12.08 |                      |           | standalone             |                                                                                                                                                    |           | 10086.03 ± 227.34 |
+| OneDriveExplorer (CLI) | 2026.12.08 |                      |           | Python 3.13.14         |                                                                                                                                                    |           | 10086.03 ± 227.34 |
 
 </div>
 
