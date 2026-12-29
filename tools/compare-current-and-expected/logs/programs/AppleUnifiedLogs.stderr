@@ -521,7 +521,6 @@ Printed FixedStruct    : 0
 Printed Journal events : 0
 Printed ODL events     : 0
 Printed AUL events     : 0
-AUL events out of order: 0
 Line Maximum                   : 393209
 Line longest                   : 164
 Sysline longest                : 2058
@@ -535,6 +534,7 @@ ODL event largest processed    : 0
 ODL event largest accepted     : 0
 Syslines out of order          : 8 largest 4s (./logs/programs/AppleUnifiedLogs/log-collect.logarchive/Extra/logd_helper.1.log)
 ASL events out of order        : 0
+AUL events out of order: 0
 ETL events out of order        : 0
 EVTX events out of order       : 0
 FixedStruct out of order       : 0

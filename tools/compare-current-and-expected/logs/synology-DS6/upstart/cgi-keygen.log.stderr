@@ -59,6 +59,7 @@ Printed EVTX events    : 0
 Printed FixedStruct    : 0
 Printed Journal events : 0
 Printed ODL events     : 0
+Printed AUL events     : 0
 Line Maximum                   : 393209
 Line longest                   : 222
 Sysline longest                : 222
@@ -72,6 +73,7 @@ ODL event largest processed    : 0
 ODL event largest accepted     : 0
 Syslines out of order          : 0
 ASL events out of order        : 0
+AUL events out of order: 0
 ETL events out of order        : 0
 EVTX events out of order       : 0
 FixedStruct out of order       : 0
