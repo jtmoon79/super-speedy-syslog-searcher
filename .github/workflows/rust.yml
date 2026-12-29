@@ -389,13 +389,12 @@ jobs:
         with:
           toolchain: ${{ env.MSRV_UPLOAD }}
       - run: cargo install --locked cargo-nextest
-      # XXX: MacOS tools do not support `touch` arguments run in
-      #      `./tools/log-files-time-update.sh`. So skip running `log-files-time-update.sh`
-      #      See https://stackoverflow.com/q/78540977/471376
       - name: nextest (all)
         shell: bash
         run: |
           set -eux
+          chmod +x ./tools/log-files-time-update.sh
+          ./tools/log-files-time-update.sh
           cargo nextest --version
           export S4_BUILD_REGEX=TEST
           export NEXTEST_TEST_THREADS=1
