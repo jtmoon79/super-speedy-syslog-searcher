@@ -27495,7 +27495,6 @@ Printed FixedStruct    : 433
 Printed Journal events : 440
 Printed ODL events     : 1510
 Printed AUL events     : 0
-AUL events out of order: 0
 Line Maximum                   : 393209
 Line longest                   : 6021
 Sysline longest                : 14453
@@ -27509,6 +27508,7 @@ ODL event largest processed    : 6406
 ODL event largest accepted     : 6406
 Syslines out of order          : 81 largest 612d 56m 22s (./logs/RancherOS-1.5.8/boot/respawn.log)
 ASL events out of order        : 0
+AUL events out of order: 0
 ETL events out of order        : 0
 EVTX events out of order       : 3 largest 59m 59s 8.9551ms (./logs/programs/evtx/Microsoft-Windows-Kernel-PnP__Configuration.tar|Microsoft-Windows-Kernel-PnP__Configuration.evtx)
 FixedStruct out of order       : 19 largest 78d 22h 53m 37s (./logs/CentOS7/x86_64/lastlog)
