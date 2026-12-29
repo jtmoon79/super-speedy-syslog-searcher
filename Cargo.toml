@@ -14,7 +14,6 @@ resolver = "3"
 
 [workspace.dependencies]
 build-print = "1.0.1"
-bitvec = "1.1.1"
 const-str = "1.1.0"
 dotenvy = "0.15.7"
 more-asserts = "0.3.1"
@@ -88,7 +87,6 @@ exclude = [
 aes = "0.8.4"
 anyhow = "1.0.104"
 base64 = "0.23.1"
-bitvec.workspace = true
 bstr = { version = "1.14.0", features = ["alloc", "std"] }
 bzip2-rs = "0.1.2"
 cbc = "0.1.2"
@@ -97,7 +95,6 @@ chrono = "0.4.45"
 clap = { version = "4.6.9", features = ["derive", "env"] }
 compact_str = { version = "0.10.0", features = ["zeroize"] }
 const_format = { version = "0.2.37", features = ["assertcp", "rust_1_83"] }
-const-str.workspace = true
 crossbeam-channel = "0.5.17"
 ctrlc = "3.5.4"
 current_platform = "0.2.0"
@@ -117,30 +114,23 @@ macos-unifiedlogs = "=0.7.0"
 memchr = "2.8.3"
 min-max = "0.1.8"
 more-asserts.workspace = true
-mut_static = "5.0.0"
 nix = { version = "0.32.0", features = ["resource"] }
 num-traits = "0.2.19"
 numtoa = "1.0.1"
-pathsearch = "0.2.0"
 phf = { version = "0.14.0", features = ["macros"] }
 rand = { version = "0.10.4", features = ["thread_rng"] }
 rangemap = "1.8.0"
 regex = { version = "1.13.2", default-features = false, features = ["perf", "std", "unicode-case", "unicode-perl"] }
 serde = "1.0.229"
 serde_json = "1.0.154"
-shell-escape = "0.1.5"
 si_trace_print.workspace = true
 sirocco = "0.3.1"
 smallvec = "1.16.3"
-static_assertions = "1.1.0"
 tar = "0.4.46"
 tempfile = "3.27.0"
 termcolor = "1.4.1"
 unicode-width = "0.2.3"
 unroll = "0.1.5"
-utf8_iter = "1.1.0"
-version-compare = "0.2.1"
-walkdir = "2.5.0"
 zeroize = "1.9.2"
 zip = { version = "9.8.1", default-features = false, features = ["bzip2", "chrono", "deflate-flate2", "deflate64", "lzma", "ppmd"] }
 # allocators
