@@ -218,6 +218,7 @@ pub struct SummaryPrinted {
     pub journalentries: Count,
     /// count of native `Odl` events printed
     pub odlentries: Count,
+    /// count of `Aul` printed
     pub aulentries: Count,
     /// last datetime printed
     pub dt_first: DateTimeLOpt,
@@ -1281,6 +1282,7 @@ pub fn print_summary(
     eprintln!("Paths not processed    : {}", map_pathid_results_invalid.len());
     eprintln!("Files processed        : {}", map_pathid_results.len());
     eprintln!("Files printed          : {}", paths_printed_logmessages.len());
+
     eprintln!("Printed bytes          : {}", summaryprinted.bytes);
     eprintln!("Printed flushes        : {}", summaryprinted.flushed);
     eprintln!("Printed Lines          : {}", summaryprinted.lines);
@@ -1291,17 +1293,8 @@ pub fn print_summary(
     eprintln!("Printed FixedStruct    : {}", summaryprinted.fixedstructentries);
     eprintln!("Printed Journal events : {}", summaryprinted.journalentries);
     eprintln!("Printed ODL events     : {}", summaryprinted.odlentries);
-    if map_pathid_filetype.values().any(|ft| matches!(ft, FileType::Aul { .. })) {
-        eprintln!("Printed AUL events     : {}", summaryprinted.aulentries);
-        eprint!("AUL events out of order: ");
-        eprint_display_color_error(&aulreader_out_of_order, aulreader_out_of_order > 0, &color_choice);
-        if let Some((duration, pid)) = aulreader_out_of_order_max {
-            let path = map_pathid_path.get(&pid).unwrap_or(&empty);
-            eprintln!(" largest {} ({})", seconds_to_dhmsm(duration), fpath_to_prependpath(path));
-        } else {
-            eprintln!();
-        }
-    }
+    eprintln!("Printed AUL events     : {}", summaryprinted.aulentries);
+
     eprintln!("Line Maximum                   : {}", LINE_SEARCH_MAX);
     eprintln!("Line longest                   : {}", longest_line);
     eprintln!("Sysline longest                : {}", longest_sysline);
@@ -1328,6 +1321,14 @@ pub fn print_summary(
             eprintln!(" largest {} ({})", seconds_to_dhmsm(duration), fpath_to_prependpath(&fpath)),
         None => eprintln!(),
     };
+    eprint!("AUL events out of order: ");
+    eprint_display_color_error(&aulreader_out_of_order, aulreader_out_of_order > 0, &color_choice);
+    if let Some((duration, pid)) = aulreader_out_of_order_max {
+        let path = map_pathid_path.get(&pid).unwrap_or(&empty);
+        eprintln!(" largest {} ({})", seconds_to_dhmsm(duration), fpath_to_prependpath(path));
+    } else {
+        eprintln!();
+    }
     eprint!("ETL events out of order        : ");
     eprint_display_color_error(&etlreader_out_of_order, etlreader_out_of_order > 0, &color_choice);
     match etlreader_pathid_outofordermax_fpath {
@@ -1387,6 +1388,7 @@ pub fn print_summary(
     eprintln!("Managed evict fails    : {}", summary_filehandlemanager.evict_fails);
     eprintln!("Unmanaged handles high : {}", summary_filehandlemanager.count_unmanaged_hi);
     eprintln!("Unmanaged request open : {}", summary_filehandlemanager.request_open_unmanaged_calls);
+
     eprintln!("Regex patterns known   : {}", DATETIME_PARSE_DATAS_LEN_MAX);
     eprintln!("Regex patterns compiled: {}", DATETIME_PARSE_DATAS_LEN);
 
