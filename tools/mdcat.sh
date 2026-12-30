@@ -19,5 +19,7 @@ if ! command -v mdcat &>/dev/null; then
     fi
 fi
 
-set -x
+if [[ "${MDCAT_TRACE:-}" ]]; then
+    set -x
+fi
 mdcat --full-width "${@}"
