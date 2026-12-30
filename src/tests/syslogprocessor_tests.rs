@@ -10,7 +10,6 @@ use std::sync::LazyLock;
 
 use ::chrono::Datelike;
 use ::const_format::concatcp;
-use ::filetime;
 use ::more_asserts::assert_gt;
 #[allow(unused_imports)]
 use ::si_trace_print::printers::{
@@ -365,10 +364,14 @@ const TIMEZONE_0: FixedOffset = FixedOffset::west_opt(0).unwrap();
 static NTF1S_A: LazyLock<NamedTempFile> = LazyLock::new(|| {
     let ntf = create_temp_file(NTF1S_A_DATA);
     // set the file's modified time to `NTF1S_A_MTIME_UNIXEPOCH`
-    let mtime = filetime::FileTime::from_unix_time(NTF1S_A_MTIME_UNIXEPOCH, 0);
-    match filetime::set_file_mtime(ntf.path(), mtime) {
+    let mtime = std::time::SystemTime::UNIX_EPOCH
+        + std::time::Duration::from_secs(NTF1S_A_MTIME_UNIXEPOCH as u64);
+    match std::fs::set_times(
+        ntf.path(),
+        std::fs::FileTimes::new().set_modified(mtime),
+    ) {
         Ok(_) => {},
-        Err(err) => panic!("Error failed to set_file_mtime({:?}, {:?}) {:?}", ntf.path(), mtime, err),
+        Err(err) => panic!("Error failed to set_times({:?}, {:?}) {:?}", ntf.path(), mtime, err),
     }
 
     ntf
@@ -391,10 +394,14 @@ static NTF1S_A_DATA_LINE0_AFTER: LazyLock<DateTimeLOpt> = LazyLock::new(|| {
 static NTF1S_B: LazyLock<NamedTempFile> = LazyLock::new(|| {
     let ntf = create_temp_file(NTF1S_B_DATA);
     // set the file's modified time to `NTF1S_B_MTIME_UNIXEPOCH`
-    let mtime = filetime::FileTime::from_unix_time(NTF1S_B_MTIME_UNIXEPOCH, 0);
-    match filetime::set_file_mtime(ntf.path(), mtime) {
+    let mtime = std::time::SystemTime::UNIX_EPOCH
+        + std::time::Duration::from_secs(NTF1S_B_MTIME_UNIXEPOCH as u64);
+    match std::fs::set_times(
+        ntf.path(),
+        std::fs::FileTimes::new().set_modified(mtime),
+    ) {
         Ok(_) => {},
-        Err(err) => panic!("Error failed to set_file_mtime({:?}, {:?}) {:?}", ntf.path(), mtime, err),
+        Err(err) => panic!("Error failed to set_times({:?}, {:?}) {:?}", ntf.path(), mtime, err),
     }
 
     ntf
@@ -418,10 +425,14 @@ static NTF1S_B_DATA_LINE0_AFTER: LazyLock<DateTimeLOpt> = LazyLock::new(|| {
 static NTF1S_C: LazyLock<NamedTempFile> = LazyLock::new(|| {
     let ntf = create_temp_file(NTF1S_C_DATA);
     // set the file's modified time to `NTF1S_C_MTIME_UNIXEPOCH`
-    let mtime = filetime::FileTime::from_unix_time(NTF1S_C_MTIME_UNIXEPOCH, 0);
-    match filetime::set_file_mtime(ntf.path(), mtime) {
+    let mtime = std::time::SystemTime::UNIX_EPOCH
+        + std::time::Duration::from_secs(NTF1S_C_MTIME_UNIXEPOCH as u64);
+    match std::fs::set_times(
+        ntf.path(),
+        std::fs::FileTimes::new().set_modified(mtime),
+    ) {
         Ok(_) => {},
-        Err(err) => panic!("Error failed to set_file_mtime({:?}, {:?}) {:?}", ntf.path(), mtime, err),
+        Err(err) => panic!("Error failed to set_times({:?}, {:?}) {:?}", ntf.path(), mtime, err),
     }
 
     ntf
@@ -436,10 +447,14 @@ static NTF1S_C_PATH: LazyLock<FPath> = LazyLock::new(|| ntf_fpath(&NTF1S_C));
 static NTF2S_A: LazyLock<NamedTempFile> = LazyLock::new(|| {
     let ntf = create_temp_file(NTF2S_A_DATA);
     // set the file's modified time to `NTF2S_A_MTIME_UNIXEPOCH`
-    let mtime = filetime::FileTime::from_unix_time(NTF2S_A_MTIME_UNIXEPOCH, 0);
-    match filetime::set_file_mtime(ntf.path(), mtime) {
+    let mtime = std::time::SystemTime::UNIX_EPOCH
+        + std::time::Duration::from_secs(NTF2S_A_MTIME_UNIXEPOCH as u64);
+    match std::fs::set_times(
+        ntf.path(),
+        std::fs::FileTimes::new().set_modified(mtime),
+    ) {
         Ok(_) => {},
-        Err(err) => panic!("Error failed to set_file_mtime({:?}, {:?}) {:?}", ntf.path(), mtime, err),
+        Err(err) => panic!("Error failed to set_times({:?}, {:?}) {:?}", ntf.path(), mtime, err),
     }
 
     ntf
@@ -502,10 +517,14 @@ static NTF5_LINE2_DATETIME: LazyLock<DateTimeL> = LazyLock::new(|| {
 static NTF5: LazyLock<NamedTempFile> = LazyLock::new(|| {
     let ntf = create_temp_file(NTF5_DATA);
     // set the file's modified time to `NTF5_MTIME_UNIXEPOCH`
-    let mtime = filetime::FileTime::from_unix_time(NTF5_MTIME_UNIXEPOCH, 0);
-    match filetime::set_file_mtime(ntf.path(), mtime) {
+    let mtime = std::time::SystemTime::UNIX_EPOCH
+        + std::time::Duration::from_secs(NTF5_MTIME_UNIXEPOCH as u64);
+    match std::fs::set_times(
+        ntf.path(),
+        std::fs::FileTimes::new().set_modified(mtime),
+    ) {
         Ok(_) => {},
-        Err(err) => panic!("Error failed to set_file_mtime({:?}, {:?}) {:?}", ntf.path(), mtime, err),
+        Err(err) => panic!("Error failed to set_times({:?}, {:?}) {:?}", ntf.path(), mtime, err),
     }
 
     ntf
@@ -520,10 +539,14 @@ static NTF5_PATH: LazyLock<FPath> = LazyLock::new(|| ntf_fpath(&NTF5));
 static NTF5X4: LazyLock<NamedTempFile> = LazyLock::new(|| {
     let ntf = create_temp_file(NTF5X4_DATA);
     // set the file's modified time to `NTF5X4_MTIME_UNIXEPOCH`
-    let mtime = filetime::FileTime::from_unix_time(NTF5X4_MTIME_UNIXEPOCH, 0);
-    match filetime::set_file_mtime(ntf.path(), mtime) {
+    let mtime = std::time::SystemTime::UNIX_EPOCH
+        + std::time::Duration::from_secs(NTF5X4_MTIME_UNIXEPOCH as u64);
+    match std::fs::set_times(
+        ntf.path(),
+        std::fs::FileTimes::new().set_modified(mtime),
+    ) {
         Ok(_) => {},
-        Err(err) => panic!("Error failed to set_file_mtime({:?}, {:?}) {:?}", ntf.path(), mtime, err),
+        Err(err) => panic!("Error failed to set_times({:?}, {:?}) {:?}", ntf.path(), mtime, err),
     }
 
     ntf
@@ -801,8 +824,12 @@ fn test_process_missing_year_out_of_order_max_uses_final_syslines(
     let suffix = String::from(".log");
     let ntf = create_temp_file_with_suffix(data, &suffix);
     let mtime_seconds: u64 = ymdhms0(mtime_year, 12, 31, 23, 59, 59).timestamp() as u64;
-    let mtime: filetime::FileTime = filetime::FileTime::from_unix_time(mtime_seconds as i64, 0);
-    filetime::set_file_mtime(ntf.path(), mtime).unwrap();
+    let mtime = std::time::SystemTime::UNIX_EPOCH
+        + std::time::Duration::from_secs(mtime_seconds);
+    std::fs::set_times(
+        ntf.path(),
+        std::fs::FileTimes::new().set_modified(mtime),
+    ).unwrap();
     let fpath = ntf_fpath(&ntf);
     let mut slp = new_SyslogProcessor(&fpath, SZ);
 
@@ -1318,8 +1345,11 @@ fn test_process_stages_0to5(
 #[test]
 fn test_process_stage2_after_does_not_hide_leap_day() {
     let ntf = create_temp_file(NTF5_DATA);
-    let mtime = filetime::FileTime::from_system_time(ymdhms0(2025, 5, 6, 0, 0, 0).into());
-    filetime::set_file_mtime(ntf.path(), mtime).unwrap();
+    let mtime: std::time::SystemTime = ymdhms0(2025, 5, 6, 0, 0, 0).into();
+    std::fs::set_times(
+        ntf.path(),
+        std::fs::FileTimes::new().set_modified(mtime),
+    ).unwrap();
     let after = Some(ymdhms0(2025, 4, 1, 0, 0, 0));
     let mut slp = new_SyslogProcessor_with_filters(&ntf_fpath(&ntf), 0xFFFF, after, None);
     assert_eq!(slp.process_stage0_valid_file_check(), FILEOK);
