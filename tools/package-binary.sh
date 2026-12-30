@@ -43,6 +43,11 @@ if [[ ! -f "${s4_file}" ]]; then
     exit 1
 fi
 
+if ! command -v zip &>/dev/null; then
+    echo "ERROR: zip command not found" >&2
+    exit 1
+fi
+
 EXT=''
 if [[ "${s4_file}" =~ .*\.exe ]]; then
     EXT='.exe'
