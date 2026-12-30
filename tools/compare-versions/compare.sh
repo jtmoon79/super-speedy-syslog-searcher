@@ -243,4 +243,4 @@ cat "${mddraft}" | column -t -s '|' -o '|' > "${mdfinal}"
 
 (set -x; cat "${mdfinal}")
 
-./tools/glow.sh --width=${COLUMNS} --preserve-new-lines "${mdfinal}"
+./tools/mdcat.sh "${mdfinal}"

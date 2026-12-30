@@ -91,7 +91,7 @@ column -t -s '|' -o ' | ' "$tmpf" > "${DIROUT}/benchmark.md"
 rm -f "$tmpf"
 
 # pretty print
-./tools/glow.sh "${DIROUT}/benchmark.md"
+./tools/mdcat.sh "${DIROUT}/benchmark.md"
 
 set -x
 ./tools/mdtohtml.sh "${DIROUT}/benchmark.md"
