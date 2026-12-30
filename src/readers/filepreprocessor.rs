@@ -1743,7 +1743,7 @@ fn process_path_tar_impl(
     let entry_iter: tar::Entries<File> = match archive.entries() {
         Ok(val) => val,
         Err(err) => {
-            defx!("return FileErr; {:?}", err);
+            defx!("archive.entries() Err; {:?}; return FileErr", err);
             let err_string = error_to_string(&err, path);
             return vec![ProcessPathResult::FileErr(path.clone(), err_string)];
         }
@@ -1753,7 +1753,7 @@ fn process_path_tar_impl(
         let entry: tar::Entry<File> = match entry_res {
             Ok(val) => val,
             Err(err) => {
-                defo!("entry Err {:?}; skip", err);
+                defo!("entry_iter.enumerate() Err {:?}; continue", err);
                 let err_string = error_to_string(&err, path);
                 results.push(ProcessPathResult::FileErr(path.clone(), err_string));
                 continue;
@@ -1764,14 +1764,14 @@ fn process_path_tar_impl(
         let etype: tar::EntryType = header.entry_type();
         // TODO: handle tar types `symlink` and `long_link`, currently they are ignored
         if !etype.is_file() {
-            defo!("entry.header().entry_type() {:?}; skip", etype);
+            defo!("entry.header().entry_type() {:?}; continue", etype);
             continue;
         }
         defo!("entry.header().entry_type() {:?}", etype);
         let subpath: Cow<Path> = match entry.path() {
             Ok(val) => val,
             Err(err) => {
-                defo!("entry.path() Err {:?}; skip", err);
+                defo!("entry.path() Err {:?}; continue", err);
                 let err_string = error_to_string(&err, path);
                 results.push(ProcessPathResult::FileErr(path.clone(), err_string));
                 continue;
@@ -1783,7 +1783,7 @@ fn process_path_tar_impl(
         }
         let unparseable_are_text = unparseable_are_text || selector == Some(name.as_ref());
         if entry.size() == 0 {
-            defo!("entry.size() is 0; skip");
+            defo!("entry.size() is 0; continue");
             let subfpath: FPath = path.clone()
                 + &String::from(SUBPATH_SEP)
                 + subpath
