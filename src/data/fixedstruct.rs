@@ -49,16 +49,15 @@ use numtoa::NumToA; // adds `numtoa` method to numbers
 
 #[doc(hidden)]
 use crate::common::{
-    max2,
-    max16,
-    min2,
-    min16,
     FileOffset,
     FileSz,
     FileTypeFixedStruct,
     NLu8,
+    max_usize,
+    min_usize,
 };
 use crate::data::datetime::{
+    DateTime,
     DateTimeL,
     FixedOffset,
     LocalResult,
@@ -76,6 +75,7 @@ use crate::{
     de_err,
     de_wrn,
     debug_panic,
+    e_err,
 };
 
 /// size of the `[u8]` buffer used for `numtoa` conversions
@@ -104,6 +104,7 @@ macro_rules! buffer_to_timeval {
             $tv_sec = match time_val.tv_sec.try_into() {
                 Ok(val) => val,
                 Err(_) => {
+                    defx!("return None; tv_sec overflow: {:?}", _tv_sec);
                     debug_panic!("tv_sec overflow: {:?}", _tv_sec);
                     return None;
                 }
@@ -134,6 +135,7 @@ macro_rules! buffer_to_time_t {
             $tv_sec = match ll_time.try_into() {
                 Ok(val) => val,
                 Err(_) => {
+                    defx!("return None; tv_sec overflow from ll_time {:?}", ll_time);
                     debug_panic!("tv_sec overflow from ll_time {:?}", ll_time);
                     return None;
                 }
@@ -145,31 +147,25 @@ macro_rules! buffer_to_time_t {
 
 /// Helper to [`FixedStructType::tv_pair_from_buffer`] for disk formats
 /// whose timestamp has an explicit byte order.
-macro_rules! buffer_to_decoded_time {
-    ($decode:path, $time_sz:expr, $buffer:ident, $tv_sec:ident, $tv_usec:ident) => {{
-        tv_pair_type($tv_sec, $tv_usec) = buffer_to_decoded_time!($decode, $time_sz, $buffer);
-    }};
-    ($decode:path, $time_sz:expr, $buffer:ident, $tv_sec:ident) => {{
-        $tv_sec = buffer_to_decoded_time!($decode, $time_sz, $buffer);
-    }};
-    ($decode:path, $time_sz:expr, $buffer:ident) => {{
-        let size: usize = $time_sz;
-        defo!("size {:?}", size);
-        let Some(time_bytes) = $buffer.get(..size).and_then(|bytes| bytes.try_into().ok()) else {
-            defo!("could not read a {}-byte timestamp from {} bytes", size, $buffer.len());
-            return None;
-        };
-        $decode(time_bytes)
-    }};
+fn decode_time_bytes<const N: usize, T>(
+    buffer: &[u8],
+    decode: fn([u8; N]) -> T,
+) -> Option<T> {
+    defo!("size {:?}", N);
+    debug_assert_eq!(buffer.len(), N);
+    match buffer.try_into() {
+        Ok(bytes) => Some(decode(bytes)),
+        Err(_) => {
+            e_err!("expected a {}-byte timestamp, got {} bytes", N, buffer.len());
+            None
+        }
+    }
 }
 
 /// Helper to [`FixedStructType::tv_pair_from_buffer`].
 /// Debug print the `DateTimeL` conversion of a `tv_pair`.
 macro_rules! defo_tv_pair {
     ($tv_sec:ident, $tv_usec:ident) => {{
-        defo_tv_pair!($tv_sec, $tv_usec, panic_on_error = true);
-    }};
-    ($tv_sec:ident, $tv_usec:ident, panic_on_error = $panic_on_error:expr) => {{
         {
             #[cfg(any(debug_assertions, test))]
             {
@@ -181,9 +177,7 @@ macro_rules! defo_tv_pair {
                     }
                     Err(err) => {
                         de_err!("{:?}", err);
-                        if $panic_on_error {
-                            panic!("convert_tvpair_to_datetime({:?}) returned an error; {}", tv_pair, err);
-                        }
+                        panic!("convert_tvpair_to_datetime({:?}) returned an error; {}", tv_pair, err);
                     }
                 }
             }
@@ -201,10 +195,13 @@ macro_rules! defo_tv_pair {
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
 pub enum FixedStructType {
 
-    // FreeBSD x86_64 (amd64), x86_32 (i686)
+    // FreeBSD (architecture-independent)
 
-    /// corresponds to [`freebsd_x8664::futx`]
+    /// corresponds to [`freebsd::futx`]
+    #[allow(non_camel_case_types)]
     Fs_Freebsd_Futx,
+
+    // FreeBSD x86_64 (amd64), x86_32 (i686)
 
     /// corresponds to [`freebsd_x8664::utmpx`]
     #[allow(non_camel_case_types)]
@@ -274,10 +271,13 @@ pub enum FixedStructType {
     #[allow(non_camel_case_types)]
     Fs_Netbsd_x8664_Utmpx,
 
-    // OpenBSD x86_32, x86_64
+    // OpenBSD x86_64 (amd64)
 
-    /// corresponds to [`openbsd_x86::badlogin`]
+    /// corresponds to [`openbsd_x8664::badlogin`]
+    #[allow(non_camel_case_types)]
     Fs_Openbsd_x8664_Badlogin,
+
+    // OpenBSD x86_32, x86_64
 
     /// corresponds to [`openbsd_x86::lastlog`]
     #[allow(non_camel_case_types)]
@@ -292,7 +292,7 @@ impl FixedStructType {
     /// return the associated `FixedStructType`'s `SZ` value (size in bytes).
     pub const fn size(&self) -> usize {
         match self {
-            FixedStructType::Fs_Freebsd_Futx => freebsd_x8664::FUTX_SZ,
+            FixedStructType::Fs_Freebsd_Futx => freebsd::FUTX_SZ,
             FixedStructType::Fs_Freebsd_x8664_Utmpx => freebsd_x8664::UTMPX_SZ,
             FixedStructType::Fs_Linux_Arm64Aarch64_Lastlog => linux_arm64aarch64::LASTLOG_SZ,
             FixedStructType::Fs_Linux_Arm64Aarch64_Utmpx => linux_arm64aarch64::UTMPX_SZ,
@@ -307,7 +307,7 @@ impl FixedStructType {
             FixedStructType::Fs_Netbsd_x8664_Lastlogx => netbsd_x8664::LASTLOGX_SZ,
             FixedStructType::Fs_Netbsd_x8664_Utmp => netbsd_x8664::UTMP_SZ,
             FixedStructType::Fs_Netbsd_x8664_Utmpx => netbsd_x8664::UTMPX_SZ,
-            FixedStructType::Fs_Openbsd_x8664_Badlogin => openbsd_x86::BADLOGIN_SZ,
+            FixedStructType::Fs_Openbsd_x8664_Badlogin => openbsd_x8664::BADLOGIN_SZ,
             FixedStructType::Fs_Openbsd_x86_Lastlog => openbsd_x86::LASTLOG_SZ,
             FixedStructType::Fs_Openbsd_x86_Utmp => openbsd_x86::UTMP_SZ,
         }
@@ -317,7 +317,7 @@ impl FixedStructType {
     /// ***v***alue field
     pub const fn offset_tv(&self) -> usize {
         match self {
-            FixedStructType::Fs_Freebsd_Futx => freebsd_x8664::FUTX_TIMEVALUE_OFFSET,
+            FixedStructType::Fs_Freebsd_Futx => freebsd::FUTX_TIMEVALUE_OFFSET,
             FixedStructType::Fs_Freebsd_x8664_Utmpx => freebsd_x8664::UTMPX_TIMEVALUE_OFFSET,
             FixedStructType::Fs_Linux_Arm64Aarch64_Lastlog => linux_arm64aarch64::LASTLOG_TIMEVALUE_OFFSET,
             FixedStructType::Fs_Linux_Arm64Aarch64_Utmpx => linux_arm64aarch64::UTMPX_TIMEVALUE_OFFSET,
@@ -332,7 +332,7 @@ impl FixedStructType {
             FixedStructType::Fs_Netbsd_x8664_Lastlogx => netbsd_x8664::LASTLOGX_TIMEVALUE_OFFSET,
             FixedStructType::Fs_Netbsd_x8664_Utmp => netbsd_x8664::UTMP_TIMEVALUE_OFFSET,
             FixedStructType::Fs_Netbsd_x8664_Utmpx => netbsd_x8664::UTMPX_TIMEVALUE_OFFSET,
-            FixedStructType::Fs_Openbsd_x8664_Badlogin => openbsd_x86::BADLOGIN_TIMEVALUE_OFFSET,
+            FixedStructType::Fs_Openbsd_x8664_Badlogin => openbsd_x8664::BADLOGIN_TIMEVALUE_OFFSET,
             FixedStructType::Fs_Openbsd_x86_Lastlog => openbsd_x86::LASTLOG_TIMEVALUE_OFFSET,
             FixedStructType::Fs_Openbsd_x86_Utmp => openbsd_x86::UTMP_TIMEVALUE_OFFSET,
         }
@@ -342,7 +342,7 @@ impl FixedStructType {
     /// ***t***ime ***v***alue in bytes
     pub const fn size_tv(&self) -> usize {
         match self {
-            FixedStructType::Fs_Freebsd_Futx => freebsd_x8664::FUTX_TIMEVALUE_SZ,
+            FixedStructType::Fs_Freebsd_Futx => freebsd::FUTX_TIMEVALUE_SZ,
             FixedStructType::Fs_Freebsd_x8664_Utmpx => freebsd_x8664::UTMPX_TIMEVALUE_SZ,
             FixedStructType::Fs_Linux_Arm64Aarch64_Lastlog => linux_arm64aarch64::LASTLOG_TIMEVALUE_SZ,
             FixedStructType::Fs_Linux_Arm64Aarch64_Utmpx => linux_arm64aarch64::UTMPX_TIMEVALUE_SZ,
@@ -357,106 +357,110 @@ impl FixedStructType {
             FixedStructType::Fs_Netbsd_x8664_Lastlogx => netbsd_x8664::LASTLOGX_TIMEVALUE_SZ,
             FixedStructType::Fs_Netbsd_x8664_Utmp => netbsd_x8664::UTMP_TIMEVALUE_SZ,
             FixedStructType::Fs_Netbsd_x8664_Utmpx => netbsd_x8664::UTMPX_TIMEVALUE_SZ,
-            FixedStructType::Fs_Openbsd_x8664_Badlogin => openbsd_x86::BADLOGIN_TIMEVALUE_SZ,
+            FixedStructType::Fs_Openbsd_x8664_Badlogin => openbsd_x8664::BADLOGIN_TIMEVALUE_SZ,
             FixedStructType::Fs_Openbsd_x86_Lastlog => openbsd_x86::LASTLOG_TIMEVALUE_SZ,
             FixedStructType::Fs_Openbsd_x86_Utmp => openbsd_x86::UTMP_TIMEVALUE_SZ,
         }
     }
 
-    /// the datetime field as a pair of seconds and microseconds taken from
-    /// raw bytes
+    /// Decode exactly [`Self::size_tv`] bytes as seconds and microseconds.
+    /// Returns `None` if the decoded timestamp cannot be represented as a [`DateTimeL`].
+    /// A length mismatch panics when debug assertions are enabled, and returns `None` otherwise.
     pub fn tv_pair_from_buffer(&self, buffer: &[u8]) -> Option<tv_pair_type> {
         defn!("type {:?}", self);
+        let size = self.size_tv();
+        debug_assert_eq!(buffer.len(), size);
+        if buffer.len() != size {
+            e_err!("expected a {}-byte timestamp for {:?}, got {} bytes", size, self, buffer.len());
+            defx!("return None; invalid timestamp length");
+            return None;
+        }
         let tv_sec: tv_sec_type;
         let tv_usec: tv_usec_type;
-        let size = self.size_tv();
         match self {
             FixedStructType::Fs_Freebsd_Futx => {
-                buffer_to_decoded_time!(freebsd_x8664::futx::decode_time, size, buffer, tv_sec, tv_usec);
-                defo_tv_pair!(tv_sec, tv_usec, panic_on_error = false);
+                tv_pair_type(tv_sec, tv_usec) = match decode_time_bytes(buffer, freebsd::futx::decode_time) {
+                    Some(pair) => pair,
+                    None => {
+                        defx!("invalid futx timestamp length");
+                        return None;
+                    }
+                };
             }
             FixedStructType::Fs_Freebsd_x8664_Utmpx => {
                 buffer_to_timeval!(freebsd_x8664::timeval, size, buffer, tv_sec, tv_usec);
-                defo_tv_pair!(tv_sec, tv_usec);
             }
             FixedStructType::Fs_Linux_Arm64Aarch64_Lastlog => {
                 buffer_to_time_t!(linux_arm64aarch64::ll_time_t, size, buffer, tv_sec);
                 tv_usec = 0;
-                defo_tv_pair!(tv_sec, tv_usec);
             }
             FixedStructType::Fs_Linux_Arm64Aarch64_Utmpx => {
                 buffer_to_timeval!(linux_arm64aarch64::timeval, size, buffer, tv_sec, tv_usec);
-                defo_tv_pair!(tv_sec, tv_usec);
             }
             FixedStructType::Fs_Linux_x86_Acct => {
                 buffer_to_time_t!(linux_x86::b_time_t, size, buffer, tv_sec);
                 tv_usec = 0;
-                defo_tv_pair!(tv_sec, tv_usec);
             }
             FixedStructType::Fs_Linux_x86_Acct_v3 => {
                 buffer_to_time_t!(linux_x86::b_time_t, size, buffer, tv_sec);
                 tv_usec = 0;
-                defo_tv_pair!(tv_sec, tv_usec);
             }
             FixedStructType::Fs_Linux_x86_Lastlog => {
                 buffer_to_time_t!(linux_x86::ll_time_t, size, buffer, tv_sec);
                 tv_usec = 0;
-                defo_tv_pair!(tv_sec, tv_usec);
             }
             FixedStructType::Fs_Linux_x86_Utmpx => {
                 buffer_to_timeval!(linux_x86::__timeval, size, buffer, tv_sec, tv_usec);
-                defo_tv_pair!(tv_sec, tv_usec);
             }
             FixedStructType::Fs_Netbsd_x8632_Acct => {
                 buffer_to_time_t!(netbsd_x8632::time_t, size, buffer, tv_sec);
                 tv_usec = 0;
-                defo_tv_pair!(tv_sec, tv_usec);
             }
             FixedStructType::Fs_Netbsd_x8632_Lastlogx => {
                 buffer_to_timeval!(netbsd_x8632::timeval, size, buffer, tv_sec, tv_usec);
-                defo_tv_pair!(tv_sec, tv_usec);
             }
             FixedStructType::Fs_Netbsd_x8632_Utmpx => {
                 buffer_to_timeval!(netbsd_x8632::timeval, size, buffer, tv_sec, tv_usec);
-                defo_tv_pair!(tv_sec, tv_usec);
             }
             FixedStructType::Fs_Netbsd_x8664_Lastlog => {
                 buffer_to_time_t!(netbsd_x8664::time_t, size, buffer, tv_sec);
                 tv_usec = 0;
-                defo_tv_pair!(tv_sec, tv_usec);
             }
             FixedStructType::Fs_Netbsd_x8664_Lastlogx => {
                 buffer_to_timeval!(netbsd_x8664::timeval, size, buffer, tv_sec, tv_usec);
-                defo_tv_pair!(tv_sec, tv_usec);
             }
             FixedStructType::Fs_Netbsd_x8664_Utmp => {
                 buffer_to_time_t!(netbsd_x8664::time_t, size, buffer, tv_sec);
                 tv_usec = 0;
-                defo_tv_pair!(tv_sec, tv_usec);
             }
             FixedStructType::Fs_Netbsd_x8664_Utmpx => {
                 buffer_to_timeval!(netbsd_x8664::timeval, size, buffer, tv_sec, tv_usec);
-                defo_tv_pair!(tv_sec, tv_usec);
             }
             FixedStructType::Fs_Openbsd_x8664_Badlogin => {
-                buffer_to_decoded_time!(openbsd_x86::badlogin::decode_time, size, buffer, tv_sec);
+                tv_sec = match decode_time_bytes(buffer, openbsd_x8664::badlogin::decode_time) {
+                    Some(seconds) => seconds,
+                    None => {
+                        defx!("invalid failedlogin timestamp length");
+                        return None;
+                    }
+                };
                 tv_usec = 0;
-                if !openbsd_x86::badlogin::time_is_representable(tv_sec) {
-                    defx!("unrepresentable failedlogin timestamp {}", tv_sec);
-                    return None;
-                }
             }
             FixedStructType::Fs_Openbsd_x86_Lastlog => {
                 buffer_to_time_t!(openbsd_x86::time_t, size, buffer, tv_sec);
                 tv_usec = 0;
-                defo_tv_pair!(tv_sec, tv_usec);
             }
             FixedStructType::Fs_Openbsd_x86_Utmp => {
                 buffer_to_time_t!(openbsd_x86::time_t, size, buffer, tv_sec);
                 tv_usec = 0;
-                defo_tv_pair!(tv_sec, tv_usec);
             }
         }
+
+        if !time_is_representable(tv_sec) {
+            defx!("return None; unrepresentable {:?} timestamp {}", self, tv_sec);
+            return None;
+        }
+        defo_tv_pair!(tv_sec, tv_usec);
 
         let tv_pair = tv_pair_type(tv_sec, tv_usec);
         defx!("return Some({:?})", tv_pair);
@@ -471,22 +475,39 @@ impl FixedStructType {
 /// Borrow bytes before the first NUL, or the entire fixed-width field
 /// if NUL is absent.
 const fn fixed_field_bytes(field: &[std::ffi::c_char]) -> &[u8] {
+    fixed_u8_field_bytes(fixed_binary_field_bytes(field))
+}
+
+/// Borrow every byte in a fixed-width binary field.
+const fn fixed_binary_field_bytes(field: &[std::ffi::c_char]) -> &[u8] {
+    // SAFETY: c_char and u8 have the same size and alignment, and every bit pattern is a valid u8.
+    unsafe { std::slice::from_raw_parts(field.as_ptr().cast::<u8>(), field.len()) }
+}
+
+/// Borrow bytes before the first NUL, or the entire fixed-width byte slice
+/// if NUL is absent.
+const fn fixed_u8_field_bytes(field: &[u8]) -> &[u8] {
     let mut len: usize = 0;
     while len < field.len() && field[len] != 0 {
         len += 1;
     }
-    // The borrowed prefix remains within the original field.
-    unsafe { std::slice::from_raw_parts(field.as_ptr().cast::<u8>(), len) }
+    field.split_at(len).0
 }
 
-// freebsd_x8664
+fn time_is_representable(seconds: i64) -> bool {
+    DateTime::from_timestamp(seconds, 0).is_some()
+}
 
-/// FixedStruct definitions found on FreeBSD 14.0 amd64 and FreeBSD 13.1 amd64
-/// (x86_64).
-#[allow(non_camel_case_types, unused)]
-pub mod freebsd_x8664 {
+// freebsd
+
+/// Architecture-independent FixedStruct definitions found on FreeBSD
+/// (packed big-endian disk records from `utxdb.h`).
+#[allow(non_camel_case_types)]
+pub mod freebsd {
     use crate::common::FileOffset;
     use super::{
+        UT_TYPE_VAL_TO_STR_FREEBSD,
+        fixed_binary_field_bytes,
         fixed_field_bytes,
         tv_pair_type,
     };
@@ -496,34 +517,7 @@ pub mod freebsd_x8664 {
     };
     use ::const_format::assertcp_eq;
 
-    pub type subseconds_t = std::ffi::c_longlong;
-    // XXX: use `i64` to satisfy various cross-compilation targets
-    pub type time_t = i64;
-
-    // utmpx
-
-    /// From [`/usr/include/sys/_timeval.h`]
-    /// 
-    /// ```C
-    /// struct timeval {
-    ///     time_t          tv_sec;         /* seconds */
-    ///     suseconds_t     tv_usec;        /* and microseconds */
-    /// };
-    /// ```
-    ///
-    /// [`/usr/include/sys/_timeval.h`]: https://github.com/freebsd/freebsd-src/blob/release/12.4.0/sys/sys/_timeval.h#L46-L52
-    #[derive(Clone, Copy)]
-    #[repr(C, align(8))]
-    #[allow(non_camel_case_types)]
-    pub struct timeval {
-        pub tv_sec: time_t,
-        pub tv_usec: subseconds_t,
-    }
-
-    pub const TIMEVAL_SZ: usize = size_of::<timeval>();
-    assertcp_eq!(TIMEVAL_SZ, 16);
-    assertcp_eq!(offset_of!(timeval, tv_sec), 0);
-    assertcp_eq!(offset_of!(timeval, tv_usec), 8);
+    pub type c_char = std::ffi::c_char;
 
     pub const UT_IDSIZE: usize = 8;
     pub const UT_USERSIZE: usize = 32;
@@ -542,6 +536,7 @@ pub mod freebsd_x8664 {
     /// [FreeBSD `utxdb.h`]: https://github.com/freebsd/freebsd-src/blob/releng/14.0/lib/libc/gen/utxdb.h
     #[derive(Clone, Copy)]
     #[repr(C)]
+    #[allow(non_camel_case_types)]
     pub struct futx {
         pub fu_type: u8,
         pub fu_tv: [u8; 8],
@@ -576,16 +571,14 @@ pub mod freebsd_x8664 {
         pub fn fu_pid(&self) -> i32 {
             i32::from_be_bytes(self.fu_pid)
         }
-        pub fn fu_type_name(&self) -> &str {
-            // FreeBSD's event codes differ from Linux's UT_TYPE_VAL_TO_STR.
-            const NAMES: [&str; 9] = [
-                "EMPTY", "BOOT_TIME", "OLD_TIME", "NEW_TIME", "USER_PROCESS",
-                "INIT_PROCESS", "LOGIN_PROCESS", "DEAD_PROCESS", "SHUTDOWN_TIME",
-            ];
-            NAMES.get(usize::from(self.fu_type)).copied().unwrap_or("UNKNOWN")
+        pub fn fu_type_name(&self) -> &'static str {
+            UT_TYPE_VAL_TO_STR_FREEBSD
+                .get(usize::from(self.fu_type))
+                .copied()
+                .unwrap_or("UNKNOWN")
         }
         pub fn fu_id(&self) -> &[u8] {
-            fixed_field_bytes(&self.fu_id)
+            fixed_binary_field_bytes(&self.fu_id)
         }
         pub fn fu_user(&self) -> &[u8] {
             fixed_field_bytes(&self.fu_user)
@@ -597,6 +590,63 @@ pub mod freebsd_x8664 {
             fixed_field_bytes(&self.fu_host)
         }
     }
+
+    /// Valid `fu_type` values from FreeBSD `utmpx.h` / `utxdb.h`.
+    pub const UT_TYPES: [u8; 9] = [
+        0, 1, 2, 3, 4, 5, 6, 7, 8
+    ];
+}
+
+// freebsd_x8664
+
+/// FixedStruct definitions found on FreeBSD 14.0 amd64 and FreeBSD 13.1 amd64
+/// (x86_64).
+#[allow(non_camel_case_types, unused)]
+pub mod freebsd_x8664 {
+    use crate::common::FileOffset;
+    use super::{
+        fixed_binary_field_bytes,
+        fixed_field_bytes,
+    };
+    use std::mem::{
+        offset_of,
+        size_of,
+    };
+    use ::const_format::assertcp_eq;
+
+    pub type subseconds_t = std::ffi::c_longlong;
+    // XXX: use `i64` to satisfy various cross-compilation targets
+    pub type time_t = i64;
+
+    // utmpx
+
+    /// From [`/usr/include/sys/_timeval.h`]
+    ///
+    /// ```C
+    /// struct timeval {
+    ///     time_t          tv_sec;         /* seconds */
+    ///     suseconds_t     tv_usec;        /* and microseconds */
+    /// };
+    /// ```
+    ///
+    /// [`/usr/include/sys/_timeval.h`]: https://github.com/freebsd/freebsd-src/blob/release/12.4.0/sys/sys/_timeval.h#L46-L52
+    #[derive(Clone, Copy)]
+    #[repr(C, align(8))]
+    #[allow(non_camel_case_types)]
+    pub struct timeval {
+        pub tv_sec: time_t,
+        pub tv_usec: subseconds_t,
+    }
+
+    pub const TIMEVAL_SZ: usize = size_of::<timeval>();
+    assertcp_eq!(TIMEVAL_SZ, 16);
+    assertcp_eq!(offset_of!(timeval, tv_sec), 0);
+    assertcp_eq!(offset_of!(timeval, tv_usec), 8);
+
+    pub const UT_IDSIZE: usize = 8;
+    pub const UT_USERSIZE: usize = 32;
+    pub const UT_LINESIZE: usize = 16;
+    pub const UT_HOSTSIZE: usize = 128;
 
     pub type c_char = std::ffi::c_char;
     pub type c_short = std::ffi::c_short;
@@ -680,10 +730,12 @@ pub mod freebsd_x8664 {
     assertcp_eq!(offset_of!(utmpx, ut_host), 84);
     assertcp_eq!(offset_of!(utmpx, __ut_spare), 212);
 
-    /// Helpers for use in `fmt::Debug` trait.
+    /// Helpers for borrowing bounded field bytes for `fmt::Debug`,
+    /// `score_fixedstruct`, and `as_bytes`.
+    /// `ut_id` is binary; the other fields are NUL-terminated.
     impl utmpx {
         pub fn ut_id(&self) -> &[u8] {
-            fixed_field_bytes(&self.ut_id[..UT_IDSIZE])
+            fixed_binary_field_bytes(&self.ut_id[..UT_IDSIZE])
         }
         pub fn ut_user(&self) -> &[u8] {
             fixed_field_bytes(&self.ut_user[..UT_USERSIZE])
@@ -1480,7 +1532,10 @@ pub mod linux_x86 {
 #[allow(non_camel_case_types, unused)]
 pub mod netbsd_x8632 {
     use crate::common::FileOffset;
-    use super::fixed_field_bytes;
+    use super::{
+        fixed_field_bytes,
+        fixed_u8_field_bytes,
+    };
     use std::mem::{
         offset_of,
         size_of,
@@ -1681,6 +1736,9 @@ pub mod netbsd_x8632 {
         pub const fn ll_host(&self) -> &[u8] {
             fixed_field_bytes(&self.ll_host)
         }
+        pub const fn ll_ss(&self) -> &[u8] {
+            fixed_u8_field_bytes(&self.ll_ss)
+        }
     }
 
     // utmpx
@@ -1754,7 +1812,7 @@ pub mod netbsd_x8632 {
     pub const PATH_UTMPX: &str = "/var/run/utmpx";
     pub const PATH_WTMPX: &str = "/var/log/wtmpx";
 
-    /// Helpers for use in `fmt::Debug` trait.
+    /// Helpers for borrowing bounded NUL-terminated byte fields (used by `fmt::Debug`, `score_fixedstruct`, and `as_bytes`).
     impl utmpx {
         pub fn ut_name(&self) -> &[u8] {
             fixed_field_bytes(&self.ut_name[..UTX_USERSIZE])
@@ -1767,6 +1825,9 @@ pub mod netbsd_x8632 {
         }
         pub fn ut_host(&self) -> &[u8] {
             fixed_field_bytes(&self.ut_host[..UTX_HOSTSIZE])
+        }
+        pub const fn ut_ss(&self) -> &[u8] {
+            fixed_u8_field_bytes(&self.ut_ss)
         }
     }
 
@@ -2164,7 +2225,7 @@ pub mod netbsd_x8664 {
     pub const PATH_UTMPX: &str = "/var/run/utmpx";
     pub const PATH_WTMPX: &str = "/var/log/wtmpx";
 
-    /// Helpers for use in `fmt::Debug` trait.
+    /// Helpers for borrowing bounded NUL-terminated byte fields (used by `fmt::Debug`, `score_fixedstruct`, and `as_bytes`).
     impl utmpx {
         pub fn ut_user(&self) -> &[u8] {
             fixed_field_bytes(&self.ut_user[..UTX_USERSIZE])
@@ -2220,7 +2281,6 @@ pub mod netbsd_x8664 {
 #[allow(non_camel_case_types, unused)]
 pub mod openbsd_x86 {
     use crate::common::FileOffset;
-    use crate::data::datetime::DateTime;
     use super::fixed_field_bytes;
     use std::mem::{
         offset_of,
@@ -2234,60 +2294,6 @@ pub mod openbsd_x86 {
     pub const UT_NAMESIZE: usize = 32;
     pub const UT_LINESIZE: usize = 8;
     pub const UT_HOSTSIZE: usize = 256;
-
-    // badlogin
-
-    /// On-disk `failedlogin` slot from [OpenBSD `failedlogin.c`], amd64.
-    ///
-    /// Each slot is at `uid * sizeof(struct badlogin)`. A successful login
-    /// clears `count`, but leaves the timestamp and details intact. The
-    /// two numeric fields are little-endian eight-byte values in this ABI.
-    ///
-    /// [OpenBSD `failedlogin.c`]: https://github.com/openbsd/src/blob/master/usr.bin/login/failedlogin.c
-    #[derive(Clone, Copy)]
-    #[repr(C)]
-    pub struct badlogin {
-        pub bl_line: [c_char; UT_LINESIZE],
-        pub bl_name: [c_char; UT_NAMESIZE],
-        pub bl_host: [c_char; UT_HOSTSIZE],
-        pub bl_time: [u8; 8],
-        pub count: [u8; 8],
-    }
-
-    pub const BADLOGIN_SZ: usize = size_of::<badlogin>();
-    pub const BADLOGIN_SZ_FO: FileOffset = BADLOGIN_SZ as FileOffset;
-    pub const BADLOGIN_TIMEVALUE_OFFSET: usize = offset_of!(badlogin, bl_time);
-    pub const BADLOGIN_TIMEVALUE_SZ: usize = size_of::<i64>();
-    assertcp_eq!(BADLOGIN_SZ, 312);
-    assertcp_eq!(offset_of!(badlogin, bl_line), 0);
-    assertcp_eq!(offset_of!(badlogin, bl_name), 8);
-    assertcp_eq!(offset_of!(badlogin, bl_host), 40);
-    assertcp_eq!(BADLOGIN_TIMEVALUE_OFFSET, 296);
-    assertcp_eq!(offset_of!(badlogin, count), 304);
-
-    impl badlogin {
-        pub fn bl_line(&self) -> &[u8] {
-            fixed_field_bytes(&self.bl_line)
-        }
-        pub fn bl_name(&self) -> &[u8] {
-            fixed_field_bytes(&self.bl_name)
-        }
-        pub fn bl_host(&self) -> &[u8] {
-            fixed_field_bytes(&self.bl_host)
-        }
-        pub fn bl_time(&self) -> i64 {
-            Self::decode_time(self.bl_time)
-        }
-        pub fn decode_time(bytes: [u8; 8]) -> i64 {
-            i64::from_le_bytes(bytes)
-        }
-        pub(super) fn time_is_representable(seconds: i64) -> bool {
-            DateTime::from_timestamp(seconds, 0).is_some()
-        }
-        pub fn count(&self) -> u64 {
-            u64::from_le_bytes(self.count)
-        }
-    }
 
     // lastlog
 
@@ -2333,7 +2339,7 @@ pub mod openbsd_x86 {
 
     pub const PATH_LASTLOG: &str = "/var/log/lastlog";
 
-    /// Helpers for use in `fmt::Debug` trait.
+    /// Helpers for borrowing bounded NUL-terminated byte fields (used by `fmt::Debug`, `score_fixedstruct`, and `as_bytes`).
     ///
     /// Accessors are bounded because:
     /// ```C
@@ -2403,7 +2409,7 @@ pub mod openbsd_x86 {
     pub const PATH_UTMP: &str = "/var/run/utmp";
     pub const PATH_WTMP: &str = "/var/log/wtmp";
 
-    /// Helpers for use in `fmt::Debug` trait.
+    /// Helpers for borrowing bounded NUL-terminated byte fields (used by `fmt::Debug`, `score_fixedstruct`, and `as_bytes`).
     ///
     /// Accessors are bounded because:
     /// ```C
@@ -2428,9 +2434,84 @@ pub mod openbsd_x86 {
     }
 }
 
+/// FixedStruct definitions specific to OpenBSD amd64 (x86_64).
+///
+/// Unlike `utmp` and `lastlog` in [`openbsd_x86`], `struct badlogin` differs
+/// between i386 and amd64 because `size_t count` is 8 bytes on amd64 vs. 4
+/// bytes on i386.
+#[allow(non_camel_case_types)]
+pub mod openbsd_x8664 {
+    use crate::common::FileOffset;
+    use super::fixed_field_bytes;
+    use std::mem::{
+        offset_of,
+        size_of,
+    };
+    use ::const_format::assertcp_eq;
+
+    pub type c_char = std::ffi::c_char;
+
+    pub const UT_NAMESIZE: usize = 32;
+    pub const UT_LINESIZE: usize = 8;
+    pub const UT_HOSTSIZE: usize = 256;
+
+    // badlogin
+
+    /// On-disk `failedlogin` slot from [OpenBSD `failedlogin.c`], amd64.
+    ///
+    /// Each slot is at `uid * sizeof(struct badlogin)`. A successful login
+    /// clears `count`, but leaves the timestamp and details intact. The
+    /// two numeric fields are little-endian eight-byte values in this ABI.
+    ///
+    /// [OpenBSD `failedlogin.c`]: https://github.com/openbsd/src/blob/master/usr.bin/login/failedlogin.c
+    #[derive(Clone, Copy)]
+    #[repr(C)]
+    #[allow(non_camel_case_types)]
+    pub struct badlogin {
+        pub bl_line: [c_char; UT_LINESIZE],
+        pub bl_name: [c_char; UT_NAMESIZE],
+        pub bl_host: [c_char; UT_HOSTSIZE],
+        pub bl_time: [u8; 8],
+        pub count: [u8; 8],
+    }
+
+    pub const BADLOGIN_SZ: usize = size_of::<badlogin>();
+    pub const BADLOGIN_SZ_FO: FileOffset = BADLOGIN_SZ as FileOffset;
+    pub const BADLOGIN_TIMEVALUE_OFFSET: usize = offset_of!(badlogin, bl_time);
+    pub const BADLOGIN_TIMEVALUE_SZ: usize = size_of::<i64>();
+    assertcp_eq!(BADLOGIN_SZ, 312);
+    assertcp_eq!(offset_of!(badlogin, bl_line), 0);
+    assertcp_eq!(offset_of!(badlogin, bl_name), 8);
+    assertcp_eq!(offset_of!(badlogin, bl_host), 40);
+    assertcp_eq!(BADLOGIN_TIMEVALUE_OFFSET, 296);
+    assertcp_eq!(offset_of!(badlogin, count), 304);
+
+    impl badlogin {
+        pub fn bl_line(&self) -> &[u8] {
+            fixed_field_bytes(&self.bl_line)
+        }
+        pub fn bl_name(&self) -> &[u8] {
+            fixed_field_bytes(&self.bl_name)
+        }
+        pub fn bl_host(&self) -> &[u8] {
+            fixed_field_bytes(&self.bl_host)
+        }
+        pub fn bl_time(&self) -> i64 {
+            Self::decode_time(self.bl_time)
+        }
+        pub fn decode_time(bytes: [u8; 8]) -> i64 {
+            i64::from_le_bytes(bytes)
+        }
+        pub fn count(&self) -> u64 {
+            u64::from_le_bytes(self.count)
+        }
+    }
+}
+
 /// Maximum size among all `acct`/`lastlog`/`utmp`/etc. C structs
-pub const ENTRY_SZ_MAX: usize = max16(
-    max2(freebsd_x8664::FUTX_SZ, freebsd_x8664::UTMPX_SZ),
+pub const ENTRY_SZ_MAX: usize = max_usize(&[
+    freebsd::FUTX_SZ,
+    freebsd_x8664::UTMPX_SZ,
     linux_arm64aarch64::LASTLOG_SZ,
     linux_arm64aarch64::UTMPX_SZ,
     linux_x86::ACCT_SZ,
@@ -2444,13 +2525,15 @@ pub const ENTRY_SZ_MAX: usize = max16(
     netbsd_x8664::LASTLOGX_SZ,
     netbsd_x8664::UTMP_SZ,
     netbsd_x8664::UTMPX_SZ,
-    max2(openbsd_x86::BADLOGIN_SZ, openbsd_x86::LASTLOG_SZ),
+    openbsd_x8664::BADLOGIN_SZ,
+    openbsd_x86::LASTLOG_SZ,
     openbsd_x86::UTMP_SZ,
-);
+]);
 
 /// Minimum size among all `acct`/`lastlog`/`utmp`/etc. C structs
-pub const ENTRY_SZ_MIN: usize = min16(
-    min2(freebsd_x8664::FUTX_SZ, freebsd_x8664::UTMPX_SZ),
+pub const ENTRY_SZ_MIN: usize = min_usize(&[
+    freebsd::FUTX_SZ,
+    freebsd_x8664::UTMPX_SZ,
     linux_arm64aarch64::LASTLOG_SZ,
     linux_arm64aarch64::UTMPX_SZ,
     linux_x86::ACCT_SZ,
@@ -2464,13 +2547,15 @@ pub const ENTRY_SZ_MIN: usize = min16(
     netbsd_x8664::LASTLOGX_SZ,
     netbsd_x8664::UTMP_SZ,
     netbsd_x8664::UTMPX_SZ,
-    min2(openbsd_x86::BADLOGIN_SZ, openbsd_x86::LASTLOG_SZ),
+    openbsd_x8664::BADLOGIN_SZ,
+    openbsd_x86::LASTLOG_SZ,
     openbsd_x86::UTMP_SZ,
-);
+]);
 
 /// Maximum size among all time values for all C structs
-pub const TIMEVAL_SZ_MAX: usize = max16(
-    max2(freebsd_x8664::FUTX_TIMEVALUE_SZ, freebsd_x8664::TIMEVAL_SZ),
+pub const TIMEVAL_SZ_MAX: usize = max_usize(&[
+    freebsd::FUTX_TIMEVALUE_SZ,
+    freebsd_x8664::TIMEVAL_SZ,
     linux_arm64aarch64::LASTLOG_TIMEVALUE_SZ,
     linux_arm64aarch64::UTMPX_TIMEVALUE_SZ,
     linux_x86::ACCT_TIMEVALUE_SZ,
@@ -2484,13 +2569,15 @@ pub const TIMEVAL_SZ_MAX: usize = max16(
     netbsd_x8664::LASTLOGX_TIMEVALUE_SZ,
     netbsd_x8664::UTMP_TIMEVALUE_SZ,
     netbsd_x8664::UTMPX_TIMEVALUE_SZ,
-    max2(openbsd_x86::BADLOGIN_TIMEVALUE_SZ, openbsd_x86::LASTLOG_TIMEVALUE_SZ),
+    openbsd_x8664::BADLOGIN_TIMEVALUE_SZ,
+    openbsd_x86::LASTLOG_TIMEVALUE_SZ,
     openbsd_x86::UTMP_TIMEVALUE_SZ,
-);
+]);
 
-/// Map [`utmp.ut_type`] value, implied in the index offset, to it's `str`
-/// representation. These values and definitions appear consistent across all
-/// platforms, except NetBSD appends three values.
+/// Map Linux / NetBSD [`utmp.ut_type`] value, implied in the index offset, to
+/// its `str` representation. NetBSD appends three values (`ACCOUNTING`,
+/// `SIGNATURE`, `DOWN_TIME`). FreeBSD uses a different mapping; see
+/// [`UT_TYPE_VAL_TO_STR_FREEBSD`].
 ///
 /// See [NetBSD 9.3 `utmpx.h`].
 ///
@@ -2517,6 +2604,32 @@ pub const UT_TYPE_VAL_TO_STR_LEN: usize = UT_TYPE_VAL_TO_STR.len();
 pub const UT_TYPE_VAL_TO_STR_LEN_i16: i16 = UT_TYPE_VAL_TO_STR.len() as i16;
 #[allow(non_upper_case_globals)]
 pub const UT_TYPE_VAL_TO_STR_LEN_u16: u16 = UT_TYPE_VAL_TO_STR.len() as u16;
+
+/// Map FreeBSD [`freebsd_x8664::utmpx`] `ut_type` and [`freebsd::futx`]
+/// `fu_type` values, implied in the index offset, to their `str`
+/// representation. FreeBSD's event codes differ from Linux / NetBSD
+/// ([`UT_TYPE_VAL_TO_STR`]).
+///
+/// See [FreeBSD `include/utmpx.h`].
+///
+/// [FreeBSD `include/utmpx.h`]: https://github.com/freebsd/freebsd-src/blob/release/12.4.0/include/utmpx.h#L58C1-L74C7
+pub const UT_TYPE_VAL_TO_STR_FREEBSD: &[&str] = &[
+    "EMPTY", // 0
+    "BOOT_TIME", // 1
+    "OLD_TIME", // 2
+    "NEW_TIME", // 3
+    "USER_PROCESS", // 4
+    "INIT_PROCESS", // 5
+    "LOGIN_PROCESS", // 6
+    "DEAD_PROCESS", // 7
+    "SHUTDOWN_TIME", // 8
+];
+/// Count of entries in [`UT_TYPE_VAL_TO_STR_FREEBSD`].
+pub const UT_TYPE_VAL_TO_STR_FREEBSD_LEN: usize = UT_TYPE_VAL_TO_STR_FREEBSD.len();
+#[allow(non_upper_case_globals)]
+pub const UT_TYPE_VAL_TO_STR_FREEBSD_LEN_u8: u8 = UT_TYPE_VAL_TO_STR_FREEBSD.len() as u8;
+#[allow(non_upper_case_globals)]
+pub const UT_TYPE_VAL_TO_STR_FREEBSD_LEN_i16: i16 = UT_TYPE_VAL_TO_STR_FREEBSD.len() as i16;
 
 /// common denominator **t**ime **v**alue type representing
 /// seconds since Unix epoch
@@ -2552,7 +2665,7 @@ pub type FixedStructDynPtr = Box<dyn FixedStructTrait>;
 
 /// An abstraction for representing varying fixed-size C structs.
 /// This includes record-keeping structs _acct_, _lastlog_, _utmp_ defined
-/// in the namespaces [`freebsd_x8664`], [`linux_arm64aarch64`], etc.
+/// in the namespaces [`freebsd`], [`freebsd_x8664`], [`linux_arm64aarch64`], etc.
 /// Each specific definition defined in those namespaces must `impl`ement this
 /// trait.
 ///
@@ -2579,32 +2692,61 @@ where Self: Send,
     /// the size of the struct in bytes
     fn size(&self) -> usize;
 
-    // TODO: [2024/01/28] is there a more rustic way to combine these into one
-    //       `as_fixedstruct_type` that is just real smart? so I don't have to repeat
-    //       the same function names in each `impl` block, i.e. each impl block
-    //       only explicitly defines a few of the functions, the rest panic.
-    fn as_freebsd_futx(&self) -> &freebsd_x8664::futx {
+    // Each record overrides only its matching accessor. All other accessors panic.
+    fn as_freebsd_futx(&self) -> &freebsd::futx {
         panic!("as_freebsd_futx() called on {:?}", self.fixedstruct_type());
     }
-    fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx;
-    fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog;
-    fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx;
-    fn as_linux_x86_acct(&self) -> &linux_x86::acct;
-    fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3;
-    fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog;
-    fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx;
-    fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct;
-    fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx;
-    fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx;
-    fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog;
-    fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx;
-    fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp;
-    fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx;
-    fn as_openbsd_x8664_badlogin(&self) -> &openbsd_x86::badlogin {
+    fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx {
+        panic!("as_freebsd_x8664_utmpx() called on {:?}", self.fixedstruct_type());
+    }
+    fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog {
+        panic!("as_linux_arm64aarch64_lastlog() called on {:?}", self.fixedstruct_type());
+    }
+    fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx {
+        panic!("as_linux_arm64aarch64_utmpx() called on {:?}", self.fixedstruct_type());
+    }
+    fn as_linux_x86_acct(&self) -> &linux_x86::acct {
+        panic!("as_linux_x86_acct() called on {:?}", self.fixedstruct_type());
+    }
+    fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3 {
+        panic!("as_linux_x86_acct_v3() called on {:?}", self.fixedstruct_type());
+    }
+    fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog {
+        panic!("as_linux_x86_lastlog() called on {:?}", self.fixedstruct_type());
+    }
+    fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx {
+        panic!("as_linux_x86_utmpx() called on {:?}", self.fixedstruct_type());
+    }
+    fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct {
+        panic!("as_netbsd_x8632_acct() called on {:?}", self.fixedstruct_type());
+    }
+    fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx {
+        panic!("as_netbsd_x8632_lastlogx() called on {:?}", self.fixedstruct_type());
+    }
+    fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx {
+        panic!("as_netbsd_x8632_utmpx() called on {:?}", self.fixedstruct_type());
+    }
+    fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog {
+        panic!("as_netbsd_x8664_lastlog() called on {:?}", self.fixedstruct_type());
+    }
+    fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx {
+        panic!("as_netbsd_x8664_lastlogx() called on {:?}", self.fixedstruct_type());
+    }
+    fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp {
+        panic!("as_netbsd_x8664_utmp() called on {:?}", self.fixedstruct_type());
+    }
+    fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx {
+        panic!("as_netbsd_x8664_utmpx() called on {:?}", self.fixedstruct_type());
+    }
+    fn as_openbsd_x8664_badlogin(&self) -> &openbsd_x8664::badlogin {
         panic!("as_openbsd_x8664_badlogin() called on {:?}", self.fixedstruct_type());
     }
-    fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog;
-    fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp;
+    fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog {
+        panic!("as_openbsd_x86_lastlog() called on {:?}", self.fixedstruct_type());
+    }
+    fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp {
+        panic!("as_openbsd_x86_utmp() called on {:?}", self.fixedstruct_type());
+    }
 }
 
 impl fmt::Debug for dyn FixedStructTrait {
@@ -2668,57 +2810,26 @@ impl fmt::Debug for dyn FixedStructTrait {
     }
 }
 
-macro_rules! unsupported_legacy_fixedstruct_accessors {
-    () => {
-        unsupported_legacy_fixedstruct_accessors!(
-            as_freebsd_x8664_utmpx => freebsd_x8664::utmpx,
-            as_linux_arm64aarch64_lastlog => linux_arm64aarch64::lastlog,
-            as_linux_arm64aarch64_utmpx => linux_arm64aarch64::utmpx,
-            as_linux_x86_acct => linux_x86::acct,
-            as_linux_x86_acct_v3 => linux_x86::acct_v3,
-            as_linux_x86_lastlog => linux_x86::lastlog,
-            as_linux_x86_utmpx => linux_x86::utmpx,
-            as_netbsd_x8632_acct => netbsd_x8632::acct,
-            as_netbsd_x8632_lastlogx => netbsd_x8632::lastlogx,
-            as_netbsd_x8632_utmpx => netbsd_x8632::utmpx,
-            as_netbsd_x8664_lastlog => netbsd_x8664::lastlog,
-            as_netbsd_x8664_lastlogx => netbsd_x8664::lastlogx,
-            as_netbsd_x8664_utmp => netbsd_x8664::utmp,
-            as_netbsd_x8664_utmpx => netbsd_x8664::utmpx,
-            as_openbsd_x86_lastlog => openbsd_x86::lastlog,
-            as_openbsd_x86_utmp => openbsd_x86::utmp,
-        );
-    };
-    ($($method:ident => $record:path),+ $(,)?) => {
-        $(
-            fn $method(&self) -> &$record {
-                panic!("{}() called on {:?}", stringify!($method), self.fixedstruct_type());
-            }
-        )+
-    };
-}
+// freebsd::futx
 
-// freebsd_x8664::futx
-
-impl FixedStructTrait for freebsd_x8664::futx {
+impl FixedStructTrait for freebsd::futx {
     fn fixedstruct_type(&self) -> FixedStructType {
         FixedStructType::Fs_Freebsd_Futx
     }
     fn size(&self) -> usize {
-        freebsd_x8664::FUTX_SZ
+        freebsd::FUTX_SZ
     }
 
-    fn as_freebsd_futx(&self) -> &freebsd_x8664::futx {
+    fn as_freebsd_futx(&self) -> &freebsd::futx {
         self
     }
-    unsupported_legacy_fixedstruct_accessors!();
 }
 
-impl fmt::Debug for freebsd_x8664::futx {
+impl fmt::Debug for freebsd::futx {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("freebsd_x8664::futx")
+        f.debug_struct("freebsd::futx")
             .field("size", &self.size())
-            .field("fu_type", &self.fu_type_name())
+            .field("fu_type", &format_args!("{} ({})", self.fu_type, self.fu_type_name()))
             .field("fu_tv", &self.fu_tv())
             .field("fu_id", &self.fu_id().as_bstr())
             .field("fu_pid", &self.fu_pid())
@@ -2742,64 +2853,19 @@ impl FixedStructTrait for freebsd_x8664::utmpx {
     fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx {
         self
     }
-    fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog {
-        panic!("as_linux_arm64aarch64_lastlog() called on freebsd_x8664::utmpx");
-    }
-    fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx {
-        panic!("as_linux_arm64aarch64_utmpx() called on freebsd_x8664::utmpx");
-    }
-    fn as_linux_x86_acct(&self) -> &linux_x86::acct {
-        panic!("as_linux_x86_acct() called on freebsd_x8664::utmpx");
-    }
-    fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3 {
-        panic!("as_linux_x86_acct_v3() called on freebsd_x8664::utmpx");
-    }
-    fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog {
-        panic!("as_linux_x86_lastlog() called on freebsd_x8664::utmpx");
-    }
-    fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx {
-        panic!("as_linux_x86_utmpx() called on freebsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct {
-        panic!("as_netbsd_x8632_acct() called on freebsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx {
-        panic!("as_netbsd_x8632_lastlogx() called on freebsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx {
-        panic!("as_netbsd_x8632_utmpx() called on freebsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog {
-        panic!("as_netbsd_x8664_lastlog() called on freebsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx {
-        panic!("as_netbsd_x8664_lastlogx() called on freebsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp {
-        panic!("as_netbsd_x8664_utmp() called on freebsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx {
-        panic!("as_netbsd_x8664_utmpx() called on freebsd_x8664::utmpx");
-    }
-    fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog {
-        panic!("as_openbsd_x86_lastlog() called on freebsd_x8664::utmpx");
-    }
-    fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp {
-        panic!("as_openbsd_x86_utmp() called on freebsd_x8664::utmpx");
-    }
 }
 
 impl fmt::Debug for freebsd_x8664::utmpx {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        let ut_pid_s = match self.ut_type {
-            x if (0..UT_TYPE_VAL_TO_STR_LEN_i16).contains(&x) =>
-                format!("{} ({})", self.ut_type, UT_TYPE_VAL_TO_STR[self.ut_type as usize]),
-            _ => format!("{} (UNKNOWN)", self.ut_type),
+        let ut_type_name = match self.ut_type {
+            x if (0..UT_TYPE_VAL_TO_STR_FREEBSD_LEN_i16).contains(&x) =>
+                UT_TYPE_VAL_TO_STR_FREEBSD[x as usize],
+            _ => "UNKNOWN",
         };
         f.debug_struct("freebsd_x8664::utmpx")
             .field("size", &self.size())
-            .field("ut_type", &self.ut_type)
-            .field("ut_pid", &format_args!("{}", ut_pid_s))
+            .field("ut_type", &format_args!("{} ({})", self.ut_type, ut_type_name))
+            .field("ut_pid", &self.ut_pid)
             .field("ut_line", &self.ut_line().as_bstr())
             .field("ut_id", &self.ut_id().as_bstr())
             .field("ut_user", &self.ut_user().as_bstr())
@@ -2820,53 +2886,8 @@ impl FixedStructTrait for linux_arm64aarch64::lastlog {
         linux_arm64aarch64::LASTLOG_SZ
     }
 
-    fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx {
-        panic!("as_freebsd_x8664_utmpx() called on freebsd_x8664::utmpx");
-    }
     fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog {
         self
-    }
-    fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx {
-        panic!("as_linux_arm64aarch64_utmpx() called on freebsd_x8664::utmpx");
-    }
-    fn as_linux_x86_acct(&self) -> &linux_x86::acct {
-        panic!("as_linux_x86_acct() called on freebsd_x8664::utmpx");
-    }
-    fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3 {
-        panic!("as_linux_x86_acct_v3() called on freebsd_x8664::utmpx");
-    }
-    fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog {
-        panic!("as_linux_x86_lastlog() called on freebsd_x8664::utmpx");
-    }
-    fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx {
-        panic!("as_linux_x86_utmpx() called on freebsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct {
-        panic!("as_netbsd_x8632_acct() called on freebsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx {
-        panic!("as_netbsd_x8632_lastlogx() called on freebsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx {
-        panic!("as_netbsd_x8632_utmpx() called on freebsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog {
-        panic!("as_netbsd_x8664_lastlog() called on freebsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx {
-        panic!("as_netbsd_x8664_lastlogx() called on freebsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp {
-        panic!("as_netbsd_x8664_utmp() called on freebsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx {
-        panic!("as_netbsd_x8664_utmpx() called on freebsd_x8664::utmpx");
-    }
-    fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog {
-        panic!("as_openbsd_x86_lastlog() called on freebsd_x8664::utmpx");
-    }
-    fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp {
-        panic!("as_openbsd_x86_utmp() called on freebsd_x8664::utmpx");
     }
 }
 
@@ -2891,53 +2912,8 @@ impl FixedStructTrait for linux_arm64aarch64::utmpx {
         linux_arm64aarch64::UTMPX_SZ
     }
 
-    fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx {
-        panic!("as_freebsd_x8664_utmpx() called on linux_arm64aarch64::utmpx");
-    }
-    fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog {
-        panic!("as_linux_arm64aarch64_lastlog() called on linux_arm64aarch64::utmpx");
-    }
     fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx {
         self
-    }
-    fn as_linux_x86_acct(&self) -> &linux_x86::acct {
-        panic!("as_linux_x86_acct() called on linux_arm64aarch64::utmpx");
-    }
-    fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3 {
-        panic!("as_linux_x86_acct_v3() called on linux_arm64aarch64::utmpx");
-    }
-    fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog {
-        panic!("as_linux_x86_lastlog() called on linux_arm64aarch64::utmpx");
-    }
-    fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx {
-        panic!("as_linux_x86_utmpx() called on linux_arm64aarch64::utmpx");
-    }
-    fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct {
-        panic!("as_netbsd_x8632_acct() called on linux_arm64aarch64::utmpx");
-    }
-    fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx {
-        panic!("as_netbsd_x8632_lastlogx() called on linux_arm64aarch64::utmpx");
-    }
-    fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx {
-        panic!("as_netbsd_x8632_utmpx() called on linux_arm64aarch64::utmpx");
-    }
-    fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog {
-        panic!("as_netbsd_x8664_lastlog() called on linux_arm64aarch64::utmpx");
-    }
-    fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx {
-        panic!("as_netbsd_x8664_lastlogx() called on linux_arm64aarch64::utmpx");
-    }
-    fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp {
-        panic!("as_netbsd_x8664_utmp() called on linux_arm64aarch64::utmpx");
-    }
-    fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx {
-        panic!("as_netbsd_x8664_utmpx() called on linux_arm64aarch64::utmpx");
-    }
-    fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog {
-        panic!("as_openbsd_x86_lastlog() called on linux_arm64aarch64::utmpx");
-    }
-    fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp {
-        panic!("as_openbsd_x86_utmp() called on linux_arm64aarch64::utmpx");
     }
 }
 
@@ -2968,53 +2944,8 @@ impl FixedStructTrait for linux_x86::acct {
         linux_x86::ACCT_SZ
     }
 
-    fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx {
-        panic!("as_freebsd_x8664_utmpx() called on linux_x86::acct");
-    }
-    fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog {
-        panic!("as_linux_arm64aarch64_lastlog() called on linux_x86::acct");
-    }
-    fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx {
-        panic!("as_linux_arm64aarch64_utmpx() called on linux_x86::acct");
-    }
     fn as_linux_x86_acct(&self) -> &linux_x86::acct {
         self
-    }
-    fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3 {
-        panic!("as_linux_x86_acct_v3() called on linux_x86::acct");
-    }
-    fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog {
-        panic!("as_linux_x86_lastlog() called on linux_x86::acct");
-    }
-    fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx {
-        panic!("as_linux_x86_utmpx() called on linux_x86::acct");
-    }
-    fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct {
-        panic!("as_netbsd_x8632_acct() called on linux_x86::acct");
-    }
-    fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx {
-        panic!("as_netbsd_x8632_lastlogx() called on linux_x86::acct");
-    }
-    fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx {
-        panic!("as_netbsd_x8632_utmpx() called on linux_x86::acct");
-    }
-    fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog {
-        panic!("as_netbsd_x8664_lastlog() called on linux_x86::acct");
-    }
-    fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx {
-        panic!("as_netbsd_x8664_lastlogx() called on linux_x86::acct");
-    }
-    fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp {
-        panic!("as_netbsd_x8664_utmp() called on linux_x86::acct");
-    }
-    fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx {
-        panic!("as_netbsd_x8664_utmpx() called on linux_x86::acct");
-    }
-    fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog {
-        panic!("as_openbsd_x86_lastlog() called on linux_x86::acct");
-    }
-    fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp {
-        panic!("as_openbsd_x86_utmp() called on linux_x86::acct");
     }
 }
 
@@ -3052,53 +2983,8 @@ impl FixedStructTrait for linux_x86::acct_v3 {
         linux_x86::ACCT_V3_SZ
     }
 
-    fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx {
-        panic!("as_freebsd_x8664_utmpx() called on linux_x86::acct_v3");
-    }
-    fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog {
-        panic!("as_linux_arm64aarch64_lastlog() called on linux_x86::acct_v3");
-    }
-    fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx {
-        panic!("as_linux_arm64aarch64_utmpx() called on linux_x86::acct_v3");
-    }
-    fn as_linux_x86_acct(&self) -> &linux_x86::acct {
-        panic!("as_linux_x86_acct() called on linux_x86::acct_v3");
-    }
     fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3 {
         self
-    }
-    fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog {
-        panic!("as_linux_x86_lastlog() called on linux_x86::acct_v3");
-    }
-    fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx {
-        panic!("as_linux_x86_utmpx() called on linux_x86::acct_v3");
-    }
-    fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct {
-        panic!("as_netbsd_x8632_acct() called on linux_x86::acct_v3");
-    }
-    fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx {
-        panic!("as_netbsd_x8632_lastlogx() called on linux_x86::acct_v3");
-    }
-    fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx {
-        panic!("as_netbsd_x8632_utmpx() called on linux_x86::acct_v3");
-    }
-    fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog {
-        panic!("as_netbsd_x8664_lastlog() called on linux_x86::acct_v3");
-    }
-    fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx {
-        panic!("as_netbsd_x8664_lastlogx() called on linux_x86::acct_v3");
-    }
-    fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp {
-        panic!("as_netbsd_x8664_utmp() called on linux_x86::acct_v3");
-    }
-    fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx {
-        panic!("as_netbsd_x8664_utmpx() called on linux_x86::acct_v3");
-    }
-    fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog {
-        panic!("as_openbsd_x86_lastlog() called on linux_x86::acct_v3");
-    }
-    fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp {
-        panic!("as_openbsd_x86_utmp() called on linux_x86::acct_v3");
     }
 }
 
@@ -3138,53 +3024,8 @@ impl FixedStructTrait for linux_x86::lastlog {
         linux_x86::LASTLOG_SZ
     }
 
-    fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx {
-        panic!("as_freebsd_x8664_utmpx() called on linux_x86::lastlog");
-    }
-    fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog {
-        panic!("as_linux_arm64aarch64_lastlog() called on linux_x86::lastlog");
-    }
-    fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx {
-        panic!("as_linux_arm64aarch64_utmpx() called on linux_x86::lastlog");
-    }
-    fn as_linux_x86_acct(&self) -> &linux_x86::acct {
-        panic!("as_linux_x86_acct() called on linux_x86::lastlog");
-    }
-    fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3 {
-        panic!("as_linux_x86_acct_v3() called on linux_x86::lastlog");
-    }
     fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog {
         self
-    }
-    fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx {
-        panic!("as_linux_x86_utmpx() called on linux_x86::lastlog");
-    }
-    fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct {
-        panic!("as_netbsd_x8632_acct() called on linux_x86::lastlog");
-    }
-    fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx {
-        panic!("as_netbsd_x8632_lastlogx() called on linux_x86::lastlog");
-    }
-    fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx {
-        panic!("as_netbsd_x8632_utmpx() called on linux_x86::lastlog");
-    }
-    fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog {
-        panic!("as_netbsd_x8664_lastlog() called on linux_x86::lastlog");
-    }
-    fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx {
-        panic!("as_netbsd_x8664_lastlogx() called on linux_x86::lastlog");
-    }
-    fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp {
-        panic!("as_netbsd_x8664_utmp() called on linux_x86::lastlog");
-    }
-    fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx {
-        panic!("as_netbsd_x8664_utmpx() called on linux_x86::lastlog");
-    }
-    fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog {
-        panic!("as_openbsd_x86_lastlog() called on linux_x86::lastlog");
-    }
-    fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp {
-        panic!("as_openbsd_x86_utmp() called on linux_x86::lastlog");
     }
 }
 
@@ -3209,53 +3050,8 @@ impl FixedStructTrait for linux_x86::utmpx {
         linux_x86::UTMPX_SZ
     }
 
-    fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx {
-        panic!("as_freebsd_x8664_utmpx() called on linux_x86::utmpx");
-    }
-    fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog {
-        panic!("as_linux_arm64aarch64_lastlog() called on linux_x86::utmpx");
-    }
-    fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx {
-        panic!("as_linux_arm64aarch64_utmpx() called on linux_x86::utmpx");
-    }
-    fn as_linux_x86_acct(&self) -> &linux_x86::acct {
-        panic!("as_linux_x86_acct() called on linux_x86::utmpx");
-    }
-    fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3 {
-        panic!("as_linux_x86_acct_v3() called on linux_x86::utmpx");
-    }
-    fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog {
-        panic!("as_linux_x86_lastlog() called on linux_x86::utmpx");
-    }
     fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx {
         self
-    }
-    fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct {
-        panic!("as_netbsd_x8632_acct() called on linux_x86::utmpx");
-    }
-    fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx {
-        panic!("as_netbsd_x8632_lastlogx() called on linux_x86::utmpx");
-    }
-    fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx {
-        panic!("as_netbsd_x8632_utmpx() called on linux_x86::utmpx");
-    }
-    fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog {
-        panic!("as_netbsd_x8664_lastlog() called on linux_x86::utmpx");
-    }
-    fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx {
-        panic!("as_netbsd_x8664_lastlogx() called on linux_x86::utmpx");
-    }
-    fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp {
-        panic!("as_netbsd_x8664_utmp() called on linux_x86::utmpx");
-    }
-    fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx {
-        panic!("as_netbsd_x8664_utmpx() called on linux_x86::utmpx");
-    }
-    fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog {
-        panic!("as_openbsd_x86_lastlog() called on linux_x86::utmpx");
-    }
-    fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp {
-        panic!("as_openbsd_x86_utmp() called on linux_x86::utmpx");
     }
 }
 
@@ -3292,53 +3088,8 @@ impl FixedStructTrait for netbsd_x8632::acct {
         netbsd_x8632::ACCT_SZ
     }
 
-    fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx {
-        panic!("as_freebsd_x8664_utmpx() called on netbsd_x8632::lastlog");
-    }
-    fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog {
-        panic!("as_linux_arm64aarch64_lastlog() called on netbsd_x8632::lastlog");
-    }
-    fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx {
-        panic!("as_linux_arm64aarch64_utmpx() called on netbsd_x8632::lastlog");
-    }
-    fn as_linux_x86_acct(&self) -> &linux_x86::acct {
-        panic!("as_linux_x86_acct() called on netbsd_x8632::lastlog");
-    }
-    fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3 {
-        panic!("as_linux_x86_acct_v3() called on netbsd_x8632::lastlog");
-    }
-    fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog {
-        panic!("as_linux_x86_lastlog() called on netbsd_x8632::lastlog");
-    }
-    fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx {
-        panic!("as_linux_x86_utmpx() called on netbsd_x8632::lastlog");
-    }
     fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct {
         self
-    }
-    fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx {
-        panic!("as_netbsd_x8632_lastlogx() called on netbsd_x8632::lastlog");
-    }
-    fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx {
-        panic!("as_netbsd_x8632_utmpx() called on netbsd_x8632::lastlog");
-    }
-    fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog {
-        panic!("as_netbsd_x8664_lastlog() called on netbsd_x8632::lastlog");
-    }
-    fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx {
-        panic!("as_netbsd_x8664_lastlogx() called on netbsd_x8632::lastlog");
-    }
-    fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp {
-        panic!("as_netbsd_x8664_utmp() called on netbsd_x8632::lastlog");
-    }
-    fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx {
-        panic!("as_netbsd_x8664_utmpx() called on netbsd_x8632::lastlog");
-    }
-    fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog {
-        panic!("as_openbsd_x86_lastlog() called on netbsd_x8632::lastlog");
-    }
-    fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp {
-        panic!("as_openbsd_x86_utmp() called on netbsd_x8632::lastlog");
     }
 }
 
@@ -3381,53 +3132,8 @@ impl FixedStructTrait for netbsd_x8632::lastlogx {
         netbsd_x8632::LASTLOGX_SZ
     }
 
-    fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx {
-        panic!("as_freebsd_x8664_utmpx() called on netbsd_x8632::lastlogx");
-    }
-    fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog {
-        panic!("as_linux_arm64aarch64_lastlog() called on netbsd_x8632::lastlogx");
-    }
-    fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx {
-        panic!("as_linux_arm64aarch64_utmpx() called on netbsd_x8632::lastlogx");
-    }
-    fn as_linux_x86_acct(&self) -> &linux_x86::acct {
-        panic!("as_linux_x86_acct() called on netbsd_x8632::lastlogx");
-    }
-    fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3 {
-        panic!("as_linux_x86_acct_v3() called on netbsd_x8632::lastlogx");
-    }
-    fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog {
-        panic!("as_linux_x86_lastlog() called on netbsd_x8632::lastlogx");
-    }
-    fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx {
-        panic!("as_linux_x86_utmpx() called on netbsd_x8632::lastlogx");
-    }
-    fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct {
-        panic!("as_netbsd_x8632_acct() called on netbsd_x8632::lastlogx");
-    }
     fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx {
         self
-    }
-    fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx {
-        panic!("as_netbsd_x8632_utmpx() called on netbsd_x8632::lastlogx");
-    }
-    fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog {
-        panic!("as_netbsd_x8664_lastlog() called on netbsd_x8632::lastlogx");
-    }
-    fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx {
-        panic!("as_netbsd_x8664_lastlogx() called on netbsd_x8632::lastlogx");
-    }
-    fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp {
-        panic!("as_netbsd_x8664_utmp() called on netbsd_x8632::lastlogx");
-    }
-    fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx {
-        panic!("as_netbsd_x8664_utmpx() called on netbsd_x8632::lastlogx");
-    }
-    fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog {
-        panic!("as_openbsd_x86_lastlog() called on netbsd_x8632::lastlogx");
-    }
-    fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp {
-        panic!("as_openbsd_x86_utmp() called on netbsd_x8632::lastlogx");
     }
 }
 
@@ -3458,53 +3164,8 @@ impl FixedStructTrait for netbsd_x8632::utmpx {
         netbsd_x8632::UTMPX_SZ
     }
 
-    fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx {
-        panic!("as_freebsd_x8664_utmpx() called on netbsd_x8632::utmpx");
-    }
-    fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog {
-        panic!("as_linux_arm64aarch64_lastlog() called on netbsd_x8632::utmpx");
-    }
-    fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx {
-        panic!("as_linux_arm64aarch64_utmpx() called on netbsd_x8632::utmpx");
-    }
-    fn as_linux_x86_acct(&self) -> &linux_x86::acct {
-        panic!("as_linux_x86_acct() called on netbsd_x8632::utmpx");
-    }
-    fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3 {
-        panic!("as_linux_x86_acct_v3() called on netbsd_x8632::utmpx");
-    }
-    fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog {
-        panic!("as_linux_x86_lastlog() called on netbsd_x8632::utmpx");
-    }
-    fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx {
-        panic!("as_linux_x86_utmpx() called on netbsd_x8632::utmpx");
-    }
-    fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct {
-        panic!("as_netbsd_x8632_acct() called on netbsd_x8632::utmpx");
-    }
-    fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx {
-        panic!("as_netbsd_x8632_lastlogx() called on netbsd_x8632::utmpx");
-    }
     fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx {
         self
-    }
-    fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog {
-        panic!("as_netbsd_x8664_lastlog() called on netbsd_x8632::utmpx");
-    }
-    fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx {
-        panic!("as_netbsd_x8664_lastlogx() called on netbsd_x8632::utmpx");
-    }
-    fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp {
-        panic!("as_netbsd_x8664_utmp() called on netbsd_x8632::utmpx");
-    }
-    fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx {
-        panic!("as_netbsd_x8664_utmpx() called on netbsd_x8632::utmpx");
-    }
-    fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog {
-        panic!("as_openbsd_x86_lastlog() called on netbsd_x8632::utmpx");
-    }
-    fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp {
-        panic!("as_openbsd_x86_utmp() called on netbsd_x8632::utmpx");
     }
 }
 
@@ -3543,53 +3204,8 @@ impl FixedStructTrait for netbsd_x8664::lastlog {
         netbsd_x8664::LASTLOG_SZ
     }
 
-    fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx {
-        panic!("as_freebsd_x8664_utmpx() called on netbsd_x8664::lastlog");
-    }
-    fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog {
-        panic!("as_linux_arm64aarch64_lastlog() called on netbsd_x8664::lastlog");
-    }
-    fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx {
-        panic!("as_linux_arm64aarch64_utmpx() called on netbsd_x8664::lastlog");
-    }
-    fn as_linux_x86_acct(&self) -> &linux_x86::acct {
-        panic!("as_linux_x86_acct() called on netbsd_x8664::lastlog");
-    }
-    fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3 {
-        panic!("as_linux_x86_acct_v3() called on netbsd_x8664::lastlog");
-    }
-    fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog {
-        panic!("as_linux_x86_lastlog() called on netbsd_x8664::lastlog");
-    }
-    fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx {
-        panic!("as_linux_x86_utmpx() called on netbsd_x8664::lastlog");
-    }
-    fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct {
-        panic!("as_netbsd_x8632_acct() called on netbsd_x8664::lastlog");
-    }
-    fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx {
-        panic!("as_netbsd_x8632_lastlogx() called on netbsd_x8664::lastlog");
-    }
-    fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx {
-        panic!("as_netbsd_x8632_utmpx() called on netbsd_x8664::lastlog");
-    }
     fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog {
         self
-    }
-    fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx {
-        panic!("as_netbsd_x8664_lastlogx() called on netbsd_x8664::lastlog");
-    }
-    fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp {
-        panic!("as_netbsd_x8664_utmp() called on netbsd_x8664::lastlog");
-    }
-    fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx {
-        panic!("as_netbsd_x8664_utmpx() called on netbsd_x8664::lastlog");
-    }
-    fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog {
-        panic!("as_openbsd_x86_lastlog() called on netbsd_x8664::lastlog");
-    }
-    fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp {
-        panic!("as_openbsd_x86_utmp() called on netbsd_x8664::lastlog");
     }
 }
 
@@ -3614,53 +3230,8 @@ impl FixedStructTrait for netbsd_x8664::lastlogx {
         netbsd_x8664::LASTLOGX_SZ
     }
 
-    fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx {
-        panic!("as_freebsd_x8664_utmpx() called on netbsd_x8664::lastlogx");
-    }
-    fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog {
-        panic!("as_linux_arm64aarch64_lastlog() called on netbsd_x8664::lastlogx");
-    }
-    fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx {
-        panic!("as_linux_arm64aarch64_utmpx() called on netbsd_x8664::lastlogx");
-    }
-    fn as_linux_x86_acct(&self) -> &linux_x86::acct {
-        panic!("as_linux_x86_acct() called on netbsd_x8664::lastlogx");
-    }
-    fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3 {
-        panic!("as_linux_x86_acct_v3() called on netbsd_x8664::lastlogx");
-    }
-    fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog {
-        panic!("as_linux_x86_lastlog() called on netbsd_x8664::lastlogx");
-    }
-    fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx {
-        panic!("as_linux_x86_utmpx() called on netbsd_x8664::lastlogx");
-    }
-    fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct {
-        panic!("as_netbsd_x8632_acct() called on netbsd_x8664::lastlogx");
-    }
-    fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx {
-        panic!("as_netbsd_x8632_lastlogx() called on netbsd_x8664::lastlogx");
-    }
-    fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx {
-        panic!("as_netbsd_x8632_utmpx() called on netbsd_x8664::lastlogx");
-    }
-    fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog {
-        panic!("as_netbsd_x8664_lastlog() called on netbsd_x8664::lastlogx");
-    }
     fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx {
         self
-    }
-    fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp {
-        panic!("as_netbsd_x8664_utmp() called on netbsd_x8664::lastlogx");
-    }
-    fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx {
-        panic!("as_netbsd_x8664_utmpx() called on netbsd_x8664::lastlogx");
-    }
-    fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog {
-        panic!("as_openbsd_x86_lastlog() called on netbsd_x8664::lastlogx");
-    }
-    fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp {
-        panic!("as_openbsd_x86_utmp() called on netbsd_x8664::lastlogx");
     }
 }
 
@@ -3687,53 +3258,8 @@ impl FixedStructTrait for netbsd_x8664::utmp {
         netbsd_x8664::UTMP_SZ
     }
 
-    fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx {
-        panic!("as_freebsd_x8664_utmpx() called on netbsd_x8664::utmp");
-    }
-    fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog {
-        panic!("as_linux_arm64aarch64_lastlog() called on netbsd_x8664::utmp");
-    }
-    fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx {
-        panic!("as_linux_arm64aarch64_utmpx() called on netbsd_x8664::utmp");
-    }
-    fn as_linux_x86_acct(&self) -> &linux_x86::acct {
-        panic!("as_linux_x86_acct() called on netbsd_x8664::utmp");
-    }
-    fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3 {
-        panic!("as_linux_x86_acct_v3() called on netbsd_x8664::utmp");
-    }
-    fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog {
-        panic!("as_linux_x86_lastlog() called on netbsd_x8664::utmp");
-    }
-    fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx {
-        panic!("as_linux_x86_utmpx() called on netbsd_x8664::utmp");
-    }
-    fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct {
-        panic!("as_netbsd_x8632_acct() called on netbsd_x8664::utmp");
-    }
-    fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx {
-        panic!("as_netbsd_x8632_lastlogx() called on netbsd_x8664::utmp");
-    }
-    fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx {
-        panic!("as_netbsd_x8632_utmpx() called on netbsd_x8664::utmp");
-    }
-    fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog {
-        panic!("as_netbsd_x8664_lastlog() called on netbsd_x8664::utmp");
-    }
-    fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx {
-        panic!("as_netbsd_x8664_lastlogx() called on netbsd_x8664::utmp");
-    }
     fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp {
         self
-    }
-    fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx {
-        panic!("as_netbsd_x8664_utmpx() called on netbsd_x8664::utmp");
-    }
-    fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog {
-        panic!("as_openbsd_x86_lastlog() called on netbsd_x8664::utmp");
-    }
-    fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp {
-        panic!("as_openbsd_x86_utmp() called on netbsd_x8664::utmp");
     }
 }
 
@@ -3759,53 +3285,8 @@ impl FixedStructTrait for netbsd_x8664::utmpx {
         netbsd_x8664::UTMPX_SZ
     }
 
-    fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx {
-        panic!("as_freebsd_x8664_utmpx() called on netbsd_x8664::utmpx");
-    }
-    fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog {
-        panic!("as_linux_arm64aarch64_lastlog() called on netbsd_x8664::utmpx");
-    }
-    fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx {
-        panic!("as_linux_arm64aarch64_utmpx() called on netbsd_x8664::utmpx");
-    }
-    fn as_linux_x86_acct(&self) -> &linux_x86::acct {
-        panic!("as_linux_x86_acct() called on netbsd_x8664::utmpx");
-    }
-    fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3 {
-        panic!("as_linux_x86_acct_v3() called on netbsd_x8664::utmpx");
-    }
-    fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog {
-        panic!("as_linux_x86_lastlog() called on netbsd_x8664::utmpx");
-    }
-    fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx {
-        panic!("as_linux_x86_utmpx() called on netbsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct {
-        panic!("as_netbsd_x8632_acct() called on netbsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx {
-        panic!("as_netbsd_x8632_lastlogx() called on netbsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx {
-        panic!("as_netbsd_x8632_utmpx() called on netbsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog {
-        panic!("as_netbsd_x8664_lastlog() called on netbsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx {
-        panic!("as_netbsd_x8664_lastlogx() called on netbsd_x8664::utmpx");
-    }
-    fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp {
-        panic!("as_netbsd_x8664_utmp() called on netbsd_x8664::utmpx");
-    }
     fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx {
         self
-    }
-    fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog {
-        panic!("as_openbsd_x86_lastlog() called on netbsd_x8664::utmpx");
-    }
-    fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp {
-        panic!("as_openbsd_x86_utmp() called on netbsd_x8664::utmpx");
     }
 }
 
@@ -3828,25 +3309,24 @@ impl fmt::Debug for netbsd_x8664::utmpx {
     }
 }
 
-// openbsd_x86::badlogin
+// openbsd_x8664::badlogin
 
-impl FixedStructTrait for openbsd_x86::badlogin {
+impl FixedStructTrait for openbsd_x8664::badlogin {
     fn fixedstruct_type(&self) -> FixedStructType {
         FixedStructType::Fs_Openbsd_x8664_Badlogin
     }
     fn size(&self) -> usize {
-        openbsd_x86::BADLOGIN_SZ
+        openbsd_x8664::BADLOGIN_SZ
     }
 
-    fn as_openbsd_x8664_badlogin(&self) -> &openbsd_x86::badlogin {
+    fn as_openbsd_x8664_badlogin(&self) -> &openbsd_x8664::badlogin {
         self
     }
-    unsupported_legacy_fixedstruct_accessors!();
 }
 
-impl fmt::Debug for openbsd_x86::badlogin {
+impl fmt::Debug for openbsd_x8664::badlogin {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.debug_struct("openbsd_x86::badlogin")
+        f.debug_struct("openbsd_x8664::badlogin")
             .field("size", &self.size())
             .field("bl_line", &self.bl_line().as_bstr())
             .field("bl_name", &self.bl_name().as_bstr())
@@ -3867,53 +3347,8 @@ impl FixedStructTrait for openbsd_x86::lastlog {
         openbsd_x86::LASTLOG_SZ
     }
     
-    fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx {
-        panic!("as_freebsd_x8664_utmpx() called on openbsd_x86::lastlog");
-    }
-    fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog {
-        panic!("as_linux_arm64aarch64_lastlog() called on openbsd_x86::lastlog");
-    }
-    fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx {
-        panic!("as_linux_arm64aarch64_utmpx() called on openbsd_x86::lastlog");
-    }
-    fn as_linux_x86_acct(&self) -> &linux_x86::acct {
-        panic!("as_linux_x86_acct() called on openbsd_x86::lastlog");
-    }
-    fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3 {
-        panic!("as_linux_x86_acct_v3() called on openbsd_x86::lastlog");
-    }
-    fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog {
-        panic!("as_linux_x86_lastlog() called on openbsd_x86::lastlog");
-    }
-    fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx {
-        panic!("as_linux_x86_utmpx() called on openbsd_x86::lastlog");
-    }
-    fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct {
-        panic!("as_netbsd_x8632_acct() called on openbsd_x86::lastlog");
-    }
-    fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx {
-        panic!("as_netbsd_x8632_lastlogx() called on openbsd_x86::lastlog");
-    }
-    fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx {
-        panic!("as_netbsd_x8632_utmpx() called on openbsd_x86::lastlog");
-    }
-    fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog {
-        panic!("as_netbsd_x8664_lastlog() called on openbsd_x86::lastlog");
-    }
-    fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx {
-        panic!("as_netbsd_x8664_lastlogx() called on openbsd_x86::lastlog");
-    }
-    fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp {
-        panic!("as_netbsd_x8664_utmp() called on openbsd_x86::lastlog");
-    }
-    fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx {
-        panic!("as_netbsd_x8664_utmpx() called on openbsd_x86::lastlog");
-    }
     fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog {
         self
-    }
-    fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp {
-        panic!("as_openbsd_x86_utmp() called on openbsd_x86::lastlog");
     }
 }
 
@@ -3938,51 +3373,6 @@ impl FixedStructTrait for openbsd_x86::utmp {
         openbsd_x86::UTMP_SZ
     }
     
-    fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx {
-        panic!("as_freebsd_x8664_utmpx() called on openbsd_x86::utmp");
-    }
-    fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog {
-        panic!("as_linux_arm64aarch64_lastlog() called on openbsd_x86::utmp");
-    }
-    fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx {
-        panic!("as_linux_arm64aarch64_utmpx() called on openbsd_x86::utmp");
-    }
-    fn as_linux_x86_acct(&self) -> &linux_x86::acct {
-        panic!("as_linux_x86_acct() called on openbsd_x86::utmp");
-    }
-    fn as_linux_x86_acct_v3(&self) -> &linux_x86::acct_v3 {
-        panic!("as_linux_x86_acct_v3() called on openbsd_x86::utmp");
-    }
-    fn as_linux_x86_lastlog(&self) -> &linux_x86::lastlog {
-        panic!("as_linux_x86_lastlog() called on openbsd_x86::utmp");
-    }
-    fn as_linux_x86_utmpx(&self) -> &linux_x86::utmpx {
-        panic!("as_linux_x86_utmpx() called on openbsd_x86::utmp");
-    }
-    fn as_netbsd_x8632_acct(&self) -> &netbsd_x8632::acct {
-        panic!("as_netbsd_x8632_acct() called on openbsd_x86::utmp");
-    }
-    fn as_netbsd_x8632_lastlogx(&self) -> &netbsd_x8632::lastlogx {
-        panic!("as_netbsd_x8632_lastlogx() called on openbsd_x86::utmp");
-    }
-    fn as_netbsd_x8632_utmpx(&self) -> &netbsd_x8632::utmpx {
-        panic!("as_netbsd_x8632_utmpx() called on openbsd_x86::utmp");
-    }
-    fn as_netbsd_x8664_lastlog(&self) -> &netbsd_x8664::lastlog {
-        panic!("as_netbsd_x8664_lastlog() called on openbsd_x86::utmp");
-    }
-    fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx {
-        panic!("as_netbsd_x8664_lastlogx() called on openbsd_x86::utmp");
-    }
-    fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp {
-        panic!("as_netbsd_x8664_utmp() called on openbsd_x86::utmp");
-    }
-    fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx {
-        panic!("as_netbsd_x8664_utmpx() called on openbsd_x86::utmp");
-    }
-    fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog {
-        panic!("as_openbsd_x86_lastlog() called on openbsd_x86::utmp");
-    }
     fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp {
         self
     }
@@ -4036,7 +3426,7 @@ pub(crate) fn filesz_to_types(filesz: FileSz, file_type_fixed_struct: &FileTypeF
         }
         FileTypeFixedStruct::FailedLogin => {
             // A UID-indexed OpenBSD file is not a candidate for legacy layouts.
-            if filesz.is_multiple_of(openbsd_x86::BADLOGIN_SZ_FO) {
+            if filesz.is_multiple_of(openbsd_x8664::BADLOGIN_SZ_FO) {
                 set.insert(FixedStructType::Fs_Openbsd_x8664_Badlogin, BONUS);
             }
             return (!set.is_empty()).then_some(set);
@@ -4062,7 +3452,7 @@ pub(crate) fn filesz_to_types(filesz: FileSz, file_type_fixed_struct: &FileTypeF
         }
         FileTypeFixedStruct::UtxLastLogin => {
             // FreeBSD's packed disk records are not the public utmpx structs.
-            if filesz.is_multiple_of(freebsd_x8664::FUTX_SZ_FO) {
+            if filesz.is_multiple_of(freebsd::FUTX_SZ_FO) {
                 set.insert(FixedStructType::Fs_Freebsd_Futx, BONUS);
             }
             return (!set.is_empty()).then_some(set);
@@ -4510,7 +3900,7 @@ pub fn buffer_to_fixedstructptr(buffer: &[u8], fixedstructtype: FixedStructType)
         FixedStructType::Fs_Freebsd_Futx => {
             unsafe {
                 Box::new(
-                    std::ptr::read_unaligned(slice_.as_ptr().cast::<freebsd_x8664::futx>())
+                    std::ptr::read_unaligned(slice_.as_ptr().cast::<freebsd::futx>())
                 )
             }
         }
@@ -4615,7 +4005,7 @@ pub fn buffer_to_fixedstructptr(buffer: &[u8], fixedstructtype: FixedStructType)
         FixedStructType::Fs_Openbsd_x8664_Badlogin => {
             unsafe {
                 Box::new(
-                    std::ptr::read_unaligned(slice_.as_ptr().cast::<openbsd_x86::badlogin>())
+                    std::ptr::read_unaligned(slice_.as_ptr().cast::<openbsd_x8664::badlogin>())
                 )
             }
         }
@@ -4641,9 +4031,9 @@ pub fn buffer_to_fixedstructptr(buffer: &[u8], fixedstructtype: FixedStructType)
         // `addr_of!` used here due to unaligned references being a warning:
         // credit https://stackoverflow.com/a/26271748/471376
         FixedStructType::Fs_Freebsd_Futx => {
-            let futx: &freebsd_x8664::futx = entry.as_freebsd_futx();
+            let futx: &freebsd::futx = entry.as_freebsd_futx();
 
-            deo!("freebsd_x8664::futx offsets and bytes, size {}", futx.size());
+            deo!("freebsd::futx offsets and bytes, size {}", futx.size());
             deo_field_dump_num!(futx, fu_type, buffer, u8);
             deo_field_dump!(futx, fu_tv, buffer);
             deo_field_dump!(futx, fu_id, buffer);
@@ -4841,9 +4231,9 @@ pub fn buffer_to_fixedstructptr(buffer: &[u8], fixedstructtype: FixedStructType)
             deo_field_dump!(utmpx, ut_pad, buffer);
         }
         FixedStructType::Fs_Openbsd_x8664_Badlogin => {
-            let badlogin: &openbsd_x86::badlogin = entry.as_openbsd_x8664_badlogin();
+            let badlogin: &openbsd_x8664::badlogin = entry.as_openbsd_x8664_badlogin();
 
-            deo!("openbsd_x86::badlogin offsets and bytes, size {}", badlogin.size());
+            deo!("openbsd_x8664::badlogin offsets and bytes, size {}", badlogin.size());
             deo_field_dump!(badlogin, bl_line, buffer);
             deo_field_dump!(badlogin, bl_name, buffer);
             deo_field_dump!(badlogin, bl_host, buffer);
@@ -4888,25 +4278,26 @@ macro_rules! set_buffer_at_or_err_u8 {
 }
 
 /// Helper to [`FixedStruct::as_bytes`].
-/// Write a byte `b` that is `i8` to the `buffer` at index `at`
-/// If the index is out of bounds, return `InfoAsBytes::Fail`.
-macro_rules! set_buffer_at_or_err_i8 {
-    ($buffer:ident, $at:ident, $c:expr) => ({{
-        let c_: u8 = match ($c).try_into() {
-            Ok(val) => val,
-            Err(_) => 0,
-        };
-        set_buffer_at_or_err_u8!($buffer, $at, c_);
-    }})
-}
-
-/// Helper to [`FixedStruct::as_bytes`].
-/// Write a byte `b` that is `&[u8]` to the `buffer` at index `at`
+/// Write byte slice `b` (`&[u8]`) to `buffer` starting at index `at`.
 /// If the index is out of bounds, return `InfoAsBytes::Fail`.
 macro_rules! set_buffer_at_or_err_u8_array {
     ($buffer:ident, $at:ident, $b:expr) => ({{
         for b_ in $b.iter() {
             set_buffer_at_or_err_u8!($buffer, $at, *b_);
+        }
+    }})
+}
+
+/// Helper to [`FixedStruct::as_bytes`].
+/// Write a byte slice as lowercase hexadecimal with a `0x` prefix.
+/// If the index is out of bounds, return `InfoAsBytes::Fail`.
+macro_rules! set_buffer_at_or_err_hex {
+    ($buffer:ident, $at:ident, $b:expr) => ({{
+        const HEX: &[u8; 16] = b"0123456789abcdef";
+        set_buffer_at_or_err_str!($buffer, $at, "0x");
+        for b_ in $b.iter() {
+            set_buffer_at_or_err_u8!($buffer, $at, HEX[(b_ >> 4) as usize]);
+            set_buffer_at_or_err_u8!($buffer, $at, HEX[(b_ & 0x0f) as usize]);
         }
     }})
 }
@@ -4934,26 +4325,12 @@ macro_rules! set_buffer_at_or_err_string {
 }
 
 /// Helper to [`FixedStruct::as_bytes`].
-/// Write a `cstr` that may be missing ending '\0' to the `buffer` starting at
-/// the given index `at` up to `cstr_len` bytes.
-/// If the index is out of bounds, return `InfoAsBytes::Fail`.
-macro_rules! set_buffer_at_or_err_cstrn {
-    ($buffer:ident, $at:ident, $cstr:expr) => ({{
-        let cstr_sz = std::mem::size_of_val(& $cstr);
-        for (i, b_) in $cstr.iter().enumerate() {
-            if b_ == &0 || i == cstr_sz {
-                break;
-            }
-            set_buffer_at_or_err_i8!($buffer, $at, *b_);
-        }
-    }})
-}
-
-/// Helper to [`FixedStruct::as_bytes`].
-/// Write the `ut_type` that is `i16` to the `buffer` at index`at`.
+/// Write `ut_type` (of type `$type_`) using lookup table `$table` (with length
+/// `$len`) to `buffer` at index `at`, falling back to its base-10 numeric
+/// representation when out of range.
 /// If the index is out of bounds, return `InfoAsBytes::Fail`.
 macro_rules! set_buffer_at_or_err_ut_type {
-    ($buffer:ident, $at:ident, $ut_type:expr, $type_:ty, $len:ident) => ({{
+    ($buffer:ident, $at:ident, $ut_type:expr, $type_:ty, $table:ident, $len:ident) => ({{
         #[allow(non_camel_case_types)]
         {
             // sanity check passed number type is 2 bytes or less so `buffer_num` is enough
@@ -4961,8 +4338,8 @@ macro_rules! set_buffer_at_or_err_ut_type {
         }
         let mut buffer_num = [0u8; 8];
         match &$ut_type {
-            n if &0 <= n && n < &$len => {
-                set_buffer_at_or_err_str!($buffer, $at, UT_TYPE_VAL_TO_STR[*n as usize]);
+            n if (0..$len).contains(n) => {
+                set_buffer_at_or_err_str!($buffer, $at, $table[*n as usize]);
             }
             n_ => {
                 let num: &[u8] = n_.numtoa(10, &mut buffer_num);
@@ -4973,20 +4350,72 @@ macro_rules! set_buffer_at_or_err_ut_type {
 }
 
 /// Helper to [`FixedStruct::as_bytes`].
-/// Write the `ut_type` that is `i16` to the `buffer` at index`at`.
+/// Write Linux / NetBSD `ut_type` (`i16`, using [`UT_TYPE_VAL_TO_STR`]) to
+/// `buffer` at index `at`.
 /// If the index is out of bounds, return `InfoAsBytes::Fail`.
 macro_rules! set_buffer_at_or_err_ut_type_i16 {
     ($buffer:ident, $at:ident, $ut_type:expr) => ({{
-        set_buffer_at_or_err_ut_type!($buffer, $at, $ut_type, i16, UT_TYPE_VAL_TO_STR_LEN_i16)
+        set_buffer_at_or_err_ut_type!(
+            $buffer, $at, $ut_type, i16, UT_TYPE_VAL_TO_STR, UT_TYPE_VAL_TO_STR_LEN_i16
+        )
     }})
 }
 
 /// Helper to [`FixedStruct::as_bytes`].
-/// Write the `ut_type` that is `u16` to the `buffer` at index `at`.
+/// Write NetBSD `ut_type` (`u16`, using [`UT_TYPE_VAL_TO_STR`]) to `buffer` at
+/// index `at`.
 /// If the index is out of bounds, return `InfoAsBytes::Fail`.
 macro_rules! set_buffer_at_or_err_ut_type_u16 {
     ($buffer:ident, $at:ident, $ut_type:expr) => ({{
-        set_buffer_at_or_err_ut_type!($buffer, $at, $ut_type, u16, UT_TYPE_VAL_TO_STR_LEN_u16)
+        set_buffer_at_or_err_ut_type!(
+            $buffer, $at, $ut_type, u16, UT_TYPE_VAL_TO_STR, UT_TYPE_VAL_TO_STR_LEN_u16
+        )
+    }})
+}
+
+/// Helper to [`FixedStruct::as_bytes`].
+/// Write FreeBSD `fu_type` (`u8`, using [`UT_TYPE_VAL_TO_STR_FREEBSD`]) to
+/// `buffer` at index `at`.
+/// If the index is out of bounds, return `InfoAsBytes::Fail`.
+macro_rules! set_buffer_at_or_err_ut_type_freebsd_u8 {
+    ($buffer:ident, $at:ident, $ut_type:expr) => ({{
+        set_buffer_at_or_err_ut_type!(
+            $buffer, $at, $ut_type, u8, UT_TYPE_VAL_TO_STR_FREEBSD, UT_TYPE_VAL_TO_STR_FREEBSD_LEN_u8
+        )
+    }})
+}
+
+/// Helper to [`FixedStruct::as_bytes`].
+/// Write FreeBSD `ut_type` (`i16`, using [`UT_TYPE_VAL_TO_STR_FREEBSD`]) to
+/// `buffer` at index `at`.
+/// If the index is out of bounds, return `InfoAsBytes::Fail`.
+macro_rules! set_buffer_at_or_err_ut_type_freebsd_i16 {
+    ($buffer:ident, $at:ident, $ut_type:expr) => ({{
+        set_buffer_at_or_err_ut_type!(
+            $buffer, $at, $ut_type, i16, UT_TYPE_VAL_TO_STR_FREEBSD, UT_TYPE_VAL_TO_STR_FREEBSD_LEN_i16
+        )
+    }})
+}
+
+/// Helper to [`FixedStruct::as_bytes`].
+/// Write `tv_sec.tv_usec` to `buffer` at index `at`, zero-padding non-negative
+/// `tv_usec` values below `100_000` to 6 fractional digits.
+/// If the index is out of bounds, return `InfoAsBytes::Fail`.
+macro_rules! set_buffer_at_or_err_tv_pair {
+    ($buffer:ident, $at:ident, $tv_sec:expr, $sec_type:ty, $tv_usec:expr, $usec_type:ty) => ({{
+        set_buffer_at_or_err_number!($buffer, $at, $tv_sec, $sec_type);
+        set_buffer_at_or_err_u8!($buffer, $at, b'.');
+        // XXX: copy to local variable to avoid packed warning
+        let tv_usec_val: $usec_type = $tv_usec;
+        if tv_usec_val >= 0 {
+            for place in [100_000, 10_000, 1_000, 100, 10] {
+                if tv_usec_val >= place {
+                    break;
+                }
+                set_buffer_at_or_err_u8!($buffer, $at, b'0');
+            }
+        }
+        set_buffer_at_or_err_number!($buffer, $at, tv_usec_val, $usec_type);
     }})
 }
 
@@ -5338,7 +4767,7 @@ impl FixedStruct
         match fixedstructtype {
             FixedStructType::Fs_Freebsd_Futx => {
                 filetypefixedstruct = FileTypeFixedStruct::UtxLastLogin;
-                let fixedstructptr: &freebsd_x8664::futx = fixedstructptr.as_freebsd_futx();
+                let fixedstructptr: &freebsd::futx = fixedstructptr.as_freebsd_futx();
                 tv_pair_type(tv_sec, tv_usec) = fixedstructptr.fu_tv();
             }
             FixedStructType::Fs_Freebsd_x8664_Utmpx => {
@@ -5436,7 +4865,7 @@ impl FixedStruct
             }
             FixedStructType::Fs_Openbsd_x8664_Badlogin => {
                 filetypefixedstruct = FileTypeFixedStruct::FailedLogin;
-                let fixedstructptr: &openbsd_x86::badlogin = fixedstructptr.as_openbsd_x8664_badlogin();
+                let fixedstructptr: &openbsd_x8664::badlogin = fixedstructptr.as_openbsd_x8664_badlogin();
                 tv_sec = fixedstructptr.bl_time();
                 tv_usec = 0;
             }
@@ -5538,7 +4967,8 @@ impl FixedStruct
         &self.tv_pair
     }
 
-    /// Create a score for this FixedStruct entry
+    /// Return `Some(score)` for a candidate entry or `None` for a slot to skip.
+    /// Zero and negative scores are still candidates.
     ///
     /// The scoring system is a simple heuristic to determine the likelihood that
     /// the FixedStruct entry is a valid version of the given `FixedStructType`.
@@ -5555,7 +4985,7 @@ impl FixedStruct
     //      embedded in each namespace, e.g. `linux_x86`, may be the same for many
     //      platforms, e.g. `linux_x86` may be used for both 32-bit and 64-bit x86, and on various
     //      ARM and RISC architectures.
-    pub fn score_fixedstruct(fixedstructptr: &FixedStructDynPtr, bonus: Score) -> Score {
+    pub fn score_fixedstruct(fixedstructptr: &FixedStructDynPtr, bonus: Score) -> Option<Score> {
         defn!();
         defo!("fixedstructptr.entry_type() = {:?}", fixedstructptr.fixedstruct_type());
         defo!("fixedstructptr.size() = {:?}", fixedstructptr.size());
@@ -5567,15 +4997,30 @@ impl FixedStruct
         }
         match fixedstructptr.fixedstruct_type() {
             FixedStructType::Fs_Freebsd_Futx => {
-                let futx: &freebsd_x8664::futx = fixedstructptr.as_freebsd_futx();
+                let futx: &freebsd::futx = fixedstructptr.as_freebsd_futx();
                 let tv_pair_type(tv_sec, _) = futx.fu_tv();
-                let fu_type = i16::from(futx.fu_type);
+                if !time_is_representable(tv_sec) {
+                    defx!("return None; unrepresentable fu_tv {}", tv_sec);
+                    return None;
+                }
 
                 score_fixedstruct_cstr!(score, futx.fu_user());
+                score_fixedstruct_cstr_no_data_after_null!(score, futx.fu_user);
+                score_fixedstruct_cstr_null_terminator!(score, futx.fu_user);
+
                 score_fixedstruct_cstr!(score, futx.fu_line());
+                score_fixedstruct_cstr_no_data_after_null!(score, futx.fu_line);
+
                 score_fixedstruct_cstr!(score, futx.fu_host());
+                score_fixedstruct_cstr_no_data_after_null!(score, futx.fu_host);
+                score_fixedstruct_cstr_null_terminator!(score, futx.fu_host);
+
                 score_fixedstruct_time_range!(score, tv_sec);
-                score_fixedstruct_ut_type!(score, fu_type, freebsd_x8664::UT_TYPES);
+
+                score_fixedstruct_ut_type!(score, futx.fu_type, freebsd::UT_TYPES);
+
+                // FUTX has no competing layout. Non-ASCII fields can drive a valid record's score below one.
+                score = score.max(1);
             }
             FixedStructType::Fs_Freebsd_x8664_Utmpx => {
                 let utmpx: &freebsd_x8664::utmpx = fixedstructptr.as_freebsd_x8664_utmpx();
@@ -5796,16 +5241,16 @@ impl FixedStruct
                 score_fixedstruct_ut_type!(score, utmpx.ut_type, netbsd_x8664::UT_TYPES);
             }
             FixedStructType::Fs_Openbsd_x8664_Badlogin => {
-                let badlogin: &openbsd_x86::badlogin = fixedstructptr.as_openbsd_x8664_badlogin();
+                let badlogin: &openbsd_x8664::badlogin = fixedstructptr.as_openbsd_x8664_badlogin();
                 let bl_time = badlogin.bl_time();
 
                 // There is no competing layout. A zero timestamp marks an
                 // unused slot, but a zero count does not.
-                score = if bl_time != 0 && openbsd_x86::badlogin::time_is_representable(bl_time) {
-                    score.max(1)
-                } else {
-                    0
-                };
+                if bl_time == 0 || !time_is_representable(bl_time) {
+                    defx!("return None; unusable bl_time {}", bl_time);
+                    return None;
+                }
+                score = score.max(1);
             }
             FixedStructType::Fs_Openbsd_x86_Lastlog => {
                 let lastlog: &openbsd_x86::lastlog = fixedstructptr.as_openbsd_x86_lastlog();
@@ -5836,9 +5281,9 @@ impl FixedStruct
             }
         }
 
-        defx!("return score {}", score);
+        defx!("return Some({})", score);
 
-        score
+        Some(score)
     }
 
     /// Efficient function to copy the `FixedStruct` into a single re-usable
@@ -5860,31 +5305,23 @@ impl FixedStruct
 
         match entry.fixedstruct_type() {
             FixedStructType::Fs_Freebsd_Futx => {
-                let futx: &freebsd_x8664::futx = entry.as_freebsd_futx();
-                let tv_pair_type(tv_sec, tv_usec) = self.tv_pair;
+                let futx: &freebsd::futx = entry.as_freebsd_futx();
+                let tv_pair_type(tv_sec, tv_usec) = futx.fu_tv();
 
                 // fu_type
                 set_buffer_at_or_err_str!(buffer, at, "fu_type ");
-                set_buffer_at_or_err_str!(buffer, at, futx.fu_type_name());
+                set_buffer_at_or_err_ut_type_freebsd_u8!(buffer, at, futx.fu_type);
                 // fu_tv
                 set_buffer_at_or_err_str!(buffer, at, " fu_tv ");
                 dt_beg = at;
-                set_buffer_at_or_err_number!(buffer, at, tv_sec, i64);
-                set_buffer_at_or_err_u8!(buffer, at, b'.');
-                for place in [100_000, 10_000, 1_000, 100, 10] {
-                    if tv_usec >= place {
-                        break;
-                    }
-                    set_buffer_at_or_err_u8!(buffer, at, b'0');
-                }
-                set_buffer_at_or_err_number!(buffer, at, tv_usec, i64);
+                set_buffer_at_or_err_tv_pair!(buffer, at, tv_sec, i64, tv_usec, i64);
                 dt_end = at;
                 // fu_id
-                set_buffer_at_or_err_str!(buffer, at, " fu_id '");
-                set_buffer_at_or_err_u8_array!(buffer, at, futx.fu_id());
+                set_buffer_at_or_err_str!(buffer, at, " fu_id ");
+                set_buffer_at_or_err_hex!(buffer, at, futx.fu_id());
                 // fu_pid
                 let fu_pid = futx.fu_pid();
-                set_buffer_at_or_err_str!(buffer, at, "' fu_pid ");
+                set_buffer_at_or_err_str!(buffer, at, " fu_pid ");
                 set_buffer_at_or_err_number!(buffer, at, fu_pid, i32);
                 // fu_user
                 set_buffer_at_or_err_str!(buffer, at, " fu_user '");
@@ -5902,29 +5339,34 @@ impl FixedStruct
 
                 // ut_type
                 set_buffer_at_or_err_str!(buffer, at, "ut_type ");
-                set_buffer_at_or_err_ut_type_i16!(buffer, at, utmpx.ut_type);
+                set_buffer_at_or_err_ut_type_freebsd_i16!(buffer, at, utmpx.ut_type);
                 // ut_tv
                 set_buffer_at_or_err_str!(buffer, at,  " ut_tv ");
                 dt_beg = at;
-                set_buffer_at_or_err_number!(buffer, at, utmpx.ut_tv.tv_sec, freebsd_x8664::time_t);
-                set_buffer_at_or_err_u8!(buffer, at, b'.');
-                set_buffer_at_or_err_number!(buffer, at, utmpx.ut_tv.tv_usec, freebsd_x8664::subseconds_t);
+                set_buffer_at_or_err_tv_pair!(
+                    buffer,
+                    at,
+                    utmpx.ut_tv.tv_sec,
+                    freebsd_x8664::time_t,
+                    utmpx.ut_tv.tv_usec,
+                    freebsd_x8664::subseconds_t
+                );
                 dt_end = at;
                 // ut_id
-                set_buffer_at_or_err_str!(buffer, at, " ut_id '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_id);
+                set_buffer_at_or_err_str!(buffer, at, " ut_id ");
+                set_buffer_at_or_err_hex!(buffer, at, utmpx.ut_id());
                 // ut_pid
-                set_buffer_at_or_err_str!(buffer, at, "' ut_pid ");
+                set_buffer_at_or_err_str!(buffer, at, " ut_pid ");
                 set_buffer_at_or_err_number!(buffer, at, utmpx.ut_pid, freebsd_x8664::pid_t);
                 // ut_user
                 set_buffer_at_or_err_str!(buffer, at, " ut_user '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_user);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_user());
                 // ut_line
                 set_buffer_at_or_err_str!(buffer, at, "' ut_line ");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_line);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_line());
                 // ut_host
                 set_buffer_at_or_err_str!(buffer, at, "' ut_host '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_host);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_host());
                 set_buffer_at_or_err_u8!(buffer, at, b'\'');
             }
             FixedStructType::Fs_Linux_Arm64Aarch64_Lastlog => {
@@ -5937,10 +5379,10 @@ impl FixedStruct
                 dt_end = at;
                 // ll_line
                 set_buffer_at_or_err_str!(buffer, at, " ll_line '");
-                set_buffer_at_or_err_cstrn!(buffer, at, lastlog.ll_line);
+                set_buffer_at_or_err_u8_array!(buffer, at, lastlog.ll_line());
                 // ll_host
                 set_buffer_at_or_err_str!(buffer, at, "' ll_host '");
-                set_buffer_at_or_err_cstrn!(buffer, at, lastlog.ll_host);
+                set_buffer_at_or_err_u8_array!(buffer, at, lastlog.ll_host());
                 set_buffer_at_or_err_u8!(buffer, at, b'\'');
             }
             FixedStructType::Fs_Linux_Arm64Aarch64_Utmpx => {
@@ -5954,29 +5396,33 @@ impl FixedStruct
                 set_buffer_at_or_err_number!(buffer, at, utmpx.ut_pid, linux_arm64aarch64::pid_t);
                 // ut_line
                 set_buffer_at_or_err_str!(buffer, at, " ut_line '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_line);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_line());
                 // ut_id
                 set_buffer_at_or_err_str!(buffer, at, "' ut_id '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_id);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_id());
                 // ut_user
                 set_buffer_at_or_err_str!(buffer, at, "' ut_user '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_user);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_user());
                 // ut_host
                 set_buffer_at_or_err_str!(buffer, at, "' ut_host '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_host);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_host());
                 // ut_exit
                 set_buffer_at_or_err_str!(buffer, at, "' ut_exit ");
                 set_buffer_at_or_err_number!(buffer, at, utmpx.ut_exit, i32);
                 // ut_session
                 set_buffer_at_or_err_str!(buffer, at, " ut_session '");
                 set_buffer_at_or_err_number!(buffer, at, utmpx.ut_session, i64);
-                // ut_tv.tv_sec
+                // ut_tv
                 set_buffer_at_or_err_str!(buffer, at, "' ut_tv ");
                 dt_beg = at;
-                set_buffer_at_or_err_number!(buffer, at, utmpx.ut_tv.tv_sec, i64);
-                set_buffer_at_or_err_u8!(buffer, at, b'.');
-                // ut_tv.tv_usec
-                set_buffer_at_or_err_number!(buffer, at, utmpx.ut_tv.tv_usec, i64);
+                set_buffer_at_or_err_tv_pair!(
+                    buffer,
+                    at,
+                    utmpx.ut_tv.tv_sec,
+                    i64,
+                    utmpx.ut_tv.tv_usec,
+                    i64
+                );
                 dt_end = at;
                 // if ut_addr_v6 is all zeros then this is an IPv4 address
                 if utmpx.ut_addr_v6[1..4].iter().all(|&x| x == 0) {
@@ -6064,7 +5510,7 @@ impl FixedStruct
                 set_buffer_at_or_err_number!(buffer, at, acct.ac_exitcode, u32);
                 // ac_comm
                 set_buffer_at_or_err_str!(buffer, at, " ac_comm '");
-                set_buffer_at_or_err_cstrn!(buffer, at, acct.ac_comm);
+                set_buffer_at_or_err_u8_array!(buffer, at, acct.ac_comm());
                 set_buffer_at_or_err_u8!(buffer, at, b'\'');
             }
             FixedStructType::Fs_Linux_x86_Acct_v3 => {
@@ -6151,7 +5597,7 @@ impl FixedStruct
                 set_buffer_at_or_err_number!(buffer, at, acct_v3.ac_swaps, linux_x86::comp_t);
                 // ac_comm
                 set_buffer_at_or_err_str!(buffer, at, " ac_comm '");
-                set_buffer_at_or_err_cstrn!(buffer, at, acct_v3.ac_comm);
+                set_buffer_at_or_err_u8_array!(buffer, at, acct_v3.ac_comm());
                 set_buffer_at_or_err_u8!(buffer, at, b'\'');
             }
             FixedStructType::Fs_Linux_x86_Lastlog => {
@@ -6164,10 +5610,10 @@ impl FixedStruct
                 dt_end = at;
                 // ll_line
                 set_buffer_at_or_err_str!(buffer, at, " ll_line '");
-                set_buffer_at_or_err_cstrn!(buffer, at, lastlog.ll_line);
+                set_buffer_at_or_err_u8_array!(buffer, at, lastlog.ll_line());
                 // ll_host
                 set_buffer_at_or_err_str!(buffer, at, "' ll_host '");
-                set_buffer_at_or_err_cstrn!(buffer, at, lastlog.ll_host);
+                set_buffer_at_or_err_u8_array!(buffer, at, lastlog.ll_host());
                 set_buffer_at_or_err_u8!(buffer, at, b'\'');
             }
             FixedStructType::Fs_Linux_x86_Utmpx => {
@@ -6181,16 +5627,16 @@ impl FixedStruct
                 set_buffer_at_or_err_number!(buffer, at, utmpx.ut_pid, linux_x86::pid_t);
                 // ut_line
                 set_buffer_at_or_err_str!(buffer, at, " ut_line '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_line);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_line());
                 // ut_id
                 set_buffer_at_or_err_str!(buffer, at, "' ut_id '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_id);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_id());
                 // ut_user
                 set_buffer_at_or_err_str!(buffer, at, "' ut_user '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_user);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_user());
                 // ut_host
                 set_buffer_at_or_err_str!(buffer, at, "' ut_host '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_host);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_host());
                 // ut_exit.e_termination
                 set_buffer_at_or_err_str!(buffer, at, "' e_termination ");
                 set_buffer_at_or_err_number!(buffer, at, utmpx.ut_exit.e_termination, i16);
@@ -6200,13 +5646,17 @@ impl FixedStruct
                 // ut_session
                 set_buffer_at_or_err_str!(buffer, at, " ut_session '");
                 set_buffer_at_or_err_number!(buffer, at, utmpx.ut_session, i32);
-                // ut_tv.tv_sec
+                // ut_tv
                 set_buffer_at_or_err_str!(buffer, at, "' ut_xtime ");
                 dt_beg = at;
-                set_buffer_at_or_err_number!(buffer, at, utmpx.ut_tv.tv_sec, i32);
-                set_buffer_at_or_err_u8!(buffer, at, b'.');
-                // ut_tv.tv_usec
-                set_buffer_at_or_err_number!(buffer, at, utmpx.ut_tv.tv_usec, i32);
+                set_buffer_at_or_err_tv_pair!(
+                    buffer,
+                    at,
+                    utmpx.ut_tv.tv_sec,
+                    i32,
+                    utmpx.ut_tv.tv_usec,
+                    i32
+                );
                 dt_end = at;
                 // if ut_addr_v6 is all zeros then this is an IPv4 address
                 if utmpx.ut_addr_v6[1..4].iter().all(|&x| x == 0) {
@@ -6224,7 +5674,7 @@ impl FixedStruct
 
                 // ac_comm
                 set_buffer_at_or_err_str!(buffer, at, "ac_comm '");
-                set_buffer_at_or_err_cstrn!(buffer, at, acct.ac_comm);
+                set_buffer_at_or_err_u8_array!(buffer, at, acct.ac_comm());
                 // ac_utime
                 set_buffer_at_or_err_str!(buffer, at, "' ac_utime ");
                 // TODO: need to handle `comp_t` values specially; from `acct.h`:
@@ -6291,39 +5741,43 @@ impl FixedStruct
             FixedStructType::Fs_Netbsd_x8632_Lastlogx => {
                 let lastlogx: &netbsd_x8632::lastlogx = entry.as_netbsd_x8632_lastlogx();
 
-                // ll_tv.tv_sec
+                // ll_tv
                 set_buffer_at_or_err_str!(buffer, at, "ll_tv ");
                 dt_beg = at;
-                set_buffer_at_or_err_number!(buffer, at, lastlogx.ll_tv.tv_sec, i64);
-                set_buffer_at_or_err_u8!(buffer, at, b'.');
-                // ll_tv.tv_usec
-                set_buffer_at_or_err_number!(buffer, at, lastlogx.ll_tv.tv_usec, i32);
+                set_buffer_at_or_err_tv_pair!(
+                    buffer,
+                    at,
+                    lastlogx.ll_tv.tv_sec,
+                    i64,
+                    lastlogx.ll_tv.tv_usec,
+                    i32
+                );
                 dt_end = at;
                 // ll_line
                 set_buffer_at_or_err_str!(buffer, at, " ll_line '");
-                set_buffer_at_or_err_cstrn!(buffer, at, lastlogx.ll_line);
+                set_buffer_at_or_err_u8_array!(buffer, at, lastlogx.ll_line());
                 // ll_host
                 set_buffer_at_or_err_str!(buffer, at, "' ll_host '");
-                set_buffer_at_or_err_cstrn!(buffer, at, lastlogx.ll_host);
+                set_buffer_at_or_err_u8_array!(buffer, at, lastlogx.ll_host());
                 // ll_ss
                 set_buffer_at_or_err_str!(buffer, at, "' ll_ss ");
-                set_buffer_at_or_err_cstrn!(buffer, at, lastlogx.ll_ss);
+                set_buffer_at_or_err_u8_array!(buffer, at, lastlogx.ll_ss());
             }
             FixedStructType::Fs_Netbsd_x8632_Utmpx => {
                 let utmpx: &netbsd_x8632::utmpx = entry.as_netbsd_x8632_utmpx();
 
                 // ut_name
                 set_buffer_at_or_err_str!(buffer, at, "ut_name '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_name);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_name());
                 // ut_id
                 set_buffer_at_or_err_str!(buffer, at, "' ut_id '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_id);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_id());
                 // ut_line
                 set_buffer_at_or_err_str!(buffer, at, "' ut_line '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_line);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_line());
                 // ut_host
                 set_buffer_at_or_err_str!(buffer, at, "' ut_host '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_host);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_host());
                 // ut_session
                 set_buffer_at_or_err_str!(buffer, at, "' ut_session '");
                 set_buffer_at_or_err_number!(buffer, at, utmpx.ut_session, netbsd_x8632::uint16_t);
@@ -6341,14 +5795,18 @@ impl FixedStruct
                 set_buffer_at_or_err_number!(buffer, at, utmpx.ut_exit.e_exit, netbsd_x8632::uint16_t);
                 // ut_ss
                 set_buffer_at_or_err_str!(buffer, at, " ut_ss '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_ss);
-                // ut_tv.tv_sec
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_ss());
+                // ut_tv
                 set_buffer_at_or_err_str!(buffer, at, "' ut_tv ");
                 dt_beg = at;
-                set_buffer_at_or_err_number!(buffer, at, utmpx.ut_tv.tv_sec, i64);
-                set_buffer_at_or_err_u8!(buffer, at, b'.');
-                // ut_tv.tv_usec
-                set_buffer_at_or_err_number!(buffer, at, utmpx.ut_tv.tv_usec, i32);
+                set_buffer_at_or_err_tv_pair!(
+                    buffer,
+                    at,
+                    utmpx.ut_tv.tv_sec,
+                    i64,
+                    utmpx.ut_tv.tv_usec,
+                    i32
+                );
                 dt_end = at;
             }
             FixedStructType::Fs_Netbsd_x8664_Lastlog => {
@@ -6361,29 +5819,33 @@ impl FixedStruct
                 dt_end = at;
                 // ll_line
                 set_buffer_at_or_err_str!(buffer, at, " ll_line '");
-                set_buffer_at_or_err_cstrn!(buffer, at, lastlog.ll_line);
+                set_buffer_at_or_err_u8_array!(buffer, at, lastlog.ll_line());
                 // ll_host
                 set_buffer_at_or_err_str!(buffer, at, "' ll_host '");
-                set_buffer_at_or_err_cstrn!(buffer, at, lastlog.ll_host);
+                set_buffer_at_or_err_u8_array!(buffer, at, lastlog.ll_host());
                 set_buffer_at_or_err_u8!(buffer, at, b'\'');
             }
             FixedStructType::Fs_Netbsd_x8664_Lastlogx => {
                 let lastlogx: &netbsd_x8664::lastlogx = entry.as_netbsd_x8664_lastlogx();
 
-                // ll_tv.tv_sec
+                // ll_tv
                 set_buffer_at_or_err_str!(buffer, at, "ll_tv ");
                 dt_beg = at;
-                set_buffer_at_or_err_number!(buffer, at, lastlogx.ll_tv.tv_sec, i64);
-                set_buffer_at_or_err_u8!(buffer, at, b'.');
-                // ll_tv.tv_usec
-                set_buffer_at_or_err_number!(buffer, at, lastlogx.ll_tv.tv_usec, i32);
+                set_buffer_at_or_err_tv_pair!(
+                    buffer,
+                    at,
+                    lastlogx.ll_tv.tv_sec,
+                    i64,
+                    lastlogx.ll_tv.tv_usec,
+                    i32
+                );
                 dt_end = at;
                 // ll_line
                 set_buffer_at_or_err_str!(buffer, at, " ll_line '");
-                set_buffer_at_or_err_cstrn!(buffer, at, lastlogx.ll_line);
+                set_buffer_at_or_err_u8_array!(buffer, at, lastlogx.ll_line());
                 // ll_host
                 set_buffer_at_or_err_str!(buffer, at, "' ll_host '");
-                set_buffer_at_or_err_cstrn!(buffer, at, lastlogx.ll_host);
+                set_buffer_at_or_err_u8_array!(buffer, at, lastlogx.ll_host());
                 set_buffer_at_or_err_u8!(buffer, at, b'\'');
                 // XXX: ll_ss is not printable
             }
@@ -6392,13 +5854,13 @@ impl FixedStruct
 
                 // ut_line
                 set_buffer_at_or_err_str!(buffer, at, "ut_line '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmp.ut_line);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmp.ut_line());
                 // ut_name
                 set_buffer_at_or_err_str!(buffer, at, "' ut_name '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmp.ut_name);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmp.ut_name());
                 // ut_host
                 set_buffer_at_or_err_str!(buffer, at, "' ut_host '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmp.ut_host);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmp.ut_host());
                 // ut_time
                 set_buffer_at_or_err_str!(buffer, at, "' ut_time ");
                 dt_beg = at;
@@ -6410,23 +5872,22 @@ impl FixedStruct
 
                 // ut_user
                 set_buffer_at_or_err_str!(buffer, at, "ut_user '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_user);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_user());
                 // ut_id
                 set_buffer_at_or_err_str!(buffer, at, "' ut_id '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_id);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_id());
                 // ut_line
                 set_buffer_at_or_err_str!(buffer, at, "' ut_line '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_line);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_line());
                 // ut_host
                 set_buffer_at_or_err_str!(buffer, at, "' ut_host '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmpx.ut_host);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmpx.ut_host());
                 // ut_session
                 set_buffer_at_or_err_str!(buffer, at, "' ut_session '");
                 set_buffer_at_or_err_number!(buffer, at, utmpx.ut_session, netbsd_x8664::uint16_t);
                 // ut_type
                 set_buffer_at_or_err_str!(buffer, at, "' ut_type ");
                 set_buffer_at_or_err_ut_type_u16!(buffer, at, utmpx.ut_type);
-                
                 // ut_pid
                 set_buffer_at_or_err_str!(buffer, at, " ut_pid ");
                 set_buffer_at_or_err_number!(buffer, at, utmpx.ut_pid, i32);
@@ -6436,19 +5897,27 @@ impl FixedStruct
                 // ut_exit.e_exit
                 set_buffer_at_or_err_str!(buffer, at, " e_exit ");
                 set_buffer_at_or_err_number!(buffer, at, utmpx.ut_exit.e_exit, netbsd_x8664::uint16_t);
-                // ut_tv.tv_sec
+                // ut_tv
                 set_buffer_at_or_err_str!(buffer, at, " ut_tv ");
                 dt_beg = at;
-                set_buffer_at_or_err_number!(buffer, at, utmpx.ut_tv.tv_sec, i64);
-                set_buffer_at_or_err_u8!(buffer, at, b'.');
-                set_buffer_at_or_err_number!(buffer, at, utmpx.ut_tv.tv_usec, i32);
+                set_buffer_at_or_err_tv_pair!(
+                    buffer,
+                    at,
+                    utmpx.ut_tv.tv_sec,
+                    i64,
+                    utmpx.ut_tv.tv_usec,
+                    i32
+                );
                 dt_end = at;
             }
             FixedStructType::Fs_Openbsd_x8664_Badlogin => {
-                let badlogin: &openbsd_x86::badlogin = entry.as_openbsd_x8664_badlogin();
+                let badlogin: &openbsd_x8664::badlogin = entry.as_openbsd_x8664_badlogin();
 
-                // uid, implicit in the slot's file offset
-                let uid = self.fileoffset / openbsd_x86::BADLOGIN_SZ_FO;
+                // uid is not a struct field; OpenBSD indexes `/var/log/failedlogin`
+                // directly by uid (`fileoffset / sizeof(badlogin)`). Unlike `lastlog`
+                // / `lastlogx`, `badlogin` is formatted with this synthesized `uid`
+                // prefix so records remain attributable to a user account.
+                let uid = self.fileoffset / openbsd_x8664::BADLOGIN_SZ_FO;
                 set_buffer_at_or_err_str!(buffer, at, "uid ");
                 set_buffer_at_or_err_number!(buffer, at, uid, u64);
                 // bl_line
@@ -6481,10 +5950,10 @@ impl FixedStruct
                 dt_end = at;
                 // ll_line
                 set_buffer_at_or_err_str!(buffer, at, " ll_line '");
-                set_buffer_at_or_err_cstrn!(buffer, at, lastlog.ll_line);
+                set_buffer_at_or_err_u8_array!(buffer, at, lastlog.ll_line());
                 // ll_host
                 set_buffer_at_or_err_str!(buffer, at, "' ll_host '");
-                set_buffer_at_or_err_cstrn!(buffer, at, lastlog.ll_host);
+                set_buffer_at_or_err_u8_array!(buffer, at, lastlog.ll_host());
                 set_buffer_at_or_err_u8!(buffer, at, b'\'');
             }
             FixedStructType::Fs_Openbsd_x86_Utmp => {
@@ -6492,13 +5961,13 @@ impl FixedStruct
 
                 // ut_line
                 set_buffer_at_or_err_str!(buffer, at, "ut_line '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmp.ut_line);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmp.ut_line());
                 // ut_name
                 set_buffer_at_or_err_str!(buffer, at, "' ut_name '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmp.ut_name);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmp.ut_name());
                 // ut_host
                 set_buffer_at_or_err_str!(buffer, at, "' ut_host '");
-                set_buffer_at_or_err_cstrn!(buffer, at, utmp.ut_host);
+                set_buffer_at_or_err_u8_array!(buffer, at, utmp.ut_host());
                 // ut_time
                 set_buffer_at_or_err_str!(buffer, at, "' ut_time ");
                 dt_beg = at;

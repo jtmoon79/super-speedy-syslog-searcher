@@ -10,7 +10,11 @@
 use std::str; // for `from_utf8`
 use std::sync::LazyLock;
 
-use ::chrono::FixedOffset;
+use ::chrono::{
+    DateTime,
+    FixedOffset,
+    Utc,
+};
 use ::more_asserts::{
     assert_gt,
     assert_lt,
@@ -38,15 +42,18 @@ use crate::data::fixedstruct::{
     FixedStructType,
     InfoAsBytes,
     Score,
+    TIMEVAL_SZ_MAX,
     buffer_to_fixedstructptr,
     convert_datetime_tvpair,
     convert_tvpair_to_datetime,
+    freebsd,
     freebsd_x8664,
     linux_arm64aarch64,
     linux_x86,
     netbsd_x8632,
     netbsd_x8664,
     openbsd_x86,
+    openbsd_x8664,
     tv_pair_type,
     tv_sec_type,
     tv_usec_type,
@@ -57,6 +64,8 @@ use crate::readers::blockreader::{
 };
 use crate::tests::common::{
     FO_0,
+    FREEBSD_FUTX_FPATH,
+    FREEBSD_FUTX_TV,
     FREEBSD_X8664_UTMPX_BUFFER1,
     LINUX_ARM64AARCH64_LASTLOG_BUFFER1,
     LINUX_ARM64AARCH64_UTMPX_BUFFER1,
@@ -74,8 +83,14 @@ use crate::tests::common::{
     NETBSD_X8664_LASTLOGX_BUFFER1,
     NETBSD_X8664_UTMP_BUFFER1,
     NETBSD_X8664_UTMPX_BUFFER1,
+    OPENBSD_BADLOGIN_FO,
+    OPENBSD_BADLOGIN_FPATH,
+    OPENBSD_BADLOGIN_SPARSE_DATA,
+    OPENBSD_BADLOGIN_TV,
     OPENBSD_X86_LASTLOG_BUFFER1,
     OPENBSD_X86_UTMP_BUFFER1,
+    PFSENSE_FUTX_FPATH,
+    PFSENSE_FUTX_TV,
 };
 
 /// fileoffset for `UTMPX2`
@@ -87,7 +102,6 @@ static UTMPX2_PTR: LazyLock<FixedStructDynPtr> = LazyLock::new(||
 static UTMPX2: LazyLock<FixedStruct> = LazyLock::new(||
     FixedStruct::new(UTMPX2_FO2, &FO_0, &LINUX_X86_UTMPX_BUFFER2, FixedStructType::Fs_Linux_x86_Utmpx).unwrap());
 static UTMPX2_DT: LazyLock<DateTimeL> = LazyLock::new(|| ymdhmsm(&FO_0, 2020, 1, 1, 12, 0, 2, 123636));
-static UTMPX2_STRING_NORAW: LazyLock<String> = LazyLock::new(|| UTMPX2.to_string_noraw());
 #[allow(dead_code)]
 static LINUX_X86_LASTLOG_1ENTRY_PTR: LazyLock<FixedStructDynPtr> = LazyLock::new(||
     buffer_to_fixedstructptr(&LINUX_X86_LASTLOG_BUFFER1, FixedStructType::Fs_Linux_x86_Lastlog,).unwrap());
@@ -158,6 +172,173 @@ fn test_convert_tvpair_to_datetime(
     defx!();
 }
 
+#[test_case(FixedStructType::Fs_Freebsd_Futx, false)]
+#[test_case(FixedStructType::Fs_Freebsd_x8664_Utmpx, false)]
+#[test_case(FixedStructType::Fs_Linux_Arm64Aarch64_Lastlog, false)]
+#[test_case(FixedStructType::Fs_Linux_Arm64Aarch64_Utmpx, false)]
+#[test_case(FixedStructType::Fs_Linux_x86_Acct, true)]
+#[test_case(FixedStructType::Fs_Linux_x86_Acct_v3, true)]
+#[test_case(FixedStructType::Fs_Linux_x86_Lastlog, true)]
+#[test_case(FixedStructType::Fs_Linux_x86_Utmpx, true)]
+#[test_case(FixedStructType::Fs_Netbsd_x8632_Acct, false)]
+#[test_case(FixedStructType::Fs_Netbsd_x8632_Lastlogx, false)]
+#[test_case(FixedStructType::Fs_Netbsd_x8632_Utmpx, false)]
+#[test_case(FixedStructType::Fs_Netbsd_x8664_Lastlog, false)]
+#[test_case(FixedStructType::Fs_Netbsd_x8664_Lastlogx, false)]
+#[test_case(FixedStructType::Fs_Netbsd_x8664_Utmp, false)]
+#[test_case(FixedStructType::Fs_Netbsd_x8664_Utmpx, false)]
+#[test_case(FixedStructType::Fs_Openbsd_x8664_Badlogin, false)]
+#[test_case(FixedStructType::Fs_Openbsd_x86_Lastlog, false)]
+#[test_case(FixedStructType::Fs_Openbsd_x86_Utmp, false)]
+fn test_tv_pair_from_buffer_extreme_bytes(
+    fixedstructtype: FixedStructType,
+    expect_extreme_some: bool,
+) {
+    let size = fixedstructtype.size_tv();
+    assert_eq!(
+        fixedstructtype.tv_pair_from_buffer(&[0x00; TIMEVAL_SZ_MAX][..size]),
+        Some(tv_pair_type(0, 0)),
+        "{:?} zero timestamp", fixedstructtype,
+    );
+    assert_eq!(
+        fixedstructtype.tv_pair_from_buffer(&[0x7F; TIMEVAL_SZ_MAX][..size]).is_some(),
+        expect_extreme_some,
+        "{:?} 0x7F timestamp", fixedstructtype,
+    );
+    assert_eq!(
+        fixedstructtype.tv_pair_from_buffer(&[0x80; TIMEVAL_SZ_MAX][..size]).is_some(),
+        expect_extreme_some,
+        "{:?} 0x80 timestamp", fixedstructtype,
+    );
+}
+
+#[test_case(
+    FixedStructType::Fs_Freebsd_Futx,
+    1_798_437_027, 123_456,
+    Some(tv_pair_type(1_798_437_027, 123_456));
+    "futx valid"
+)]
+#[test_case(
+    FixedStructType::Fs_Freebsd_Futx,
+    DateTime::<Utc>::MAX_UTC.timestamp(), 999_999,
+    Some(tv_pair_type(DateTime::<Utc>::MAX_UTC.timestamp(), 999_999));
+    "futx MAX_UTC"
+)]
+#[test_case(
+    FixedStructType::Fs_Freebsd_Futx,
+    DateTime::<Utc>::MAX_UTC.timestamp() + 1, 0,
+    None;
+    "futx MAX_UTC + 1"
+)]
+#[test_case(
+    FixedStructType::Fs_Openbsd_x8664_Badlogin,
+    1_798_437_027, 0,
+    Some(tv_pair_type(1_798_437_027, 0));
+    "badlogin valid"
+)]
+#[test_case(
+    FixedStructType::Fs_Openbsd_x8664_Badlogin,
+    DateTime::<Utc>::MAX_UTC.timestamp(), 0,
+    Some(tv_pair_type(DateTime::<Utc>::MAX_UTC.timestamp(), 0));
+    "badlogin MAX_UTC"
+)]
+#[test_case(
+    FixedStructType::Fs_Openbsd_x8664_Badlogin,
+    DateTime::<Utc>::MAX_UTC.timestamp() + 1, 0,
+    None;
+    "badlogin MAX_UTC + 1"
+)]
+#[test_case(
+    FixedStructType::Fs_Openbsd_x8664_Badlogin,
+    DateTime::<Utc>::MIN_UTC.timestamp(), 0,
+    Some(tv_pair_type(DateTime::<Utc>::MIN_UTC.timestamp(), 0));
+    "badlogin MIN_UTC"
+)]
+#[test_case(
+    FixedStructType::Fs_Openbsd_x8664_Badlogin,
+    DateTime::<Utc>::MIN_UTC.timestamp() - 1, 0,
+    None;
+    "badlogin MIN_UTC - 1"
+)]
+#[test_case(
+    FixedStructType::Fs_Freebsd_x8664_Utmpx,
+    DateTime::<Utc>::MAX_UTC.timestamp(), 999_999,
+    Some(tv_pair_type(DateTime::<Utc>::MAX_UTC.timestamp(), 999_999));
+    "freebsd utmpx MAX_UTC"
+)]
+#[test_case(
+    FixedStructType::Fs_Freebsd_x8664_Utmpx,
+    DateTime::<Utc>::MAX_UTC.timestamp() + 1, 0,
+    None;
+    "freebsd utmpx MAX_UTC + 1"
+)]
+#[test_case(
+    FixedStructType::Fs_Freebsd_x8664_Utmpx,
+    DateTime::<Utc>::MIN_UTC.timestamp(), 0,
+    Some(tv_pair_type(DateTime::<Utc>::MIN_UTC.timestamp(), 0));
+    "freebsd utmpx MIN_UTC"
+)]
+#[test_case(
+    FixedStructType::Fs_Freebsd_x8664_Utmpx,
+    DateTime::<Utc>::MIN_UTC.timestamp() - 1, 0,
+    None;
+    "freebsd utmpx MIN_UTC - 1"
+)]
+#[test_case(
+    FixedStructType::Fs_Netbsd_x8664_Lastlog,
+    DateTime::<Utc>::MAX_UTC.timestamp(), 0,
+    Some(tv_pair_type(DateTime::<Utc>::MAX_UTC.timestamp(), 0));
+    "netbsd lastlog MAX_UTC"
+)]
+#[test_case(
+    FixedStructType::Fs_Netbsd_x8664_Lastlog,
+    DateTime::<Utc>::MAX_UTC.timestamp() + 1, 0,
+    None;
+    "netbsd lastlog MAX_UTC + 1"
+)]
+#[test_case(
+    FixedStructType::Fs_Netbsd_x8664_Lastlog,
+    DateTime::<Utc>::MIN_UTC.timestamp(), 0,
+    Some(tv_pair_type(DateTime::<Utc>::MIN_UTC.timestamp(), 0));
+    "netbsd lastlog MIN_UTC"
+)]
+#[test_case(
+    FixedStructType::Fs_Netbsd_x8664_Lastlog,
+    DateTime::<Utc>::MIN_UTC.timestamp() - 1, 0,
+    None;
+    "netbsd lastlog MIN_UTC - 1"
+)]
+fn test_tv_pair_from_buffer_bounds(
+    fixedstructtype: FixedStructType,
+    tv_sec: tv_sec_type,
+    tv_usec: tv_usec_type,
+    expect: Option<tv_pair_type>,
+) {
+    let mut buf = [0u8; TIMEVAL_SZ_MAX];
+    match fixedstructtype {
+        FixedStructType::Fs_Freebsd_Futx => {
+            let micros = u64::try_from(tv_sec).unwrap() * 1_000_000 + u64::try_from(tv_usec).unwrap();
+            buf[..8].copy_from_slice(&micros.to_be_bytes());
+        }
+        FixedStructType::Fs_Openbsd_x8664_Badlogin => {
+            buf[..8].copy_from_slice(&tv_sec.to_le_bytes());
+        }
+        FixedStructType::Fs_Freebsd_x8664_Utmpx => {
+            buf[..8].copy_from_slice(&tv_sec.to_ne_bytes());
+            buf[8..16].copy_from_slice(&tv_usec.to_ne_bytes());
+        }
+        FixedStructType::Fs_Netbsd_x8664_Lastlog => {
+            buf[..8].copy_from_slice(&tv_sec.to_ne_bytes());
+        }
+        _ => unreachable!("unexpected type {:?}", fixedstructtype),
+    }
+    assert_eq!(
+        fixedstructtype.tv_pair_from_buffer(&buf[..fixedstructtype.size_tv()]),
+        expect,
+        "{:?} ({}, {})", fixedstructtype, tv_sec, tv_usec,
+    );
+}
+
 #[test]
 fn test_fixedstructptr_new_00() {
     if buffer_to_fixedstructptr(&[0; linux_x86::UTMPX_SZ], FixedStructType::Fs_Linux_x86_Utmpx).is_some() {
@@ -214,27 +395,58 @@ fn test_FixedStruct_dt() {
     assert_eq!(UTMPX2.dt(), &*UTMPX2_DT, "dt");
 }
 
-#[test]
-fn test_FixedStruct_as_bytes() {
-    eprintln!("UTMPX2: {}", *UTMPX2_STRING_NORAW);
+/// Preserve the file offset: badlogin derives the UID from the slot number.
+fn fixture_entry(bytes: &[u8], offset: FileOffset, ty: FixedStructType) -> FixedStruct {
+    let start = usize::try_from(offset).unwrap();
+    FixedStruct::new(offset, &FO_0, &bytes[start..start + ty.size()], ty).unwrap()
+}
+
+#[test_case(
+    &UTMPX2, tv_pair_type(1_577_880_002, 123_636),
+    "ut_type USER_PROCESS", "ut_xtime 1577880002.123636"; "linux utmpx"
+)]
+#[test_case(
+    &fixture_entry(&std::fs::read(&*PFSENSE_FUTX_FPATH).unwrap(), 0, FixedStructType::Fs_Freebsd_Futx),
+    PFSENSE_FUTX_TV, "fu_type USER_PROCESS fu_tv 1798438497.024483",
+    "fu_id 0x7074732f30000000 fu_pid 68467"; "pfsense futx"
+)]
+#[test_case(
+    &fixture_entry(&std::fs::read(&*FREEBSD_FUTX_FPATH).unwrap(), 0, FixedStructType::Fs_Freebsd_Futx),
+    FREEBSD_FUTX_TV, "fu_type USER_PROCESS fu_tv 1798436136.151565",
+    "fu_id 0x7074732f30000000 fu_pid 873"; "freebsd futx"
+)]
+#[test_case(
+    &fixture_entry(&std::fs::read(&*OPENBSD_BADLOGIN_FPATH).unwrap(), OPENBSD_BADLOGIN_FO, FixedStructType::Fs_Openbsd_x8664_Badlogin),
+    OPENBSD_BADLOGIN_TV, "uid 1000 bl_line 'ttyp0' bl_name 'foo'", "count 4"; "openbsd badlogin"
+)]
+#[test_case(
+    &fixture_entry(&OPENBSD_BADLOGIN_SPARSE_DATA, 3 * openbsd_x8664::BADLOGIN_SZ_FO, FixedStructType::Fs_Openbsd_x8664_Badlogin),
+    OPENBSD_BADLOGIN_TV, "uid 3 bl_line 'tty00'", "bl_time 1798437027 count 0"; "openbsd count reset"
+)]
+fn test_FixedStruct_as_bytes(
+    entry: &FixedStruct,
+    expected_time: tv_pair_type,
+    expected_prefix: &str,
+    expected_field: &str,
+) {
+    defn!("entry {:?}", entry.fixedstructtype);
+    assert_eq!(*entry.tv_pair(), expected_time);
     let mut buffer: [u8; ENTRY_SZ_MAX * 2] = [0; ENTRY_SZ_MAX * 2];
-    let info: InfoAsBytes = UTMPX2.as_bytes(&mut buffer);
-    // make broad approximate asserts on returned values
-    match info {
-        InfoAsBytes::Ok(at, beg, end) => {
-            assert_gt!(at, 100, "at");
-            assert_gt!(beg, 100, "beg");
-            assert_lt!(beg, end, "beg end");
-            assert_lt!(end, 200, "end");
-        }
-        InfoAsBytes::Fail(at) => {
-            panic!("ERROR: as_bytes failed: {:?}", at);
-        }
+    let (len, beg, end) = match entry.as_bytes(&mut buffer) {
+        InfoAsBytes::Ok(len, beg, end) => (len, beg, end),
+        InfoAsBytes::Fail(at) => panic!("as_bytes failed at {at}"),
+    };
+    assert_lt!(beg, end, "datetime range");
+    assert!(end <= len);
+    if entry.fixedstructtype == FixedStructType::Fs_Linux_x86_Utmpx {
+        assert_gt!(len, 100, "len");
+        assert_gt!(beg, 100, "beg");
+        assert_lt!(end, 200, "end");
     }
-    assert_gt!(buffer.len(), 100, "as_bytes");
-    // can it convert to a str?
-    let s: &str = str::from_utf8(&buffer).unwrap();
-    eprintln!("buffer: {}", s);
+    let line = str::from_utf8(&buffer[..len]).unwrap();
+    assert!(line.starts_with(expected_prefix), "{line:?}");
+    assert!(line.contains(expected_field), "{line:?}");
+    defx!("{:?}", line);
 }
 
 #[test]
@@ -278,35 +490,37 @@ fn test_buffer_to_fixedstructptr(
     );
 }
 
-#[test_case(&FREEBSD_X8664_UTMPX_BUFFER1, FixedStructType::Fs_Freebsd_x8664_Utmpx, 0, -22)]
-#[test_case(&FREEBSD_X8664_UTMPX_BUFFER1, FixedStructType::Fs_Freebsd_x8664_Utmpx, 10, -12)]
-#[test_case(&LINUX_ARM64AARCH64_LASTLOG_BUFFER1, FixedStructType::Fs_Linux_Arm64Aarch64_Lastlog, 0, 66)]
-#[test_case(&LINUX_ARM64AARCH64_UTMPX_BUFFER1, FixedStructType::Fs_Linux_Arm64Aarch64_Utmpx, 0, 122)]
-#[test_case(&LINUX_X86_ACCT_BUFFER1, FixedStructType::Fs_Linux_x86_Acct, 0, 48)]
-#[test_case(&LINUX_X86_ACCT_V3_BUFFER1, FixedStructType::Fs_Linux_x86_Acct_v3, 0, -75)]
-#[test_case(&LINUX_X86_LASTLOG_BUFFER1, FixedStructType::Fs_Linux_x86_Lastlog, 0, 60)]
-#[test_case(&LINUX_X86_UTMPX_BUFFER1, FixedStructType::Fs_Linux_x86_Utmpx, 0, 119)]
-#[test_case(&NETBSD_X8632_ACCT_BUFFER1, FixedStructType::Fs_Netbsd_x8632_Acct, 0, 58)]
-#[test_case(&NETBSD_X8632_LASTLOGX_BUFFER1, FixedStructType::Fs_Netbsd_x8632_Lastlogx, 0, 72)]
-#[test_case(&NETBSD_X8632_UTMPX_BUFFER1, FixedStructType::Fs_Netbsd_x8632_Utmpx, 0, 126)]
-#[test_case(&NETBSD_X8664_LASTLOG_BUFFER1, FixedStructType::Fs_Netbsd_x8664_Lastlog, 0, 62)]
-#[test_case(&NETBSD_X8664_LASTLOGX_BUFFER1, FixedStructType::Fs_Netbsd_x8664_Lastlogx, 0, -20)]
-#[test_case(&NETBSD_X8664_UTMP_BUFFER1, FixedStructType::Fs_Netbsd_x8664_Utmp, 0, 81)]
-#[test_case(&NETBSD_X8664_UTMPX_BUFFER1, FixedStructType::Fs_Netbsd_x8664_Utmpx, 0, 125)]
-#[test_case(&[0xAA; netbsd_x8664::LASTLOG_SZ], FixedStructType::Fs_Netbsd_x8664_Lastlog, 0, -100)]
-#[test_case(&OPENBSD_X86_LASTLOG_BUFFER1, FixedStructType::Fs_Openbsd_x86_Lastlog, 0, 72)]
-#[test_case(&OPENBSD_X86_UTMP_BUFFER1, FixedStructType::Fs_Openbsd_x86_Utmp, 0, 81)]
+#[test_case(&FREEBSD_X8664_UTMPX_BUFFER1, FixedStructType::Fs_Freebsd_x8664_Utmpx, 0, Some(-22))]
+#[test_case(&FREEBSD_X8664_UTMPX_BUFFER1, FixedStructType::Fs_Freebsd_x8664_Utmpx, 10, Some(-12))]
+#[test_case(&FREEBSD_X8664_UTMPX_BUFFER1, FixedStructType::Fs_Freebsd_x8664_Utmpx, 22, Some(0); "retains a zero score")]
+#[test_case(&LINUX_ARM64AARCH64_LASTLOG_BUFFER1, FixedStructType::Fs_Linux_Arm64Aarch64_Lastlog, 0, Some(66))]
+#[test_case(&LINUX_ARM64AARCH64_UTMPX_BUFFER1, FixedStructType::Fs_Linux_Arm64Aarch64_Utmpx, 0, Some(122))]
+#[test_case(&LINUX_X86_ACCT_BUFFER1, FixedStructType::Fs_Linux_x86_Acct, 0, Some(48))]
+#[test_case(&LINUX_X86_ACCT_V3_BUFFER1, FixedStructType::Fs_Linux_x86_Acct_v3, 0, Some(-75))]
+#[test_case(&LINUX_X86_LASTLOG_BUFFER1, FixedStructType::Fs_Linux_x86_Lastlog, 0, Some(60))]
+#[test_case(&LINUX_X86_UTMPX_BUFFER1, FixedStructType::Fs_Linux_x86_Utmpx, 0, Some(119))]
+#[test_case(&NETBSD_X8632_ACCT_BUFFER1, FixedStructType::Fs_Netbsd_x8632_Acct, 0, Some(58))]
+#[test_case(&NETBSD_X8632_LASTLOGX_BUFFER1, FixedStructType::Fs_Netbsd_x8632_Lastlogx, 0, Some(72))]
+#[test_case(&NETBSD_X8632_UTMPX_BUFFER1, FixedStructType::Fs_Netbsd_x8632_Utmpx, 0, Some(126))]
+#[test_case(&NETBSD_X8664_LASTLOG_BUFFER1, FixedStructType::Fs_Netbsd_x8664_Lastlog, 0, Some(62))]
+#[test_case(&NETBSD_X8664_LASTLOGX_BUFFER1, FixedStructType::Fs_Netbsd_x8664_Lastlogx, 0, Some(-20))]
+#[test_case(&NETBSD_X8664_UTMP_BUFFER1, FixedStructType::Fs_Netbsd_x8664_Utmp, 0, Some(81))]
+#[test_case(&NETBSD_X8664_UTMPX_BUFFER1, FixedStructType::Fs_Netbsd_x8664_Utmpx, 0, Some(125))]
+#[test_case(&[0xAA; netbsd_x8664::LASTLOG_SZ], FixedStructType::Fs_Netbsd_x8664_Lastlog, 0, Some(-100))]
+#[test_case(&[0x7F; openbsd_x8664::BADLOGIN_SZ], FixedStructType::Fs_Openbsd_x8664_Badlogin, 10, None; "skips unrepresentable badlogin time despite bonus")]
+#[test_case(&OPENBSD_X86_LASTLOG_BUFFER1, FixedStructType::Fs_Openbsd_x86_Lastlog, 0, Some(72))]
+#[test_case(&OPENBSD_X86_UTMP_BUFFER1, FixedStructType::Fs_Openbsd_x86_Utmp, 0, Some(81))]
 fn test_score_fixedstruct(
     buffer: &[u8],
     fixedstructtype: FixedStructType,
     bonus: Score,
-    score_expect: Score,
+    score_expect: Option<Score>,
 ) {
     let ptr = buffer_to_fixedstructptr(buffer, fixedstructtype).unwrap();
     let score = FixedStruct::score_fixedstruct(&ptr, bonus);
     assert_eq!(
         score, score_expect,
-        "score_fixedstruct, got {}, expected {}, for {:?}",
+        "score_fixedstruct, got {:?}, expected {:?}, for {:?}",
         score, score_expect, fixedstructtype,
     );
 }
@@ -340,6 +554,61 @@ fn test_fixed_field_bytes_const() {
     const HOST: &[u8] = RECORD.ll_host();
     assert_eq!(LINE, b"AAAAAAAA");
     assert!(HOST.is_empty());
+}
+
+#[test]
+fn test_freebsd_binary_ids_preserved_and_rendered() {
+    const ID: [u8; 8] = [0x00, 0x2e, 0xd5, 0xc3, 0xf9, 0x01, 0x09, 0x71];
+    const ID_HEX: &str = "0x002ed5c3f9010971";
+    const TV_SEC: i64 = 1_700_000_000;
+
+    let mut futx_buf = [0u8; freebsd::FUTX_SZ];
+    futx_buf[0] = 4;
+    futx_buf[1..9].copy_from_slice(&(TV_SEC * 1_000_000).to_be_bytes());
+    let id_at = std::mem::offset_of!(freebsd::futx, fu_id);
+    futx_buf[id_at..id_at + freebsd::UT_IDSIZE].copy_from_slice(&ID);
+    let futx_ptr =
+        buffer_to_fixedstructptr(&futx_buf, FixedStructType::Fs_Freebsd_Futx).unwrap();
+    let futx = futx_ptr.as_freebsd_futx();
+    assert_eq!(futx.fu_id(), ID);
+    assert!(format!("{futx:?}").contains("\\0"));
+
+    let futx_entry = FixedStruct::from_fixedstructptr(0, &FO_0, futx_ptr).unwrap();
+    let mut out = [0u8; ENTRY_SZ_MAX * 2];
+    let InfoAsBytes::Ok(len, _, _) = futx_entry.as_bytes(&mut out) else {
+        panic!("futx as_bytes failed");
+    };
+    assert!(
+        str::from_utf8(&out[..len]).unwrap().contains(&format!("fu_id {}", ID_HEX)),
+        "{}",
+        str::from_utf8(&out[..len]).unwrap(),
+    );
+
+    let utmpx = freebsd_x8664::utmpx {
+        ut_type: 4,
+        __gap1: [0; 6],
+        ut_tv: freebsd_x8664::timeval {
+            tv_sec: TV_SEC,
+            tv_usec: 0,
+        },
+        ut_id: ID.map(|b| b as std::ffi::c_char),
+        ut_pid: 0,
+        ut_user: [0; freebsd_x8664::UT_USERSIZE],
+        ut_line: [0; freebsd_x8664::UT_LINESIZE],
+        ut_host: [0; freebsd_x8664::UT_HOSTSIZE],
+        __ut_spare: [0; 64],
+    };
+    assert_eq!(utmpx.ut_id(), ID);
+    let utmpx_entry = FixedStruct::from_fixedstructptr(0, &FO_0, Box::new(utmpx)).unwrap();
+    let mut out = [0u8; ENTRY_SZ_MAX * 2];
+    let InfoAsBytes::Ok(len, _, _) = utmpx_entry.as_bytes(&mut out) else {
+        panic!("utmpx as_bytes failed");
+    };
+    assert!(
+        str::from_utf8(&out[..len]).unwrap().contains(&format!("ut_id {}", ID_HEX)),
+        "{}",
+        str::from_utf8(&out[..len]).unwrap(),
+    );
 }
 
 #[test_case(FixedStructType::Fs_Freebsd_Futx)]
@@ -397,9 +666,9 @@ fn test_fixedstruct_unterminated_fields(fixedstructtype: FixedStructType) {
         FixedStructType::Fs_Netbsd_x8632_Acct =>
             check_fields!(entry.as_netbsd_x8632_acct(), ac_comm),
         FixedStructType::Fs_Netbsd_x8632_Lastlogx =>
-            check_fields!(entry.as_netbsd_x8632_lastlogx(), ll_line, ll_host),
+            check_fields!(entry.as_netbsd_x8632_lastlogx(), ll_line, ll_host, ll_ss),
         FixedStructType::Fs_Netbsd_x8632_Utmpx =>
-            check_fields!(entry.as_netbsd_x8632_utmpx(), ut_name, ut_id, ut_line, ut_host),
+            check_fields!(entry.as_netbsd_x8632_utmpx(), ut_name, ut_id, ut_line, ut_host, ut_ss),
         FixedStructType::Fs_Netbsd_x8664_Lastlog =>
             check_fields!(entry.as_netbsd_x8664_lastlog(), ll_line, ll_host),
         FixedStructType::Fs_Netbsd_x8664_Lastlogx =>
@@ -445,6 +714,248 @@ fn test_fixedstruct_debug_field_boundaries(line: [u8; 8], expected: &str) {
     assert_eq!(format!("{:?}", record.record), debug);
 }
 
+#[test_case(0, "EMPTY", "0 (EMPTY)"; "EMPTY")]
+#[test_case(1, "BOOT_TIME", "1 (BOOT_TIME)"; "BOOT_TIME differs from Linux RUN_LVL")]
+#[test_case(2, "OLD_TIME", "2 (OLD_TIME)"; "OLD_TIME differs from Linux BOOT_TIME")]
+#[test_case(3, "NEW_TIME", "3 (NEW_TIME)"; "NEW_TIME")]
+#[test_case(4, "USER_PROCESS", "4 (USER_PROCESS)"; "USER_PROCESS differs from Linux OLD_TIME")]
+#[test_case(5, "INIT_PROCESS", "5 (INIT_PROCESS)"; "INIT_PROCESS")]
+#[test_case(6, "LOGIN_PROCESS", "6 (LOGIN_PROCESS)"; "LOGIN_PROCESS")]
+#[test_case(7, "DEAD_PROCESS", "7 (DEAD_PROCESS)"; "DEAD_PROCESS differs from Linux USER_PROCESS")]
+#[test_case(8, "SHUTDOWN_TIME", "8 (SHUTDOWN_TIME)"; "SHUTDOWN_TIME differs from Linux DEAD_PROCESS")]
+#[test_case(9, "9", "9 (UNKNOWN)"; "out of range falls back to numeric / UNKNOWN")]
+fn test_freebsd_ut_type_names(code: u8, expected_as_bytes: &str, expected_debug: &str) {
+    // Test freebsd::futx
+    let mut futx_buf = [0u8; freebsd::FUTX_SZ];
+    futx_buf[0] = code;
+    futx_buf[1..9].copy_from_slice(&(1_700_000_000_i64 * 1_000_000 + 42).to_be_bytes());
+    futx_buf[17..21].copy_from_slice(&4242_i32.to_be_bytes());
+    let futx_ptr =
+        buffer_to_fixedstructptr(&futx_buf, FixedStructType::Fs_Freebsd_Futx).unwrap();
+    let futx_debug = format!("{:?}", futx_ptr.as_freebsd_futx());
+    assert!(
+        futx_debug.contains(&format!("fu_type: {}", expected_debug)),
+        "futx Debug missing expected fu_type {}: {}",
+        expected_debug,
+        futx_debug,
+    );
+    let futx_fs = FixedStruct::from_fixedstructptr(0, &FO_0, futx_ptr).unwrap();
+    let mut out = [0u8; ENTRY_SZ_MAX * 2];
+    let InfoAsBytes::Ok(len, _, _) = futx_fs.as_bytes(&mut out) else {
+        panic!("futx as_bytes failed");
+    };
+    let rendered = str::from_utf8(&out[..len]).unwrap();
+    assert!(
+        rendered.starts_with(&format!("fu_type {} fu_tv ", expected_as_bytes)),
+        "unexpected futx as_bytes: {:?}",
+        rendered,
+    );
+
+    // Test freebsd_x8664::utmpx
+    let utmpx = freebsd_x8664::utmpx {
+        ut_type: i16::from(code),
+        __gap1: [0; 6],
+        ut_tv: freebsd_x8664::timeval {
+            tv_sec: 1_700_000_000,
+            tv_usec: 42,
+        },
+        ut_id: [0; freebsd_x8664::UT_IDSIZE],
+        ut_pid: 4242,
+        ut_user: [0; freebsd_x8664::UT_USERSIZE],
+        ut_line: [0; freebsd_x8664::UT_LINESIZE],
+        ut_host: [0; freebsd_x8664::UT_HOSTSIZE],
+        __ut_spare: [0; 64],
+    };
+    let utmpx_bytes: [u8; freebsd_x8664::UTMPX_SZ] = unsafe { std::mem::transmute(utmpx) };
+    let utmpx_ptr =
+        buffer_to_fixedstructptr(&utmpx_bytes, FixedStructType::Fs_Freebsd_x8664_Utmpx).unwrap();
+    let utmpx_debug = format!("{:?}", utmpx_ptr.as_freebsd_x8664_utmpx());
+    assert!(
+        utmpx_debug.contains(&format!("ut_type: {}, ut_pid: 4242", expected_debug)),
+        "utmpx Debug missing expected ut_type/ut_pid: {}",
+        utmpx_debug,
+    );
+    let utmpx_fs = FixedStruct::from_fixedstructptr(0, &FO_0, utmpx_ptr).unwrap();
+    let mut out2 = [0u8; ENTRY_SZ_MAX * 2];
+    let InfoAsBytes::Ok(len2, _, _) = utmpx_fs.as_bytes(&mut out2) else {
+        panic!("utmpx as_bytes failed");
+    };
+    let rendered2 = str::from_utf8(&out2[..len2]).unwrap();
+    assert!(
+        rendered2.starts_with(&format!("ut_type {} ut_tv ", expected_as_bytes)),
+        "unexpected utmpx as_bytes: {:?}",
+        rendered2,
+    );
+}
+
+#[test_case(b"root\0\0\0\0", b"pts/0\0\0\0", b"host\0\0\0\0", false, false, 84; "clean NUL padded")]
+#[test_case(b"root\0bad", b"pts/0\0\0\0", b"host\0\0\0\0", false, false, 69; "trailing garbage after NUL in fu_user")]
+#[test_case(b"root\0\0\0\0", b"pts/0\0xx", b"host\0\0\0\0", false, false, 74; "trailing garbage after NUL in fu_line")]
+#[test_case(b"root\0\0\0\0", b"pts/0\0\0\0", b"host\0yyy", false, false, 69; "trailing garbage after NUL in fu_host")]
+#[test_case(b"root\0\0\0\0", b"pts/0\0\0\0", b"host\0\0\0\0", true, false, 120; "missing NUL terminator in fu_user")]
+#[test_case(b"root\0\0\0\0", b"pts/0\0\0\0", b"host\0\0\0\0", false, true, 312; "missing NUL terminator in fu_host")]
+fn test_score_fixedstruct_freebsd_futx(
+    user_prefix: &[u8; 8],
+    line_prefix: &[u8; 8],
+    host_prefix: &[u8; 8],
+    fill_user_non_nul: bool,
+    fill_host_non_nul: bool,
+    expected_score: Score,
+) {
+    let mut buf = [0u8; freebsd::FUTX_SZ];
+    buf[0] = 4; // FreeBSD USER_PROCESS
+    buf[1..9].copy_from_slice(&(1_700_000_000_i64 * 1_000_000).to_be_bytes());
+    let user_off = std::mem::offset_of!(freebsd::futx, fu_user);
+    let line_off = std::mem::offset_of!(freebsd::futx, fu_line);
+    let host_off = std::mem::offset_of!(freebsd::futx, fu_host);
+    if fill_user_non_nul {
+        buf[user_off..user_off + freebsd::UT_USERSIZE].fill(b'a');
+    } else {
+        buf[user_off..user_off + 8].copy_from_slice(user_prefix);
+    }
+    buf[line_off..line_off + 8].copy_from_slice(line_prefix);
+    if fill_host_non_nul {
+        buf[host_off..host_off + freebsd::UT_HOSTSIZE].fill(b'h');
+    } else {
+        buf[host_off..host_off + 8].copy_from_slice(host_prefix);
+    }
+    let ptr = buffer_to_fixedstructptr(&buf, FixedStructType::Fs_Freebsd_Futx).unwrap();
+    let score = FixedStruct::score_fixedstruct(&ptr, 0);
+    assert_eq!(score, Some(expected_score));
+}
+
+#[test]
+fn test_score_fixedstruct_freebsd_futx_unrepresentable_timestamp() {
+    let mut buf = [0u8; freebsd::FUTX_SZ];
+    buf[0] = 4;
+    buf[1..9].copy_from_slice(&u64::MAX.to_be_bytes());
+    let user_off = std::mem::offset_of!(freebsd::futx, fu_user);
+    let line_off = std::mem::offset_of!(freebsd::futx, fu_line);
+    let host_off = std::mem::offset_of!(freebsd::futx, fu_host);
+    buf[user_off..user_off + 4].copy_from_slice(b"root");
+    buf[line_off..line_off + 5].copy_from_slice(b"ttyv8");
+    buf[host_off..host_off + 4].copy_from_slice(b"host");
+    let ptr = buffer_to_fixedstructptr(&buf, FixedStructType::Fs_Freebsd_Futx).unwrap();
+
+    assert_eq!(FixedStruct::score_fixedstruct(&ptr, 0), None);
+}
+
+#[test_case(*b"caf\xC3\xA9\0\0\0", b"caf\xC3\xA9"; "UTF-8 high bytes preserved on signed c_char")]
+#[test_case(*b"tty0\0bad", b"tty0"; "stops at embedded NUL")]
+#[test_case(*b"12345678", b"12345678"; "unterminated full width does not overread")]
+fn test_as_bytes_preserves_high_bytes_and_boundaries(line: [u8; 8], expected_line: &[u8]) {
+    let record = openbsd_x86::lastlog {
+        ll_time: 1_700_000_000,
+        ll_line: line.map(|b| b as std::ffi::c_char),
+        ll_host: [b'H' as std::ffi::c_char; openbsd_x86::UT_HOSTSIZE],
+    };
+    let raw: [u8; openbsd_x86::LASTLOG_SZ] = unsafe { std::mem::transmute(record) };
+    let ptr = buffer_to_fixedstructptr(&raw, FixedStructType::Fs_Openbsd_x86_Lastlog).unwrap();
+    let fs = FixedStruct::from_fixedstructptr(0, &FO_0, ptr).unwrap();
+    let mut out = [0u8; ENTRY_SZ_MAX * 2];
+    let InfoAsBytes::Ok(len, _, _) = fs.as_bytes(&mut out) else {
+        panic!("as_bytes failed");
+    };
+    let mut expected = Vec::new();
+    expected.extend_from_slice(b"ll_time 1700000000 ll_line '");
+    expected.extend_from_slice(expected_line);
+    expected.extend_from_slice(b"' ll_host '");
+    expected.extend_from_slice(&[b'H'; openbsd_x86::UT_HOSTSIZE]);
+    expected.extend_from_slice(b"'\n\0");
+    assert_eq!(&out[..len], expected.as_slice());
+}
+
+#[test_case(0, "000000"; "zero")]
+#[test_case(5, "000005"; "single digit")]
+#[test_case(42, "000042"; "two digits")]
+#[test_case(1234, "001234"; "four digits")]
+#[test_case(99999, "099999"; "five digits")]
+#[test_case(100000, "100000"; "six digits boundary")]
+#[test_case(999999, "999999"; "max six digits")]
+fn test_as_bytes_tv_usec_zero_padding(tv_usec: i32, expected_frac: &str) {
+    const TV_SEC: i64 = 1_700_000_000;
+    let expected_dt = format!("{}.{}", TV_SEC, expected_frac);
+
+    let check = |raw: &[u8], fst: FixedStructType| {
+        let ptr = buffer_to_fixedstructptr(raw, fst).unwrap();
+        let fs = FixedStruct::from_fixedstructptr(0, &FO_0, ptr).unwrap();
+        let mut out = [0u8; ENTRY_SZ_MAX * 2];
+        let InfoAsBytes::Ok(_len, dt_beg, dt_end) = fs.as_bytes(&mut out) else {
+            panic!("{:?} as_bytes failed", fst);
+        };
+        assert_eq!(
+            str::from_utf8(&out[dt_beg..dt_end]).unwrap(),
+            expected_dt,
+            "tv_usec padding mismatch for {:?}",
+            fst,
+        );
+    };
+
+    // Fs_Freebsd_Futx
+    let mut futx_buf = [0u8; freebsd::FUTX_SZ];
+    futx_buf[0] = 4; // FreeBSD USER_PROCESS
+    futx_buf[1..9].copy_from_slice(&(TV_SEC * 1_000_000 + i64::from(tv_usec)).to_be_bytes());
+    check(&futx_buf, FixedStructType::Fs_Freebsd_Futx);
+
+    // Fs_Freebsd_x8664_Utmpx
+    let fb_utmpx = freebsd_x8664::utmpx {
+        ut_type: 4,
+        __gap1: [0; 6],
+        ut_tv: freebsd_x8664::timeval {
+            tv_sec: TV_SEC,
+            tv_usec: i64::from(tv_usec),
+        },
+        ut_id: [0; freebsd_x8664::UT_IDSIZE],
+        ut_pid: 1,
+        ut_user: [0; freebsd_x8664::UT_USERSIZE],
+        ut_line: [0; freebsd_x8664::UT_LINESIZE],
+        ut_host: [0; freebsd_x8664::UT_HOSTSIZE],
+        __ut_spare: [0; 64],
+    };
+    let fb_bytes: [u8; freebsd_x8664::UTMPX_SZ] = unsafe { std::mem::transmute(fb_utmpx) };
+    check(&fb_bytes, FixedStructType::Fs_Freebsd_x8664_Utmpx);
+
+    // Fs_Linux_Arm64Aarch64_Utmpx
+    let mut arm_buf = LINUX_ARM64AARCH64_UTMPX_BUFFER1;
+    let arm_tv_off = std::mem::offset_of!(linux_arm64aarch64::utmpx, ut_tv);
+    arm_buf[arm_tv_off..arm_tv_off + 8].copy_from_slice(&TV_SEC.to_ne_bytes());
+    arm_buf[arm_tv_off + 8..arm_tv_off + 16].copy_from_slice(&i64::from(tv_usec).to_ne_bytes());
+    check(&arm_buf, FixedStructType::Fs_Linux_Arm64Aarch64_Utmpx);
+
+    // Fs_Linux_x86_Utmpx
+    let mut lx_buf = LINUX_X86_UTMPX_BUFFER1;
+    let lx_tv_off = std::mem::offset_of!(linux_x86::utmpx, ut_tv);
+    lx_buf[lx_tv_off..lx_tv_off + 4].copy_from_slice(&(TV_SEC as i32).to_ne_bytes());
+    lx_buf[lx_tv_off + 4..lx_tv_off + 8].copy_from_slice(&tv_usec.to_ne_bytes());
+    check(&lx_buf, FixedStructType::Fs_Linux_x86_Utmpx);
+
+    // Fs_Netbsd_x8632_Lastlogx
+    let mut nb32_llx = NETBSD_X8632_LASTLOGX_BUFFER1;
+    nb32_llx[0..8].copy_from_slice(&TV_SEC.to_ne_bytes());
+    nb32_llx[8..12].copy_from_slice(&tv_usec.to_ne_bytes());
+    check(&nb32_llx, FixedStructType::Fs_Netbsd_x8632_Lastlogx);
+
+    // Fs_Netbsd_x8632_Utmpx
+    let mut nb32_utx = NETBSD_X8632_UTMPX_BUFFER1;
+    let nb32_utx_tv_off = std::mem::offset_of!(netbsd_x8632::utmpx, ut_tv);
+    nb32_utx[nb32_utx_tv_off..nb32_utx_tv_off + 8].copy_from_slice(&TV_SEC.to_ne_bytes());
+    nb32_utx[nb32_utx_tv_off + 8..nb32_utx_tv_off + 12].copy_from_slice(&tv_usec.to_ne_bytes());
+    check(&nb32_utx, FixedStructType::Fs_Netbsd_x8632_Utmpx);
+
+    // Fs_Netbsd_x8664_Lastlogx
+    let mut nb64_llx = NETBSD_X8664_LASTLOGX_BUFFER1;
+    nb64_llx[0..8].copy_from_slice(&TV_SEC.to_ne_bytes());
+    nb64_llx[8..12].copy_from_slice(&tv_usec.to_ne_bytes());
+    check(&nb64_llx, FixedStructType::Fs_Netbsd_x8664_Lastlogx);
+
+    // Fs_Netbsd_x8664_Utmpx
+    let mut nb64_utx = NETBSD_X8664_UTMPX_BUFFER1;
+    let nb64_utx_tv_off = std::mem::offset_of!(netbsd_x8664::utmpx, ut_tv);
+    nb64_utx[nb64_utx_tv_off..nb64_utx_tv_off + 8].copy_from_slice(&TV_SEC.to_ne_bytes());
+    nb64_utx[nb64_utx_tv_off + 8..nb64_utx_tv_off + 12].copy_from_slice(&tv_usec.to_ne_bytes());
+    check(&nb64_utx, FixedStructType::Fs_Netbsd_x8664_Utmpx);
+}
+
 #[test]
 fn test_freebsd_x8664_utmpx() {
     // TODO: [2024/03/10] need valid data for `FREEBSD_X8664_UTMPX_BUFFER1`
@@ -462,7 +973,7 @@ fn test_freebsd_x8664_utmpx() {
     eprintln!("freebsd_x8664::utmpx: {:?}", utmpx);
 
     let score = FixedStruct::score_fixedstruct(&entry, 0);
-    assert_eq!(score, -22, "score");
+    assert_eq!(score, Some(-22), "score");
 
     let fs = FixedStruct::from_fixedstructptr(0, &FO_0, entry).unwrap();
     let mut buffer: [u8; ENTRY_SZ_MAX] = [0; ENTRY_SZ_MAX];
@@ -490,7 +1001,7 @@ fn test_linux_arm64aarch64_lastlog() {
     eprintln!("linux_arm64aarch64::lastlog: {:?}", lastlog);
 
     let score = FixedStruct::score_fixedstruct(&entry, 0);
-    assert_eq!(score, 66, "score");
+    assert_eq!(score, Some(66), "score");
 
     let fs = FixedStruct::from_fixedstructptr(0, &FO_0, entry).unwrap();
     let mut buffer: [u8; ENTRY_SZ_MAX] = [0; ENTRY_SZ_MAX];
@@ -536,7 +1047,7 @@ fn test_linux_arm64aarch64_utmpx() {
     eprintln!("linux_arm64aarch64::utmpx: {:?}", utmpx);
 
     let score = FixedStruct::score_fixedstruct(&entry, 0);
-    assert_eq!(score, 122, "score");
+    assert_eq!(score, Some(122), "score");
 
     let fs = FixedStruct::from_fixedstructptr(0, &FO_0, entry).unwrap();
     let mut buffer: [u8; ENTRY_SZ_MAX] = [0; ENTRY_SZ_MAX];
@@ -571,7 +1082,7 @@ fn test_linux_x86_acct() {
     eprintln!("linux_x86::acct: {:?}", acct);
 
     let score = FixedStruct::score_fixedstruct(&entry, 0);
-    assert_eq!(score, 48, "score");
+    assert_eq!(score, Some(48), "score");
 
     let fs = FixedStruct::from_fixedstructptr(0, &FO_0, entry).unwrap();
 
@@ -591,7 +1102,7 @@ fn test_linux_86_acct_v3() {
     eprintln!("linux_x86::acct_v3: {:?}", acct);
 
     let score = FixedStruct::score_fixedstruct(&entry, 0);
-    assert_eq!(score, -75, "score");
+    assert_eq!(score, Some(-75), "score");
 
     let fs = FixedStruct::from_fixedstructptr(0, &FO_0, entry).unwrap();
     let mut buffer: [u8; ENTRY_SZ_MAX] = [0; ENTRY_SZ_MAX];
@@ -617,7 +1128,7 @@ fn test_linux_86_lastlog() {
     eprintln!("linux_x86::lastlog: {:?}", lastlog);
 
     let score = FixedStruct::score_fixedstruct(&entry, 0);
-    assert_eq!(score, 60, "score");
+    assert_eq!(score, Some(60), "score");
 
     let fs = FixedStruct::from_fixedstructptr(0, &FO_0, entry).unwrap();
     let mut buffer: [u8; ENTRY_SZ_MAX] = [0; ENTRY_SZ_MAX];
@@ -662,7 +1173,7 @@ fn test_linux_x86_utmpx() {
     eprintln!("linux_x86::utmpx: {:?}", utmpx);
 
     let score = FixedStruct::score_fixedstruct(&entry, 0);
-    assert_eq!(score, 119, "score");
+    assert_eq!(score, Some(119), "score");
 
     let fs = FixedStruct::from_fixedstructptr(0, &FO_0, entry).unwrap();
     let mut buffer: [u8; ENTRY_SZ_MAX] = [0; ENTRY_SZ_MAX];
@@ -702,7 +1213,7 @@ fn test_netbsd_x8632_acct() {
     eprintln!("netbsd_x8632::acct: {:?}", acct);
 
     let score = FixedStruct::score_fixedstruct(&entry, 0);
-    assert_eq!(score, 58, "score");
+    assert_eq!(score, Some(58), "score");
 
     let fs = FixedStruct::from_fixedstructptr(0, &FO_0, entry).unwrap();
     let mut buffer: [u8; ENTRY_SZ_MAX] = [0; ENTRY_SZ_MAX];
@@ -743,7 +1254,7 @@ fn test_netbsd_x8632_lastlogx() {
     eprintln!("netbsd_x8632::lastlogx: {:?}", lastlogx);
 
     let score = FixedStruct::score_fixedstruct(&entry, 0);
-    assert_eq!(score, 72, "score");
+    assert_eq!(score, Some(72), "score");
 
     let fs = FixedStruct::from_fixedstructptr(0, &FO_0, entry).unwrap();
     let mut buffer: [u8; ENTRY_SZ_MAX] = [0; ENTRY_SZ_MAX];
@@ -787,7 +1298,7 @@ fn test_netbsd_x8632_utmpx() {
     eprintln!("netbsd_x8632::utmpx: {:?}", utmpx);
 
     let score = FixedStruct::score_fixedstruct(&entry, 0);
-    assert_eq!(score, 126, "score");
+    assert_eq!(score, Some(126), "score");
 
     let fs = FixedStruct::from_fixedstructptr(0, &FO_0, entry).unwrap();
     let mut buffer: [u8; ENTRY_SZ_MAX] = [0; ENTRY_SZ_MAX];
@@ -815,7 +1326,7 @@ fn test_netbsd_x8664_lastlog() {
     eprintln!("netbsd_x8664::lastlog: {:?}", lastlog);
 
     let score = FixedStruct::score_fixedstruct(&entry, 0);
-    assert_eq!(score, 62, "score");
+    assert_eq!(score, Some(62), "score");
 
     let fs = FixedStruct::from_fixedstructptr(0, &FO_0, entry).unwrap();
     let mut buffer: [u8; ENTRY_SZ_MAX] = [0; ENTRY_SZ_MAX];
@@ -857,7 +1368,7 @@ fn test_netbsd_x8664_utmp() {
     eprintln!("netbsd_x8664::utmp: {:?}", utmp);
 
     let score = FixedStruct::score_fixedstruct(&entry, 0);
-    assert_eq!(score, 81, "score");
+    assert_eq!(score, Some(81), "score");
 
     let fs = FixedStruct::from_fixedstructptr(0, &FO_0, entry).unwrap();
     let mut buffer: [u8; ENTRY_SZ_MAX] = [0; ENTRY_SZ_MAX];
@@ -899,7 +1410,7 @@ fn test_netbsd_x8664_utmpx() {
     eprintln!("netbsd_x8664::utmpx: {:?}", utmpx);
 
     let score = FixedStruct::score_fixedstruct(&entry, 0);
-    assert_eq!(score, 125, "score");
+    assert_eq!(score, Some(125), "score");
 
     let fs = FixedStruct::from_fixedstructptr(0, &FO_0, entry).unwrap();
     let mut buffer: [u8; ENTRY_SZ_MAX] = [0; ENTRY_SZ_MAX];
@@ -926,7 +1437,7 @@ fn test_openbsd_x86_lastlog() {
     eprintln!("openbsd_x86::lastlog: {:?}", lastlog);
 
     let score = FixedStruct::score_fixedstruct(&entry, 0);
-    assert_eq!(score, 72, "score");
+    assert_eq!(score, Some(72), "score");
 
     let fs = FixedStruct::from_fixedstructptr(0, &FO_0, entry).unwrap();
     let mut buffer: [u8; ENTRY_SZ_MAX] = [0; ENTRY_SZ_MAX];
@@ -957,7 +1468,7 @@ fn test_openbsd_x86_utmp() {
     eprintln!("openbsd_x86::utmp: {:?}", utmp);
 
     let score = FixedStruct::score_fixedstruct(&entry, 0);
-    assert_eq!(score, 81, "score");
+    assert_eq!(score, Some(81), "score");
 
     let fs = FixedStruct::from_fixedstructptr(0, &FO_0, entry).unwrap();
     let mut buffer: [u8; ENTRY_SZ_MAX] = [0; ENTRY_SZ_MAX];
