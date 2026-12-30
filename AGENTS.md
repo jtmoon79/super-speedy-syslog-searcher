@@ -35,11 +35,14 @@
 
 ## Development tips
 
+- For quick rebuilds that do not check regular expression changes (i.e. changes under path `./subprojects/ere`), try setting environment variable `S4_BUILD_REGEX=1` and `CARGO_TARGET_DIR` to a temporary directory.
+  This also allows parallel tasks by this agent (e.g. multiple `cargo build ...` and/or `cargo test ...`). And it does not block other `cargo` commands run by separate agents or humans.
+- To build a _release_ build faster, build profile `release_Opt0` which inherits from `release` but drops optimizations
 - When developing on Ubuntu Linux, prefer plain POSIX `sh` instead of bash to avoid prompt error `bash: __zoxide_hook: command not found`.
   - if using `bash` then pass CLI options `--norc --noprofile`
-- To build a _release_ build faster, build profile `release_Opt0` which inherits from `release` but drops optimizations
 - Do not make changes to files using `cargo fmt` or `rustfmt`. The format changes will obscure the intention of the important code change.
-- A Python Virtual Environment is available at project path `./venv`.
+- A Python Virtual Environment (useful for some scripts under `./tools`) should be available at project path `./venv`.
+  - On Linux, you may create the Python Virtual Environment with helper script `./tools/venv-create.sh`.
 - If there is a tool that would help that is not available, for example `yq`(_A lightweight and portable command-line YAML, JSON, INI and XML processor_), then stop and ask me to install that tool.
   - A list of especially useful tools that are installed:
     - Python programs `tools/requirements.txt`
