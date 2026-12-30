@@ -29,7 +29,7 @@ if [[ ! "${VIRTUAL_ENV+x}" ]]; then
     exit 1
 fi
 
-export DIROUT=${DIROUT-.}
+export DIROUT=${DIROUT-"release-files-$(date +%Y-%m-%d_%H-%M-%S)"}
 
 sudo --validate -p "update the cached sudo credentials (enter sudo password): "
 
