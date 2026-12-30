@@ -1783,7 +1783,7 @@
 ./logs/standards/ISO8601-YYYYDDMMTHHMMSS.log|2007-04-05T14:30:01
 ./logs/standards/ISO8601-YYYYMM.log|1981-04-01T00:00:00
 ./logs/standards/ISO8601-YYYYMMDD.log|1981-04-06T00:00:00
-./logs/standards/Japanese-era.log
+./logs/standards/Japanese-era.log|2020-01-15T00:11:01 -0800
 ./logs/standards/RFC-2822.log|2018-11-13T22:55:19
 ./logs/standards/RFC-3164.log|1998-10-11T22:14:16
 ./logs/standards/RFC-5424-2dot-0400.log|1985-04-12T19:20:51-04:00
