@@ -5227,7 +5227,6 @@ dependencies = [
  "env_logger",
  "evtx",
  "filepath",
- "filetime",
  "flamegraph",
  "flate2",
  "itertools 0.15.0",

@@ -1386,7 +1386,11 @@ fn zip_timestamp_temp_file(
         data[central_header + 12..central_header + 16].fill(0);
     }
     let ntf = create_temp_file_bytes_with_suffix(&data, &String::from("-timestamp.zip"));
-    filetime::set_file_mtime(ntf.path(), filetime::FileTime::from_unix_time(1_600_000_000, 0)).unwrap();
+    let mtime = SystemTime::UNIX_EPOCH + Duration::from_secs(1_600_000_000);
+    std::fs::set_times(
+        ntf.path(),
+        std::fs::FileTimes::new().set_modified(mtime),
+    ).unwrap();
     let path = format!("{}{}dtf2-2.log", ntf_fpath(&ntf), SUBPATH_SEP);
 
     (ntf, path)

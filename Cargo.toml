@@ -193,7 +193,6 @@ cargo-msrv = "0.19.6"
 criterion = "0.8.2"
 cross = "0.2.5"
 filepath = "0.2.0"
-filetime = "0.2.29"
 flamegraph = "0.6.15"  # XXX: flamegraph version must match `.github/workflows/rust.yml:FLAMEGRAPH_VERSION`
 test-case = "3.4.1"
 # benches
