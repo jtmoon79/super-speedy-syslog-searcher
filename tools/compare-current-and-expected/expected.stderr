@@ -100,27 +100,27 @@ File: ./logs/CentOS7/x86_64/wtmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 22046
-    Flushes       : 54
-    Entries       : 54
+    Bytes         : 27203
+    Flushes       : 67
+    Entries       : 67
   Processed:
     File size     : 25728 (0x6480) (bytes)
-    bytes         : 24704 (0x6080)
+    bytes         : 25728 (0x6480)
     bytes total   : 25728 (0x6480)
     Block size    : 256 (0x100)
-    Blocks        : 97
+    Blocks        : 101
     Blocks total  : 101 (25856 bytes)
-    Entries       : 54
+    Entries       : 67
     Entry size    : 384 (bytes)
     Entry hi-score: 145
     first Entry   : @0
-    Entry high    : 4
-    peak map size : 54
+    Entry high    : 5
+    peak map size : 67
     Datetime first: 2023-04-11 05:54:58 +08:00 (2023-04-10 21:54:58.759000 +00:00)
     Datetime last : 2024-03-03 15:03:58 +08:00 (2024-03-03 07:03:58.068556 +00:00)
     out of order  : 0
   Processing stores:
-    storage: FixedStructReader::find_entry()                     : hit   4, miss  50,  7.4%
+    storage: FixedStructReader::find_entry()                     : hit   5, miss  62,  7.5%
   Processing Drops:
 
 File: ./logs/CentOS7/yum.log
@@ -2826,6 +2826,13 @@ File: ./logs/FreeBSD13.1/devd.log
     process: regex captures                                      : hit  11, miss  32
   Processing Drops:
 
+File: ./logs/FreeBSD14.2/var/log/utx.lastlogin
+  About:
+    FileType      : UTX.LASTLOGIN (Unix accounting log (acct/lastlog/lastlogx/utmp/utmpx))
+    FixedStructTyp: UtxLastLogin
+    LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
+    Processing Err: no fixed-structure records found in datetime range
+
 File: ./logs/MacOS11/powermanagement/2023.10.26.asl
   About:
     FileType      : ASL (Apple System Log)
@@ -3469,6 +3476,13 @@ File: ./logs/OpenBSD7.4/x86_64/wtmp
   Processing stores:
     storage: FixedStructReader::find_entry()                     : hit  5, miss  0, 100.0%
   Processing Drops:
+
+File: ./logs/OpenBSD7.9/var/log/failedlogin
+  About:
+    FileType      : FAILEDLOGIN (Unix accounting log (acct/lastlog/lastlogx/utmp/utmpx))
+    FixedStructTyp: FailedLogin
+    LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
+    Processing Err: no fixed-structure records found in datetime range
 
 File: ./logs/OpenSUSE15/lightdm.log
   About:
@@ -12429,6 +12443,13 @@ File: ./logs/other/tests/zero100.log
     optimize:SyslineReader::ezcheck12d2                          : hit 0, miss 0,  0.0%, largest skipped 0
     process: regex captures                                      : hit 0, miss 0
   Processing Drops:
+
+File: ./logs/pfsense-2.7/var/log/utx.lastlogin
+  About:
+    FileType      : UTX.LASTLOGIN (Unix accounting log (acct/lastlog/lastlogx/utmp/utmpx))
+    FixedStructTyp: UtxLastLogin
+    LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
+    Processing Err: no fixed-structure records found in datetime range
 
 File: ./logs/programs/AppleUnifiedLogs/log-collect.logarchive
   About:
@@ -23897,9 +23918,9 @@ File: ./logs/Ubuntu16/x86_32/wtmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 7655
-    Flushes       : 19
-    Entries       : 19
+    Bytes         : 8842
+    Flushes       : 22
+    Entries       : 22
   Processed:
     File size     : 8448 (0x2100) (bytes)
     bytes         : 8448 (0x2100)
@@ -23907,18 +23928,18 @@ File: ./logs/Ubuntu16/x86_32/wtmp
     Block size    : 256 (0x100)
     Blocks        : 33
     Blocks total  : 33 (8448 bytes)
-    Entries       : 19
+    Entries       : 22
     Entry size    : 384 (bytes)
     Entry hi-score: 125
     first Entry   : @0
-    Entry high    : 4
-    peak map size : 19
+    Entry high    : 5
+    peak map size : 22
     Datetime first: 2023-12-15 16:40:54 +08:00 (2023-12-15 08:40:54.500000 +00:00)
     Datetime last : 2023-12-15 16:55:48 +08:00 (2023-12-15 08:55:48.887567 +00:00)
     out of order  : 3
     out of order max: 10s
   Processing stores:
-    storage: FixedStructReader::find_entry()                     : hit  4, miss 15, 21.1%
+    storage: FixedStructReader::find_entry()                     : hit  5, miss 17, 22.7%
   Processing Drops:
 
 File: ./logs/Ubuntu18/apt/history.log
@@ -27480,18 +27501,18 @@ File: ./logs/programs/utmp/host-entry6_1_(b1_xz).wtmp.xz.tar (does not exist)
 
 Program summary:
 
-Paths considered       : 729
+Paths considered       : 732
 Paths not processed    : 38
-Files processed        : 691
+Files processed        : 694
 Files printed          : 591
-Printed bytes          : 19742938
-Printed flushes        : 52718
+Printed bytes          : 19749346
+Printed flushes        : 52750
 Printed Lines          : 29724
 Printed Syslines       : 20784
 Printed ASL events     : 10
 Printed ETL events     : 105
 Printed EVTX events    : 681
-Printed FixedStruct    : 433
+Printed FixedStruct    : 449
 Printed Journal events : 440
 Printed ODL events     : 1510
 Printed AUL events     : 0
@@ -27516,11 +27537,11 @@ Journal events out of order    : 0
 ODL events out of order        : 0
 Managed files max deflt: 980
 Managed files max adjus: 200
-Managed request open   : 991
+Managed request open   : 994
 Managed request read   : 0
 Managed write calls    : 2063
-Managed seek calls     : 19858
-Managed metadata calls : 703
+Managed seek calls     : 21084
+Managed metadata calls : 706
 Managed open errors    : 14
 Managed evict fails    : 0
 Regex patterns known   : 178
@@ -27529,9 +27550,9 @@ Datetime filter -a     : 1999-03-03 00:00:00 +00:00 (1999-03-03 00:00:00.000000 
 Datetime printed first : 1999-12-12 12:00:00 -09:00 (1999-12-12 21:00:00.000000 +00:00)
 Datetime printed last  : 2025-12-31 12:57:38 -08:00 (2025-12-31 20:57:38.000000 +00:00)
 Datetime filter -b     : 2026-01-02 00:00:00 +00:00 (2026-01-02 00:00:00.000000 +00:00)
-Channel receive ok     : 25345
+Channel receive ok     : 25367
 Channel receive err    : 0
-Threads spawned        : 691
+Threads spawned        : 694
 Thread spawn errors    : 0
 Temporary files created: 29
 Temporary directory    : /tmp
