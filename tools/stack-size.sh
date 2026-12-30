@@ -131,7 +131,7 @@ function write_rows_markdown () {
     echo "Markdown table written to ${OUT_MD}"
 
     ./tools/mdtohtml.sh "${OUT_MD}"
-    ./tools/glow.sh "${OUT_MD}"
+    ./tools/mdcat.sh "${OUT_MD}"
 }
 
 TMPOUT=$(mktemp)

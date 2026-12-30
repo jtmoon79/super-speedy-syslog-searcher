@@ -916,5 +916,4 @@ echo
 # create HTML of .md file
 (set -x; ./tools/mdtohtml.sh "${mdFinalFinal}")
 
-# print markdown nicely using glow
-./tools/glow.sh --preserve-new-lines "${mdFinalFinal}"
+./tools/mdcat.sh "${mdFinalFinal}"

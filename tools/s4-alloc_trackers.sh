@@ -80,7 +80,7 @@ for LOGFILE in "${FILES[@]}"; do
         exit 1
     }
     echo -en "\e[93m" >&2  # light yellow
-    ./tools/glow.sh --width=${COLUMNS} --preserve-new-lines "${OUT}" >&2
+    ./tools/mdcat.sh "${OUT}" >&2
     echo -en "\e[39m" >&2  # default
     echo >&2
     echo "Output written to '${OUT}'" >&2

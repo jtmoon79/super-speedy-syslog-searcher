@@ -787,10 +787,10 @@ if ${DISKIO_AVAILABLE}; then
     cp -av "${CSV_DRAFT_DISKIO}" "${CSV_FINAL_DISKIO}"
 fi
 
-./tools/glow.sh --width=${COLUMNS} --preserve-new-lines "${MD_FINAL_RSSTIME}"
+./tools/mdcat.sh "${MD_FINAL_RSSTIME}"
 echo >&2
 if ${DISKIO_AVAILABLE}; then
-    ./tools/glow.sh --width=${COLUMNS} --preserve-new-lines "${MD_FINAL_DISKIO}"
+    ./tools/mdcat.sh "${MD_FINAL_DISKIO}"
     echo >&2
 fi
 
@@ -1410,8 +1410,7 @@ cat "${MD_DRAFT_BSZ}" | column -t -s '|' -o '|' > "${MD_FINAL_BSZ}"
 # save the CSV data
 cp -av "${CSV_DRAFT_BSZ}" "${CSV_FINAL_BSZ}"
 
-
-./tools/glow.sh --width=${COLUMNS} --preserve-new-lines "${MD_FINAL_BSZ}"
+./tools/mdcat.sh "${MD_FINAL_BSZ}"
 echo >&2
 
 echo_line
@@ -1612,4 +1611,4 @@ cp -av "${INFO_DRAFT}" "${INFO_FINAL}"
 
 echo >&2
 
-./tools/glow.sh "${INFO_FINAL}"
+./tools/mdcat.sh "${INFO_FINAL}"
