@@ -236,8 +236,8 @@ pub struct FixedStructReader {
     ///
     /// [`preprocess_fixedstructtype`]: FixedStructReader::preprocess_fixedstructtype
     pub(crate) cache_entries: FoToEntry,
-    /// Entries that pass the datetime filters, ordered by [`tv_pair_type`]
-    /// and then by [`FileOffset`]. Created by [`preprocess_timevalues`].
+    /// Remaining entries that passed the datetime filters, ordered by
+    /// [`tv_pair_type`] and then by [`FileOffset`]. Created by [`preprocess_timevalues`].
     ///
     /// [`preprocess_timevalues`]: FixedStructReader::preprocess_timevalues
     entry_offsets: TvPairFileOffsets,
@@ -274,6 +274,8 @@ pub struct FixedStructReader {
     /// testing-only tracker of successfully dropped `FixedStruct`
     #[cfg(test)]
     pub(crate) dropped_blocks: DroppedBlocks,
+    /// Peak length of `entry_offsets`, measured after filtering and before
+    /// `process_entry_at` removes any entries.
     pub(super) entry_offsets_max_len: usize,
     /// The last [`Error`], if any, as a `String`. Set by [`set_error`].
     ///
@@ -325,6 +327,8 @@ pub struct SummaryFixedStructReader {
     pub fixedstructreader_datetime_first: DateTimeLOpt,
     /// datetime latest seen (not necessarily reflective of entire file)
     pub fixedstructreader_datetime_last: DateTimeLOpt,
+    /// Peak number of `(time value, file offset)` pairs in `entry_offsets`.
+    /// The public field retains the legacy `map_tvpair_fo` name for compatibility.
     pub fixedstructreader_map_tvpair_fo_max_len: usize,
 }
 
@@ -1070,11 +1074,10 @@ impl FixedStructReader {
                         continue;
                     }
                 };
-                let score: Score = FixedStruct::score_fixedstruct(&fixedstructptr, bonus);
-                if fixedstructtype == FixedStructType::Fs_Openbsd_x8664_Badlogin && score == 0 {
-                    def1o!("failedlogin slot at fileoffset {} has no usable timestamp; continue", fo2);
+                let Some(score) = FixedStruct::score_fixedstruct(&fixedstructptr, bonus) else {
+                    def1o!("skipping {:?} slot at fileoffset {}", fixedstructtype, fo2);
                     continue;
-                }
+                };
                 count_found_entries += 1;
                 def1o!("score {} for entry type {:?} @[{}‥{}]", score, fixedstructptr.fixedstruct_type(), fo2, fo_end);
                 // update the high score
@@ -1182,8 +1185,8 @@ impl FixedStructReader {
     }
 
     /// Jump to each entry offset, convert the raw bytes to a `tv_pair_type`.
-    /// If the value is within the passed filters than save the value and the
-    /// file offset of the entry.
+    /// Save the time value and entry offset if the value falls within the
+    /// supplied datetime bounds. Both bounds are inclusive.
     /// Return entry counts, the maximum duration of out of order entries,
     /// and the filtered entries ordered by time value and file offset.
     /// The file offsets are fixedstruct offsets (not timevalue offsets).
@@ -1268,23 +1271,18 @@ impl FixedStructReader {
             }
             total_entries += 1;
             // 4. compare to time value filters
-            if let Some(tv_filter) = tv_filter_after {
-                if tv_pair < tv_filter {
-                    defo!("tv_pair {:?} < {:?} tv_filter_after; continue", tv_pair, tv_filter);
-                    fo += entry_sz;
-                    valid_no_pass_filter += 1;
-                    continue;
-                }
+            if let Some(tv_filter) = tv_filter_after && tv_pair < tv_filter {
+                defo!("tv_pair {:?} < {:?} tv_filter_after; continue", tv_pair, tv_filter);
+                fo += entry_sz;
+                valid_no_pass_filter += 1;
+                continue;
             }
-            if let Some(tv_filter) = tv_filter_before {
-                if tv_pair > tv_filter {
-                    defo!("tv_pair {:?} > {:?} tv_filter_before; continue", tv_pair, tv_filter);
-                    fo += entry_sz;
-                    valid_no_pass_filter += 1;
-                    // continue to check _all_ entries as the entries may not be
-                    // in chronological order
-                    continue;
-                }
+            if let Some(tv_filter) = tv_filter_before && tv_pair > tv_filter {
+                defo!("tv_pair {:?} > {:?} tv_filter_before; continue", tv_pair, tv_filter);
+                fo += entry_sz;
+                valid_no_pass_filter += 1;
+                // Keep scanning: later entries may have earlier timestamps.
+                continue;
             }
             // 5. save entries that pass the time value filters
             defo!("tv_pair {:?} @{} passes time value filters", tv_pair, fo);
@@ -1315,7 +1313,7 @@ impl FixedStructReader {
 
             fo += entry_sz;
         }
-        // 6. return list of valid entries
+        // 6. return counts, out-of-order statistics and the ordered set of accepted entries
         defx!("entry_offsets len {}", entry_offsets.len());
 
         ResultTvFo::Ok((total_entries, invalid, valid_no_pass_filter, out_of_order, out_of_order_max, entry_offsets))

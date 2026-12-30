@@ -888,9 +888,14 @@ const FTUTMPXX: PathToFiletypeResult = PathToFiletypeResult::Filetype(FileType::
 #[test_case("utx.log-", FTTN8, true, true; "utx.log dash")]
 #[test_case("utx.active", FTTN8, true, true)]
 #[test_case("utx.lastlogin", FTUTXLASTLOGINN, true, true)]
+#[test_case("UTX.LASTLOGIN", FTUTXLASTLOGINN, true, true; "UTX.LASTLOGIN ALLCAPS")]
 #[test_case("utx.lastlogin.1.gz", FTUTXLASTLOGING, true, true)]
+#[test_case("utx.lastlogin.bak", FTUTXLASTLOGINN, true, true)]
+#[test_case("utx.lastlogin~", FTUTXLASTLOGINN, true, true; "utx.lastlogin tilde")]
+#[test_case("host.utx.lastlogin", FTTN8, true, true)]
 #[test_case("other.lastlogin", FTTN8, true, true)]
 #[test_case("failedlogin", FTFAILEDLOGINN, true, true)]
+#[test_case("host.failedlogin", FTFAILEDLOGINN, true, true; "host.failedlogin")]
 #[test_case("failedlogin.0", FTFAILEDLOGINN, true, true)]
 //
 // EVTX

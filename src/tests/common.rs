@@ -58,12 +58,15 @@ use crate::data::common::{
 };
 use crate::data::etl::Etl;
 use crate::data::fixedstruct::{
+    freebsd,
     freebsd_x8664,
     linux_arm64aarch64,
     linux_x86,
     netbsd_x8632,
     netbsd_x8664,
     openbsd_x86,
+    openbsd_x8664,
+    tv_pair_type,
 };
 use crate::data::journal::EpochMicroseconds;
 use crate::debug::helpers::{
@@ -4090,7 +4093,7 @@ pub static LINUX_X86_UTMPX_BUFFER1_DATETIME: LazyLock<DateTimeL> = LazyLock::new
     ymdhms(&FO_E8, 2020, 1, 1, 20, 0, 0)
 });
 
-/// two seconds after `LINUX_X86_UTMPX_BUFFER1`
+/// 2.123636 seconds after `LINUX_X86_UTMPX_BUFFER1`
 ///
 /// 384 bytes
 ///
@@ -4103,7 +4106,7 @@ pub static LINUX_X86_UTMPX_BUFFER1_DATETIME: LazyLock<DateTimeL> = LazyLock::new
 /// - ut_session 5
 /// - e_termination 7
 /// - e_exit 3
-/// - tv_sec.tv_usec 1577836802.000123636 (2020-01-01T12:00:02.000123636+00:00)
+/// - tv_sec.tv_usec 1577880002.123636 (2020-01-01T12:00:02.123636+00:00)
 ///
 pub const LINUX_X86_UTMPX_BUFFER2: [u8; linux_x86::UTMPX_SZ] = [
     0x07, 0x00, 0x00, 0x00, 0xb4, 0x33, 0x00, 0x00, 0x70, 0x74,
@@ -4256,6 +4259,66 @@ pub const LINUX_X86_UTMPX_AA_ENTRY_FILESZ: FileSz = LINUX_X86_UTMPX_BUFFER_AA.le
 
 pub const LINUX_X86_UTMPX_FF_ENTRY_FILENAME: &str = "linux_x86_utmpx_ff_entry.utmp";
 pub const LINUX_X86_UTMPX_FF_ENTRY_FILESZ: FileSz = LINUX_X86_UTMPX_BUFFER_FF.len() as FileSz;
+
+pub static PFSENSE_FUTX_FPATH: LazyLock<FPath> =
+    LazyLock::new(|| FPath::from("logs/pfsense-2.7/var/log/utx.lastlogin"));
+pub const PFSENSE_FUTX_TV: tv_pair_type = tv_pair_type(1_798_438_497, 24_483);
+pub static FREEBSD_FUTX_FPATH: LazyLock<FPath> =
+    LazyLock::new(|| FPath::from("logs/FreeBSD14.2/var/log/utx.lastlogin"));
+pub const FREEBSD_FUTX_TV: tv_pair_type = tv_pair_type(1_798_436_136, 151_565);
+pub static OPENBSD_BADLOGIN_FPATH: LazyLock<FPath> =
+    LazyLock::new(|| FPath::from("logs/OpenBSD7.9/var/log/failedlogin"));
+pub const OPENBSD_BADLOGIN_TV: tv_pair_type = tv_pair_type(1_798_437_027, 0);
+pub const OPENBSD_BADLOGIN_FO: FileOffset = 1000 * openbsd_x8664::BADLOGIN_SZ_FO;
+
+/// UID 3 retains its timestamp after a successful login resets the count to zero.
+pub static OPENBSD_BADLOGIN_SPARSE_DATA: LazyLock<Vec<u8>> = LazyLock::new(|| {
+    const SIZE: usize = openbsd_x8664::BADLOGIN_SZ;
+    let mut bytes = vec![0; 4 * SIZE];
+    bytes[0] = b'a';
+    bytes[SIZE] = b'b';
+    bytes[3 * SIZE..3 * SIZE + 5].copy_from_slice(b"tty00");
+    let start = 3 * SIZE + openbsd_x8664::BADLOGIN_TIMEVALUE_OFFSET;
+    bytes[start..start + openbsd_x8664::BADLOGIN_TIMEVALUE_SZ].copy_from_slice(&OPENBSD_BADLOGIN_TV.0.to_le_bytes());
+
+    bytes
+});
+
+pub const FREEBSD_FUTX_2ENTRY_FILENAME: &str = "freebsd_futx_2entry.utx.lastlogin";
+
+pub static FREEBSD_FUTX_2ENTRY_DATA: LazyLock<Vec<u8>> = LazyLock::new(|| {
+    let make_record = |micros: u64| {
+        let mut record = [0; freebsd::FUTX_SZ];
+        record[0] = 4;
+        record[
+            freebsd::FUTX_TIMEVALUE_OFFSET
+                ..freebsd::FUTX_TIMEVALUE_OFFSET + freebsd::FUTX_TIMEVALUE_SZ
+        ].copy_from_slice(&micros.to_be_bytes());
+        let user_at = std::mem::offset_of!(freebsd::futx, fu_user);
+        let line_at = std::mem::offset_of!(freebsd::futx, fu_line);
+        let host_at = std::mem::offset_of!(freebsd::futx, fu_host);
+        record[user_at..user_at + 4].copy_from_slice(b"user");
+        record[line_at..line_at + 3].copy_from_slice(b"tty");
+        record[host_at..host_at + 4].copy_from_slice(b"host");
+
+        record
+    };
+    let max_valid_seconds = u64::try_from(DateTime::<Utc>::MAX_UTC.timestamp()).unwrap();
+    let invalid_micros = (max_valid_seconds + 1) * 1_000_000;
+    let valid_micros = max_valid_seconds * 1_000_000 + 999_999;
+    let mut data = Vec::with_capacity(2 * freebsd::FUTX_SZ);
+    data.extend_from_slice(&make_record(invalid_micros));
+    data.extend_from_slice(&make_record(valid_micros));
+
+    data
+});
+pub static NTF_FREEBSD_FUTX_2ENTRY: LazyLock<NamedTempFile> = LazyLock::new(||
+    create_temp_file_bytes_with_suffix(
+        FREEBSD_FUTX_2ENTRY_DATA.as_slice(),
+        &String::from(FREEBSD_FUTX_2ENTRY_FILENAME)
+    ));
+pub static NTF_FREEBSD_FUTX_2ENTRY_FPATH: LazyLock<FPath> =
+    LazyLock::new(|| ntf_fpath(&NTF_FREEBSD_FUTX_2ENTRY));
 
 // UTMPX_1ENTRY
 

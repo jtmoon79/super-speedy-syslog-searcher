@@ -1599,6 +1599,32 @@ where
 //                 pub const max2(a: T, b: T) -> T
 //                 where T: ~const PartialOrd, ~const Ord
 
+/// Return the maximum value in a slice of `usize` values.
+pub const fn max_usize(vals: &[usize]) -> usize {
+    let mut result: usize = 0;
+    let mut i: usize = 0;
+    while i < vals.len() {
+        if vals[i] > result {
+            result = vals[i];
+        }
+        i += 1;
+    }
+    result
+}
+
+/// Return the minimum value in a slice of `usize` values.
+pub const fn min_usize(vals: &[usize]) -> usize {
+    let mut result: usize = usize::MAX;
+    let mut i: usize = 0;
+    while i < vals.len() {
+        if vals[i] < result {
+            result = vals[i];
+        }
+        i += 1;
+    }
+    result
+}
+
 /// local `const` helper to return the maximum of two `usize` values
 ///
 /// Credit to <https://stackoverflow.com/a/53646925/471376>

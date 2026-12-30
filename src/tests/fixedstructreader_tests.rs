@@ -8,7 +8,6 @@
 
 use std::any::Any;
 use std::collections::HashSet;
-use std::io::Write;
 
 use ::chrono::{
     Duration,
@@ -34,18 +33,24 @@ use crate::common::{
     FileTypeFixedStruct,
     summary_stats_enable,
 };
-use crate::data::datetime::FixedOffset;
+use crate::data::datetime::{
+    DateTimeLOpt,
+    FixedOffset,
+};
 use crate::data::fixedstruct::{
     ENTRY_SZ_MAX,
-    FixedStruct,
     FixedStructType,
-    InfoAsBytes,
+    freebsd,
     linux_x86,
-    openbsd_x86,
+    openbsd_x8664,
     tv_pair_type,
 };
 #[cfg(target_family = "unix")]
 use crate::debug::helpers::create_temp_file_no_permissions;
+use crate::debug::helpers::{
+    create_temp_file_data,
+    ntf_fpath,
+};
 use crate::readers::blockreader::{
     BlockOffset,
     BlockSz,
@@ -54,21 +59,25 @@ use crate::readers::blockreader::{
 use crate::readers::fixedstructreader::{
     FixedStructReader,
     ResultFindFixedStruct,
-    ResultFixedStructReaderNew,
     ResultFixedStructReaderNewError,
     SummaryFixedStructReader,
 };
+#[cfg(target_family = "unix")]
 use crate::readers::helpers::path_to_fpath;
 use crate::readers::summary::SummaryReaderData;
 use crate::tests::common::{
     FO_0,
     FO_P8,
+    FREEBSD_FUTX_2ENTRY_DATA,
+    FREEBSD_FUTX_FPATH,
+    FREEBSD_FUTX_TV,
     LINUX_X86_LASTLOG_BUFFER1_DTO,
     LINUX_X86_UTMPX_2ENTRY_FILESZ,
     LINUX_X86_UTMPX_BUFFER1_DT,
     LINUX_X86_UTMPX_BUFFER1_DTO,
     LINUX_X86_UTMPX_BUFFER2_DTO,
     LINUX_X86_UTMPX_BUFFER3_DTO,
+    NTF_FREEBSD_FUTX_2ENTRY_FPATH,
     NTF_LINUX_X86_LASTLOG_1ENTRY_FPATH,
     NTF_LINUX_X86_UTMPX_00_ENTRY_FPATH,
     NTF_LINUX_X86_UTMPX_1ENTRY_FPATH,
@@ -80,34 +89,39 @@ use crate::tests::common::{
     NTF_LINUX_X86_UTMPX_FF_ENTRY_FPATH,
     NTF_LOG_EMPTY_FPATH,
     NTF_NL_1_PATH,
+    OPENBSD_BADLOGIN_FO,
+    OPENBSD_BADLOGIN_FPATH,
+    OPENBSD_BADLOGIN_SPARSE_DATA,
+    OPENBSD_BADLOGIN_TV,
+    PFSENSE_FUTX_FPATH,
+    PFSENSE_FUTX_TV,
     path_id_generator,
 };
 
 // short alias
-const U1SZ: FileOffset = linux_x86::UTMPX_SZ as FileOffset;
-const L1SZ: FileOffset = linux_x86::LASTLOG_SZ as FileOffset;
+const U1SZ: FileOffset = linux_x86::UTMPX_SZ_FO;
+const L1SZ: FileOffset = linux_x86::LASTLOG_SZ_FO;
+const F1SZ: FileOffset = freebsd::FUTX_SZ_FO;
+const B1SZ: FileOffset = openbsd_x8664::BADLOGIN_SZ_FO;
 // short alias
 const UFS: FileTypeFixedStruct = FileTypeFixedStruct::Utmpx;
 const LFS: FileTypeFixedStruct = FileTypeFixedStruct::Lastlog;
+const FFS: FileTypeFixedStruct = FileTypeFixedStruct::UtxLastLogin;
+const BFS: FileTypeFixedStruct = FileTypeFixedStruct::FailedLogin;
 
 const FT_UTMPX: FileType = FileType::FixedStruct {
     archival_type: FileTypeArchive::Normal,
     fixedstruct_type: FileTypeFixedStruct::Utmpx,
 };
 
-/// Helper to wrap the match and panic checks
+/// Open an unfiltered UTMPX fixture expected to contain valid entries.
 fn new_FixedStructReader(
     path: &FPath,
     blocksz: BlockSz,
     tzo: FixedOffset,
 ) -> FixedStructReader {
     stack_offset_set(Some(2));
-    match FixedStructReader::new(path_id_generator(), path.clone(), FT_UTMPX, blocksz, tzo, None, None) {
-        ResultFixedStructReaderNewError::FileOk(val) => val,
-        result => {
-            panic!("ERROR: FixedStructReader::new({:?}, {:?}, {:?}) failed: {:?}", path, blocksz, tzo, result,);
-        }
-    }
+    check_reader_new(path, UFS, blocksz, tzo, None, None, None).unwrap()
 }
 
 #[test]
@@ -131,100 +145,135 @@ fn test_new_FixedStructReader_2_bad_noerr() {
     }
 }
 
-#[test_case("logs/pfsense-2.7/var/log/utx.lastlogin", FileTypeFixedStruct::UtxLastLogin,
-            0, 1_798_438_497, 24_483, "fu_type USER_PROCESS fu_tv 1798438497.024483", "fu_pid 68467"; "pfsense")]
-#[test_case("logs/FreeBSD14.2/var/log/utx.lastlogin", FileTypeFixedStruct::UtxLastLogin,
-            0, 1_798_436_136, 151_565, "fu_type USER_PROCESS fu_tv 1798436136.151565", "fu_pid 873"; "freebsd")]
-#[test_case("logs/OpenBSD7.9/var/log/failedlogin", FileTypeFixedStruct::FailedLogin,
-            312_000, 1_798_437_027, 0, "uid 1000 bl_line 'ttyp0' bl_name 'foo'", "count 4"; "openbsd")]
-fn test_bsd_fixed_accounting_fixture(
-    path: &str,
+/// Return `None` only when the constructor reports the exact expected error.
+fn check_reader_new(
+    path: &FPath,
     fixedstruct_type: FileTypeFixedStruct,
-    offset: FileOffset,
-    seconds: i64,
-    micros: i64,
-    expected_prefix: &str,
-    expected_field: &str,
-) {
-    let path: FPath = path.into();
+    blocksz: BlockSz,
+    tzo: FixedOffset,
+    after: DateTimeLOpt,
+    before: DateTimeLOpt,
+    expected_error: Option<ResultFixedStructReaderNewError>,
+) -> Option<FixedStructReader> {
+    use ResultFixedStructReaderNewError as New;
+
     let filetype = FileType::FixedStruct {
         archival_type: FileTypeArchive::Normal,
         fixedstruct_type,
     };
-    let dt = FO_0.timestamp_opt(seconds, micros as u32 * 1_000).unwrap();
-    let mut reader = match FixedStructReader::new(
-        path_id_generator(), path.clone(), filetype, 256, FO_0, Some(dt), Some(dt),
-    ) {
-        ResultFixedStructReaderNewError::FileOk(reader) => reader,
-        result => panic!("unexpected reader result for {path}: {result:?}"),
-    };
-    assert_eq!(reader.get_fileoffsets(), [offset]);
-    let mut buffer = [0; ENTRY_SZ_MAX];
-    let ResultFindFixedStruct::Found((next, entry)) = reader.process_entry_at(offset, &mut buffer) else {
-        panic!("no entry at {offset} in {path}");
-    };
-    assert_eq!(*entry.tv_pair(), tv_pair_type(seconds, micros));
-    let InfoAsBytes::Ok(len, _, _) = entry.as_bytes(&mut buffer) else {
-        panic!("no rendered entry at {offset} in {path}");
-    };
-    let line = std::str::from_utf8(&buffer[..len]).unwrap();
-    assert!(line.starts_with(expected_prefix), "{line:?}");
-    assert!(line.contains(expected_field), "{line:?}");
-    assert!(matches!(reader.process_entry_at(next, &mut buffer), ResultFindFixedStruct::Done));
-    assert!(matches!(
-        FixedStructReader::new(
-            path_id_generator(), path, filetype, 256, FO_0, Some(dt + Duration::microseconds(1)), None,
+    let result = FixedStructReader::new(path_id_generator(), path.clone(), filetype, blocksz, tzo, after, before);
+    match (result, expected_error) {
+        (New::FileOk(reader), None) => Some(reader),
+        (New::FileErrEmpty, Some(New::FileErrEmpty)) |
+        (New::FileErrNoValidFixedStruct, Some(New::FileErrNoValidFixedStruct)) |
+        (New::FileErrNoFixedStructWithinDtFilters, Some(New::FileErrNoFixedStructWithinDtFilters)) => None,
+        (actual, expected) => panic!(
+            "FixedStructReader::new({path:?}, {filetype:?}, {blocksz}, {tzo}, {after:?}, {before:?}) \
+             returned {actual:?}, expected error: {expected:?}",
         ),
-        ResultFixedStructReaderNewError::FileErrNoFixedStructWithinDtFilters,
-    ));
+    }
 }
 
-#[test_case(false; "retains timestamped slot after count reset")]
-#[test_case(true; "rejects a partial slot")]
-fn test_openbsd_failedlogin_sparse_slots(truncated: bool) {
-    const SIZE: usize = openbsd_x86::BADLOGIN_SZ;
-    const TIME_OFFSET: usize = openbsd_x86::BADLOGIN_TIMEVALUE_OFFSET;
-    let mut bytes = vec![0; 4 * SIZE];
-    // Two slots with no timestamp but some data, and an entirely empty slot.
-    bytes[0] = b'a';
-    bytes[SIZE] = b'b';
-    bytes[3 * SIZE..3 * SIZE + 5].copy_from_slice(b"tty00");
-    bytes[3 * SIZE + TIME_OFFSET..3 * SIZE + TIME_OFFSET + 8]
-        .copy_from_slice(&1_798_437_027i64.to_le_bytes());
-    if truncated {
-        bytes.pop();
-    }
-    let mut file = tempfile::NamedTempFile::new().unwrap();
-    file.write_all(&bytes).unwrap();
-    let result = FixedStructReader::new(
-        path_id_generator(),
-        path_to_fpath(file.path()),
-        FileType::FixedStruct {
-            archival_type: FileTypeArchive::Normal,
-            fixedstruct_type: FileTypeFixedStruct::FailedLogin,
-        },
-        256,
-        FO_0,
-        None,
-        None,
-    );
-    if truncated {
-        assert!(matches!(result, ResultFixedStructReaderNewError::FileErrNoValidFixedStruct), "{result:?}");
-        return;
-    }
-    let ResultFixedStructReaderNewError::FileOk(mut reader) = result else {
-        panic!("unexpected reader result: {result:?}");
-    };
-    let offset = 3 * openbsd_x86::BADLOGIN_SZ_FO;
-    assert_eq!(reader.get_fileoffsets(), [offset]);
+/// A direct read can succeed even for an unscheduled offset. Follow the reader's
+/// first and next offsets to check the filtered sequence through EOF.
+fn check_scheduled_entries(
+    reader: &mut FixedStructReader,
+    expected_offsets: &[FileOffset],
+    expected_time: tv_pair_type,
+) {
     let mut buffer = [0; ENTRY_SZ_MAX];
-    let ResultFindFixedStruct::Found((_, entry)) = reader.process_entry_at(offset, &mut buffer) else {
-        panic!("no entry at {offset}");
+    let mut offset = reader.fileoffset_first().expect("expected a scheduled entry");
+    for &expected in expected_offsets {
+        assert_eq!(offset, expected);
+        match reader.process_entry_at(offset, &mut buffer) {
+            ResultFindFixedStruct::Found((next, entry)) => {
+                assert_eq!(entry.fileoffset_begin(), expected);
+                assert_eq!(*entry.tv_pair(), expected_time);
+                offset = next;
+            }
+            result => panic!("expected an entry at {offset}, got {result:?}"),
+        }
+    }
+    assert_eq!(offset, reader.filesz());
+    assert!(matches!(reader.process_entry_at(offset, &mut buffer), ResultFindFixedStruct::Done));
+}
+
+#[test]
+fn test_freebsd_futx_non_ascii_username() {
+    const TV_SEC: i64 = 1_700_000_000;
+    let mut bytes = [0u8; freebsd::FUTX_SZ];
+    bytes[0] = 4; // FreeBSD USER_PROCESS
+    bytes[1..9].copy_from_slice(&(TV_SEC * 1_000_000).to_be_bytes());
+    let user_at = std::mem::offset_of!(freebsd::futx, fu_user);
+    let user = "\u{e9}".repeat(15);
+    bytes[user_at..user_at + user.len()].copy_from_slice(user.as_bytes());
+    let line_at = std::mem::offset_of!(freebsd::futx, fu_line);
+    bytes[line_at..line_at + 5].copy_from_slice(b"pts/0");
+
+    let file = create_temp_file_data(&bytes);
+    let mut reader = check_reader_new(&ntf_fpath(&file), FFS, 256, FO_0, None, None, None).unwrap();
+    check_scheduled_entries(&mut reader, &[0], tv_pair_type(TV_SEC, 0));
+}
+
+#[derive(Debug)]
+enum BsdSlots {
+    Sparse,
+    Truncated,
+    Tied,
+    InvalidBadlogin,
+    InvalidFutx,
+}
+
+#[test_case(BsdSlots::Sparse, &[3 * B1SZ], None; "retains timestamped slot after count reset")]
+#[test_case(BsdSlots::Truncated, &[], NEWERRNOVALID; "rejects a partial slot")]
+#[test_case(BsdSlots::Tied, &[B1SZ, 3 * B1SZ], None; "orders equal timestamps by file offset")]
+#[test_case(BsdSlots::InvalidBadlogin, &[3 * B1SZ], None; "skips two unrepresentable badlogin timestamps")]
+#[test_case(BsdSlots::InvalidFutx, &[F1SZ * 2], None; "skips two unrepresentable futx timestamps")]
+fn test_bsd_sparse_slots(
+    layout: BsdSlots,
+    expected_offsets: &[FileOffset],
+    expected_error: Option<ResultFixedStructReaderNewError>,
+) {
+    defn!("layout {:?}", layout);
+    let (bytes, fixedstruct_type, expected_time) = match layout {
+        BsdSlots::InvalidFutx => {
+            let fixture = FREEBSD_FUTX_2ENTRY_DATA.as_slice();
+            let mut bytes = Vec::with_capacity(3 * freebsd::FUTX_SZ);
+            bytes.extend_from_slice(&fixture[..freebsd::FUTX_SZ]);
+            bytes.extend_from_slice(&fixture[..freebsd::FUTX_SZ]);
+            bytes.extend_from_slice(&fixture[freebsd::FUTX_SZ..]);
+            let user_at = std::mem::offset_of!(freebsd::futx, fu_user);
+            for slot in 0..2 {
+                let start = slot * freebsd::FUTX_SZ + user_at;
+                bytes[start..start + 8].fill(0xFF);
+            }
+            let time = tv_pair_type(chrono::DateTime::<chrono::Utc>::MAX_UTC.timestamp(), 999_999);
+            (bytes, FFS, time)
+        }
+        _ => {
+            let mut bytes = OPENBSD_BADLOGIN_SPARSE_DATA.clone();
+            let mut set_time = |slot: usize, seconds: i64| {
+                let start = slot * openbsd_x8664::BADLOGIN_SZ + openbsd_x8664::BADLOGIN_TIMEVALUE_OFFSET;
+                bytes[start..start + openbsd_x8664::BADLOGIN_TIMEVALUE_SZ].copy_from_slice(&seconds.to_le_bytes());
+            };
+            match layout {
+                BsdSlots::Tied => set_time(1, OPENBSD_BADLOGIN_TV.0),
+                BsdSlots::InvalidBadlogin => {
+                    set_time(0, i64::MAX);
+                    set_time(1, i64::MAX);
+                }
+                BsdSlots::Truncated => { bytes.pop(); }
+                _ => {}
+            }
+            (bytes, BFS, OPENBSD_BADLOGIN_TV)
+        }
     };
-    let InfoAsBytes::Ok(len, _, _) = entry.as_bytes(&mut buffer) else {
-        panic!("no rendered entry at {offset}");
-    };
-    assert!(std::str::from_utf8(&buffer[..len]).unwrap().contains("bl_time 1798437027 count 0"));
+    let file = create_temp_file_data(&bytes);
+    assert_eq!(expected_offsets.is_empty(), expected_error.is_some());
+    if let Some(mut reader) = check_reader_new(&ntf_fpath(&file), fixedstruct_type, 256, FO_0, None, None, expected_error) {
+        check_scheduled_entries(&mut reader, expected_offsets, expected_time);
+    }
+    defx!();
 }
 
 #[cfg(target_family = "unix")]
@@ -312,7 +361,18 @@ const NEWERRNOVALID: Option<ResultFixedStructReaderNewError> =
 
 const BSZ: BlockSz = 400;
 
-/// test `FixedStructReader::find_entry`
+/// Test direct reads and the next offset returned by `process_entry_at`.
+// FUTX_2ENTRY
+#[test_case(
+    &NTF_FREEBSD_FUTX_2ENTRY_FPATH,
+    FFS,
+    BSZ,
+    F1SZ,
+    FOUND,
+    F1SZ * 2,
+    None;
+    "FREEBSD_FUTX rejects unrepresentable timestamp"
+)]
 // UTMPX_1ENTRY
 #[test_case(&NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, UFS, 4, 0, FOUND, U1SZ, None; "UTMPX_1ENTRY a")]
 #[test_case(&NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, UFS, 16, 0, FOUND, U1SZ, None; "UTMPX_1ENTRY b")]
@@ -363,66 +423,29 @@ fn test_FixedStructReader_process_entry_at(
     expect_fo_index: FileOffset,
     expect_new: Option<ResultFixedStructReaderNewError>,
 ) {
-    let mut fixedstructreader = match FixedStructReader::new(
-        path_id_generator(),
-        path.clone(),
-        FileType::FixedStruct {
-            archival_type: FileTypeArchive::Normal,
-            fixedstruct_type: filetypefixedstruct,
-        },
-        blocksz,
-        FO_0,
-        None,
-        None,
-    ) {
-        ResultFixedStructReaderNewError::FileOk(val) => {
-            assert!(expect_new.is_none(), "expected {:?} yet got FileOk", expect_new);
+    defn!("path {:?}, fo {}", path, fo);
+    match check_reader_new(path, filetypefixedstruct, blocksz, FO_0, None, None, expect_new) {
+        Some(mut reader) => check_next_offset(&mut reader, fo, expect_result, expect_fo_index),
+        None => {
+            assert_eq!(expect_result, DONE);
+            assert_eq!(expect_fo_index, 0);
+        }
+    }
+    defx!();
+}
 
-            val
-        }
-        ResultFixedStructReaderNewError::FileErrEmpty => {
-            assert!(matches!(expect_new.unwrap(), ResultFixedStructReaderNewError::FileErrEmpty,));
-            assert_eq!(expect_result, ResultFindFixedStruct_Test::Done);
-            assert_eq!(expect_fo_index, 0);
-            return;
-        }
-        ResultFixedStructReaderNew::FileErrNoValidFixedStruct => {
-            assert!(matches!(expect_new.unwrap(), ResultFixedStructReaderNewError::FileErrNoValidFixedStruct,));
-            assert_eq!(expect_result, ResultFindFixedStruct_Test::Done);
-            assert_eq!(expect_fo_index, 0);
-            return;
-        }
-        ResultFixedStructReaderNew::FileErrNoFixedStructWithinDtFilters => {
-            assert!(matches!(
-                expect_new.unwrap(),
-                ResultFixedStructReaderNewError::FileErrNoFixedStructWithinDtFilters,
-            ));
-            assert_eq!(expect_result, ResultFindFixedStruct_Test::Done);
-            assert_eq!(expect_fo_index, 0);
-            return;
-        }
-        ret => {
-            panic!("unexpected ResultFixedStructReaderNewError {:?}", ret);
-        }
-    };
-
-    let mut buffer: [u8; ENTRY_SZ_MAX] = [0; ENTRY_SZ_MAX];
-    let fo_next = match fixedstructreader.process_entry_at(fo, &mut buffer) {
-        ResultFindFixedStruct::Found((fo_, _fixedstruct)) => {
-            assert!(matches!(expect_result, ResultFindFixedStruct_Test::Found));
-            fo_
-        }
-        ResultFindFixedStruct::Done => {
-            assert!(matches!(expect_result, ResultFindFixedStruct_Test::Done));
-            assert_eq!(expect_fo_index, 0);
-            return;
-        }
-        ResultFindFixedStruct::Err((_fo_opt, err)) => {
-            panic!("process_entry_at({:?}) failed; {} for {:?}", fo, err, path);
-        }
-    };
-
-    assert_eq!(fo_next, expect_fo_index, "expected fileoffset {}, got {}", expect_fo_index, fo_next);
+fn check_next_offset(
+    reader: &mut FixedStructReader,
+    fo: FileOffset,
+    expected: ResultFindFixedStruct_Test,
+    expected_next: FileOffset,
+) {
+    let mut buffer = [0; ENTRY_SZ_MAX];
+    match (reader.process_entry_at(fo, &mut buffer), expected) {
+        (ResultFindFixedStruct::Found((next, _)), FOUND) => assert_eq!(next, expected_next),
+        (ResultFindFixedStruct::Done, DONE) => assert_eq!(expected_next, 0),
+        (actual, expected) => panic!("process_entry_at({fo}) returned {actual:?}, expected {expected:?}"),
+    }
 }
 
 /// test `FixedStructReader::process_entry_at` and `FixedStructReader::summary`
@@ -488,122 +511,60 @@ fn test_FixedStructReader_process_entry_at_2_summary() {
     defx!();
 }
 
+fn utmpx_dt(seconds: i64) -> DateTimeLOpt {
+    Some(*LINUX_X86_UTMPX_BUFFER1_DT + Duration::try_seconds(seconds).unwrap())
+}
+
+/// Probe a supplied offset with a lower bound and check the next offset.
 // UTMPX_1ENTRY
-#[test_case(&NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, UFS, 0, 0, Some(FOUND), U1SZ, None; "a UTMPX_1ENTRY")]
-#[test_case(&NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, UFS, 0, 1, None, 0, NEWNODT; "b UTMPX_1ENTRY")]
-#[test_case(&NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, UFS, U1SZ, 1, None, 0, NEWNODT; "c UTMPX_1ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, UFS, 0, utmpx_dt(0), Some(FOUND), U1SZ, None; "a UTMPX_1ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, UFS, 0, utmpx_dt(1), None, 0, NEWNODT; "b UTMPX_1ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, UFS, U1SZ, utmpx_dt(1), None, 0, NEWNODT; "c UTMPX_1ENTRY")]
 // UTMPX_2ENTRY
-#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, 0, 0, Some(FOUND), U1SZ, None; "a UTMPX_2ENTRY")]
-#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, 0, 1, Some(FOUND), U1SZ * 2, None; "b UTMPX_2ENTRY")]
-#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, U1SZ, 1, Some(FOUND), U1SZ * 2, None; "c UTMPX_2ENTRY")]
-#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, U1SZ, 4, None, 0, NEWNODT; "d UTMPX_2ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, 0, utmpx_dt(0), Some(FOUND), U1SZ, None; "a UTMPX_2ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, 0, utmpx_dt(1), Some(FOUND), U1SZ * 2, None; "b UTMPX_2ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, U1SZ, utmpx_dt(1), Some(FOUND), U1SZ * 2, None; "c UTMPX_2ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, U1SZ, utmpx_dt(4), None, 0, NEWNODT; "d UTMPX_2ENTRY")]
 // UTMPX_3ENTRY
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ * 2, 0, Some(FOUND), U1SZ * 3, None; "a UTMPX_3ENTRY")]
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ, 1, Some(FOUND), U1SZ * 2, None; "b UTMPX_3ENTRY")]
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ, 1, Some(FOUND), U1SZ * 2, None; "c UTMPX_3ENTRY")]
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ * 2, 0, Some(FOUND), U1SZ * 3, None; "d UTMPX_3ENTRY")]
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ * 2, 1, Some(FOUND), U1SZ * 3, None; "e UTMPX_3ENTRY")]
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ * 2, 2, Some(FOUND), U1SZ * 3, None; "f UTMPX_3ENTRY")]
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ * 2, 4, Some(FOUND), U1SZ * 3, None; "g UTMPX_3ENTRY")]
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ * 2, 5, None, 0, NEWNODT; "h UTMPX_3ENTRY")]
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ * 3, 1, Some(DONE), 0, None; "i UTMPX_3ENTRY")]
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, 0, 5000, None, 0, NEWNODT; "j UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ * 2, utmpx_dt(0), Some(FOUND), U1SZ * 3, None; "a UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ, utmpx_dt(1), Some(FOUND), U1SZ * 2, None; "b UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ, utmpx_dt(1), Some(FOUND), U1SZ * 2, None; "c UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ * 2, utmpx_dt(0), Some(FOUND), U1SZ * 3, None; "d UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ * 2, utmpx_dt(1), Some(FOUND), U1SZ * 3, None; "e UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ * 2, utmpx_dt(2), Some(FOUND), U1SZ * 3, None; "f UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ * 2, utmpx_dt(4), Some(FOUND), U1SZ * 3, None; "g UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ * 2, utmpx_dt(5), None, 0, NEWNODT; "h UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, U1SZ * 3, utmpx_dt(1), Some(DONE), 0, None; "i UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, 0, utmpx_dt(5000), None, 0, NEWNODT; "j UTMPX_3ENTRY")]
 // LINUX_X86_UTMPX_3ENTRY_OOO
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, 0, 0, Some(FOUND), U1SZ * 3, None; "a LINUX_X86_UTMPX_3ENTRY_OOO")]
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, U1SZ, 0, Some(FOUND), 0, None; "b LINUX_X86_UTMPX_3ENTRY_OOO")]
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, U1SZ * 2, 0, Some(FOUND), U1SZ, None; "c LINUX_X86_UTMPX_3ENTRY_OOO")]
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, 0, 1, Some(FOUND), U1SZ * 3, None; "d LINUX_X86_UTMPX_3ENTRY_OOO")]
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, 0, 2, Some(FOUND), U1SZ * 3, None; "e LINUX_X86_UTMPX_3ENTRY_OOO")]
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, 0, 3, Some(FOUND), U1SZ * 3, None; "f LINUX_X86_UTMPX_3ENTRY_OOO")]
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, 0, 4, Some(FOUND), U1SZ * 3, None; "g LINUX_X86_UTMPX_3ENTRY_OOO")]
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, 0, 5, None, 0, NEWNODT; "h LINUX_X86_UTMPX_3ENTRY_OOO")]
-#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, 0, -99, Some(FOUND), U1SZ * 3, None; "i LINUX_X86_UTMPX_3ENTRY_OOO")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, 0, utmpx_dt(0), Some(FOUND), U1SZ * 3, None; "a LINUX_X86_UTMPX_3ENTRY_OOO")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, U1SZ, utmpx_dt(0), Some(FOUND), 0, None; "b LINUX_X86_UTMPX_3ENTRY_OOO")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, U1SZ * 2, utmpx_dt(0), Some(FOUND), U1SZ, None; "c LINUX_X86_UTMPX_3ENTRY_OOO")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, 0, utmpx_dt(1), Some(FOUND), U1SZ * 3, None; "d LINUX_X86_UTMPX_3ENTRY_OOO")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, 0, utmpx_dt(2), Some(FOUND), U1SZ * 3, None; "e LINUX_X86_UTMPX_3ENTRY_OOO")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, 0, utmpx_dt(3), Some(FOUND), U1SZ * 3, None; "f LINUX_X86_UTMPX_3ENTRY_OOO")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, 0, utmpx_dt(4), Some(FOUND), U1SZ * 3, None; "g LINUX_X86_UTMPX_3ENTRY_OOO")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, 0, utmpx_dt(5), None, 0, NEWNODT; "h LINUX_X86_UTMPX_3ENTRY_OOO")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, 0, utmpx_dt(-99), Some(FOUND), U1SZ * 3, None; "i LINUX_X86_UTMPX_3ENTRY_OOO")]
 // UTMPX_00
-#[test_case(&NTF_LINUX_X86_UTMPX_00_ENTRY_FPATH, UFS, 0, 0, None, 0, NEWERRNOVALID; "a UTMPX_00")]
+#[test_case(&NTF_LINUX_X86_UTMPX_00_ENTRY_FPATH, UFS, 0, utmpx_dt(0), None, 0, NEWERRNOVALID; "a UTMPX_00")]
 // UTMPX_FF
-#[test_case(&NTF_LINUX_X86_UTMPX_FF_ENTRY_FPATH, UFS, 0, 0, None, 0, NEWERRNOVALID; "a UTMPX_FF")]
+#[test_case(&NTF_LINUX_X86_UTMPX_FF_ENTRY_FPATH, UFS, 0, utmpx_dt(0), None, 0, NEWERRNOVALID; "a UTMPX_FF")]
 fn test_FixedStructReader_read_find_entry_at_datetime_filter(
-    path: &FPath,                                            // pass to `FixedStructReader::new`
-    filetypefixedstruct: FileTypeFixedStruct,                // pass to `FixedStructReader::new`
-    fo: FileOffset,                                          // pass to `process_entry_at`
-    seconds: i64,                                            /* create this dt_filter with this adjustment from
-                                                              * LINUX_X86_UTMPX_BUFFER1_DT */
-    expect_opt: Option<ResultFindFixedStruct_Test>, // expected result of `process_entry_at`
-    expect_fo: FileOffset,                          // expected result of `process_entry_at`
-    new_result_opt: Option<ResultFixedStructReaderNewError>, // expected result of `FixedStructReader::new`
+    path: &FPath,
+    filetypefixedstruct: FileTypeFixedStruct,
+    fo: FileOffset,
+    after: DateTimeLOpt,
+    expect_opt: Option<ResultFindFixedStruct_Test>,
+    expect_next: FileOffset,
+    expected_error: Option<ResultFixedStructReaderNewError>,
 ) {
-    let mut buffer: [u8; ENTRY_SZ_MAX] = [0; ENTRY_SZ_MAX];
-
-    match expect_opt {
-        Some(_) => {
-            assert!(new_result_opt.is_none(), "bad test input");
-        }
-        None => {
-            assert!(new_result_opt.is_some(), "bad test input");
-        }
+    defn!("path {:?}, fo {}, after {:?}", path, fo, after);
+    assert_eq!(expect_opt.is_none(), expected_error.is_some(), "bad test inputs");
+    if let Some(mut reader) = check_reader_new(path, filetypefixedstruct, 256, FO_P8, after, None, expected_error) {
+        check_next_offset(&mut reader, fo, expect_opt.unwrap(), expect_next);
     }
-
-    let dt_filter = Some(*LINUX_X86_UTMPX_BUFFER1_DT + Duration::try_seconds(seconds).unwrap());
-
-    let blocksz: BlockSz = 0x100;
-    let tzo = FO_P8;
-    let mut fixedstructreader = match FixedStructReader::new(
-        path_id_generator(),
-        path.clone(),
-        FileType::FixedStruct {
-            archival_type: FileTypeArchive::Normal,
-            fixedstruct_type: filetypefixedstruct,
-        },
-        blocksz,
-        tzo,
-        dt_filter,
-        None,
-    ) {
-        ResultFixedStructReaderNewError::FileOk(val) => {
-            eprintln!("new_result_opt: {:?}", new_result_opt);
-            assert!(new_result_opt.is_none());
-            val
-        }
-        result => match new_result_opt {
-            Some(_expect_result) => {
-                assert!(matches!(result, _expect_result));
-                return;
-            }
-            None => {
-                panic!(
-                    "ERROR: FixedStructReader::new({:?}, {:?}, {:?}, {:?}) failed: {:?}, expected FileOk",
-                    path, blocksz, tzo, dt_filter, result,
-                );
-            }
-        },
-    };
-
-    let expect = match expect_opt {
-        Some(expect) => expect,
-        // do not call `process_entry_at`
-        None => return,
-    };
-
-    let result: ResultFindFixedStruct = fixedstructreader.process_entry_at(fo, &mut buffer);
-    match result {
-        ResultFindFixedStruct::Found((fo_, _utmpx)) => match expect {
-            FOUND => {
-                assert_eq!(fo_, expect_fo, "expected fileoffset {}, got {}", expect_fo, fo_,);
-            }
-            DONE => {
-                panic!("expected DONE");
-            }
-        },
-        ResultFindFixedStruct::Done => match expect {
-            FOUND => {
-                panic!("expected FOUND");
-            }
-            DONE => {}
-        },
-        ResultFindFixedStruct::Err(err) => {
-            panic!("Error {:?}", err);
-        }
-    }
+    defx!();
 }
 
 // short alias
@@ -1317,170 +1278,123 @@ fn test_FixedStructReader_summary(
     );
 }
 
-const FSF_U: FileTypeFixedStruct = FileTypeFixedStruct::Utmpx;
+fn fixture_dt(tv: tv_pair_type, extra_micros: i64) -> DateTimeLOpt {
+    let nanos = u32::try_from(tv.1).unwrap().checked_mul(1_000).unwrap();
+    Some(FO_0.timestamp_opt(tv.0, nanos).unwrap() + Duration::microseconds(extra_micros))
+}
 
+#[derive(Debug)]
+enum RangeRead {
+    EntryAt(FileOffset),
+    DoneAt(FileOffset),
+    Scheduled(FileOffset, tv_pair_type),
+    NoMatch,
+}
+
+use RangeRead::{
+    DoneAt,
+    EntryAt,
+    NoMatch,
+    Scheduled,
+};
+
+/// Check the returned record's own offset for direct probes, or follow the
+/// scheduled record through EOF for exact timestamp matches.
+#[test_case(
+    &PFSENSE_FUTX_FPATH, FFS, 256, fixture_dt(PFSENSE_FUTX_TV, 0), fixture_dt(PFSENSE_FUTX_TV, 0),
+    Scheduled(0, PFSENSE_FUTX_TV); "pfsense exact timestamp"
+)]
+#[test_case(
+    &PFSENSE_FUTX_FPATH, FFS, 256, fixture_dt(PFSENSE_FUTX_TV, 1), None, NoMatch; "pfsense one microsecond later"
+)]
+#[test_case(
+    &FREEBSD_FUTX_FPATH, FFS, 256, fixture_dt(FREEBSD_FUTX_TV, 0), fixture_dt(FREEBSD_FUTX_TV, 0),
+    Scheduled(0, FREEBSD_FUTX_TV); "freebsd exact timestamp"
+)]
+#[test_case(
+    &FREEBSD_FUTX_FPATH, FFS, 256, fixture_dt(FREEBSD_FUTX_TV, 1), None, NoMatch; "freebsd one microsecond later"
+)]
+#[test_case(
+    &OPENBSD_BADLOGIN_FPATH, BFS, 256, fixture_dt(OPENBSD_BADLOGIN_TV, 0), fixture_dt(OPENBSD_BADLOGIN_TV, 0),
+    Scheduled(OPENBSD_BADLOGIN_FO, OPENBSD_BADLOGIN_TV); "openbsd exact timestamp"
+)]
+#[test_case(
+    &OPENBSD_BADLOGIN_FPATH, BFS, 256, fixture_dt(OPENBSD_BADLOGIN_TV, 1), None, NoMatch; "openbsd one microsecond later"
+)]
 // NTF_LINUX_X86_UTMPX_1ENTRY_FPATH
-#[test_case(&*NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, FSF_U, 0, -5, -4, None, 0, NEWNODT; "a UTMPX_1ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, FSF_U, 0, 0, 2, Some(FOUND), 0, None; "b UTMPX_1ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, FSF_U, U1SZ, 0, 2, Some(DONE), 0, None; "c UTMPX_1ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, FSF_U, 0, 8, 9, None, 0, NEWNODT; "d UTMPX_1ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, FSF_U, U1SZ, 8, 9, None, 0, NEWNODT; "e UTMPX_1ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, UFS, BSZ, utmpx_dt(-5), utmpx_dt(-4), NoMatch; "a UTMPX_1ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, UFS, BSZ, utmpx_dt(0), utmpx_dt(2), EntryAt(0); "b UTMPX_1ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, UFS, BSZ, utmpx_dt(0), utmpx_dt(2), DoneAt(U1SZ); "c UTMPX_1ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, UFS, BSZ, utmpx_dt(8), utmpx_dt(9), NoMatch; "d UTMPX_1ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_1ENTRY_FPATH, UFS, BSZ, utmpx_dt(8), utmpx_dt(9), NoMatch; "e UTMPX_1ENTRY")]
 // NTF_LINUX_X86_UTMPX_2ENTRY_FPATH
-#[test_case(&*NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, FSF_U, 0, -5, -7, None, 0, NEWNODT; "a UTMPX_2ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, FSF_U, 0, 1, 2, None, 0, NEWNODT; "b UTMPX_2ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, FSF_U, 0, -1, 3, Some(FOUND), 0, None; "c UTMPX_2ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, FSF_U, 0, 1, 3, Some(FOUND), 0, None; "d UTMPX_2ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, FSF_U, 0, 1, 2, None, 0, NEWNODT; "e UTMPX_2ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, FSF_U, 0, 0, 2, Some(FOUND), 0, None; "f UTMPX_2ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, FSF_U, 0, -1, 1, Some(FOUND), 0, None; "g UTMPX_2ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, FSF_U, 0, 0, 3, Some(FOUND), 0, None; "h UTMPX_2ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, FSF_U, U1SZ, 0, 3, Some(FOUND), U1SZ, None; "i UTMPX_2ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, FSF_U, U1SZ, 8, 9, None, U1SZ, NEWNODT; "j UTMPX_2ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, BSZ, utmpx_dt(-5), utmpx_dt(-7), NoMatch; "a UTMPX_2ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, BSZ, utmpx_dt(1), utmpx_dt(2), NoMatch; "b UTMPX_2ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, BSZ, utmpx_dt(-1), utmpx_dt(3), EntryAt(0); "c UTMPX_2ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, BSZ, utmpx_dt(1), utmpx_dt(3), EntryAt(0); "d UTMPX_2ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, BSZ, utmpx_dt(1), utmpx_dt(2), NoMatch; "e UTMPX_2ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, BSZ, utmpx_dt(0), utmpx_dt(2), EntryAt(0); "f UTMPX_2ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, BSZ, utmpx_dt(-1), utmpx_dt(1), EntryAt(0); "g UTMPX_2ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, BSZ, utmpx_dt(0), utmpx_dt(3), EntryAt(0); "h UTMPX_2ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, BSZ, utmpx_dt(0), utmpx_dt(3), EntryAt(U1SZ); "i UTMPX_2ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_2ENTRY_FPATH, UFS, BSZ, utmpx_dt(8), utmpx_dt(9), NoMatch; "j UTMPX_2ENTRY")]
 // NTF_LINUX_X86_UTMPX_3ENTRY_FPATH
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, 0, -5, -4, None, 0, NEWNODT; "a UTMPX_3ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, 0, 0, 3, Some(FOUND), 0, None; "b UTMPX_3ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, 0, 1, 3, Some(FOUND), 0, None; "c UTMPX_3ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, 0, 2, 3, Some(FOUND), 0, None; "d UTMPX_3ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, 0, 3, 3, None, 0, NEWNODT; "e UTMPX_3ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, 0, 4, 6, Some(FOUND), 0, None; "f UTMPX_3ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, 0, 5, 6, None, 0, NEWNODT; "g UTMPX_3ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, U1SZ, 0, 3, Some(FOUND), U1SZ, None; "h UTMPX_3ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, U1SZ, 0, 3, Some(FOUND), U1SZ, None; "i UTMPX_3ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, U1SZ, 2, 4, Some(FOUND), U1SZ, None; "j UTMPX_3ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, U1SZ, 2, 3, Some(FOUND), U1SZ, None; "k UTMPX_3ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, U1SZ, 2, 2, None, 0, NEWNODT; "l UTMPX_3ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, U1SZ, 4, 5, Some(FOUND), U1SZ, None; "m UTMPX_3ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, U1SZ * 2, 2, 3, Some(FOUND), U1SZ * 2, None; "n UTMPX_3ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, U1SZ * 2, 3, 4, None, 0, NEWNODT; "o UTMPX_3ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, U1SZ * 2, 4, 5, Some(FOUND), U1SZ * 2, None; "p UTMPX_3ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, U1SZ * 2, 5, 5, None, 0, NEWNODT; "q UTMPX_3ENTRY")]
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, FSF_U, U1SZ * 3, 4, 5, Some(DONE), 0, None; "r UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(-5), utmpx_dt(-4), NoMatch; "a UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(0), utmpx_dt(3), EntryAt(0); "b UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(1), utmpx_dt(3), EntryAt(0); "c UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(2), utmpx_dt(3), EntryAt(0); "d UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(3), utmpx_dt(3), NoMatch; "e UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(4), utmpx_dt(6), EntryAt(0); "f UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(5), utmpx_dt(6), NoMatch; "g UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(0), utmpx_dt(3), EntryAt(U1SZ); "h UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(0), utmpx_dt(3), EntryAt(U1SZ); "i UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(2), utmpx_dt(4), EntryAt(U1SZ); "j UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(2), utmpx_dt(3), EntryAt(U1SZ); "k UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(2), utmpx_dt(2), NoMatch; "l UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(4), utmpx_dt(5), EntryAt(U1SZ); "m UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(2), utmpx_dt(3), EntryAt(U1SZ * 2); "n UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(3), utmpx_dt(4), NoMatch; "o UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(4), utmpx_dt(5), EntryAt(U1SZ * 2); "p UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(5), utmpx_dt(5), NoMatch; "q UTMPX_3ENTRY")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_FPATH, UFS, BSZ, utmpx_dt(4), utmpx_dt(5), DoneAt(U1SZ * 3); "r UTMPX_3ENTRY")]
 // NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH
-#[test_case(&*NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, FSF_U, U1SZ * 3, 4, 5, Some(DONE), 0, None; "a LINUX_X86_UTMPX_3ENTRY_OOO")]
+#[test_case(&NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH, UFS, BSZ, utmpx_dt(4), utmpx_dt(5), DoneAt(U1SZ * 3); "a LINUX_X86_UTMPX_3ENTRY_OOO")]
 fn test_FixedStructReader_process_entry_at_between_datetime_filters(
-    path: &FPath,                                            // pass to `FixedStructReader::new`
-    filetypefixedstruct: FileTypeFixedStruct,                // pass to `FixedStructReader::new`
-    fo: FileOffset,                                          // call `process_entry_at` with this file offset
-    diff_a: i64,                                             /* add this to `LINUX_X86_UTMPX_BUFFER1_DT` to get
-                                                              * `dt_filter_a` */
-    diff_b: i64, // add this to `LINUX_X86_UTMPX_BUFFER1_DT` to get `dt_filter_b`
-    expect_opt: Option<ResultFindFixedStruct_Test>, // expected result of `process_entry_at`
-    expect_fo: FileOffset, // expected file offset of `process_entry_at`
-    new_result_opt: Option<ResultFixedStructReaderNewError>, // expected result of `FixedStructReader::new`
+    path: &FPath,
+    filetypefixedstruct: FileTypeFixedStruct,
+    blocksz: BlockSz,
+    after: DateTimeLOpt,
+    before: DateTimeLOpt,
+    expected: RangeRead,
 ) {
     summary_stats_enable();
+    defn!("path {:?}, after {:?}, before {:?}, expected {:?}", path, after, before, expected);
 
-    defn!(
-        "fo {}, diff_a {}, diff_b {}, expect_opt {:?}, expect_fo {}, new_result_opt {:?}",
-        fo,
-        diff_a,
-        diff_b,
-        expect_opt,
-        expect_fo,
-        new_result_opt,
-    );
-
-    match &expect_opt {
-        Some(res) => {
-            assert!(
-                new_result_opt.is_none(),
-                "bad test inputs; given expected result for process_entry_at but also given new_result_opt != None"
-            );
-            match *res {
-                FOUND => {}
-                DONE => {
-                    assert_eq!(expect_fo, 0, "bad test inputs; given DONE but also given expect_fo != 0");
-                }
-            }
-        }
+    let expected_error = if matches!(expected, NoMatch) { NEWNODT } else { None };
+    let mut reader = match check_reader_new(path, filetypefixedstruct, blocksz, FO_0, after, before, expected_error) {
+        Some(reader) => reader,
         None => {
-            assert!(new_result_opt.is_some(), "bad test inputs");
-        }
-    }
-
-    let mut buffer: [u8; ENTRY_SZ_MAX] = [0; ENTRY_SZ_MAX];
-
-    let dt_filter_a = Some(*LINUX_X86_UTMPX_BUFFER1_DT + Duration::try_seconds(diff_a).unwrap());
-    let dt_filter_b = Some(*LINUX_X86_UTMPX_BUFFER1_DT + Duration::try_seconds(diff_b).unwrap());
-
-    let mut fixedstructreader = match FixedStructReader::new(
-        path_id_generator(),
-        path.clone(),
-        FileType::FixedStruct {
-            archival_type: FileTypeArchive::Normal,
-            fixedstruct_type: filetypefixedstruct,
-        },
-        BSZ,
-        FO_0,
-        dt_filter_a,
-        dt_filter_b,
-    ) {
-        ResultFixedStructReaderNewError::FileOk(val) => val,
-        result => {
-            match new_result_opt {
-                Some(_expect_result) => {
-                    defo!("FileStructReader::new() result was {:?}", result);
-                    assert!(matches!(result, _expect_result));
-                    defx!("FileStructReader::new() was expected value {:?}", _expect_result);
-                    return;
-                }
-                None => {
-                    panic!(
-                        "ERROR: FixedStructReader::new({:?}, {:?}, {:?}, {:?}, {:?}) failed: {:?}, expected FileOk",
-                        path, BSZ, FO_0, dt_filter_a, dt_filter_b, result,
-                    );
-                }
-            };
+            defx!("no entries within datetime filters");
+            return;
         }
     };
 
     if path == &*NTF_LINUX_X86_UTMPX_3ENTRY_OOO_FPATH {
-        assert_eq!(fixedstructreader.entries_out_of_order, 0);
+        assert_eq!(reader.entries_out_of_order, 0);
         assert_eq!(
-            fixedstructreader.summary().fixedstructreader_out_of_order_max,
+            reader.summary().fixedstructreader_out_of_order_max,
             None,
             "out-of-order stats ignore entries excluded by datetime filters",
         );
     }
-    let result: ResultFindFixedStruct = fixedstructreader.process_entry_at(fo, &mut buffer);
-    let expect = expect_opt.unwrap();
-
-    let fs_: &FixedStruct;
-    match &result {
-        ResultFindFixedStruct::Found((_fo, fixedstruct)) => {
-            match expect {
-                FOUND => {
-                    assert_eq!(
-                        fixedstruct.fileoffset, expect_fo,
-                        "expected FixedStruct with offset {}, got FixedStruct with offset {}",
-                        expect_fo, fixedstruct.fileoffset,
-                    );
-                }
-                DONE => {
-                    panic!("expected DONE, got ResultFindFixedStruct::Found");
-                }
-            }
-            fs_ = fixedstruct;
-        }
-        ResultFindFixedStruct::Done => match expect {
-            FOUND => {
-                panic!("expected FOUND, got ResultFindFixedStruct::Done");
-            }
-            DONE => {
-                defx!("process_entry_at({}, ...) returned Done", fo);
-                return;
-            }
+    match expected {
+        EntryAt(fo) => match reader.process_entry_at(fo, &mut [0; ENTRY_SZ_MAX]) {
+            ResultFindFixedStruct::Found((_, entry)) => assert_eq!(entry.fileoffset_begin(), fo),
+            result => panic!("expected an entry at {fo}, got {result:?}"),
         },
-        ResultFindFixedStruct::Err(err) => {
-            panic!("Error {:?}", err);
-        }
+        DoneAt(fo) => check_next_offset(&mut reader, fo, DONE, 0),
+        Scheduled(fo, time) => check_scheduled_entries(&mut reader, &[fo], time),
+        NoMatch => unreachable!("expected constructor rejection"),
     }
-    defx!(
-        "process_entry_at({}, ...) returned {:?}\ndt_filter_a {:?}\nfixedstruct {:?}\ndt_filter_b {:?}",
-        fo,
-        result,
-        dt_filter_a,
-        Some(fs_.dt()),
-        dt_filter_b,
-    )
+    defx!();
 }

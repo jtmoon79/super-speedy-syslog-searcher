@@ -1352,6 +1352,17 @@ pub fn pathbuf_to_filetype_impl(
             defx!("matched file_suffix {:?}; return {:?}", file_suffix, ret);
             return ret;
         }
+        "failedlogin"
+        => {
+            let ret = PathToFiletypeResult::Filetype(
+                FileType::FixedStruct {
+                    archival_type: fta,
+                    fixedstruct_type: FileTypeFixedStruct::FailedLogin,
+                }
+            );
+            defx!("matched file_suffix {:?}; return {:?}", file_suffix, ret);
+            return ret;
+        }
         "lastlogx"
         => {
             let ret = PathToFiletypeResult::Filetype(
@@ -1361,17 +1372,6 @@ pub fn pathbuf_to_filetype_impl(
                 }
             );
             defx!("matched file_suffix {:?}; return {:?}", file_suffix, ret);
-            return ret;
-        }
-        "lastlogin" if file_name.eq_ignore_ascii_case("utx.lastlogin")
-        => {
-            let ret = PathToFiletypeResult::Filetype(
-                FileType::FixedStruct {
-                    archival_type: fta,
-                    fixedstruct_type: FileTypeFixedStruct::UtxLastLogin,
-                }
-            );
-            defx!("matched file_name {:?}; return {:?}", file_name, ret);
             return ret;
         }
         "acct"
@@ -1422,6 +1422,17 @@ pub fn pathbuf_to_filetype_impl(
         => {
             defx!("file_name_s {file_name_s:?} (OneDrive mapping), return {ret_fallback:?}");
             return ret_fallback;
+        }
+        "utx.lastlogin"
+        => {
+            let ret = PathToFiletypeResult::Filetype(
+                FileType::FixedStruct {
+                    archival_type: fta,
+                    fixedstruct_type: FileTypeFixedStruct::UtxLastLogin,
+                }
+            );
+            defx!("matched file_name_s {:?}, return {:?}", file_name_s, ret);
+            return ret;
         }
         _ => {}
     }
