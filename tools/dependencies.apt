@@ -38,7 +38,7 @@ libxml2-utils
 libsystemd0
 libsystemd-dev
 
-# compare-log-mergers.sh
+# compare-log-mergers/compare.sh
 jq
 lnav
 
