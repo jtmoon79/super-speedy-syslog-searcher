@@ -18,16 +18,22 @@
 set -euo pipefail
 
 cd "$(dirname -- "${0}")/.."
-times_listing=$(readlink -f "./tools/log-files-time-update.txt")
-
+times_listing="$(pwd)/tools/log-files-time-update.txt"
+readonly S='|'
+# this script must be compatible with bash 3.2 (MacOS default bash) which
+# does not support associative arrays and errors on empty array expansion
+# with `set -u`, hence `${arr[@]+"${arr[@]}"}`
 declare -a files_listed=()
 declare -a files_nodate=()
 declare -a files_noexist=()
-declare -A files_touchfailed=()
+# parallel arrays of files and dates that failed `touch`
+declare -a files_touchfailed_file=()
+declare -a files_touchfailed_date=()
+declare -i ret=0
 
 PYTHON=${PYTHON-python3}
 
-tmpt=$(mktemp -p /tmp tmp_XXXXXX)
+tmpt=$(mktemp "${TMPDIR:-/tmp}/tmp_XXXXXX")
 
 # does `touch` support typical datetime format from `log-files-time-update.txt`?
 # `touch` on MacOS does not support timezone as numeric offset, see https://ss64.com/mac/touch.html
@@ -63,7 +69,7 @@ while read -r file_date; do
     if [[ -z "${file_date}" ]]; then
         continue
     fi
-    file=$(echo -n "${file_date}" | cut -f 1 -d '|')
+    file=$(echo -n "${file_date}" | cut -f 1 -d "${S}")
     # ignore lines starting with '#'
     if [[ "${file:0:1}" = '#' ]]; then
         continue
@@ -74,7 +80,7 @@ while read -r file_date; do
         files_noexist[${#files_noexist[@]}]=${file}
         continue
     fi
-    date=$(echo -n "${file_date}" | cut -f 2 -d '|')
+    date=$(echo -n "${file_date}" | cut -s -f 2 -d "${S}")
     # empty date field!
     if [[ -z "${date}" ]]; then
         files_nodate[${#files_nodate[@]}]=${file}
@@ -86,43 +92,51 @@ while read -r file_date; do
             touch --no-create --date="${date}" "${file}"
         else
             set -x
+            # normalize the datetime string so older Python `fromisoformat`
+            # (e.g. Python 3.9 on MacOS) can parse it
             "${PYTHON}" -c "\
-import os, sys, datetime; \
+import os, re, sys, datetime; \
 arg1 = sys.argv[1]; \
-arg2 = sys.argv[2]; \
+arg2 = sys.argv[2].strip(); \
+arg2 = re.sub(r'^(\d{4})(\d\d)(\d\d)T', r'\1-\2-\3T', arg2); \
+arg2 = re.sub(r'[Zz]$', '+00:00', arg2); \
+arg2 = re.sub(r'\s*([+-]\d\d):?(\d\d)$', r'\1:\2', arg2); \
+arg2 = re.sub(r'\.(\d+)', lambda m: '.' + (m.group(1) + '000000')[:6], arg2); \
 ts = datetime.datetime.fromisoformat(arg2).timestamp(); \
 os.utime(arg1, (ts, ts))" "${file}" "${date}"
         fi
     ) || {
-        files_touchfailed[${file}]=${date}
+        files_touchfailed_file[${#files_touchfailed_file[@]}]=${file}
+        files_touchfailed_date[${#files_touchfailed_date[@]}]=${date}
         continue
     }
-done <<< $(cat "${times_listing}")
+done < "${times_listing}"
 
 #
 # let developer know about potential problems
 #
 
 # touch failed?
-if [[ "${#files_touchfailed[@]}" -gt 0 ]]; then
+if [[ "${#files_touchfailed_file[@]}" -gt 0 ]]; then
     echo -e "\nFiles touch failed listed in '${times_listing}'\n" >&2
     ret=1
 fi
-for file in "${!files_touchfailed[@]}"; do
-    date=${files_touchfailed["${file}"]}
-    echo -e "\e[1m\e[93mdate: '${date}', file: '${file}'\e[0m" >&2
+i=0
+while [[ ${i} -lt ${#files_touchfailed_file[@]} ]]; do
+    file=${files_touchfailed_file[${i}]}
+    date=${files_touchfailed_date[${i}]}
+    echo -e "\033[1m\033[93mdate: '${date}', file: '${file}'\033[0m" >&2
     echo
+    i=$((i + 1))
 done
-
-declare -i ret=0
 
 # file in listing did not exist?
 if [[ "${#files_noexist[@]}" -gt 0 ]]; then
     echo -e "\nFiles do not exist listed in '${times_listing}'\n" >&2
     ret=1
 fi
-for file in "${files_noexist[@]}"; do
-    echo -e "\e[1m\e[93m${file}\e[0m" >&2
+for file in ${files_noexist[@]+"${files_noexist[@]}"}; do
+    echo -e "\033[1m\033[93m${file}\033[0m" >&2
     echo
 done
 
@@ -131,8 +145,8 @@ if [[ "${#files_nodate[@]}" -gt 0 ]]; then
     echo -e "\nFiles without a datetime listed in '${times_listing}'\n" >&2
     ret=1
 fi
-for file in "${files_nodate[@]}"; do
-    echo -e "\e[1m\e[31m'${file}'\e[0m" >&2
+for file in ${files_nodate[@]+"${files_nodate[@]}"}; do
+    echo -e "\033[1m\033[31m'${file}'\033[0m" >&2
     echo
 done
 
@@ -142,7 +156,7 @@ banner=false
 declare -a files_not_listed=()
 while read -r file_actual; do
     found=false
-    for file_listed in "${files_listed[@]}"; do
+    for file_listed in ${files_listed[@]+"${files_listed[@]}"}; do
         if [[ "${file_actual}" = "${file_listed}" ]]; then
             found=true
             break
@@ -161,13 +175,13 @@ while read -r file_actual; do
     else
         file_time=$(stat -f '%m' "${file_actual}")
     fi
-    echo -e "\e[1m\e[93m${file_actual}|${file_time}\e[0m" >&2
-done <<< $(find ./logs/ -type f | sort)
+    echo -e "\033[1m\033[93m${file_actual}${S}${file_time}\033[0m" >&2
+done < <(find ./logs/ -type f | sort)
 
 if [[ "${#files_not_listed[@]}" -gt 0 ]] && ! [[ "${SKIP_TAIL+x}" ]]; then
     echo -e "\nFiles found on filesystem but not found in listing '${times_listing}'\n" >&2
-    for file in "${files_not_listed[@]}"; do
-        echo -e "\e[1m\e[93m${file}\e[0m" >&2
+    for file in ${files_not_listed[@]+"${files_not_listed[@]}"}; do
+        echo -e "\033[1m\033[93m${file}\033[0m" >&2
         tail -n2 "${file}" | sed 's/^/\t/' >&2
         echo >&2
         echo
