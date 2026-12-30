@@ -8,8 +8,12 @@
 
 use std::any::Any;
 use std::collections::HashSet;
+use std::io::Write;
 
-use ::chrono::Duration;
+use ::chrono::{
+    Duration,
+    TimeZone,
+};
 #[allow(unused_imports)]
 use ::si_trace_print::printers::{
     defn,
@@ -35,7 +39,10 @@ use crate::data::fixedstruct::{
     ENTRY_SZ_MAX,
     FixedStruct,
     FixedStructType,
+    InfoAsBytes,
     linux_x86,
+    openbsd_x86,
+    tv_pair_type,
 };
 #[cfg(target_family = "unix")]
 use crate::debug::helpers::create_temp_file_no_permissions;
@@ -51,7 +58,6 @@ use crate::readers::fixedstructreader::{
     ResultFixedStructReaderNewError,
     SummaryFixedStructReader,
 };
-#[cfg(target_family = "unix")]
 use crate::readers::helpers::path_to_fpath;
 use crate::readers::summary::SummaryReaderData;
 use crate::tests::common::{
@@ -123,6 +129,102 @@ fn test_new_FixedStructReader_2_bad_noerr() {
             panic!("expected FileErrTooSmall for empty file NTF_NL_1_PATH, got {:?}", result);
         }
     }
+}
+
+#[test_case("logs/pfsense-2.7/var/log/utx.lastlogin", FileTypeFixedStruct::UtxLastLogin,
+            0, 1_798_438_497, 24_483, "fu_type USER_PROCESS fu_tv 1798438497.024483", "fu_pid 68467"; "pfsense")]
+#[test_case("logs/FreeBSD14.2/var/log/utx.lastlogin", FileTypeFixedStruct::UtxLastLogin,
+            0, 1_798_436_136, 151_565, "fu_type USER_PROCESS fu_tv 1798436136.151565", "fu_pid 873"; "freebsd")]
+#[test_case("logs/OpenBSD7.9/var/log/failedlogin", FileTypeFixedStruct::FailedLogin,
+            312_000, 1_798_437_027, 0, "uid 1000 bl_line 'ttyp0' bl_name 'foo'", "count 4"; "openbsd")]
+fn test_bsd_fixed_accounting_fixture(
+    path: &str,
+    fixedstruct_type: FileTypeFixedStruct,
+    offset: FileOffset,
+    seconds: i64,
+    micros: i64,
+    expected_prefix: &str,
+    expected_field: &str,
+) {
+    let path: FPath = path.into();
+    let filetype = FileType::FixedStruct {
+        archival_type: FileTypeArchive::Normal,
+        fixedstruct_type,
+    };
+    let dt = FO_0.timestamp_opt(seconds, micros as u32 * 1_000).unwrap();
+    let mut reader = match FixedStructReader::new(
+        path_id_generator(), path.clone(), filetype, 256, FO_0, Some(dt), Some(dt),
+    ) {
+        ResultFixedStructReaderNewError::FileOk(reader) => reader,
+        result => panic!("unexpected reader result for {path}: {result:?}"),
+    };
+    assert_eq!(reader.get_fileoffsets(), [offset]);
+    let mut buffer = [0; ENTRY_SZ_MAX];
+    let ResultFindFixedStruct::Found((next, entry)) = reader.process_entry_at(offset, &mut buffer) else {
+        panic!("no entry at {offset} in {path}");
+    };
+    assert_eq!(*entry.tv_pair(), tv_pair_type(seconds, micros));
+    let InfoAsBytes::Ok(len, _, _) = entry.as_bytes(&mut buffer) else {
+        panic!("no rendered entry at {offset} in {path}");
+    };
+    let line = std::str::from_utf8(&buffer[..len]).unwrap();
+    assert!(line.starts_with(expected_prefix), "{line:?}");
+    assert!(line.contains(expected_field), "{line:?}");
+    assert!(matches!(reader.process_entry_at(next, &mut buffer), ResultFindFixedStruct::Done));
+    assert!(matches!(
+        FixedStructReader::new(
+            path_id_generator(), path, filetype, 256, FO_0, Some(dt + Duration::microseconds(1)), None,
+        ),
+        ResultFixedStructReaderNewError::FileErrNoFixedStructWithinDtFilters,
+    ));
+}
+
+#[test_case(false; "retains timestamped slot after count reset")]
+#[test_case(true; "rejects a partial slot")]
+fn test_openbsd_failedlogin_sparse_slots(truncated: bool) {
+    const SIZE: usize = openbsd_x86::BADLOGIN_SZ;
+    const TIME_OFFSET: usize = openbsd_x86::BADLOGIN_TIMEVALUE_OFFSET;
+    let mut bytes = vec![0; 4 * SIZE];
+    // Two slots with no timestamp but some data, and an entirely empty slot.
+    bytes[0] = b'a';
+    bytes[SIZE] = b'b';
+    bytes[3 * SIZE..3 * SIZE + 5].copy_from_slice(b"tty00");
+    bytes[3 * SIZE + TIME_OFFSET..3 * SIZE + TIME_OFFSET + 8]
+        .copy_from_slice(&1_798_437_027i64.to_le_bytes());
+    if truncated {
+        bytes.pop();
+    }
+    let mut file = tempfile::NamedTempFile::new().unwrap();
+    file.write_all(&bytes).unwrap();
+    let result = FixedStructReader::new(
+        path_id_generator(),
+        path_to_fpath(file.path()),
+        FileType::FixedStruct {
+            archival_type: FileTypeArchive::Normal,
+            fixedstruct_type: FileTypeFixedStruct::FailedLogin,
+        },
+        256,
+        FO_0,
+        None,
+        None,
+    );
+    if truncated {
+        assert!(matches!(result, ResultFixedStructReaderNewError::FileErrNoValidFixedStruct), "{result:?}");
+        return;
+    }
+    let ResultFixedStructReaderNewError::FileOk(mut reader) = result else {
+        panic!("unexpected reader result: {result:?}");
+    };
+    let offset = 3 * openbsd_x86::BADLOGIN_SZ_FO;
+    assert_eq!(reader.get_fileoffsets(), [offset]);
+    let mut buffer = [0; ENTRY_SZ_MAX];
+    let ResultFindFixedStruct::Found((_, entry)) = reader.process_entry_at(offset, &mut buffer) else {
+        panic!("no entry at {offset}");
+    };
+    let InfoAsBytes::Ok(len, _, _) = entry.as_bytes(&mut buffer) else {
+        panic!("no rendered entry at {offset}");
+    };
+    assert!(std::str::from_utf8(&buffer[..len]).unwrap().contains("bl_time 1798437027 count 0"));
 }
 
 #[cfg(target_family = "unix")]

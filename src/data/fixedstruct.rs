@@ -49,7 +49,9 @@ use numtoa::NumToA; // adds `numtoa` method to numbers
 
 #[doc(hidden)]
 use crate::common::{
+    max2,
     max16,
+    min2,
     min16,
     FileOffset,
     FileSz,
@@ -141,10 +143,33 @@ macro_rules! buffer_to_time_t {
     }};
 }
 
+/// Helper to [`FixedStructType::tv_pair_from_buffer`] for disk formats
+/// whose timestamp has an explicit byte order.
+macro_rules! buffer_to_decoded_time {
+    ($decode:path, $time_sz:expr, $buffer:ident, $tv_sec:ident, $tv_usec:ident) => {{
+        tv_pair_type($tv_sec, $tv_usec) = buffer_to_decoded_time!($decode, $time_sz, $buffer);
+    }};
+    ($decode:path, $time_sz:expr, $buffer:ident, $tv_sec:ident) => {{
+        $tv_sec = buffer_to_decoded_time!($decode, $time_sz, $buffer);
+    }};
+    ($decode:path, $time_sz:expr, $buffer:ident) => {{
+        let size: usize = $time_sz;
+        defo!("size {:?}", size);
+        let Some(time_bytes) = $buffer.get(..size).and_then(|bytes| bytes.try_into().ok()) else {
+            defo!("could not read a {}-byte timestamp from {} bytes", size, $buffer.len());
+            return None;
+        };
+        $decode(time_bytes)
+    }};
+}
+
 /// Helper to [`FixedStructType::tv_pair_from_buffer`].
 /// Debug print the `DateTimeL` conversion of a `tv_pair`.
 macro_rules! defo_tv_pair {
     ($tv_sec:ident, $tv_usec:ident) => {{
+        defo_tv_pair!($tv_sec, $tv_usec, panic_on_error = true);
+    }};
+    ($tv_sec:ident, $tv_usec:ident, panic_on_error = $panic_on_error:expr) => {{
         {
             #[cfg(any(debug_assertions, test))]
             {
@@ -156,7 +181,9 @@ macro_rules! defo_tv_pair {
                     }
                     Err(err) => {
                         de_err!("{:?}", err);
-                        panic!("convert_tvpair_to_datetime({:?}) returned an error; {}", tv_pair, err);
+                        if $panic_on_error {
+                            panic!("convert_tvpair_to_datetime({:?}) returned an error; {}", tv_pair, err);
+                        }
                     }
                 }
             }
@@ -175,6 +202,9 @@ macro_rules! defo_tv_pair {
 pub enum FixedStructType {
 
     // FreeBSD x86_64 (amd64), x86_32 (i686)
+
+    /// corresponds to [`freebsd_x8664::futx`]
+    Fs_Freebsd_Futx,
 
     /// corresponds to [`freebsd_x8664::utmpx`]
     #[allow(non_camel_case_types)]
@@ -246,6 +276,9 @@ pub enum FixedStructType {
 
     // OpenBSD x86_32, x86_64
 
+    /// corresponds to [`openbsd_x86::badlogin`]
+    Fs_Openbsd_x8664_Badlogin,
+
     /// corresponds to [`openbsd_x86::lastlog`]
     #[allow(non_camel_case_types)]
     Fs_Openbsd_x86_Lastlog,
@@ -259,6 +292,7 @@ impl FixedStructType {
     /// return the associated `FixedStructType`'s `SZ` value (size in bytes).
     pub const fn size(&self) -> usize {
         match self {
+            FixedStructType::Fs_Freebsd_Futx => freebsd_x8664::FUTX_SZ,
             FixedStructType::Fs_Freebsd_x8664_Utmpx => freebsd_x8664::UTMPX_SZ,
             FixedStructType::Fs_Linux_Arm64Aarch64_Lastlog => linux_arm64aarch64::LASTLOG_SZ,
             FixedStructType::Fs_Linux_Arm64Aarch64_Utmpx => linux_arm64aarch64::UTMPX_SZ,
@@ -273,6 +307,7 @@ impl FixedStructType {
             FixedStructType::Fs_Netbsd_x8664_Lastlogx => netbsd_x8664::LASTLOGX_SZ,
             FixedStructType::Fs_Netbsd_x8664_Utmp => netbsd_x8664::UTMP_SZ,
             FixedStructType::Fs_Netbsd_x8664_Utmpx => netbsd_x8664::UTMPX_SZ,
+            FixedStructType::Fs_Openbsd_x8664_Badlogin => openbsd_x86::BADLOGIN_SZ,
             FixedStructType::Fs_Openbsd_x86_Lastlog => openbsd_x86::LASTLOG_SZ,
             FixedStructType::Fs_Openbsd_x86_Utmp => openbsd_x86::UTMP_SZ,
         }
@@ -282,6 +317,7 @@ impl FixedStructType {
     /// ***v***alue field
     pub const fn offset_tv(&self) -> usize {
         match self {
+            FixedStructType::Fs_Freebsd_Futx => freebsd_x8664::FUTX_TIMEVALUE_OFFSET,
             FixedStructType::Fs_Freebsd_x8664_Utmpx => freebsd_x8664::UTMPX_TIMEVALUE_OFFSET,
             FixedStructType::Fs_Linux_Arm64Aarch64_Lastlog => linux_arm64aarch64::LASTLOG_TIMEVALUE_OFFSET,
             FixedStructType::Fs_Linux_Arm64Aarch64_Utmpx => linux_arm64aarch64::UTMPX_TIMEVALUE_OFFSET,
@@ -296,6 +332,7 @@ impl FixedStructType {
             FixedStructType::Fs_Netbsd_x8664_Lastlogx => netbsd_x8664::LASTLOGX_TIMEVALUE_OFFSET,
             FixedStructType::Fs_Netbsd_x8664_Utmp => netbsd_x8664::UTMP_TIMEVALUE_OFFSET,
             FixedStructType::Fs_Netbsd_x8664_Utmpx => netbsd_x8664::UTMPX_TIMEVALUE_OFFSET,
+            FixedStructType::Fs_Openbsd_x8664_Badlogin => openbsd_x86::BADLOGIN_TIMEVALUE_OFFSET,
             FixedStructType::Fs_Openbsd_x86_Lastlog => openbsd_x86::LASTLOG_TIMEVALUE_OFFSET,
             FixedStructType::Fs_Openbsd_x86_Utmp => openbsd_x86::UTMP_TIMEVALUE_OFFSET,
         }
@@ -305,6 +342,7 @@ impl FixedStructType {
     /// ***t***ime ***v***alue in bytes
     pub const fn size_tv(&self) -> usize {
         match self {
+            FixedStructType::Fs_Freebsd_Futx => freebsd_x8664::FUTX_TIMEVALUE_SZ,
             FixedStructType::Fs_Freebsd_x8664_Utmpx => freebsd_x8664::UTMPX_TIMEVALUE_SZ,
             FixedStructType::Fs_Linux_Arm64Aarch64_Lastlog => linux_arm64aarch64::LASTLOG_TIMEVALUE_SZ,
             FixedStructType::Fs_Linux_Arm64Aarch64_Utmpx => linux_arm64aarch64::UTMPX_TIMEVALUE_SZ,
@@ -319,6 +357,7 @@ impl FixedStructType {
             FixedStructType::Fs_Netbsd_x8664_Lastlogx => netbsd_x8664::LASTLOGX_TIMEVALUE_SZ,
             FixedStructType::Fs_Netbsd_x8664_Utmp => netbsd_x8664::UTMP_TIMEVALUE_SZ,
             FixedStructType::Fs_Netbsd_x8664_Utmpx => netbsd_x8664::UTMPX_TIMEVALUE_SZ,
+            FixedStructType::Fs_Openbsd_x8664_Badlogin => openbsd_x86::BADLOGIN_TIMEVALUE_SZ,
             FixedStructType::Fs_Openbsd_x86_Lastlog => openbsd_x86::LASTLOG_TIMEVALUE_SZ,
             FixedStructType::Fs_Openbsd_x86_Utmp => openbsd_x86::UTMP_TIMEVALUE_SZ,
         }
@@ -332,6 +371,10 @@ impl FixedStructType {
         let tv_usec: tv_usec_type;
         let size = self.size_tv();
         match self {
+            FixedStructType::Fs_Freebsd_Futx => {
+                buffer_to_decoded_time!(freebsd_x8664::futx::decode_time, size, buffer, tv_sec, tv_usec);
+                defo_tv_pair!(tv_sec, tv_usec, panic_on_error = false);
+            }
             FixedStructType::Fs_Freebsd_x8664_Utmpx => {
                 buffer_to_timeval!(freebsd_x8664::timeval, size, buffer, tv_sec, tv_usec);
                 defo_tv_pair!(tv_sec, tv_usec);
@@ -395,6 +438,14 @@ impl FixedStructType {
                 buffer_to_timeval!(netbsd_x8664::timeval, size, buffer, tv_sec, tv_usec);
                 defo_tv_pair!(tv_sec, tv_usec);
             }
+            FixedStructType::Fs_Openbsd_x8664_Badlogin => {
+                buffer_to_decoded_time!(openbsd_x86::badlogin::decode_time, size, buffer, tv_sec);
+                tv_usec = 0;
+                if !openbsd_x86::badlogin::time_is_representable(tv_sec) {
+                    defx!("unrepresentable failedlogin timestamp {}", tv_sec);
+                    return None;
+                }
+            }
             FixedStructType::Fs_Openbsd_x86_Lastlog => {
                 buffer_to_time_t!(openbsd_x86::time_t, size, buffer, tv_sec);
                 tv_usec = 0;
@@ -435,7 +486,10 @@ const fn fixed_field_bytes(field: &[std::ffi::c_char]) -> &[u8] {
 #[allow(non_camel_case_types, unused)]
 pub mod freebsd_x8664 {
     use crate::common::FileOffset;
-    use super::fixed_field_bytes;
+    use super::{
+        fixed_field_bytes,
+        tv_pair_type,
+    };
     use std::mem::{
         offset_of,
         size_of,
@@ -475,6 +529,74 @@ pub mod freebsd_x8664 {
     pub const UT_USERSIZE: usize = 32;
     pub const UT_LINESIZE: usize = 16;
     pub const UT_HOSTSIZE: usize = 128;
+
+    // futx
+
+    /// Packed disk record from [FreeBSD `utxdb.h`].
+    ///
+    /// `utx.lastlogin` stores complete records. `utx.log` uses the same
+    /// payload, but strips trailing zero bytes and prefixes a record length.
+    /// The timestamp is one big-endian count of microseconds since the
+    /// Unix epoch, not the public `utmpx` timeval.
+    ///
+    /// [FreeBSD `utxdb.h`]: https://github.com/freebsd/freebsd-src/blob/releng/14.0/lib/libc/gen/utxdb.h
+    #[derive(Clone, Copy)]
+    #[repr(C)]
+    pub struct futx {
+        pub fu_type: u8,
+        pub fu_tv: [u8; 8],
+        pub fu_id: [c_char; UT_IDSIZE],
+        pub fu_pid: [u8; 4],
+        pub fu_user: [c_char; UT_USERSIZE],
+        pub fu_line: [c_char; UT_LINESIZE],
+        pub fu_host: [c_char; UT_HOSTSIZE],
+    }
+
+    pub const FUTX_SZ: usize = size_of::<futx>();
+    pub const FUTX_SZ_FO: FileOffset = FUTX_SZ as FileOffset;
+    pub const FUTX_TIMEVALUE_OFFSET: usize = offset_of!(futx, fu_tv);
+    pub const FUTX_TIMEVALUE_SZ: usize = size_of::<u64>();
+    assertcp_eq!(FUTX_SZ, 197);
+    assertcp_eq!(offset_of!(futx, fu_type), 0);
+    assertcp_eq!(FUTX_TIMEVALUE_OFFSET, 1);
+    assertcp_eq!(offset_of!(futx, fu_id), 9);
+    assertcp_eq!(offset_of!(futx, fu_pid), 17);
+    assertcp_eq!(offset_of!(futx, fu_user), 21);
+    assertcp_eq!(offset_of!(futx, fu_line), 53);
+    assertcp_eq!(offset_of!(futx, fu_host), 69);
+
+    impl futx {
+        pub fn decode_time(bytes: [u8; 8]) -> tv_pair_type {
+            let micros = u64::from_be_bytes(bytes);
+            tv_pair_type((micros / 1_000_000) as i64, (micros % 1_000_000) as i64)
+        }
+        pub fn fu_tv(&self) -> tv_pair_type {
+            Self::decode_time(self.fu_tv)
+        }
+        pub fn fu_pid(&self) -> i32 {
+            i32::from_be_bytes(self.fu_pid)
+        }
+        pub fn fu_type_name(&self) -> &str {
+            // FreeBSD's event codes differ from Linux's UT_TYPE_VAL_TO_STR.
+            const NAMES: [&str; 9] = [
+                "EMPTY", "BOOT_TIME", "OLD_TIME", "NEW_TIME", "USER_PROCESS",
+                "INIT_PROCESS", "LOGIN_PROCESS", "DEAD_PROCESS", "SHUTDOWN_TIME",
+            ];
+            NAMES.get(usize::from(self.fu_type)).copied().unwrap_or("UNKNOWN")
+        }
+        pub fn fu_id(&self) -> &[u8] {
+            fixed_field_bytes(&self.fu_id)
+        }
+        pub fn fu_user(&self) -> &[u8] {
+            fixed_field_bytes(&self.fu_user)
+        }
+        pub fn fu_line(&self) -> &[u8] {
+            fixed_field_bytes(&self.fu_line)
+        }
+        pub fn fu_host(&self) -> &[u8] {
+            fixed_field_bytes(&self.fu_host)
+        }
+    }
 
     pub type c_char = std::ffi::c_char;
     pub type c_short = std::ffi::c_short;
@@ -2098,6 +2220,7 @@ pub mod netbsd_x8664 {
 #[allow(non_camel_case_types, unused)]
 pub mod openbsd_x86 {
     use crate::common::FileOffset;
+    use crate::data::datetime::DateTime;
     use super::fixed_field_bytes;
     use std::mem::{
         offset_of,
@@ -2111,6 +2234,60 @@ pub mod openbsd_x86 {
     pub const UT_NAMESIZE: usize = 32;
     pub const UT_LINESIZE: usize = 8;
     pub const UT_HOSTSIZE: usize = 256;
+
+    // badlogin
+
+    /// On-disk `failedlogin` slot from [OpenBSD `failedlogin.c`], amd64.
+    ///
+    /// Each slot is at `uid * sizeof(struct badlogin)`. A successful login
+    /// clears `count`, but leaves the timestamp and details intact. The
+    /// two numeric fields are little-endian eight-byte values in this ABI.
+    ///
+    /// [OpenBSD `failedlogin.c`]: https://github.com/openbsd/src/blob/master/usr.bin/login/failedlogin.c
+    #[derive(Clone, Copy)]
+    #[repr(C)]
+    pub struct badlogin {
+        pub bl_line: [c_char; UT_LINESIZE],
+        pub bl_name: [c_char; UT_NAMESIZE],
+        pub bl_host: [c_char; UT_HOSTSIZE],
+        pub bl_time: [u8; 8],
+        pub count: [u8; 8],
+    }
+
+    pub const BADLOGIN_SZ: usize = size_of::<badlogin>();
+    pub const BADLOGIN_SZ_FO: FileOffset = BADLOGIN_SZ as FileOffset;
+    pub const BADLOGIN_TIMEVALUE_OFFSET: usize = offset_of!(badlogin, bl_time);
+    pub const BADLOGIN_TIMEVALUE_SZ: usize = size_of::<i64>();
+    assertcp_eq!(BADLOGIN_SZ, 312);
+    assertcp_eq!(offset_of!(badlogin, bl_line), 0);
+    assertcp_eq!(offset_of!(badlogin, bl_name), 8);
+    assertcp_eq!(offset_of!(badlogin, bl_host), 40);
+    assertcp_eq!(BADLOGIN_TIMEVALUE_OFFSET, 296);
+    assertcp_eq!(offset_of!(badlogin, count), 304);
+
+    impl badlogin {
+        pub fn bl_line(&self) -> &[u8] {
+            fixed_field_bytes(&self.bl_line)
+        }
+        pub fn bl_name(&self) -> &[u8] {
+            fixed_field_bytes(&self.bl_name)
+        }
+        pub fn bl_host(&self) -> &[u8] {
+            fixed_field_bytes(&self.bl_host)
+        }
+        pub fn bl_time(&self) -> i64 {
+            Self::decode_time(self.bl_time)
+        }
+        pub fn decode_time(bytes: [u8; 8]) -> i64 {
+            i64::from_le_bytes(bytes)
+        }
+        pub(super) fn time_is_representable(seconds: i64) -> bool {
+            DateTime::from_timestamp(seconds, 0).is_some()
+        }
+        pub fn count(&self) -> u64 {
+            u64::from_le_bytes(self.count)
+        }
+    }
 
     // lastlog
 
@@ -2253,7 +2430,7 @@ pub mod openbsd_x86 {
 
 /// Maximum size among all `acct`/`lastlog`/`utmp`/etc. C structs
 pub const ENTRY_SZ_MAX: usize = max16(
-    freebsd_x8664::UTMPX_SZ,
+    max2(freebsd_x8664::FUTX_SZ, freebsd_x8664::UTMPX_SZ),
     linux_arm64aarch64::LASTLOG_SZ,
     linux_arm64aarch64::UTMPX_SZ,
     linux_x86::ACCT_SZ,
@@ -2267,13 +2444,13 @@ pub const ENTRY_SZ_MAX: usize = max16(
     netbsd_x8664::LASTLOGX_SZ,
     netbsd_x8664::UTMP_SZ,
     netbsd_x8664::UTMPX_SZ,
-    openbsd_x86::LASTLOG_SZ,
+    max2(openbsd_x86::BADLOGIN_SZ, openbsd_x86::LASTLOG_SZ),
     openbsd_x86::UTMP_SZ,
 );
 
 /// Minimum size among all `acct`/`lastlog`/`utmp`/etc. C structs
 pub const ENTRY_SZ_MIN: usize = min16(
-    freebsd_x8664::UTMPX_SZ,
+    min2(freebsd_x8664::FUTX_SZ, freebsd_x8664::UTMPX_SZ),
     linux_arm64aarch64::LASTLOG_SZ,
     linux_arm64aarch64::UTMPX_SZ,
     linux_x86::ACCT_SZ,
@@ -2287,13 +2464,13 @@ pub const ENTRY_SZ_MIN: usize = min16(
     netbsd_x8664::LASTLOGX_SZ,
     netbsd_x8664::UTMP_SZ,
     netbsd_x8664::UTMPX_SZ,
-    openbsd_x86::LASTLOG_SZ,
+    min2(openbsd_x86::BADLOGIN_SZ, openbsd_x86::LASTLOG_SZ),
     openbsd_x86::UTMP_SZ,
 );
 
 /// Maximum size among all time values for all C structs
 pub const TIMEVAL_SZ_MAX: usize = max16(
-    freebsd_x8664::TIMEVAL_SZ,
+    max2(freebsd_x8664::FUTX_TIMEVALUE_SZ, freebsd_x8664::TIMEVAL_SZ),
     linux_arm64aarch64::LASTLOG_TIMEVALUE_SZ,
     linux_arm64aarch64::UTMPX_TIMEVALUE_SZ,
     linux_x86::ACCT_TIMEVALUE_SZ,
@@ -2307,7 +2484,7 @@ pub const TIMEVAL_SZ_MAX: usize = max16(
     netbsd_x8664::LASTLOGX_TIMEVALUE_SZ,
     netbsd_x8664::UTMP_TIMEVALUE_SZ,
     netbsd_x8664::UTMPX_TIMEVALUE_SZ,
-    openbsd_x86::LASTLOG_TIMEVALUE_SZ,
+    max2(openbsd_x86::BADLOGIN_TIMEVALUE_SZ, openbsd_x86::LASTLOG_TIMEVALUE_SZ),
     openbsd_x86::UTMP_TIMEVALUE_SZ,
 );
 
@@ -2406,6 +2583,9 @@ where Self: Send,
     //       `as_fixedstruct_type` that is just real smart? so I don't have to repeat
     //       the same function names in each `impl` block, i.e. each impl block
     //       only explicitly defines a few of the functions, the rest panic.
+    fn as_freebsd_futx(&self) -> &freebsd_x8664::futx {
+        panic!("as_freebsd_futx() called on {:?}", self.fixedstruct_type());
+    }
     fn as_freebsd_x8664_utmpx(&self) -> &freebsd_x8664::utmpx;
     fn as_linux_arm64aarch64_lastlog(&self) -> &linux_arm64aarch64::lastlog;
     fn as_linux_arm64aarch64_utmpx(&self) -> &linux_arm64aarch64::utmpx;
@@ -2420,6 +2600,9 @@ where Self: Send,
     fn as_netbsd_x8664_lastlogx(&self) -> &netbsd_x8664::lastlogx;
     fn as_netbsd_x8664_utmp(&self) -> &netbsd_x8664::utmp;
     fn as_netbsd_x8664_utmpx(&self) -> &netbsd_x8664::utmpx;
+    fn as_openbsd_x8664_badlogin(&self) -> &openbsd_x86::badlogin {
+        panic!("as_openbsd_x8664_badlogin() called on {:?}", self.fixedstruct_type());
+    }
     fn as_openbsd_x86_lastlog(&self) -> &openbsd_x86::lastlog;
     fn as_openbsd_x86_utmp(&self) -> &openbsd_x86::utmp;
 }
@@ -2427,6 +2610,9 @@ where Self: Send,
 impl fmt::Debug for dyn FixedStructTrait {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self.fixedstruct_type() {
+            FixedStructType::Fs_Freebsd_Futx => {
+                self.as_freebsd_futx().fmt(f)
+            }
             FixedStructType::Fs_Freebsd_x8664_Utmpx => {
                 self.as_freebsd_x8664_utmpx().fmt(f)
             }
@@ -2469,6 +2655,9 @@ impl fmt::Debug for dyn FixedStructTrait {
             FixedStructType::Fs_Netbsd_x8664_Utmpx => {
                 self.as_netbsd_x8664_utmpx().fmt(f)
             }
+            FixedStructType::Fs_Openbsd_x8664_Badlogin => {
+                self.as_openbsd_x8664_badlogin().fmt(f)
+            }
             FixedStructType::Fs_Openbsd_x86_Lastlog => {
                 self.as_openbsd_x86_lastlog().fmt(f)
             }
@@ -2476,6 +2665,67 @@ impl fmt::Debug for dyn FixedStructTrait {
                 self.as_openbsd_x86_utmp().fmt(f)
             }
         }
+    }
+}
+
+macro_rules! unsupported_legacy_fixedstruct_accessors {
+    () => {
+        unsupported_legacy_fixedstruct_accessors!(
+            as_freebsd_x8664_utmpx => freebsd_x8664::utmpx,
+            as_linux_arm64aarch64_lastlog => linux_arm64aarch64::lastlog,
+            as_linux_arm64aarch64_utmpx => linux_arm64aarch64::utmpx,
+            as_linux_x86_acct => linux_x86::acct,
+            as_linux_x86_acct_v3 => linux_x86::acct_v3,
+            as_linux_x86_lastlog => linux_x86::lastlog,
+            as_linux_x86_utmpx => linux_x86::utmpx,
+            as_netbsd_x8632_acct => netbsd_x8632::acct,
+            as_netbsd_x8632_lastlogx => netbsd_x8632::lastlogx,
+            as_netbsd_x8632_utmpx => netbsd_x8632::utmpx,
+            as_netbsd_x8664_lastlog => netbsd_x8664::lastlog,
+            as_netbsd_x8664_lastlogx => netbsd_x8664::lastlogx,
+            as_netbsd_x8664_utmp => netbsd_x8664::utmp,
+            as_netbsd_x8664_utmpx => netbsd_x8664::utmpx,
+            as_openbsd_x86_lastlog => openbsd_x86::lastlog,
+            as_openbsd_x86_utmp => openbsd_x86::utmp,
+        );
+    };
+    ($($method:ident => $record:path),+ $(,)?) => {
+        $(
+            fn $method(&self) -> &$record {
+                panic!("{}() called on {:?}", stringify!($method), self.fixedstruct_type());
+            }
+        )+
+    };
+}
+
+// freebsd_x8664::futx
+
+impl FixedStructTrait for freebsd_x8664::futx {
+    fn fixedstruct_type(&self) -> FixedStructType {
+        FixedStructType::Fs_Freebsd_Futx
+    }
+    fn size(&self) -> usize {
+        freebsd_x8664::FUTX_SZ
+    }
+
+    fn as_freebsd_futx(&self) -> &freebsd_x8664::futx {
+        self
+    }
+    unsupported_legacy_fixedstruct_accessors!();
+}
+
+impl fmt::Debug for freebsd_x8664::futx {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        f.debug_struct("freebsd_x8664::futx")
+            .field("size", &self.size())
+            .field("fu_type", &self.fu_type_name())
+            .field("fu_tv", &self.fu_tv())
+            .field("fu_id", &self.fu_id().as_bstr())
+            .field("fu_pid", &self.fu_pid())
+            .field("fu_user", &self.fu_user().as_bstr())
+            .field("fu_line", &self.fu_line().as_bstr())
+            .field("fu_host", &self.fu_host().as_bstr())
+            .finish()
     }
 }
 
@@ -3578,6 +3828,35 @@ impl fmt::Debug for netbsd_x8664::utmpx {
     }
 }
 
+// openbsd_x86::badlogin
+
+impl FixedStructTrait for openbsd_x86::badlogin {
+    fn fixedstruct_type(&self) -> FixedStructType {
+        FixedStructType::Fs_Openbsd_x8664_Badlogin
+    }
+    fn size(&self) -> usize {
+        openbsd_x86::BADLOGIN_SZ
+    }
+
+    fn as_openbsd_x8664_badlogin(&self) -> &openbsd_x86::badlogin {
+        self
+    }
+    unsupported_legacy_fixedstruct_accessors!();
+}
+
+impl fmt::Debug for openbsd_x86::badlogin {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        f.debug_struct("openbsd_x86::badlogin")
+            .field("size", &self.size())
+            .field("bl_line", &self.bl_line().as_bstr())
+            .field("bl_name", &self.bl_name().as_bstr())
+            .field("bl_host", &self.bl_host().as_bstr())
+            .field("bl_time", &self.bl_time())
+            .field("count", &self.count())
+            .finish()
+    }
+}
+
 // openbsd_x86::lastlog
 
 impl FixedStructTrait for openbsd_x86::lastlog {
@@ -3755,6 +4034,13 @@ pub(crate) fn filesz_to_types(filesz: FileSz, file_type_fixed_struct: &FileTypeF
                 set.insert(FixedStructType::Fs_Linux_x86_Acct_v3, BONUS);
             }
         }
+        FileTypeFixedStruct::FailedLogin => {
+            // A UID-indexed OpenBSD file is not a candidate for legacy layouts.
+            if filesz.is_multiple_of(openbsd_x86::BADLOGIN_SZ_FO) {
+                set.insert(FixedStructType::Fs_Openbsd_x8664_Badlogin, BONUS);
+            }
+            return (!set.is_empty()).then_some(set);
+        }
         FileTypeFixedStruct::Lastlog => {
             if filesz.is_multiple_of(linux_arm64aarch64::LASTLOG_SZ_FO) {
                 set.insert(FixedStructType::Fs_Linux_Arm64Aarch64_Lastlog, BONUS);
@@ -3773,6 +4059,13 @@ pub(crate) fn filesz_to_types(filesz: FileSz, file_type_fixed_struct: &FileTypeF
             if filesz.is_multiple_of(netbsd_x8632::LASTLOGX_SZ_FO) {
                 set.insert(FixedStructType::Fs_Netbsd_x8632_Lastlogx, BONUS);
             }
+        }
+        FileTypeFixedStruct::UtxLastLogin => {
+            // FreeBSD's packed disk records are not the public utmpx structs.
+            if filesz.is_multiple_of(freebsd_x8664::FUTX_SZ_FO) {
+                set.insert(FixedStructType::Fs_Freebsd_Futx, BONUS);
+            }
+            return (!set.is_empty()).then_some(set);
         }
         FileTypeFixedStruct::Utmp => {
             if filesz.is_multiple_of(netbsd_x8664::UTMP_SZ_FO) {
@@ -3890,6 +4183,9 @@ pub struct FixedStruct
 
 pub fn copy_fixedstructptr(entry: &FixedStructDynPtr) -> FixedStructDynPtr {
     match entry.fixedstruct_type() {
+        FixedStructType::Fs_Freebsd_Futx => {
+            Box::new(*entry.as_freebsd_futx())
+        }
         FixedStructType::Fs_Freebsd_x8664_Utmpx => {
             Box::new(*entry.as_freebsd_x8664_utmpx())
         }
@@ -3931,6 +4227,9 @@ pub fn copy_fixedstructptr(entry: &FixedStructDynPtr) -> FixedStructDynPtr {
         }
         FixedStructType::Fs_Netbsd_x8664_Utmpx => {
             Box::new(*entry.as_netbsd_x8664_utmpx())
+        }
+        FixedStructType::Fs_Openbsd_x8664_Badlogin => {
+            Box::new(*entry.as_openbsd_x8664_badlogin())
         }
         FixedStructType::Fs_Openbsd_x86_Lastlog => {
             Box::new(*entry.as_openbsd_x86_lastlog())
@@ -4208,6 +4507,13 @@ pub fn buffer_to_fixedstructptr(buffer: &[u8], fixedstructtype: FixedStructType)
         eprintln!();
     }
     let entry: FixedStructDynPtr = match fixedstructtype {
+        FixedStructType::Fs_Freebsd_Futx => {
+            unsafe {
+                Box::new(
+                    std::ptr::read_unaligned(slice_.as_ptr().cast::<freebsd_x8664::futx>())
+                )
+            }
+        }
         FixedStructType::Fs_Freebsd_x8664_Utmpx => {
             unsafe {
                 Box::new(
@@ -4306,6 +4612,13 @@ pub fn buffer_to_fixedstructptr(buffer: &[u8], fixedstructtype: FixedStructType)
                 )
             }
         }
+        FixedStructType::Fs_Openbsd_x8664_Badlogin => {
+            unsafe {
+                Box::new(
+                    std::ptr::read_unaligned(slice_.as_ptr().cast::<openbsd_x86::badlogin>())
+                )
+            }
+        }
         FixedStructType::Fs_Openbsd_x86_Lastlog => {
             unsafe {
                 Box::new(
@@ -4327,6 +4640,18 @@ pub fn buffer_to_fixedstructptr(buffer: &[u8], fixedstructtype: FixedStructType)
         // print struct member offsets and bytes
         // `addr_of!` used here due to unaligned references being a warning:
         // credit https://stackoverflow.com/a/26271748/471376
+        FixedStructType::Fs_Freebsd_Futx => {
+            let futx: &freebsd_x8664::futx = entry.as_freebsd_futx();
+
+            deo!("freebsd_x8664::futx offsets and bytes, size {}", futx.size());
+            deo_field_dump_num!(futx, fu_type, buffer, u8);
+            deo_field_dump!(futx, fu_tv, buffer);
+            deo_field_dump!(futx, fu_id, buffer);
+            deo_field_dump!(futx, fu_pid, buffer);
+            deo_field_dump!(futx, fu_user, buffer);
+            deo_field_dump!(futx, fu_line, buffer);
+            deo_field_dump!(futx, fu_host, buffer);
+        }
         FixedStructType::Fs_Freebsd_x8664_Utmpx => {
             let utmpx: &freebsd_x8664::utmpx = entry.as_freebsd_x8664_utmpx();
 
@@ -4514,6 +4839,16 @@ pub fn buffer_to_fixedstructptr(buffer: &[u8], fixedstructtype: FixedStructType)
             deo_field_dump!(utmpx, ut_exit, buffer);
             deo_field_dump!(utmpx, ut_tv, buffer);
             deo_field_dump!(utmpx, ut_pad, buffer);
+        }
+        FixedStructType::Fs_Openbsd_x8664_Badlogin => {
+            let badlogin: &openbsd_x86::badlogin = entry.as_openbsd_x8664_badlogin();
+
+            deo!("openbsd_x86::badlogin offsets and bytes, size {}", badlogin.size());
+            deo_field_dump!(badlogin, bl_line, buffer);
+            deo_field_dump!(badlogin, bl_name, buffer);
+            deo_field_dump!(badlogin, bl_host, buffer);
+            deo_field_dump!(badlogin, bl_time, buffer);
+            deo_field_dump!(badlogin, count, buffer);
         }
         FixedStructType::Fs_Openbsd_x86_Lastlog => {
             let lastlog: &openbsd_x86::lastlog = entry.as_openbsd_x86_lastlog();
@@ -5001,6 +5336,11 @@ impl FixedStruct
         let fixedstructtype: FixedStructType = fixedstructptr.fixedstruct_type();
         let filetypefixedstruct: FileTypeFixedStruct;
         match fixedstructtype {
+            FixedStructType::Fs_Freebsd_Futx => {
+                filetypefixedstruct = FileTypeFixedStruct::UtxLastLogin;
+                let fixedstructptr: &freebsd_x8664::futx = fixedstructptr.as_freebsd_futx();
+                tv_pair_type(tv_sec, tv_usec) = fixedstructptr.fu_tv();
+            }
             FixedStructType::Fs_Freebsd_x8664_Utmpx => {
                 filetypefixedstruct = FileTypeFixedStruct::Utmpx;
                 let fixedstructptr: &freebsd_x8664::utmpx = fixedstructptr.as_freebsd_x8664_utmpx();
@@ -5093,6 +5433,12 @@ impl FixedStruct
                 let fixedstructptr: &netbsd_x8664::utmpx = fixedstructptr.as_netbsd_x8664_utmpx();
                 tv_sec = tv_or_err_tv_sec!(fixedstructptr, fixedstructptr.ut_tv.tv_sec);
                 tv_usec = tv_or_err_tv_sec!(fixedstructptr, fixedstructptr.ut_tv.tv_usec);
+            }
+            FixedStructType::Fs_Openbsd_x8664_Badlogin => {
+                filetypefixedstruct = FileTypeFixedStruct::FailedLogin;
+                let fixedstructptr: &openbsd_x86::badlogin = fixedstructptr.as_openbsd_x8664_badlogin();
+                tv_sec = fixedstructptr.bl_time();
+                tv_usec = 0;
             }
             FixedStructType::Fs_Openbsd_x86_Lastlog => {
                 filetypefixedstruct = FileTypeFixedStruct::Lastlog;
@@ -5220,6 +5566,17 @@ impl FixedStruct
             defo!("score += bonus {:?}", score);
         }
         match fixedstructptr.fixedstruct_type() {
+            FixedStructType::Fs_Freebsd_Futx => {
+                let futx: &freebsd_x8664::futx = fixedstructptr.as_freebsd_futx();
+                let tv_pair_type(tv_sec, _) = futx.fu_tv();
+                let fu_type = i16::from(futx.fu_type);
+
+                score_fixedstruct_cstr!(score, futx.fu_user());
+                score_fixedstruct_cstr!(score, futx.fu_line());
+                score_fixedstruct_cstr!(score, futx.fu_host());
+                score_fixedstruct_time_range!(score, tv_sec);
+                score_fixedstruct_ut_type!(score, fu_type, freebsd_x8664::UT_TYPES);
+            }
             FixedStructType::Fs_Freebsd_x8664_Utmpx => {
                 let utmpx: &freebsd_x8664::utmpx = fixedstructptr.as_freebsd_x8664_utmpx();
                 score_fixedstruct_cstr!(score, utmpx.ut_user());
@@ -5438,6 +5795,18 @@ impl FixedStruct
 
                 score_fixedstruct_ut_type!(score, utmpx.ut_type, netbsd_x8664::UT_TYPES);
             }
+            FixedStructType::Fs_Openbsd_x8664_Badlogin => {
+                let badlogin: &openbsd_x86::badlogin = fixedstructptr.as_openbsd_x8664_badlogin();
+                let bl_time = badlogin.bl_time();
+
+                // There is no competing layout. A zero timestamp marks an
+                // unused slot, but a zero count does not.
+                score = if bl_time != 0 && openbsd_x86::badlogin::time_is_representable(bl_time) {
+                    score.max(1)
+                } else {
+                    0
+                };
+            }
             FixedStructType::Fs_Openbsd_x86_Lastlog => {
                 let lastlog: &openbsd_x86::lastlog = fixedstructptr.as_openbsd_x86_lastlog();
 
@@ -5490,6 +5859,44 @@ impl FixedStruct
         let dt_end: BufIndex;
 
         match entry.fixedstruct_type() {
+            FixedStructType::Fs_Freebsd_Futx => {
+                let futx: &freebsd_x8664::futx = entry.as_freebsd_futx();
+                let tv_pair_type(tv_sec, tv_usec) = self.tv_pair;
+
+                // fu_type
+                set_buffer_at_or_err_str!(buffer, at, "fu_type ");
+                set_buffer_at_or_err_str!(buffer, at, futx.fu_type_name());
+                // fu_tv
+                set_buffer_at_or_err_str!(buffer, at, " fu_tv ");
+                dt_beg = at;
+                set_buffer_at_or_err_number!(buffer, at, tv_sec, i64);
+                set_buffer_at_or_err_u8!(buffer, at, b'.');
+                for place in [100_000, 10_000, 1_000, 100, 10] {
+                    if tv_usec >= place {
+                        break;
+                    }
+                    set_buffer_at_or_err_u8!(buffer, at, b'0');
+                }
+                set_buffer_at_or_err_number!(buffer, at, tv_usec, i64);
+                dt_end = at;
+                // fu_id
+                set_buffer_at_or_err_str!(buffer, at, " fu_id '");
+                set_buffer_at_or_err_u8_array!(buffer, at, futx.fu_id());
+                // fu_pid
+                let fu_pid = futx.fu_pid();
+                set_buffer_at_or_err_str!(buffer, at, "' fu_pid ");
+                set_buffer_at_or_err_number!(buffer, at, fu_pid, i32);
+                // fu_user
+                set_buffer_at_or_err_str!(buffer, at, " fu_user '");
+                set_buffer_at_or_err_u8_array!(buffer, at, futx.fu_user());
+                // fu_line
+                set_buffer_at_or_err_str!(buffer, at, "' fu_line '");
+                set_buffer_at_or_err_u8_array!(buffer, at, futx.fu_line());
+                // fu_host
+                set_buffer_at_or_err_str!(buffer, at, "' fu_host '");
+                set_buffer_at_or_err_u8_array!(buffer, at, futx.fu_host());
+                set_buffer_at_or_err_u8!(buffer, at, b'\'');
+            }
             FixedStructType::Fs_Freebsd_x8664_Utmpx => {
                 let utmpx: &freebsd_x8664::utmpx = entry.as_freebsd_x8664_utmpx();
 
@@ -6036,6 +6443,33 @@ impl FixedStruct
                 set_buffer_at_or_err_u8!(buffer, at, b'.');
                 set_buffer_at_or_err_number!(buffer, at, utmpx.ut_tv.tv_usec, i32);
                 dt_end = at;
+            }
+            FixedStructType::Fs_Openbsd_x8664_Badlogin => {
+                let badlogin: &openbsd_x86::badlogin = entry.as_openbsd_x8664_badlogin();
+
+                // uid, implicit in the slot's file offset
+                let uid = self.fileoffset / openbsd_x86::BADLOGIN_SZ_FO;
+                set_buffer_at_or_err_str!(buffer, at, "uid ");
+                set_buffer_at_or_err_number!(buffer, at, uid, u64);
+                // bl_line
+                set_buffer_at_or_err_str!(buffer, at, " bl_line '");
+                set_buffer_at_or_err_u8_array!(buffer, at, badlogin.bl_line());
+                // bl_name
+                set_buffer_at_or_err_str!(buffer, at, "' bl_name '");
+                set_buffer_at_or_err_u8_array!(buffer, at, badlogin.bl_name());
+                // bl_host
+                set_buffer_at_or_err_str!(buffer, at, "' bl_host '");
+                set_buffer_at_or_err_u8_array!(buffer, at, badlogin.bl_host());
+                // bl_time
+                let bl_time = badlogin.bl_time();
+                set_buffer_at_or_err_str!(buffer, at, "' bl_time ");
+                dt_beg = at;
+                set_buffer_at_or_err_number!(buffer, at, bl_time, i64);
+                dt_end = at;
+                // count since the last successful login
+                let count = badlogin.count();
+                set_buffer_at_or_err_str!(buffer, at, " count ");
+                set_buffer_at_or_err_number!(buffer, at, count, u64);
             }
             FixedStructType::Fs_Openbsd_x86_Lastlog => {
                 let lastlog: &openbsd_x86::lastlog = entry.as_openbsd_x86_lastlog();

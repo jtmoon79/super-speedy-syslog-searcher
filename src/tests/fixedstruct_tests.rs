@@ -342,6 +342,7 @@ fn test_fixed_field_bytes_const() {
     assert!(HOST.is_empty());
 }
 
+#[test_case(FixedStructType::Fs_Freebsd_Futx)]
 #[test_case(FixedStructType::Fs_Freebsd_x8664_Utmpx)]
 #[test_case(FixedStructType::Fs_Linux_Arm64Aarch64_Lastlog)]
 #[test_case(FixedStructType::Fs_Linux_Arm64Aarch64_Utmpx)]
@@ -356,6 +357,7 @@ fn test_fixed_field_bytes_const() {
 #[test_case(FixedStructType::Fs_Netbsd_x8664_Lastlogx)]
 #[test_case(FixedStructType::Fs_Netbsd_x8664_Utmp)]
 #[test_case(FixedStructType::Fs_Netbsd_x8664_Utmpx)]
+#[test_case(FixedStructType::Fs_Openbsd_x8664_Badlogin)]
 #[test_case(FixedStructType::Fs_Openbsd_x86_Lastlog)]
 #[test_case(FixedStructType::Fs_Openbsd_x86_Utmp)]
 fn test_fixedstruct_unterminated_fields(fixedstructtype: FixedStructType) {
@@ -376,6 +378,8 @@ fn test_fixedstruct_unterminated_fields(fixedstructtype: FixedStructType) {
         }};
     }
     match fixedstructtype {
+        FixedStructType::Fs_Freebsd_Futx =>
+            check_fields!(entry.as_freebsd_futx(), fu_id, fu_user, fu_line, fu_host),
         FixedStructType::Fs_Freebsd_x8664_Utmpx =>
             check_fields!(entry.as_freebsd_x8664_utmpx(), ut_id, ut_user, ut_line, ut_host),
         FixedStructType::Fs_Linux_Arm64Aarch64_Lastlog =>
@@ -404,6 +408,8 @@ fn test_fixedstruct_unterminated_fields(fixedstructtype: FixedStructType) {
             check_fields!(entry.as_netbsd_x8664_utmp(), ut_line, ut_name, ut_host),
         FixedStructType::Fs_Netbsd_x8664_Utmpx =>
             check_fields!(entry.as_netbsd_x8664_utmpx(), ut_user, ut_id, ut_line, ut_host),
+        FixedStructType::Fs_Openbsd_x8664_Badlogin =>
+            check_fields!(entry.as_openbsd_x8664_badlogin(), bl_line, bl_name, bl_host),
         FixedStructType::Fs_Openbsd_x86_Lastlog =>
             check_fields!(entry.as_openbsd_x86_lastlog(), ll_line, ll_host),
         FixedStructType::Fs_Openbsd_x86_Utmp =>

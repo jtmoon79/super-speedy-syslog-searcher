@@ -805,10 +805,12 @@ impl<E> Eq for FileProcessingResult<E> {}
 pub enum FileTypeFixedStruct {
     Acct,
     AcctV3,
+    FailedLogin,
     Lastlog,
     Lastlogx,
     Utmp,
     Utmpx,
+    UtxLastLogin,
 }
 
 /// Text encoding type.
@@ -1125,10 +1127,12 @@ impl std::fmt::Display for FileType {
             FileType::Evtx{ .. } => write!(f, "EVTX"),
             FileType::FixedStruct{ fixedstruct_type:FileTypeFixedStruct::Acct, .. } => write!(f, "ACCT"),
             FileType::FixedStruct{ fixedstruct_type:FileTypeFixedStruct::AcctV3, .. } => write!(f, "ACCT_V3"),
+            FileType::FixedStruct{ fixedstruct_type:FileTypeFixedStruct::FailedLogin, .. } => write!(f, "FAILEDLOGIN"),
             FileType::FixedStruct{ fixedstruct_type:FileTypeFixedStruct::Lastlog, .. } => write!(f, "LASTLOG"),
             FileType::FixedStruct{ fixedstruct_type:FileTypeFixedStruct::Lastlogx, .. } => write!(f, "LASTLOGX"),
             FileType::FixedStruct{ fixedstruct_type:FileTypeFixedStruct::Utmp, .. } => write!(f, "UTMP/WTMP"),
             FileType::FixedStruct{ fixedstruct_type:FileTypeFixedStruct::Utmpx, .. } => write!(f, "UTMPX/WTMPX"),
+            FileType::FixedStruct{ fixedstruct_type:FileTypeFixedStruct::UtxLastLogin, .. } => write!(f, "UTX.LASTLOGIN"),
             FileType::Journal{ .. } => write!(f, "JOURNAL"),
             FileType::Odl{ .. } => write!(f, "ODL"),
             FileType::Text{ .. } => write!(f, "TEXT"),

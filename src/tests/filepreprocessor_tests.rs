@@ -385,6 +385,18 @@ const FTLASTLOGXN: PathToFiletypeResult = PathToFiletypeResult::Filetype(FileTyp
     archival_type: FileTypeArchive::Normal,
     fixedstruct_type: FileTypeFixedStruct::Lastlogx,
 });
+const FTFAILEDLOGINN: PathToFiletypeResult = PathToFiletypeResult::Filetype(FileType::FixedStruct {
+    archival_type: FileTypeArchive::Normal,
+    fixedstruct_type: FileTypeFixedStruct::FailedLogin,
+});
+const FTUTXLASTLOGINN: PathToFiletypeResult = PathToFiletypeResult::Filetype(FileType::FixedStruct {
+    archival_type: FileTypeArchive::Normal,
+    fixedstruct_type: FileTypeFixedStruct::UtxLastLogin,
+});
+const FTUTXLASTLOGING: PathToFiletypeResult = PathToFiletypeResult::Filetype(FileType::FixedStruct {
+    archival_type: FileTypeArchive::Gz,
+    fixedstruct_type: FileTypeFixedStruct::UtxLastLogin,
+});
 const FTUTMPN: PathToFiletypeResult = PathToFiletypeResult::Filetype(FileType::FixedStruct {
     archival_type: FileTypeArchive::Normal,
     fixedstruct_type: FileTypeFixedStruct::Utmp,
@@ -875,8 +887,11 @@ const FTUTMPXX: PathToFiletypeResult = PathToFiletypeResult::Filetype(FileType::
 #[test_case("utx.log", FTTN8, true, true)]
 #[test_case("utx.log-", FTTN8, true, true; "utx.log dash")]
 #[test_case("utx.active", FTTN8, true, true)]
-// File `utx.lastlogin` exists on FreeBSD 13.
-#[test_case("utx.lastlogin", FTTN8, true, true)]
+#[test_case("utx.lastlogin", FTUTXLASTLOGINN, true, true)]
+#[test_case("utx.lastlogin.1.gz", FTUTXLASTLOGING, true, true)]
+#[test_case("other.lastlogin", FTTN8, true, true)]
+#[test_case("failedlogin", FTFAILEDLOGINN, true, true)]
+#[test_case("failedlogin.0", FTFAILEDLOGINN, true, true)]
 //
 // EVTX
 #[test_case("file.evtx", FTEVTXN, true, true)]
