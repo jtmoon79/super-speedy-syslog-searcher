@@ -70604,6 +70604,8 @@
  ⇳
 20230410T215458.759000000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type BOOT_TIME ut_pid 0 ut_line '~' ut_id '~~' ut_user 'reboot' ut_host '3.10.0-1160.71.1.el7.x86_64' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1681163698.759000 ut_addr 0.0.0.0
  ⇳
+20230410T215532.243962000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type INIT_PROCESS ut_pid 791 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 0 e_exit 0 ut_session '791' ut_xtime 1681163732.243962 ut_addr 0.0.0.0
+ ⇳
 20230410T215532.243962000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type LOGIN_PROCESS ut_pid 791 ut_line 'tty1' ut_id 'tty1' ut_user 'LOGIN' ut_host '' e_termination 0 e_exit 0 ut_session '791' ut_xtime 1681163732.243962 ut_addr 0.0.0.0
  ⇳
 20230410T215540.502962000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type RUN_LVL ut_pid 51 ut_line '~' ut_id '~~' ut_user 'runlevel' ut_host '3.10.0-1160.71.1.el7.x86_64' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1681163740.502962 ut_addr 0.0.0.0
@@ -70629,6 +70631,8 @@
 20230422T192554.486765000┋./logs/Ubuntu22/x86_64/wtmp                                                                                                                                                                          ┋ut_type RUN_LVL ut_pid 53 ut_line '~' ut_id '~~' ut_user 'runlevel' ut_host '5.19.0-38-generic' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1682191554.486765 ut_addr 0.0.0.0
  ⇳
 20230422T192611.897000000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type BOOT_TIME ut_pid 0 ut_line '~' ut_id '~~' ut_user 'reboot' ut_host '3.10.0-1160.71.1.el7.x86_64' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1682191571.897000 ut_addr 0.0.0.0
+ ⇳
+20230422T192710.514949000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type INIT_PROCESS ut_pid 847 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 0 e_exit 0 ut_session '847' ut_xtime 1682191630.514949 ut_addr 0.0.0.0
  ⇳
 20230422T192710.514949000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type LOGIN_PROCESS ut_pid 847 ut_line 'tty1' ut_id 'tty1' ut_user 'LOGIN' ut_host '' e_termination 0 e_exit 0 ut_session '847' ut_xtime 1682191630.514949 ut_addr 0.0.0.0
  ⇳
@@ -70656,11 +70660,21 @@
  ⇳
 20230422T194532.729397000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type DEAD_PROCESS ut_pid 847 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 1 e_exit 0 ut_session '847' ut_xtime 1682192732.729397 ut_addr 0.0.0.0
  ⇳
+20230422T194532.731397000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type INIT_PROCESS ut_pid 1607 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 0 e_exit 0 ut_session '1607' ut_xtime 1682192732.731397 ut_addr 0.0.0.0
+ ⇳
 20230422T194532.731397000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type LOGIN_PROCESS ut_pid 1607 ut_line 'tty1' ut_id 'tty1' ut_user 'LOGIN' ut_host '' e_termination 0 e_exit 0 ut_session '1607' ut_xtime 1682192732.731397 ut_addr 0.0.0.0
+ ⇳
+20230422T195037.865742000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type DEAD_PROCESS ut_pid 1607 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 1 e_exit 0 ut_session '1607' ut_xtime 1682193037.865742 ut_addr 0.0.0.0
+ ⇳
+20230422T195037.865742000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type INIT_PROCESS ut_pid 1657 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 0 e_exit 0 ut_session '1657' ut_xtime 1682193037.865742 ut_addr 0.0.0.0
  ⇳
 20230422T195037.865742000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type LOGIN_PROCESS ut_pid 1657 ut_line 'tty1' ut_id 'tty1' ut_user 'LOGIN' ut_host '' e_termination 0 e_exit 0 ut_session '1657' ut_xtime 1682193037.865742 ut_addr 0.0.0.0
  ⇳
 20230422T200309.193274000┋./logs/CentOS7/x86_64/btmp                                                                                                                                                                           ┋ut_type LOGIN_PROCESS ut_pid 1657 ut_line 'tty1' ut_id '1' ut_user 'root' ut_host '' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1682193789.193274 ut_addr 0.0.0.0
+ ⇳
+20230422T200340.035025000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type DEAD_PROCESS ut_pid 1657 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 1 e_exit 0 ut_session '1657' ut_xtime 1682193820.35025 ut_addr 0.0.0.0
+ ⇳
+20230422T200340.035025000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type INIT_PROCESS ut_pid 1773 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 0 e_exit 0 ut_session '1773' ut_xtime 1682193820.35025 ut_addr 0.0.0.0
  ⇳
 20230422T200340.035025000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type LOGIN_PROCESS ut_pid 1773 ut_line 'tty1' ut_id 'tty1' ut_user 'LOGIN' ut_host '' e_termination 0 e_exit 0 ut_session '1773' ut_xtime 1682193820.35025 ut_addr 0.0.0.0
  ⇳
@@ -70733,6 +70747,8 @@
 20230423T063720.753042000┋./logs/CentOS9/x86_64/wtmp                                                                                                                                                                           ┋ut_type RUN_LVL ut_pid 0 ut_line '~' ut_id '~~' ut_user 'shutdown' ut_host '5.14.0-299.el9.x86_64' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1682231840.753042 ut_addr 0.0.0.0
  ⇳
 20230507T011846.918000000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type BOOT_TIME ut_pid 0 ut_line '~' ut_id '~~' ut_user 'reboot' ut_host '3.10.0-1160.71.1.el7.x86_64' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1683422326.918000 ut_addr 0.0.0.0
+ ⇳
+20230507T011934.561895000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type INIT_PROCESS ut_pid 724 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 0 e_exit 0 ut_session '724' ut_xtime 1683422374.561895 ut_addr 0.0.0.0
  ⇳
 20230507T011934.561895000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type LOGIN_PROCESS ut_pid 724 ut_line 'tty1' ut_id 'tty1' ut_user 'LOGIN' ut_host '' e_termination 0 e_exit 0 ut_session '724' ut_xtime 1683422374.561895 ut_addr 0.0.0.0
  ⇳
@@ -70811,6 +70827,8 @@
 20230510T042851.327274000┋./logs/CentOS9/x86_64/wtmp                                                                                                                                                                           ┋ut_type USER_PROCESS ut_pid 7806 ut_line 'pts/1' ut_id 'ts/1' ut_user 'root' ut_host '192.168.100.180' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1683692931.327274 ut_addr 192.168.124.180
  ⇳
 20230510T043331.737000000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type BOOT_TIME ut_pid 0 ut_line '~' ut_id '~~' ut_user 'reboot' ut_host '3.10.0-1160.71.1.el7.x86_64' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1683693211.737000 ut_addr 0.0.0.0
+ ⇳
+20230510T043418.641372000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type INIT_PROCESS ut_pid 851 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 0 e_exit 0 ut_session '851' ut_xtime 1683693258.641372 ut_addr 0.0.0.0
  ⇳
 20230510T043418.641372000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type LOGIN_PROCESS ut_pid 851 ut_line 'tty1' ut_id 'tty1' ut_user 'LOGIN' ut_host '' e_termination 0 e_exit 0 ut_session '851' ut_xtime 1683693258.641372 ut_addr 0.0.0.0
  ⇳
@@ -70999,6 +71017,8 @@
  ⇳
 20231215T075345.598000000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type BOOT_TIME ut_pid 0 ut_line '~' ut_id '~~' ut_user 'reboot' ut_host '3.10.0-1160.71.1.el7.x86_64' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1702626825.598000 ut_addr 0.0.0.0
  ⇳
+20231215T075429.882947000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type INIT_PROCESS ut_pid 719 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 0 e_exit 0 ut_session '719' ut_xtime 1702626869.882947 ut_addr 0.0.0.0
+ ⇳
 20231215T075429.882947000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type LOGIN_PROCESS ut_pid 719 ut_line 'tty1' ut_id 'tty1' ut_user 'LOGIN' ut_host '' e_termination 0 e_exit 0 ut_session '719' ut_xtime 1702626869.882947 ut_addr 0.0.0.0
  ⇳
 20231215T075439.769716000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type RUN_LVL ut_pid 51 ut_line '~' ut_id '~~' ut_user 'runlevel' ut_host '3.10.0-1160.71.1.el7.x86_64' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1702626879.769716 ut_addr 0.0.0.0
@@ -71025,15 +71045,21 @@
  ⇳
 20231215T084054.500000000┋./logs/Ubuntu16/x86_32/wtmp                                                                                                                                                                          ┋ut_type BOOT_TIME ut_pid 0 ut_line '~' ut_id '~~' ut_user 'reboot' ut_host '4.4.0-142-generic' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1702629654.500000 ut_addr 0.0.0.0
  ⇳
+20231215T084104.652000000┋./logs/Ubuntu16/x86_32/wtmp                                                                                                                                                                          ┋ut_type INIT_PROCESS ut_pid 641 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 0 e_exit 0 ut_session '641' ut_xtime 1702629664.652000 ut_addr 0.0.0.0
+ ⇳
 20231215T084104.652000000┋./logs/Ubuntu16/x86_32/wtmp                                                                                                                                                                          ┋ut_type LOGIN_PROCESS ut_pid 641 ut_line 'tty1' ut_id 'tty1' ut_user 'LOGIN' ut_host '' e_termination 0 e_exit 0 ut_session '641' ut_xtime 1702629664.652000 ut_addr 0.0.0.0
  ⇳
 20231215T084104.655955000┋./logs/Ubuntu16/x86_32/wtmp                                                                                                                                                                          ┋ut_type RUN_LVL ut_pid 53 ut_line '~' ut_id '~~' ut_user 'runlevel' ut_host '4.4.0-142-generic' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1702629664.655955 ut_addr 0.0.0.0
  ⇳
 20231215T084122.372000000┋./logs/Ubuntu16/x86_32/wtmp                                                                                                                                                                          ┋ut_type DEAD_PROCESS ut_pid 641 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 2 e_exit 2 ut_session '641' ut_xtime 1702629682.372000 ut_addr 0.0.0.0
  ⇳
+20231215T084122.386951000┋./logs/Ubuntu16/x86_32/wtmp                                                                                                                                                                          ┋ut_type INIT_PROCESS ut_pid 654 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 0 e_exit 0 ut_session '654' ut_xtime 1702629682.386951 ut_addr 0.0.0.0
+ ⇳
 20231215T084122.386951000┋./logs/Ubuntu16/x86_32/wtmp                                                                                                                                                                          ┋ut_type LOGIN_PROCESS ut_pid 654 ut_line 'tty1' ut_id 'tty1' ut_user 'LOGIN' ut_host '' e_termination 0 e_exit 0 ut_session '654' ut_xtime 1702629682.386951 ut_addr 0.0.0.0
  ⇳
 20231215T084225.092693000┋./logs/Ubuntu16/x86_32/wtmp                                                                                                                                                                          ┋ut_type USER_PROCESS ut_pid 654 ut_line 'tty1' ut_id '' ut_user 'user1' ut_host '' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1702629745.92693 ut_addr 0.0.0.0
+ ⇳
+20231215T084356.032396000┋./logs/Ubuntu16/x86_32/wtmp                                                                                                                                                                          ┋ut_type INIT_PROCESS ut_pid 710 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 0 e_exit 0 ut_session '710' ut_xtime 1702629836.32396 ut_addr 0.0.0.0
  ⇳
 20231215T084356.032396000┋./logs/Ubuntu16/x86_32/wtmp                                                                                                                                                                          ┋ut_type LOGIN_PROCESS ut_pid 710 ut_line 'tty1' ut_id 'tty1' ut_user 'LOGIN' ut_host '' e_termination 0 e_exit 0 ut_session '710' ut_xtime 1702629836.32396 ut_addr 0.0.0.0
  ⇳
@@ -71109,6 +71135,8 @@
  ⇳
 20240216T233331.836420000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type RUN_LVL ut_pid 51 ut_line '~' ut_id '~~' ut_user 'runlevel' ut_host '3.10.0-1160.71.1.el7.x86_64' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1708126411.836420 ut_addr 0.0.0.0
  ⇳
+20240216T233341.024561000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type INIT_PROCESS ut_pid 1379 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 0 e_exit 0 ut_session '1379' ut_xtime 1708126421.24561 ut_addr 0.0.0.0
+ ⇳
 20240216T233341.024561000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type LOGIN_PROCESS ut_pid 1379 ut_line 'tty1' ut_id 'tty1' ut_user 'LOGIN' ut_host '' e_termination 0 e_exit 0 ut_session '1379' ut_xtime 1708126421.24561 ut_addr 0.0.0.0
  ⇳
 20240216T233542.634489000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type USER_PROCESS ut_pid 1379 ut_line 'tty1' ut_id 'tty1' ut_user 'root' ut_host '' e_termination 0 e_exit 0 ut_session '1379' ut_xtime 1708126542.634489 ut_addr 0.0.0.0
@@ -71124,6 +71152,8 @@
 20240216T235417.000000000┋./logs/Ubuntu16/x86_32/btmp                                                                                                                                                                          ┋ut_type LOGIN_PROCESS ut_pid 1071 ut_line 'ssh:notty' ut_id '' ut_user 'root' ut_host '192.168.100.254' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1708127657.0 ut_addr 192.168.124.180
  ⇳
 20240217T010556.108000000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type BOOT_TIME ut_pid 0 ut_line '~' ut_id '~~' ut_user 'reboot' ut_host '3.10.0-1160.71.1.el7.x86_64' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1708131956.108000 ut_addr 0.0.0.0
+ ⇳
+20240217T010623.963000000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type INIT_PROCESS ut_pid 698 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 0 e_exit 0 ut_session '698' ut_xtime 1708131983.963000 ut_addr 0.0.0.0
  ⇳
 20240217T010623.963000000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type LOGIN_PROCESS ut_pid 698 ut_line 'tty1' ut_id 'tty1' ut_user 'LOGIN' ut_host '' e_termination 0 e_exit 0 ut_session '698' ut_xtime 1708131983.963000 ut_addr 0.0.0.0
  ⇳
@@ -71468,6 +71498,8 @@
 20240303T070208.517000000┋./logs/CentOS7/x86_64/utmp                                                                                                                                                                           ┋ut_type BOOT_TIME ut_pid 0 ut_line '~' ut_id '~~' ut_user 'reboot' ut_host '3.10.0-1160.71.1.el7.x86_64' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1709449328.517000 ut_addr 0.0.0.0
  ⇳
 20240303T070208.517000000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type BOOT_TIME ut_pid 0 ut_line '~' ut_id '~~' ut_user 'reboot' ut_host '3.10.0-1160.71.1.el7.x86_64' e_termination 0 e_exit 0 ut_session '0' ut_xtime 1709449328.517000 ut_addr 0.0.0.0
+ ⇳
+20240303T070244.791210000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type INIT_PROCESS ut_pid 683 ut_line 'tty1' ut_id 'tty1' ut_user '' ut_host '' e_termination 0 e_exit 0 ut_session '683' ut_xtime 1709449364.791210 ut_addr 0.0.0.0
  ⇳
 20240303T070244.791210000┋./logs/CentOS7/x86_64/wtmp                                                                                                                                                                           ┋ut_type LOGIN_PROCESS ut_pid 683 ut_line 'tty1' ut_id 'tty1' ut_user 'LOGIN' ut_host '' e_termination 0 e_exit 0 ut_session '683' ut_xtime 1709449364.791210 ut_addr 0.0.0.0
  ⇳

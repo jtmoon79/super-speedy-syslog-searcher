@@ -75,6 +75,7 @@
 ./logs/FedoraRemix29/dnf.log
 ./logs/FedoraRemix29/hawkeye.log
 ./logs/FreeBSD13.1/devd.log
+./logs/FreeBSD14.2/var/log/utx.lastlogin
 ./logs/MacOS11/powermanagement/2023.10.26.asl
 ./logs/MinGW64/pacman.log
 ./logs/NetBSD9.3/x86_32/lastlog
@@ -98,6 +99,7 @@
 ./logs/OpenBSD7.4/x86_64/lastlog
 ./logs/OpenBSD7.4/x86_64/utmp
 ./logs/OpenBSD7.4/x86_64/wtmp
+./logs/OpenBSD7.9/var/log/failedlogin
 ./logs/OpenSUSE15/lightdm.log
 ./logs/OpenSUSE15/YaST2/y2log
 ./logs/OpenSUSE15/zypp/history
@@ -297,6 +299,7 @@
 ./logs/other/tests/simple-9.log
 ./logs/other/tests/unknown
 ./logs/other/tests/zero100.log
+./logs/pfsense-2.7/var/log/utx.lastlogin
 ./logs/programs/AppleUnifiedLogs
 ./logs/programs/claude/history.jsonl
 ./logs/programs/digital-ocean-cloud-init/cloud-init-output.log
