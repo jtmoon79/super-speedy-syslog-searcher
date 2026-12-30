@@ -1240,7 +1240,7 @@ Here are two typical log messages from a contrived log file:
 ```
 
 <!--
-Table generated with `tools/compare-log-mergers/compare-log-mergers.sh`
+Table generated with `tools/compare-log-mergers/compare.sh`
 -->
 
 <div style="font-size: 70%">

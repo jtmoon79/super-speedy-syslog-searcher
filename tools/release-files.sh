@@ -38,10 +38,10 @@ mkdir -vp "${DIROUT}"
 ./tools/build-all-profiles.sh
 ./tools/packaging/cargo-debs.sh
 
-# run compare-log-mergers.sh first so interactive tools (toolong) can be manually bypassed
+# run compare.sh first so interactive tools (toolong) can be manually bypassed
 (
     set -x
-    ./tools/compare-log-mergers/compare-log-mergers.sh --skip-tl
+    ./tools/compare-log-mergers/compare.sh --skip-tl
 )
 
 (
