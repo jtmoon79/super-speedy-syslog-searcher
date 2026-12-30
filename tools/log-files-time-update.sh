@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 #
+# Must run on Darwin 27 (MacOS) which uses
+# bash 3.2 and other old BSD tools.
+#
 # Update the filesystem modification datetime for files under `./logs/`.
 # Uses listing of files + datetime in `log-files-time-update.txt`.
 # Check correctness of files listing after processing.
