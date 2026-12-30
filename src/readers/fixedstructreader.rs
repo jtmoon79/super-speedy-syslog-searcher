@@ -26,6 +26,7 @@
 
 use std::collections::{
     BTreeMap,
+    BTreeSet,
     LinkedList,
 };
 use std::fmt;
@@ -132,7 +133,7 @@ pub type FoToFo = BTreeMap<FileOffset, FileOffset>;
 
 pub type FoList = LinkedList<FileOffset>;
 
-type MapTvPairToFo = BTreeMap<tv_pair_type, FileOffset>;
+type TvPairFileOffsets = BTreeSet<(tv_pair_type, FileOffset)>;
 
 /// [`FixedStructReader.find`*] functions results.
 ///
@@ -141,7 +142,7 @@ pub type ResultFindFixedStruct = ResultFind<(FileOffset, FixedStruct), (Option<F
 
 pub type ResultFindFixedStructProcZeroBlock = ResultFind<(FixedStructType, Score, ListFileOffsetFixedStructPtr), Error>;
 
-pub type ResultTvFo = Result<(usize, usize, usize, Count, DurOutOfOrderMaxOpt, MapTvPairToFo)>;
+pub type ResultTvFo = Result<(usize, usize, usize, Count, DurOutOfOrderMaxOpt, TvPairFileOffsets)>;
 
 #[cfg(test)]
 pub type DroppedBlocks = LinkedList<BlockOffset>;
@@ -235,12 +236,11 @@ pub struct FixedStructReader {
     ///
     /// [`preprocess_fixedstructtype`]: FixedStructReader::preprocess_fixedstructtype
     pub(crate) cache_entries: FoToEntry,
-    /// A mapping of all entries in the entire file (that pass the datetime
-    /// filters), mapped by [`tv_pair_type`] to [`FileOffset`]. Created by
-    /// [`preprocess_timevalues`].
+    /// Entries that pass the datetime filters, ordered by [`tv_pair_type`]
+    /// and then by [`FileOffset`]. Created by [`preprocess_timevalues`].
     ///
     /// [`preprocess_timevalues`]: FixedStructReader::preprocess_timevalues
-    pub(crate) map_tvpair_fo: MapTvPairToFo,
+    entry_offsets: TvPairFileOffsets,
     pub(crate) block_use_count: BTreeMap<BlockOffset, usize>,
     /// The first entry found in the file, by `FileOffset`
     pub(crate) first_entry_fileoffset: FileOffset,
@@ -274,7 +274,7 @@ pub struct FixedStructReader {
     /// testing-only tracker of successfully dropped `FixedStruct`
     #[cfg(test)]
     pub(crate) dropped_blocks: DroppedBlocks,
-    pub(super) map_tvpair_fo_max_len: usize,
+    pub(super) entry_offsets_max_len: usize,
     /// The last [`Error`], if any, as a `String`. Set by [`set_error`].
     ///
     /// Annoyingly, cannot [Clone or Copy `Error`].
@@ -423,7 +423,7 @@ impl FixedStructReader {
             }
         };
 
-        let (total, invalid, valid_no_filter, out_of_order, out_of_order_max, map_tvpair_fo) =
+        let (total, invalid, valid_no_filter, out_of_order, out_of_order_max, entry_offsets) =
             match FixedStructReader::preprocess_timevalues(
                 &mut blockreader,
                 fixedstruct_type,
@@ -438,23 +438,23 @@ impl FixedStructReader {
                 return ResultFixedStructReaderNew::FileErrIo(err);
             }
             ResultTvFo::Ok(
-                (total_, invalid_, valid_no_filter_, out_of_order_, out_of_order_max_, map_tvpair_fo_)
+                (total_, invalid_, valid_no_filter_, out_of_order_, out_of_order_max_, entry_offsets_)
             ) =>
-                (total_, invalid_, valid_no_filter_, out_of_order_, out_of_order_max_, map_tvpair_fo_),
+                (total_, invalid_, valid_no_filter_, out_of_order_, out_of_order_max_, entry_offsets_),
         };
         def1o!("total: {}, invalid: {}, valid_no_filter: {}, out_of_order: {}",
                total, invalid, valid_no_filter, out_of_order);
         #[cfg(debug_assertions)]
         {
-            def1o!("map_tvpair_fo has {} entries", map_tvpair_fo.len());
-            for (_tv_pair, _fo) in map_tvpair_fo.iter() {
-                def1o!("map_tvpair_fo: [tv_pair: {:?}] = fo: {}", _tv_pair, _fo);
+            def1o!("entry_offsets has {} entries", entry_offsets.len());
+            for (_tv_pair, _fo) in &entry_offsets {
+                def1o!("entry_offsets: tv_pair {:?} @{}", _tv_pair, _fo);
             }
         }
         debug_assert_ge!(total, invalid);
         debug_assert_ge!(total, valid_no_filter);
 
-        if map_tvpair_fo.is_empty() {
+        if entry_offsets.is_empty() {
             if valid_no_filter > 0 {
                 def1x!("return FileErrNoFixedStructWithinDtFilters");
                 return ResultFixedStructReaderNew::FileErrNoFixedStructWithinDtFilters;
@@ -465,9 +465,9 @@ impl FixedStructReader {
 
         // set `first_entry_fileoffset` to the first entry by fileoffset
         let mut first_entry_fileoffset: FileOffset = blockreader.filesz();
-        for fo in map_tvpair_fo.values() {
-            if &first_entry_fileoffset > fo {
-                first_entry_fileoffset = *fo;
+        for &(_, fo) in &entry_offsets {
+            if first_entry_fileoffset > fo {
+                first_entry_fileoffset = fo;
             }
         }
         debug_assert_ne!(first_entry_fileoffset, blockreader.filesz(), "failed to update first_entry_fileoffset");
@@ -476,9 +476,9 @@ impl FixedStructReader {
         // later on, this will be used to proactively drop blocks
         let mut block_use_count: BTreeMap<BlockOffset, usize> = BTreeMap::new();
         def1o!("block_use_count create");
-        for fo in map_tvpair_fo.values() {
-            let bo_beg: BlockOffset = BlockReader::block_offset_at_file_offset(*fo, blocksz);
-            let fo_end: FileOffset = *fo + fixedstruct_type.size() as FileOffset;
+        for &(_, fo) in &entry_offsets {
+            let bo_beg: BlockOffset = BlockReader::block_offset_at_file_offset(fo, blocksz);
+            let fo_end: FileOffset = fo + fixedstruct_type.size() as FileOffset;
             let bo_end: BlockOffset = BlockReader::block_offset_at_file_offset(fo_end, blocksz);
             def1o!("blocksz = {}", blocksz);
             for bo in bo_beg..bo_end + 1 {
@@ -489,7 +489,7 @@ impl FixedStructReader {
                             "block_use_count[{}] += 1 ({}); [{}‥{}]; total span [{}‥{})",
                             bo,
                             count_,
-                            *fo,
+                            fo,
                             fo_end,
                             BlockReader::file_offset_at_block_offset(bo_beg, blocksz),
                             BlockReader::file_offset_at_block_offset(bo_end + 1, blocksz),
@@ -500,7 +500,7 @@ impl FixedStructReader {
                         def1o!(
                             "block_use_count[{}] = 1; [{}‥{}]; total span [{}‥{})",
                             bo,
-                            *fo,
+                            fo,
                             fo_end,
                             BlockReader::file_offset_at_block_offset(bo_beg, blocksz),
                             BlockReader::file_offset_at_block_offset(bo_end + 1, blocksz),
@@ -524,7 +524,7 @@ impl FixedStructReader {
         }
         let cache_entries: FoToEntry = FoToEntry::new();
 
-        let map_max_len = map_tvpair_fo.len();
+        let entry_offsets_max_len = entry_offsets.len();
         // now that the `fixedstruct_type` is known, create the FixedStructReader
         let mut fixedstructreader = FixedStructReader {
             blockreader,
@@ -534,7 +534,7 @@ impl FixedStructReader {
             high_score,
             tz_offset,
             cache_entries,
-            map_tvpair_fo,
+            entry_offsets,
             block_use_count,
             first_entry_fileoffset,
             entries_stored_highest: 0,
@@ -549,7 +549,7 @@ impl FixedStructReader {
             drop_entry_errors: 0,
             #[cfg(test)]
             dropped_blocks: DroppedBlocks::new(),
-            map_tvpair_fo_max_len: map_max_len,
+            entry_offsets_max_len,
             error: None,
         };
 
@@ -557,11 +557,11 @@ impl FixedStructReader {
         // `fixedstructreader.cache_entries`, to avoid duplicating work later on
         for (fo, fixedstructptr) in list_entries.into_iter() {
             if !fixedstructreader
-                .map_tvpair_fo
-                .values()
-                .any(|fo2| &fo == fo2)
+                .entry_offsets
+                .iter()
+                .any(|&(_, fo2)| fo == fo2)
             {
-                def1o!("skip entry at fo {}; not in map_tvpair_fo", fo);
+                def1o!("skip entry at fo {}; not in entry_offsets", fo);
                 continue;
             }
             match FixedStruct::from_fixedstructptr(fo, &tz_offset, fixedstructptr) {
@@ -737,18 +737,10 @@ impl FixedStructReader {
         (fileoffset / self.fixedstruct_size_fo()) * self.fixedstruct_size_fo()
     }
 
-    /// Return the first file offset from `self.map_tvpair_fo` for the first
-    /// entry as sorted by `tv_pair_type` (datetime); i.e. the earliest entry.
+    /// Return the file offset of the earliest entry.
     /// Ties are broken by `FileOffset`.
     pub fn fileoffset_first(&self) -> Option<FileOffset> {
-        match self
-            .map_tvpair_fo
-            .iter()
-            .min_by_key(|(tv_pair, fo)| (*tv_pair, *fo))
-        {
-            Some((_tv_pair, fo_)) => Some(*fo_),
-            None => None,
-        }
+        self.entry_offsets.first().map(|&(_, fo)| fo)
     }
 
     /// The size in bytes of the `FixedStruct` entries managed by this
@@ -1078,9 +1070,12 @@ impl FixedStructReader {
                         continue;
                     }
                 };
-                count_found_entries += 1;
-                // score the newly create fixedstruct
                 let score: Score = FixedStruct::score_fixedstruct(&fixedstructptr, bonus);
+                if fixedstructtype == FixedStructType::Fs_Openbsd_x8664_Badlogin && score == 0 {
+                    def1o!("failedlogin slot at fileoffset {} has no usable timestamp; continue", fo2);
+                    continue;
+                }
+                count_found_entries += 1;
                 def1o!("score {} for entry type {:?} @[{}‥{}]", score, fixedstructptr.fixedstruct_type(), fo2, fo_end);
                 // update the high score
                 let _fs_type: FixedStructType = fixedstructptr.fixedstruct_type();
@@ -1189,9 +1184,9 @@ impl FixedStructReader {
     /// Jump to each entry offset, convert the raw bytes to a `tv_pair_type`.
     /// If the value is within the passed filters than save the value and the
     /// file offset of the entry.
-    /// Return a count and maximum duration of out of order entries, and a map
-    /// of filtered tv_pair to fileoffsets. The fileoffsets are fixedstruct offsets
-    /// (not timevalue offsets).
+    /// Return entry counts, the maximum duration of out of order entries,
+    /// and the filtered entries ordered by time value and file offset.
+    /// The file offsets are fixedstruct offsets (not timevalue offsets).
     pub fn preprocess_timevalues(
         blockreader: &mut BlockReader,
         fixedstruct_type: FixedStructType,
@@ -1201,8 +1196,7 @@ impl FixedStructReader {
         defn!();
         // allocate largest possible buffer needed on the stack
         let mut buffer: [u8; TIMEVAL_SZ_MAX] = [0; TIMEVAL_SZ_MAX];
-        // map of time values to file offsets
-        let mut map_tv_pair_fo: MapTvPairToFo = MapTvPairToFo::new();
+        let mut entry_offsets = TvPairFileOffsets::new();
         // count of out of order entries
         let mut out_of_order: Count = 0;
         let mut out_of_order_max: DurOutOfOrderMaxOpt = DurOutOfOrderMaxOpt::None;
@@ -1210,7 +1204,7 @@ impl FixedStructReader {
         let mut valid_no_pass_filter: usize = 0;
         // null fixedstruct or non-sense time values
         let mut invalid: usize = 0;
-        // total number of entries processed
+        // valid and invalid entries, excluding unused slots
         let mut total_entries: usize = 0;
 
         let tv_filter_after: Option<tv_pair_type> = match dt_filter_after {
@@ -1262,6 +1256,7 @@ impl FixedStructReader {
                     defo!("invalid entry at fileoffset {}", fo);
                     fo += entry_sz;
                     invalid += 1;
+                    total_entries += 1;
                     continue;
                 }
             };
@@ -1316,14 +1311,14 @@ impl FixedStructReader {
                 }
                 tv_pair_prev_accepted = Some(tv_pair);
             });
-            map_tv_pair_fo.insert(tv_pair, fo);
+            entry_offsets.insert((tv_pair, fo));
 
             fo += entry_sz;
         }
         // 6. return list of valid entries
-        defx!("map_tv_pair_fo len {}", map_tv_pair_fo.len());
+        defx!("entry_offsets len {}", entry_offsets.len());
 
-        ResultTvFo::Ok((total_entries, invalid, valid_no_pass_filter, out_of_order, out_of_order_max, map_tv_pair_fo))
+        ResultTvFo::Ok((total_entries, invalid, valid_no_pass_filter, out_of_order, out_of_order_max, entry_offsets))
     }
 
     /// Process the data at FileOffset `fo`. Transform it into a `FixedStruct`
@@ -1353,44 +1348,25 @@ impl FixedStructReader {
             return ResultFindFixedStruct::Done;
         }
 
-        // The `map_tvpair_fo` is the oracle listing of entries ordered by
-        // `tv_pair` (it was  fully created during `preprocess_timevalues`).
-        // Search `map_tvpair_fo` for the passed `fo`, then return the
-        // fileoffset of the entry *after that* which will be returned in `Found`.
-        // If no next fileoffset is found it means `map_tvpair_fo` is empty.
-        // In that case, the `fo_next` will be the value of `filesz()` and the
-        // next call to `process_entry_at` will return `Done`.
+        // Find the next entry in timestamp and file-offset order before
+        // removing the current entry. At the end, filesz() makes the next
+        // call return Done.
         let fo_next: FileOffset = {
-            let mut fo_next_: FileOffset = self.filesz();
-            let mut next_pair: bool = false;
-            let mut tv_pair_at_opt: Option<tv_pair_type> = None;
-            // TODO: is there a rustic iterator way to
-            //       "find something and return the next thing"?
-            for (tv_pair_at, fo_at) in self.map_tvpair_fo.iter() {
-                if next_pair {
-                    defo!("set fo_next = {}", fo_at);
-                    fo_next_ = *fo_at;
-                    break;
-                }
-                if &fileoffset == fo_at {
-                    defo!("found fileoffset {} with key {:?} in map_tvpair_fo", fileoffset, tv_pair_at,);
-                    tv_pair_at_opt = Some(*tv_pair_at);
-                    next_pair = true;
-                }
-            }
-            // remove the `tv_pair` from `map_tvpair_fo`
-            match tv_pair_at_opt {
-                Some(tv_pair_at) => {
-                    self.map_tvpair_fo
-                        .remove(&tv_pair_at);
-                    defo!("remove tv_pair {:?}; map_tvpair_fo size {}", tv_pair_at, self.map_tvpair_fo.len());
+            let mut entries = self.entry_offsets.iter();
+            match entries.find(|(_, fo)| *fo == fileoffset).copied() {
+                Some(key) => {
+                    let fo_next_ = entries.next().map_or(self.filesz(), |&(_, fo)| fo);
+                    self.entry_offsets.remove(&key);
+                    defo!("remove {:?}; entry_offsets size {}", key, self.entry_offsets.len());
+
+                    fo_next_
                 }
                 None => {
-                    defo!("no map_tvpair_fo found!");
+                    defo!("fileoffset {} not in entry_offsets", fileoffset);
+
+                    self.filesz()
                 }
             }
-
-            fo_next_
         };
         defo!("fo_next = {}", fo_next);
 
@@ -1528,7 +1504,7 @@ impl FixedStructReader {
         let fixedstructreader_drop_entry_errors: Count = self.drop_entry_errors;
         let fixedstructreader_datetime_first = self.dt_first;
         let fixedstructreader_datetime_last = self.dt_last;
-        let fixedstructreader_map_tvpair_fo_max_len: usize = self.map_tvpair_fo_max_len;
+        let fixedstructreader_map_tvpair_fo_max_len: usize = self.entry_offsets_max_len;
 
         SummaryFixedStructReader {
             fixedstructreader_fixedstructtype_opt,

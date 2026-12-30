@@ -42,7 +42,7 @@ Red Hat Audit logs, strace output, dmesg and X.org logs,
 and can read many non-standardized ad-hoc log message formats,
 including multi-line log messages.
 It also parses binary accounting records acct, lastlog, and utmp
-(`acct`, `pacct`, `lastlog`, `utmp`, `utmpx`, `wtmp`),
+(`acct`, `pacct`, `lastlog`, `utmp`, `utmpx`, `wtmp`, `utx.lastlogin`, `failedlogin`),
 systemd journal logs (`.journal`),
 Windows Event Logs (`.evtx`),
 Windows Event Trace Logs (`.etl`),
