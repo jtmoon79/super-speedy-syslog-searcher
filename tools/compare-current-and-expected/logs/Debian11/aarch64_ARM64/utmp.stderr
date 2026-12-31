@@ -8,7 +8,7 @@ File: ./logs/Debian11/aarch64_ARM64/utmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_Arm64Aarch64_Utmpx
   Printed:
-    Bytes         : 1370
+    Bytes         : 1372
     Flushes       : 6
     Entries       : 6
   Processed:
@@ -38,7 +38,7 @@ Paths considered       : 1
 Paths not processed    : 0
 Files processed        : 1
 Files printed          : 1
-Printed bytes          : 1394
+Printed bytes          : 1396
 Printed flushes        : 12
 Printed Lines          : 0
 Printed Syslines       : 0

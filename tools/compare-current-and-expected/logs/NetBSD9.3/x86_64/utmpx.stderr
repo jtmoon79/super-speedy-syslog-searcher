@@ -8,7 +8,7 @@ File: ./logs/NetBSD9.3/x86_64/utmpx
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Netbsd_x8664_Utmpx
   Printed:
-    Bytes         : 1970
+    Bytes         : 1976
     Flushes       : 9
     Entries       : 9
   Processed:
@@ -37,7 +37,7 @@ Paths considered       : 1
 Paths not processed    : 0
 Files processed        : 1
 Files printed          : 1
-Printed bytes          : 2006
+Printed bytes          : 2012
 Printed flushes        : 18
 Printed Lines          : 0
 Printed Syslines       : 0

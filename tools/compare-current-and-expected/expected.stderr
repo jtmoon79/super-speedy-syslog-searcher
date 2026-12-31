@@ -8,7 +8,7 @@ File: ./logs/CentOS7/x86_64/btmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 1198
+    Bytes         : 1199
     Flushes       : 3
     Entries       : 3
   Processed:
@@ -69,7 +69,7 @@ File: ./logs/CentOS7/x86_64/utmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 1650
+    Bytes         : 1651
     Flushes       : 4
     Entries       : 4
   Processed:
@@ -100,7 +100,7 @@ File: ./logs/CentOS7/x86_64/wtmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 27203
+    Bytes         : 27211
     Flushes       : 67
     Entries       : 67
   Processed:
@@ -173,7 +173,7 @@ File: ./logs/CentOS9/x86_64/btmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 419
+    Bytes         : 424
     Flushes       : 1
     Entries       : 1
   Processed:
@@ -203,7 +203,7 @@ File: ./logs/CentOS9/x86_64/wtmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 22084
+    Bytes         : 22088
     Flushes       : 54
     Entries       : 54
   Processed:
@@ -348,7 +348,7 @@ File: ./logs/Debian11/aarch64_ARM64/utmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_Arm64Aarch64_Utmpx
   Printed:
-    Bytes         : 2348
+    Bytes         : 2350
     Flushes       : 6
     Entries       : 6
   Processed:
@@ -656,7 +656,7 @@ File: ./logs/Debian11/armv6l_ARMv6/utmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 1628
+    Bytes         : 1629
     Flushes       : 4
     Entries       : 4
   Processed:
@@ -686,7 +686,7 @@ File: ./logs/Debian11/armv6l_ARMv6/wtmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 2042
+    Bytes         : 2043
     Flushes       : 5
     Entries       : 5
   Processed:
@@ -746,7 +746,7 @@ File: ./logs/Debian11/armv7l_ARMv6/utmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 2036
+    Bytes         : 2037
     Flushes       : 5
     Entries       : 5
   Processed:
@@ -777,7 +777,7 @@ File: ./logs/Debian11/armv7l_ARMv6/wtmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 2047
+    Bytes         : 2048
     Flushes       : 5
     Entries       : 5
   Processed:
@@ -807,7 +807,7 @@ File: ./logs/Debian11/armv7l_ARMv6/wtmp.1-2023010601.backup
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 2047
+    Bytes         : 2048
     Flushes       : 5
     Entries       : 5
   Processed:
@@ -1081,7 +1081,7 @@ File: ./logs/Debian13/RISC-V/utmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 2428
+    Bytes         : 2429
     Flushes       : 6
     Entries       : 6
   Processed:
@@ -2967,7 +2967,7 @@ File: ./logs/NetBSD9.3/x86_32/utmpx
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Netbsd_x8632_Utmpx
   Printed:
-    Bytes         : 3571
+    Bytes         : 3577
     Flushes       : 9
     Entries       : 9
   Processed:
@@ -3057,7 +3057,7 @@ File: ./logs/NetBSD9.3/x86_32/wtmpx.0
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Netbsd_x8632_Utmpx
   Printed:
-    Bytes         : 2697
+    Bytes         : 2698
     Flushes       : 7
     Entries       : 7
   Processed:
@@ -3154,7 +3154,7 @@ File: ./logs/NetBSD9.3/x86_64/utmpx
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Netbsd_x8664_Utmpx
   Printed:
-    Bytes         : 3482
+    Bytes         : 3488
     Flushes       : 9
     Entries       : 9
   Processed:
@@ -14501,7 +14501,7 @@ File: ./logs/programs/utmp/host-entry6.wtmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 2477
+    Bytes         : 2478
     Flushes       : 6
     Entries       : 6
   Processed:
@@ -14571,7 +14571,7 @@ File: ./logs/programs/utmp/host-entry6.wtmp.zip|host-entry6.wtmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 2477
+    Bytes         : 2478
     Flushes       : 6
     Entries       : 6
   Processed:
@@ -23858,7 +23858,7 @@ File: ./logs/Ubuntu16/x86_32/btmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 1257
+    Bytes         : 1272
     Flushes       : 3
     Entries       : 3
   Processed:
@@ -23918,7 +23918,7 @@ File: ./logs/Ubuntu16/x86_32/wtmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 8842
+    Bytes         : 8847
     Flushes       : 22
     Entries       : 22
   Processed:
@@ -26293,7 +26293,7 @@ File: ./logs/Ubuntu22/x86_64/btmp.1
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 2521
+    Bytes         : 2551
     Flushes       : 6
     Entries       : 6
   Processed:
@@ -26323,7 +26323,7 @@ File: ./logs/Ubuntu22/x86_64/wtmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 37785
+    Bytes         : 37795
     Flushes       : 93
     Entries       : 93
   Processed:
@@ -27505,7 +27505,7 @@ Paths considered       : 732
 Paths not processed    : 38
 Files processed        : 694
 Files printed          : 591
-Printed bytes          : 19749346
+Printed bytes          : 19749448
 Printed flushes        : 52750
 Printed Lines          : 29724
 Printed Syslines       : 20784

@@ -8,7 +8,7 @@ File: ./logs/Ubuntu16/x86_32/btmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 747
+    Bytes         : 762
     Flushes       : 3
     Entries       : 3
   Processed:
@@ -37,7 +37,7 @@ Paths considered       : 1
 Paths not processed    : 0
 Files processed        : 1
 Files printed          : 1
-Printed bytes          : 759
+Printed bytes          : 774
 Printed flushes        : 6
 Printed Lines          : 0
 Printed Syslines       : 0

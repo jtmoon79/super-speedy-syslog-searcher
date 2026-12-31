@@ -8,7 +8,7 @@ File: ./logs/Debian11/armv6l_ARMv6/wtmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 1222
+    Bytes         : 1223
     Flushes       : 5
     Entries       : 5
   Processed:
@@ -37,7 +37,7 @@ Paths considered       : 1
 Paths not processed    : 0
 Files processed        : 1
 Files printed          : 1
-Printed bytes          : 1242
+Printed bytes          : 1243
 Printed flushes        : 10
 Printed Lines          : 0
 Printed Syslines       : 0

@@ -8,7 +8,7 @@ File: ./logs/CentOS7/x86_64/btmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 685
+    Bytes         : 686
     Flushes       : 3
     Entries       : 3
   Processed:
@@ -37,7 +37,7 @@ Paths considered       : 1
 Paths not processed    : 0
 Files processed        : 1
 Files printed          : 1
-Printed bytes          : 697
+Printed bytes          : 698
 Printed flushes        : 6
 Printed Lines          : 0
 Printed Syslines       : 0
