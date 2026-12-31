@@ -9,7 +9,7 @@ File: ./logs/programs/utmp/host-entry6.wtmp.zip|host-entry6.wtmp
     LogMessageType: fixedstruct entry (Unix acct/lastlog/lastlogx/utmp/utmpx)
     Layout Type   : Fs_Linux_x86_Utmpx
   Printed:
-    Bytes         : 1643
+    Bytes         : 1644
     Flushes       : 6
     Entries       : 6
   Processed:
@@ -39,7 +39,7 @@ Paths considered       : 1
 Paths not processed    : 0
 Files processed        : 1
 Files printed          : 1
-Printed bytes          : 1667
+Printed bytes          : 1668
 Printed flushes        : 12
 Printed Lines          : 0
 Printed Syslines       : 0
