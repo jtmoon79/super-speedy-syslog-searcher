@@ -4031,6 +4031,44 @@ File: ./logs/Orbi/var/log/soapclient/soap_agent.old
     process: regex captures                                      : hit  19, miss 130
   Processing Drops:
 
+File: ./logs/other/tests/0xFF_100.log
+  About:
+    FileType      : TEXT UTF8/ASCII (text log)
+    LogMessageType: text log lines
+    Processing Err: no syslog lines found in file
+  Printed:
+    Bytes         : 0
+    Flushes       : 0
+    Lines         : 0
+    Syslines      : 0
+  Processed:
+    File size     : 404 (0x194) (bytes)
+    bytes         : 256 (0x100)
+    bytes total   : 404 (0x194)
+    Block size    : 256 (0x100)
+    Blocks        : 1
+    Blocks total  : 2 (512 bytes)
+    Lines         : 0
+    Line longest  : 0 (bytes)
+    Line parts    : 2
+    Syslines      : 0
+    Sysline longest: 0 (bytes)
+    Syslines high : 0
+    out of order  : 0
+  Processing stores:
+    storage: LineReader::find_line() lines                       : hit 0, miss 2,  0.0%
+    caching: LineReader::find_line() LRU cache                   : hit 0, miss 2,  0.0%, put 0
+    copying: SyslineReader::get_boxptrs()                        : sgl 0, dbl  0, mult 0
+    storage: SyslineReader::find_sysline() syslines              : hit 0, miss 1,  0.0%
+    caching: SyslineReader::find_sysline() syslines_by_range_map : hit 0, miss 1,  0.0%, put 0
+    caching: SyslineReader::find_sysline() LRU cache             : hit 0, miss 1,  0.0%, put 0
+    caching: SyslineReader::parse_datetime_in_line() LRU cache   : hit 0, miss 1,  0.0%, put 0
+    optimize:SyslineReader::ezcheck12                            : hit 0, miss 0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheckd2                            : hit 0, miss 0,  0.0%, largest skipped 0
+    optimize:SyslineReader::ezcheck12d2                          : hit 0, miss 0,  0.0%, largest skipped 0
+    process: regex captures                                      : hit 0, miss 0
+  Processing Drops:
+
 File: ./logs/other/tests/basic-basic-dt10-repeats-longlines.log
   About:
     FileType      : TEXT UTF8/ASCII (text log)
@@ -27501,9 +27539,9 @@ File: ./logs/programs/utmp/host-entry6_1_(b1_xz).wtmp.xz.tar (does not exist)
 
 Program summary:
 
-Paths considered       : 732
+Paths considered       : 733
 Paths not processed    : 38
-Files processed        : 694
+Files processed        : 695
 Files printed          : 591
 Printed bytes          : 19749448
 Printed flushes        : 52750
@@ -27537,11 +27575,11 @@ Journal events out of order    : 0
 ODL events out of order        : 0
 Managed files max deflt: 980
 Managed files max adjus: 200
-Managed request open   : 994
+Managed request open   : 995
 Managed request read   : 0
 Managed write calls    : 2063
-Managed seek calls     : 21084
-Managed metadata calls : 706
+Managed seek calls     : 21085
+Managed metadata calls : 707
 Managed open errors    : 14
 Managed evict fails    : 0
 Regex patterns known   : 178
@@ -27550,9 +27588,9 @@ Datetime filter -a     : 1999-03-03 00:00:00 +00:00 (1999-03-03 00:00:00.000000 
 Datetime printed first : 1999-12-12 12:00:00 -09:00 (1999-12-12 21:00:00.000000 +00:00)
 Datetime printed last  : 2025-12-31 12:57:38 -08:00 (2025-12-31 20:57:38.000000 +00:00)
 Datetime filter -b     : 2026-01-02 00:00:00 +00:00 (2026-01-02 00:00:00.000000 +00:00)
-Channel receive ok     : 25367
+Channel receive ok     : 25369
 Channel receive err    : 0
-Threads spawned        : 694
+Threads spawned        : 695
 Thread spawn errors    : 0
 Temporary files created: 29
 Temporary directory    : /tmp

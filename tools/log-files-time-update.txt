@@ -938,9 +938,8 @@
 ./logs/other/test_cases/NTF5X4.log|2000-05-15T05:00:55.000000000 -0700
 ./logs/other/test_cases/NTF7_2.log|2000-03-13T03:33:23.000000000 -0800
 ./logs/other/test_cases/NTF9.log|2000-11-21T05:39:31 -0700
-./logs/other/tests/out_of_order1.log|2000-01-02T19:03:00 -0800
-./logs/other/tests/out_of_order2.log|1993-01-02T19:03:00 -0800
 ./logs/other/test_cases/test_data_file_H_dt4.log|2001-05-01T00:00:04 -0400
+./logs/other/tests/0xFF_100.log|2000-01-01T00:00:00 +0000
 ./logs/other/tests/basic-basic-dt10-repeats-longlines.log|2000-01-01T00:00:10.223
 ./logs/other/tests/basic-basic-dt10-repeats.log|2000-01-01T00:00:10
 ./logs/other/tests/basic-basic-dt20.log|2000-01-01T00:00:20
@@ -1295,6 +1294,8 @@
 ./logs/other/tests/numbers1.log|2024-02-07T22:28:41.177616969 -0800
 ./logs/other/tests/numbers2.log|2024-02-07T22:30:12.030193838 -0800
 ./logs/other/tests/numbers3.log|2024-02-07T22:32:40.654563825 -0800
+./logs/other/tests/out_of_order1.log|2000-01-02T19:03:00 -0800
+./logs/other/tests/out_of_order2.log|1993-01-02T19:03:00 -0800
 ./logs/other/tests/RFC3164-a.log|2022-10-03T22:31:19.0361113360
 ./logs/other/tests/RFC3164-b.log|2022-10-02T23:00:03.0300338180
 ./logs/other/tests/RFC3339-a.log|2022-10-04T21:35:07.9193506520
