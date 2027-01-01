@@ -84,6 +84,7 @@ use crate::readers::blockreader::{
     BlockOffset,
     BlockP,
     BlockSz,
+    BLOCKSZ_DEF,
     ResultFindReadBlock,
 };
 #[doc(hidden)]
@@ -380,7 +381,13 @@ impl SyslogProcessor {
     /// If the first number of bytes are zero bytes (NULL bytes) then
     /// stop processing the file. It's extremely unlikely this is a syslog
     /// file and more likely it's some sort of binary data file.
-    pub const BLOCKZERO_ANALYSIS_BYTES_NULL_MAX: usize = 128;
+    ///
+    /// XXX: I initially set this to 256.
+    ///      But once I found a log file
+    ///      `C:\Users\user1\AppData\Local\Docker\log\host\Docker Desktop.exe.log`
+    ///      that contained 23682 NULL bytes preceding an otherwise valid text
+    ///      log file. So just try the entire block.
+    pub const BLOCKZERO_ANALYSIS_BYTES_NULL_MAX: usize = BLOCKSZ_DEF as usize;
     /// Same as [`SyslogProcessor::BLOCKZERO_ANALYSIS_BYTES_NULL_MAX`] but for 0xFF bytes.
     pub const BLOCKZERO_ANALYSIS_BYTES_FF_MAX: usize = Self::BLOCKZERO_ANALYSIS_BYTES_NULL_MAX;
 
@@ -1218,17 +1225,19 @@ impl SyslogProcessor {
             return FileProcessingResultBlockZero::FileErrTooSmall;
         }
         // if all 0x00 bytes then not valid log file
-        if (*blockp).iter().take(Self::BLOCKZERO_ANALYSIS_BYTES_NULL_MAX).all(|&b| b == 0) {
+        let bytes_check_null: usize = std::cmp::min(Self::BLOCKZERO_ANALYSIS_BYTES_NULL_MAX, blocksz0 as usize);
+        if (*blockp).iter().take(bytes_check_null).all(|&b| b == 0) {
             defx!("return FileErrNullBytes");
             return FileProcessingResultBlockZero::FileErrNullBytes;
         }
         // if all 0xFF bytes then not valid log file
-        if (*blockp).iter().take(Self::BLOCKZERO_ANALYSIS_BYTES_FF_MAX).all(|&b| b == 0xFF) {
+        let bytes_check_ff: usize = std::cmp::min(Self::BLOCKZERO_ANALYSIS_BYTES_FF_MAX, blocksz0 as usize);
+        if (*blockp).iter().take(bytes_check_ff).all(|&b| b == 0xFF) {
             defx!("return FileErrFFBytes");
             return FileProcessingResultBlockZero::FileErrFFBytes;
         }
         // determine file encoding
-        let block_bytes = blockp.as_slice();
+        let block_bytes: &[u8] = blockp.as_slice();
         let encoding_type: FileTypeTextEncoding = match detect_filetype_text_encoding(block_bytes) {
             Some(enc) => {
                 defo!("detected encoding {:?}", enc);

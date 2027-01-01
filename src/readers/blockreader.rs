@@ -250,9 +250,12 @@ macro_rules! read_data_to_buffer_len_check {
 }
 
 /// Default [`Block`] Size in bytes.
-/// Early-on ad-hoc experiments on my Desktop with a
+///
+/// Ad-hoc experiments on my Desktop with a
 /// AMD Ryzen 7, Windows 11 Pro, and Sabrent Rocket 4.0 SSD via NVMe
 /// found 0x10000 to be the fastest read-time-per-byte size.
+///
+/// TODO: [2026/12] what about via SMB or NFS?
 pub const BLOCKSZ_DEF: BlockSz = 0xFFFF;
 
 /// Environment variable to override the default [`Block`] size in bytes.
